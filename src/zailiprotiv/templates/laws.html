@@ -52,7 +52,7 @@
       <a class="row-title" href="zakon/{{ it.slug }}.html">{{ it.law.short }}</a>
       <p class="row-meta">{{ it.law.passed|day }} · {{ it.kind|latin }}{% if it.urgent %} · hitan postupak{% endif %}</p>
     </div>
-    {% if it.final %}<div class="row-vote">{{ bar(it.final.counts) }}<span class="row-score"><span class="t-za">{{ it.final.counts.za }}</span> : <span class="t-protiv">{{ it.final.counts.protiv }}</span></span></div>{% else %}<div class="row-vote row-meta">glasanje nije pronađeno</div>{% endif %}
+    {% if it.final %}<div class="row-vote">{{ bar(it.final.counts) }}<span class="row-score worded"><span class="t-za"><b>{{ it.final.counts.za }}</b> za</span> · <span class="t-protiv"><b>{{ it.final.counts.protiv }}</b> protiv</span></span></div>{% else %}<div class="row-vote row-meta">glasanje nije pronađeno</div>{% endif %}
   </li>
 {% endfor %}
 </ol>

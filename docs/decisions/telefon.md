@@ -211,3 +211,8 @@ below the tables.
   query in em follows the browser's text size, so no phone matches it at the usual 16 px. Checked by pictures of the
   pages at 320 and 390 px before and after, pixel for pixel the same. WCAG 1.4.12's spacing does not cut "podeli" or
   "Poslanici" (they spill over and stay readable; the tool counted any `nowrap` overflow as cut, no longer).
+- **Which number is which, not by colour alone** (28 Nov 2026, rules 58, 56, 60, 88): "Zakoni" writes "142 za · 21
+  protiv" where it wrote "142 : 21" in blue and orange, each number three figures wide so the numbers stand one under
+  the other; the chamber's seat that did not vote is a dark ring, no longer a grey 1.31:1 to the absent seats' grey,
+  and its dot in the key a ring too, so it stays in forced colours (which drop backgrounds); a bar's parts are parted
+  by a thin line of the page's colour, as neighbours such as "protiv" and "uzdržan" are 1.07:1 to each other.
