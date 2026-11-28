@@ -158,6 +158,7 @@ Read the file of the part you work on before you start; each keeps its sections'
 | Sources (the Assembly's site, roll calls), laws, bills, summaries, debates and the notes, the data runs and their clock, a new convocation | `docs/decisions/data.md` |
 | The code's layout, the build's steps, the commands (`cli/`) | `docs/decisions/code.md` |
 | The site: pages, design rules, accessibility, visitors' votes and quizzes, search engines | `docs/decisions/site.md` |
+| How pages look and work on a phone: the principles, the rules with their sources, how each is checked | `docs/decisions/telefon.md` |
 | Broadcasts and recordings on the site: who spoke when and how long, the archive, transcripts | `docs/decisions/recordings.md` |
 | The live service `mikrofon.zailiprotiv.rs` (`live/`), its edge worker, notifications, the day's mail | `live/AGENTS.md` (in short, and the map of `docs/decisions/live-*.md`) |
 | The visitors' counter (`worker/`) | `worker/README.md`, and "Visitors' votes" in `docs/decisions/site.md` |
