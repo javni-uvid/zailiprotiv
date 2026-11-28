@@ -9,7 +9,7 @@
    comes next stands above a shorter card. #}
 {% macro face(f, big=false) %}<span class="tf-w {{ f.cls or 'c-mn' }}{{ ' nb' if big }}">{% if f.foto %}<img class="tf" src="foto/{{ f.foto }}" width="44" height="44" alt="" loading="lazy">{% else %}<span class="tf" aria-hidden="true">{{ f.initials }}</span>{% endif %}</span>{% endmacro %}
 {% macro by_list(split, cls="", key=true) %}{% if split %}<span class="sc-lb{{ cls }}" role="img" aria-label="{% for x in split %}{{ x.name }} {{ x.pct|round|int }}%{{ ', ' if not loop.last }}{% endfor %}">{% for x in split %}<i class="{{ x.cls }}" style="width:{{ x.pct }}%"></i>{% endfor %}</span>{% if key %}<span class="sc-lk">{% for x in split %}<span><i class="{{ x.cls }}"></i>{{ x.name }} {{ x.time }}</span>{% endfor %}</span>{% endif %}{% endif %}{% endmacro %}
-{% macro marked() %}<p class="sc-mark">Napisao AI model · {{ how("sazetak-dana") }}</p>{% endmacro %}
+{% macro marked() %}<p class="sc-mark">{{ how("sazetak-dana") }}</p>{% endmacro %}
 {# The latest sitting (pages_lists.lead, the rule of "Sednice"): whole, with its summary, five faces, the lead law and
    its days; short, with its title, numbers, three faces and the bar. #}
 {% macro sitting_card(L, full=true) %}{% set S = L.summary %}{% set link_s = ("sednica/" ~ L.slug ~ ".html") if L.slug else L.url %}

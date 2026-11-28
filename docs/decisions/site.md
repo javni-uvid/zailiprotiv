@@ -513,6 +513,18 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   "Za mikrofon se suzdrži"): it follows the device, it is another host, so a choice made here does not reach it, and
   the site's copy of it (`mikrofon`) follows the device too. "Politika o privatnosti" says the choice stays in the
   browser.
+- **No sentence about AI beside a text, only the link** (28 Nov 2026, the maintainer: "Skloni 'napisao AI model' od svugde i
+  ostavi samo kako računamo", then "Skloni od svugde duge rečenice gde pominješ AI i samo stavi link taj"). The mark
+  "Napisao AI model" went from the sittings' and the home page's cards, a sitting's page and "Ko koliko govori"; only the
+  "Kako računamo" link stays there (`#sazetak-dana`). Beside a law's and a bill's summary, a law's debate, an MP's
+  overview and quotes, the quiz, the bills in procedure, a day page's summary and a speech's automatic transcript the
+  words that said a model wrote it (and which) went, and the rest of each note stays: whose assessment it is, that it
+  may err, that it is no quote and what the official text is (principle 6), each with its "Kako računamo" link
+  (`#sazetak`, `#rasprava`, `#iznosi`, `#drugi`, `#glasaj`, `#sazetak-dana`). Two notes that said a rule, not a model,
+  found something lost "ne AI model" / "bez AI modela". The outside voices' note says when they were gathered
+  ("Prikupljeno …"). Unchanged, as they are the explanation: "Kako računamo" (which model writes what), "Podrži" (what
+  the money pays for), the downloads' line. The live page and the mail are not changed (the maintainer does them
+  later); the day pages still show what the live page's own words say of a step or a speech's subject.
 
 ## Design rules
 
@@ -538,7 +550,8 @@ show otherwise, unlike the six principles above). A change to a page is checked 
 7. **The phone first.** Four visits in five are on phones, most on the Cyrillic pages: every change is looked at
    at 320 and 390 px in both scripts, no page is wider than its screen, things to press are 44 px high, and a
    list shows its first rows and a way to the rest.
-8. **Everything can be checked.** Each figure links its source and its rule; what a model wrote says so; what was
+8. **Everything can be checked.** Each figure links its source and its rule; what a model wrote links to "Kako računamo",
+   where how it is written is said (28 Nov 2026, below); what was
    corrected is listed. No rating of an MP and no ranking by preference (principle 1).
 9. **For every reader.** Keyboard and screen reader reach everything; nothing moves by the clock that the reader
    cannot stop; the visitor is not addressed as a man or a woman.

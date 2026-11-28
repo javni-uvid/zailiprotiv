@@ -70,7 +70,7 @@ def test_site_builds_every_page(built):
     assert listed["kviz"][0] == "podelili-salu" and all((out / "kviz" / f"{k}.html").exists() for k in listed["kviz"])
     law = (out / "zakon" / "zakon-o-oruzju.html").read_text()
     assert "Odbrana i bezbednost" in law and "Ilić-Stošić Biljana" in law
-    assert "Zakon uređuje nabavku oružja, prema predlagaču." in law and "AI model (claude-sonnet-5-5)" in law
+    assert "Zakon uređuje nabavku oružja, prema predlagaču." in law and "AI model" not in law and "kako-racunamo.html#sazetak" in law
     assert "Oružje i municija" in (out / "zakoni.html").read_text()  # the short name in lists
     # a date after "do" in the month's genitive, as the site's other sentences have it (27 Nov 2026)
     assert "Glasanja do 10. jula 2026 · " in (out / "poslanik" / "abramovic-nenad.html").read_text()
@@ -1283,7 +1283,7 @@ def test_a_phone_shows_the_same_first_tiles_and_offices_of_every_mp():
     day = (here / "templates/govornici_dan.html").read_text(encoding="utf-8")
     text = day.index('<p class="sz-p">{{ summary.ukratko }}</p>')  # the summary's text open on top (27 Nov 2026, B)
     folded = day.index('<details class="sz-f">')
-    note = day.index("Napisao AI model ({{ summary.model")
+    note = day.index('{% if summary.izvor == "beleske" %}Iz privremenih')
     assert day.index('<h2 class="sz-h">') < text < folded < note and "<details" not in day[day.index('id="sazetak"'):text]
     for f in ("govornici_dan.html", "govornici.html"):
         t = (here / "templates" / f).read_text(encoding="utf-8")

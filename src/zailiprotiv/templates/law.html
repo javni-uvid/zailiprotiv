@@ -71,7 +71,7 @@
   {% endfor %}
   </ul>
   {% endif %}
-  <p class="label">Iz stenografskih beleški, pravilom, bez AI modela; samo ono što je izrečeno u raspravi o ovoj tački. Ne navodimo ko je bio u pravu. {{ how("replike") }}</p>
+  <p class="label">Iz stenografskih beleški, pravilom; samo ono što je izrečeno u raspravi o ovoj tački. Ne navodimo ko je bio u pravu. {{ how("replike") }}</p>
 </section>
 {% elif sitting_floor and db and db.joint and (sitting_floor.measures or sitting_floor.exchanges) %}
 <p class="law-floor-note">O ovom zakonu se raspravljalo zajedno sa još {{ db.joint|length }} {{ plural(db.joint|length, "tačkom", "tačke", "tačaka") }}. Na toj sednici: {% if sitting_floor.measures %}<a href="../{{ sitting_floor.page }}#mere"><b>{{ sitting_floor.measures }}</b> {{ plural(sitting_floor.measures, "mera", "mere", "mera") }} predsedavajućeg</a>{% endif %}{% if sitting_floor.measures and sitting_floor.exchanges %} i {% endif %}{% if sitting_floor.exchanges %}<a href="../{{ sitting_floor.page_exchanges }}"><b>{{ sitting_floor.exchanges }}</b> {{ plural(sitting_floor.exchanges, "razmena replika", "razmene replika", "razmena replika") }}</a>{% endif %}.</p>
@@ -93,7 +93,7 @@
   {% if sm.promene %}<ul>{% for x in sm.promene %}<li>{{ x|latin }}</li>{% endfor %}</ul>{% endif %}
   {% if sm.razlozi %}<h3>Zašto, prema predlagaču</h3><ul>{% for x in sm.razlozi %}<li>{{ x|latin }}</li>{% endfor %}</ul>{% endif %}
   {% if sm.sredstva %}<p><b>Novac iz budžeta:</b> {{ sm.sredstva|latin }}</p>{% endif %}
-  <p class="label">Sažetak obrazloženja predloga zakona{% if it.summary.depth == "deep" %}, iz celog obrazloženja{% endif %}. Napisao ga je AI model ({{ it.summary.model }}) samo iz predlagačevog obrazloženja; to je ocena predlagača, ne naša, i sažetak može da sadrži grešku. Merodavan je <a href="{{ law.bill_pdf }}">predlog zakona</a>. {{ how("sazetak") }}</p>
+  <p class="label">Sažetak predlagačevog obrazloženja{% if it.summary.depth == "deep" %}, celog{% endif %}; to je ocena predlagača, ne naša, i sažetak može da sadrži grešku. Merodavan je <a href="{{ law.bill_pdf }}">predlog zakona</a>. {{ how("sazetak") }}</p>
 </section>
 {% endif %}
 
@@ -139,7 +139,7 @@
     {% for q in rest %}{{ quote(q, db) }}{% endfor %}
   </details>
   {% endif %}
-  <p class="label">Pregled rasprave napisao je AI model ({{ it.said.model }}) samo iz stenografskih beleški; svaki navod pripisan je onome ko ga je izneo, a sajt ne preuzima nijedan stav. Citati su provereni reč po reč u beleškama. Pregled može da sadrži grešku; merodavne su beleške. {{ how("rasprava") }}</p>
+  <p class="label">Pregled rasprave iz stenografskih beleški: svaki navod pripisan je onome ko ga je izneo, a sajt ne preuzima nijedan stav. Citati su provereni reč po reč u beleškama. Pregled može da sadrži grešku; merodavne su beleške. {{ how("rasprava") }}</p>
   {% endif %}
 </section>
 {% endif %}
@@ -148,7 +148,7 @@
 {% if it.notes and (it.notes.independent or it.notes.media) %}
 <section class="voices">
   <h2>Šta kažu drugi</h2>
-  <p class="label">Mišljenja i analize van Skupštine, sa izvorom i linkom. Ovo su stavovi tih izvora, ne naši; sajt ne preuzima nijedan stav. Beleške je prikupio AI model pretragom weba{% if it.notes.checked %} ({{ it.notes.checked|day }}){% endif %}. {{ how("drugi") }}</p>
+  <p class="label">Mišljenja i analize van Skupštine, sa izvorom i linkom. Ovo su stavovi tih izvora, ne naši; sajt ne preuzima nijedan stav.{% if it.notes.checked %} Prikupljeno {{ it.notes.checked|day }}.{% endif %} {{ how("drugi") }}</p>
   {% for key, heading in [("independent", "Nezavisna i međunarodna tela"), ("media", "Mediji i civilno društvo")] %}
   {% if it.notes[key] %}
   <h3>{{ heading }}</h3>

@@ -76,7 +76,7 @@
   <p class="label">Predlozi koje smo videli na spisku, a više ih tamo nema: usvojeni (sa vezom ka zakonu), povučeni, ili im je postupak prestao sa krajem saziva. Skupština ne navodi razlog, pa ga ne navodimo ni mi. Pratimo od 13. novembra 2026.</p>
 </section>
 {% endif %}
-<p class="label">Naslov vodi na stranu predloga, gde je i veza ka tekstu sa obrazloženjem (PDF na sajtu Skupštine). Predlagač i datum su kako ih navodi Skupština. Rečenica ispod naslova, gde je ima, sažetak je predlagačevog obrazloženja koji je napisao AI model. Koliko predlog čeka ne govori zašto: o dnevnom redu odlučuje Skupština.</p>
+<p class="label">Naslov vodi na stranu predloga, gde je i veza ka tekstu sa obrazloženjem (PDF na sajtu Skupštine). Predlagač i datum su kako ih navodi Skupština. Rečenica ispod naslova, gde je ima, sažetak je predlagačevog obrazloženja ({{ how("sazetak") }}). Koliko predlog čeka ne govori zašto: o dnevnom redu odlučuje Skupština.</p>
 <p class="meta"><a href="u-proceduri.xml">Prati nove predloge (RSS)</a></p>
 <details class="method"><summary>Kako je ovo nastalo</summary>
 <p>Sa strane „Zakoni u proceduri“ na sajtu Skupštine{% if checked %}, provereno {{ checked|day_of }}{% endif %}. Predlog je u proceduri od podnošenja do usvajanja, povlačenja ili kraja saziva. {{ how("procedura") }}</p>

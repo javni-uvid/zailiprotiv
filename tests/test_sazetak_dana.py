@@ -94,7 +94,7 @@ def test_a_day_from_the_notes_is_labelled_so_on_the_day_page_and_the_live_page()
     from zoneinfo import ZoneInfo
     from uzivo import page
     day = (REPO / "src" / "zailiprotiv" / "templates" / "govornici_dan.html").read_text(encoding="utf-8")
-    assert '{% if summary.izvor == "beleske" %}Napisao AI model' in day and "iz privremenih stenografskih beleški Skupštine" in day
+    assert '{% if summary.izvor == "beleske" %}Iz privremenih stenografskih beleški Skupštine' in day  # no "Napisao AI model" (28 Nov 2026)
     snap = {"dan": "2026-11-17", "ranije": True, "hronika": [], "danas": [], "sazetak": {
         "vrsta": "dan", "kratko": "Potvrđeni su mandati.", "izvor": "beleske", "model": "claude-opus-5-5",
         "odluke": [{"vreme": "11:20", "sta": "Potvrđeni su mandati poslanika."}]}}
