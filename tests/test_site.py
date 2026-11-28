@@ -292,6 +292,23 @@ def test_the_home_page_is_quiet_after_two_weeks_without_a_sitting_day():
     assert not site.quiet(None, day("2026-11-28")) and not site.quiet({"starts": "", "days": []}, day("2026-11-28"))
 
 
+def test_a_laws_page_and_a_sittings_card_put_the_numbers_first(tmp_path):
+    """29 Nov 2026, direction A: a law's page has its result right under the title, then who voted against, then the
+    chamber, then what the law is; the sitting's card (home, Sednice) has its numbers, bar and faces before its title."""
+    from pathlib import Path
+    out = tmp_path / "_site"
+    site.build(data(tmp_path), out, "zailiprotiv.rs")
+    law = (out / "zakon" / "zakon-o-oruzju.html").read_text(encoding="utf-8")
+    at = [law.index(x) for x in ("<h1>Oružje i municija</h1>", '<p class="score">', "Protiv su glasali", 'id="sala"',
+                                 '<p class="official">Zakon o oružju</p>', "<dt>Usvojen</dt>")]
+    assert at == sorted(at)
+    here = Path(site.__file__).parent / "templates"
+    for name in ("index.html", "sittings.html"):
+        t = (here / name).read_text(encoding="utf-8")
+        at = [t.index(x) for x in ('<p class="sz-k">', '<ul class="sc-chips">', 'by_list(L.split, " big")', '<ul class="sc-faces">', '<h2 class="sz-h"')]
+        assert at == sorted(at), name
+
+
 def test_links_without_html_when_published(tmp_path):
     out = tmp_path / "_site"
     site.build(data(tmp_path), out, "zailiprotiv.rs", clean=True)

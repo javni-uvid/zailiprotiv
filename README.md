@@ -84,7 +84,7 @@ name. Every page is also in Cyrillic, under `cir/`.
   who speaks now, the next sitting's day and hour (one convened, or one begun going on, as the Assembly's page of it says) or the last day with its recording, and an announcement on the
   other pages from the day before a sitting until it starts.
 - **The home page** puts what is new first: the live page's strip, the latest sitting as the card of "Sednice" (its
-  summary, the longest speakers, its time by list, its days), what comes next (a sitting convened, the bills that wait,
+  numbers, its time by list and the longest speakers first, then its summary and days), what comes next (a sitting convened, the bills that wait,
   the quiz), the day's summary by mail (a link to the live page's form) and the site's parts as four doors (Poslanici,
   Zakoni, Varnice, Poslovnik). Two weeks after a sitting's last day, what comes next stands above a shorter card.
 - **On a phone** running text is 18 px and side lines 14 (the scale's steps remapped up to 640 px), on the site and the live page.
@@ -92,6 +92,7 @@ name. Every page is also in Cyrillic, under `cir/`.
   icons while a page is read down, with its words again at the first move up.
 - **Sections** (Zakoni, Poslanici, Skupština): their pages share a heading and a switch between them, and the
   section is marked in the top bar and in the phone's bar on each of its pages.
+- **A law's page** opens with its result, who voted against and the chamber; what the law is and its facts follow.
 - **Search** over the site and every speech; **feeds** (new laws, bills, per area, per MP, weeks); **downloads**
   (CSV, JSON) under CC BY 4.0; **method** ("Kako računamo"): how every figure is made.
 

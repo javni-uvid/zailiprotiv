@@ -513,6 +513,10 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 /* The law's page: the title beside the chamber. */
 .law-hero { display: flex; flex-wrap: wrap; gap: 1.2rem 3rem; align-items: flex-end; margin: 0 0 .4rem; }
 .law-head { flex: 1 1 26rem; min-width: 0; }
+.law-head .outcome { margin: .7rem 0 0; }
+.law-about { max-width: 42rem; margin: 1rem 0 1.6rem; }
+.law-about .facts-grid { margin-top: 1rem; }
+@media (max-width: 640px) { .law-chamber { flex: 1 1 100%; max-width: 21rem; margin: 0 auto; } }
 .law-chamber { flex: 0 1 21rem; min-width: 0; }
 .score-rest { font-size: var(--t-3); font-weight: 400; color: var(--muted); }
 .spot { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 0 3.5rem; }
@@ -1142,6 +1146,12 @@ em.prev.now { color: var(--fg); border-color: var(--fg); }
 .home-intro .standfirst { margin: 0 0 1rem; color: var(--muted); }
 .home-card { margin: 0 0 1.4rem; }
 .home-short .sz-h { font-size: var(--t-5); }
+.st-card.home-card .sz-h { font-size: var(--t-6); }  /* smaller than the page's title (29 Nov 2026, direction A) */
+@media (max-width: 640px) {
+  .home-intro h1 { font-size: var(--t-6); }  /* two lines at most, in either script */
+  .home-intro .standfirst { display: none; }
+  .st-card.home-card .sz-h { font-size: var(--t-5); }
+}
 .home-next { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 .home-next li { margin: 0; }
 .home-next a, .home-doors a, .home-mail { display: flex; flex-direction: column; gap: .2rem; padding: .9rem 1rem; border: 2px solid var(--fg); border-radius: 12px; text-decoration: none; color: inherit; min-height: 2.75rem; height: 100%; box-sizing: border-box; }

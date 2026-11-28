@@ -17,11 +17,11 @@
 <section class="st-card home-card{{ ' has-days' if L.days and full }}{{ ' home-short' if not full }}" aria-labelledby="home-s">
  <div class="sc-main">
   <p class="sz-k">{{ L.conv_name }} saziv · {{ L.short }}</p>
+  <ul class="sc-chips">{% if now_on and live_page %}<li class="on"><a href="{{ live_page }}" data-cir-href="{{ live_page }}cir/">● Uživo</a></li>{% endif %}{% if L.days|length > 1 %}<li><b>{{ L.days|length }}</b> dana</li>{% endif %}{% if L.people %}<li><b>{{ L.people }}</b> govornika</li>{% endif %}{% if L.time %}<li><b>{{ L.time }}</b> za govornicom</li>{% endif %}{% if L.n %}<li><b>{{ L.n }}</b> {{ "zakon" if L.n == 1 else "zakona" }}</li><li class="z"><b>{{ L.za }}</b> za</li><li class="p"><b>{{ L.against }}</b> protiv</li>{% elif L.others %}<li><b>{{ L.others }}</b> {{ plural(L.others, "ostalo glasanje", "ostala glasanja", "ostalih glasanja") }}</li>{% endif %}</ul>
+  {% if L.split %}{{ by_list(L.split, " big") }}{% endif %}
+  {% if L.top %}<ul class="sc-faces">{% for f in (L.top if full else L.top[:3]) %}<li>{% if f.slug %}<a href="poslanik/{{ f.slug }}.html">{% endif %}{{ face(f, true) }}<b>{{ f.name }}</b><span>{{ f.time }}</span>{% if f.slug %}</a>{% endif %}</li>{% endfor %}</ul>{% endif %}
   {% if S %}<h2 class="sz-h" id="home-s">{{ S.naslov }}</h2>{% if full %}<p class="sz-p">{{ S.kratko }}</p>{% endif %}{{ marked() }}
   {% else %}<h2 class="sz-h" id="home-s"><a href="{{ link_s }}">{{ L.short }}</a></h2>{% if not L.days %}<p class="sc-when">{{ L.starts|day }}</p>{% endif %}{% endif %}
-  <ul class="sc-chips">{% if now_on and live_page %}<li class="on"><a href="{{ live_page }}" data-cir-href="{{ live_page }}cir/">● Uživo</a></li>{% endif %}{% if L.days|length > 1 %}<li><b>{{ L.days|length }}</b> dana</li>{% endif %}{% if L.people %}<li><b>{{ L.people }}</b> govornika</li>{% endif %}{% if L.time %}<li><b>{{ L.time }}</b> za govornicom</li>{% endif %}{% if L.n %}<li><b>{{ L.n }}</b> {{ "zakon" if L.n == 1 else "zakona" }}</li><li class="z"><b>{{ L.za }}</b> za</li><li class="p"><b>{{ L.against }}</b> protiv</li>{% elif L.others %}<li><b>{{ L.others }}</b> {{ plural(L.others, "ostalo glasanje", "ostala glasanja", "ostalih glasanja") }}</li>{% endif %}</ul>
-  {% if L.top %}<ul class="sc-faces">{% for f in (L.top if full else L.top[:3]) %}<li>{% if f.slug %}<a href="poslanik/{{ f.slug }}.html">{% endif %}{{ face(f, true) }}<b>{{ f.name }}</b><span>{{ f.time }}</span>{% if f.slug %}</a>{% endif %}</li>{% endfor %}</ul>{% endif %}
-  {% if L.split %}{{ by_list(L.split, " big") }}{% endif %}
   {% if full and L.lead_law %}<a class="law-chamber sitting-lead sc-law" href="zakon/{{ L.lead_law.slug }}.html">{{ chamber(L.lead_law.counts) }}<span class="hero-meta">Najviše glasova protiv na ovoj sednici:</span> <span class="sitting-lead-law">{{ L.lead_law.short }}</span></a>{% endif %}
   <p class="sc-go"><a href="{{ link_s }}">{{ L.short }} →</a></p>
  </div>
