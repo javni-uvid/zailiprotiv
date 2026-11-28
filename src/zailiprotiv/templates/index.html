@@ -34,9 +34,9 @@
 {# What comes next, each only when it has something to say (no tile says "0"). #}
 {% macro next_tiles() %}{% if coming or stats.waiting or quiz_laws %}
 <ul class="home-next">
-  {% if coming %}<li><a href="{{ live_page or 'u-proceduri.html#sednice' }}"{% if live_page %} data-cir-href="{{ live_page }}cir/"{% endif %}><span class="home-k">Sazvano</span><b>{{ coming[0].title|latin }}</b>{% if coming[0].starts %}<span>{{ coming[0].starts[:10]|day }}</span>{% endif %}</a></li>{% endif %}
-  {% if stats.waiting %}<li><a href="{{ "glasaj.html" if votes_api else "u-proceduri.html" }}"><span class="home-k">U proceduri</span><b>{{ stats.waiting }}</b><span>{{ plural(stats.waiting, "predlog zakona čeka", "predloga zakona čekaju", "predloga zakona čeka") }}{% if votes_api %}. Glasaj o njima pre poslanika{% endif %}</span></a></li>{% endif %}
-  {% if quiz_laws %}<li><a href="glasaj.html"><span class="home-k">Kviz</span><b>Kako ti glasaš?</b><span>{{ quiz_laws|length }} {{ plural(quiz_laws|length, "zakon", "zakona", "zakona") }}, tri dugmeta.</span></a></li>{% endif %}
+  {% if coming %}<li><a href="{{ live_page or 'u-proceduri.html#sednice' }}"{% if live_page %} data-cir-href="{{ live_page }}cir/"{% endif %}><h2 class="home-k">Sazvano</h2><b>{{ coming[0].title|latin }}</b>{% if coming[0].starts %}<span>{{ coming[0].starts[:10]|day }}</span>{% endif %}</a></li>{% endif %}
+  {% if stats.waiting %}<li><a href="{{ "glasaj.html" if votes_api else "u-proceduri.html" }}"><h2 class="home-k">U proceduri</h2><b>{{ stats.waiting }}</b><span>{{ plural(stats.waiting, "predlog zakona čeka", "predloga zakona čekaju", "predloga zakona čeka") }}{% if votes_api %}. Glasaj o njima pre poslanika{% endif %}</span></a></li>{% endif %}
+  {% if quiz_laws %}<li><a href="glasaj.html"><h2 class="home-k">Kviz</h2><b>Kako ti glasaš?</b><span>{{ quiz_laws|length }} {{ plural(quiz_laws|length, "zakon", "zakona", "zakona") }}, tri dugmeta.</span></a></li>{% endif %}
 </ul>{% endif %}{% endmacro %}
 {% block main %}
 {% if live_page %}{{ mic_strip() }}{% else %}{{ live_bar(false) }}{% endif %}
@@ -49,15 +49,15 @@
 {% if not home_quiet %}{{ next_tiles() }}{% endif %}
 {% if live_page %}<a class="home-mail" href="{{ live_page }}#mejl" data-cir-href="{{ live_page }}cir/#mejl">
   <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-  <span class="home-mail-t"><span class="home-k">Sažetak dana na mejl</span><b>Dan u Skupštini, u jednom mejlu</b><span>šta je odlučeno · ko je dobio opomenu · ko je šta rekao. Stiže kad se sednica završi.</span></span>
+  <div class="home-mail-t"><h2 class="home-k">Sažetak dana na mejl</h2><b>Dan u Skupštini, u jednom mejlu</b><span>šta je odlučeno · ko je dobio opomenu · ko je šta rekao. Stiže kad se sednica završi.</span></div>
   <span class="home-btn">Prijavi me</span>
 </a>{% endif %}
-<nav class="home-doors" aria-label="Delovi sajta">
+<nav class="home-doors" aria-labelledby="home-delovi"><h2 class="sr" id="home-delovi">Delovi sajta</h2>
   <a href="{{ home_mps.page }}"><b>Poslanici</b><span>{{ home_mps.n }} poslanika, {{ home_mps.name|lower }} saziv</span></a>
   <a href="zakoni.html"><b>Zakoni</b><span>{{ "{:,}".format(stats.all_laws).replace(",", ".") }} zakona od 2012.</span></a>
   <a href="{{ home_floor }}"><b>Varnice</b><span>Replike, opomene i teške reči, doslovno iz stenograma.</span></a>
   <a href="poslovnik-clanovi.html"><b>Poslovnik</b><span>Šta znače kvorum, replika, opomena i hitni postupak.</span></a>
 </nav>
-{% if support %}<p class="home-support"><a class="support-cta" data-don="pocetna" href="podrzi.html"><svg class="heart" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 22.9 8.6 21.5 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg> Podrži sajt</a> <span>Besplatan, bez reklama, bez ičega od trećih strana.</span></p>{% endif %}
+{% if support %}<h2 class="sr">Podrži sajt</h2><p class="home-support"><a class="support-cta" data-don="pocetna" href="podrzi.html"><svg class="heart" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 22.9 8.6 21.5 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg> Podrži sajt</a> <span>Besplatan, bez reklama, bez ičega od trećih strana.</span></p>{% endif %}
 <style>{{ card_css|safe }}</style>{{ card_tokens() }}
 {% endblock %}

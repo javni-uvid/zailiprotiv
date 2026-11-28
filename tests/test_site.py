@@ -281,7 +281,10 @@ def test_the_home_page_puts_what_is_new_first(tmp_path):
     page = (out / "index.html").read_text(encoding="utf-8")
     assert "<title>Za ili Protiv: Skupština Srbije iz prve ruke</title>" in page
     assert '<h1>Za ili Protiv: Skupština Srbije iz prve ruke</h1>' in page and page.count("<h1") == 1
-    assert '<nav class="home-doors" aria-label="Delovi sajta">' in page
+    assert '<nav class="home-doors" aria-labelledby="home-delovi"><h2 class="sr" id="home-delovi">Delovi sajta</h2>' in page
+    # every block has its heading, in the document's order: the h1 first, then h2s (29 Nov 2026)
+    levels = re.findall(r"<h([1-6])[ >]", page[page.index("<main"):page.index("</main>")])
+    assert levels[0] == "1" and set(levels[1:]) <= {"2", "3"} and levels.count("1") == 1
     assert "Šta znače kvorum, replika, opomena i hitni postupak." in page and " zakona od 2012.</span>" in page
     assert re.search(r"<span>\d+ poslanika, \w+ saziv</span>", page)
     assert "0 predloga zakona" not in page  # a tile with nothing to say is left out
