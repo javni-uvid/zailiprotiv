@@ -183,6 +183,8 @@ src/zailiprotiv/
 tools/                        reports run by the workflows: visits, blocked, search; indexnow (sitemap dates); prati_primer
                               (what following an area, or with --zakoni a law, would have sent on a past morning, sending nothing);
                               pretplate: subscribers counted by sitting day, run by hand
+                              telefon_emulacija: the published pages on emulated phones (widths, bigger text, forced
+                              colours, reduced motion), against docs/decisions/telefon.md; by hand, builds nothing
 worker/                       the visitors' votes counter (Cloudflare Worker, D1)
 live/                         "Ko sada govori": the live broadcast's caption read, a page of its own (Docker; README there)
 data/<N>/                     one folder per convocation (9 to 15)

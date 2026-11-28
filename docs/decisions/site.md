@@ -512,6 +512,10 @@ show otherwise, unlike the six principles above). A change to a page is checked 
     (principle 1), no judgement in the words beside them, and never the only way a fact is told. Widened on 28 Nov 2026 (the
     maintainer: "Širi ih generalno, nema potrebe da generalno toliko se bojimo boja"): the lists' colours are on
     "Sednice" too, and the site need not be so afraid of colour; the same rules hold wherever they go.
+12. **The phone's rules** (28 Nov 2026, the conductor, on the phone research of that day). A change to a page is
+    checked against `docs/decisions/telefon.md` (twelve principles and the rules behind them, each with its source
+    and how it is checked) and measured on the published pages with `tools/telefon_emulacija.py`; a large change is
+    also tried on one Android and one iPhone by the checklist there.
 - **A date after "od" and "do" takes the month's genitive** (27 Nov 2026, seen on the real pages of the Fifteenth's first
   sitting: "od 19. novembar 2026. do 25. novembar 2026."): a sitting's span and an MP's "Glasanja do …" use `day_of`
   ("od 19. novembra 2026 do 25. novembra 2026"), as the site's other sentences already did; a date standing alone keeps `day`.
