@@ -56,7 +56,7 @@
 .ju-foot h2 { font: 700 var(--ju-t-4)/1.2 var(--ju-serif); color: var(--ju-fg); margin: 0 0 .3rem; }
 .ju-foot h2 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .45rem; }
 .ju-foot p { margin: 0 0 .8rem; max-width: 62ch; }
-.ju-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.ju-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .ju-foot li { padding: .5rem 0; }
 .ju-foot li a { color: var(--ju-fg); font-weight: 600; text-underline-offset: 2px; }
 .ju-foot li span { display: block; }
