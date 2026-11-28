@@ -307,3 +307,12 @@ changes an earlier one says so. Dates are the maintainer's decisions unless said
   stenografske beleške, one su izvor"), as on the site (#368). Beside each on the page the site's "Kako računamo"
   (`kako-racunamo#sazetak-dana`); the mail keeps its link to the method page at its foot; a notification has no link.
   The page for the maintainer (what the summary's lines rest on, a weaker model's warning) keeps the model's name.
+- **The Assembly's report: cut at sentences, under its own day, folded as the rest** (28 Nov 2026, the conductor on
+  the test instance after variant 2). A number after an article, a paragraph or an item ("članom 126.", "stav 2.",
+  "tačke 5.") ends no sentence though a capital follows (`hronika._CITED`): "… u skladu sa članom 126." and "Poslovnika
+  Narodne skupštine konstatovala ostavke …" were two lines. The report of a sitting day is posted the next morning, so
+  the service read the 24th's ("Četvrtog dana rada, 24. novembra 2026. …") on the 25th and kept it under the 25th: a
+  reading one of whose sentences opens a day's work before the day shown is that day's, and is not shown under the
+  later one (`steps._earlier_report`; the kept days need no change). When the report alone is the day's line it shows
+  three, the rest on a tap, as the heard steps since variant 2, and it has no column for a time it does not have; on a
+  phone the line of time is narrower, so the text stands nearer the edge.

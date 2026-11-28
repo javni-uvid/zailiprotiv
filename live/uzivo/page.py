@@ -440,7 +440,7 @@ def _steps(snap: dict, *, cyr: bool, tz: ZoneInfo, site: str = "") -> str:
                 f'<p class="qt">{s(what)}</p></div>')
 
     def li(when: str, mark: tuple[str, str], body: str, cls: str = "", at: float = 0) -> str:
-        time_ = _moment(snap, at, when, cyr) if at else f'<span class="time">{escape(when)}</span>'
+        time_ = _moment(snap, at, when, cyr) if at else (f'<span class="time">{escape(when)}</span>' if when else "")
         return (f'<li class="{mark[0]}{" " + cls if cls else ""}">{time_}'
                 f'<i aria-hidden="true">{mark[1]}</i><div>{body}</div></li>')
 
@@ -482,7 +482,11 @@ def _steps(snap: dict, *, cyr: bool, tz: ZoneInfo, site: str = "") -> str:
         rows += [(_minute(_clock(x["t"], tz)), exchange(x)) for x in snap.get("razmene") or []]
     rows.sort(key=lambda r: -r[0])
     if not rows and written:  # nothing heard: the Assembly's sentences, whole, in the order they stood
-        body = '<ol class="steps">' + "".join(li("", ("mk-odluka", ""), f'<p class="st-said">{s(e["opis"])}</p>') for e in written) + "</ol>"
+        lines = [li("", ("mk-odluka", ""), f'<p class="st-said">{s(e["opis"])}</p>') for e in written]
+        body = '<ol class="steps no-time">' + "".join(lines[:3]) + "</ol>"  # three, the rest on a tap, as the heard ones
+        if lines[3:]:
+            body += (f'<details class="dl-more"><summary>{t("dl_more")} ({len(lines) - 3})</summary>'
+                     f'<ol class="steps no-time">{"".join(lines[3:])}</ol></details>')
         chip = _chip(t("steps_site"), escape(_fill(_t("steps_published", cyr), _clock(max(e["t"] for e in written), tz))))
     else:
         first, rest = rows[:3], rows[3:]  # the last three, the rest on a tap (28 Nov 2026, variant 2)
