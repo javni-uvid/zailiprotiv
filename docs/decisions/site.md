@@ -450,6 +450,9 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   `.hc-agenda` on a phone, so "Sednice"'s "Dnevni red" no longer opens to nothing there. No new sentence but those
   approved: "Kviz", "{n} poslanika, {convocation} saziv", "{N} zakona od 2012.", "Šta znače kvorum, replika, opomena
   i hitni postupak.", "Delovi sajta".
+- **The home page has no note at its foot** (28 Nov 2026, the maintainer: "Izbaci ovaj višak teksta", of the paragraph
+  "Glasovi su iz poimeničnih rezultata… sažetke i preglede rasprave piše AI model i tako su označeni."). What it said is on
+  "Kako računamo" and by each thing itself (a law's source, the summary's mark "Napisao AI model").
 
 ## Design rules
 
