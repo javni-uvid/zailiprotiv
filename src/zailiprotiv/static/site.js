@@ -127,6 +127,21 @@ document.addEventListener("DOMContentLoaded", function () {
   "use strict";
   var body = document.body, root = body.dataset.root || "", data = null, loading = null;
   document.querySelectorAll(".js-only").forEach(function (el) { el.hidden = false; });
+  // The reader's theme (29 Nov 2026): light, dark or as the device; kept in this browser only ("zip.tema"), sent nowhere.
+  // Applied before the first paint by the head's own line; here only the buttons.
+  (function () {
+    var bs = document.querySelectorAll("[data-tema]"), root = document.documentElement;
+    if (!bs.length) return;
+    function mark() { var now = root.getAttribute("data-theme") || ""; for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", String(bs[i].getAttribute("data-tema") === now)); }
+    for (var i = 0; i < bs.length; i++) bs[i].addEventListener("click", function () {
+      var t = this.getAttribute("data-tema");
+      try { if (t) localStorage.setItem("zip.tema", t); else localStorage.removeItem("zip.tema"); } catch (e) {}
+      if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+      mark();
+    });
+    mark();
+    var g = bs[0].closest("[hidden]"); if (g) g.hidden = false;
+  })();
 
   // Phones. All of this only marks things; what it means is in the stylesheet's rules for narrow screens, so a wide
   // screen shows the page as it was.

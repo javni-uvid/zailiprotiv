@@ -1433,7 +1433,7 @@ def test_a_restart_takes_up_the_speaker_still_on(tmp_path, monkeypatch):
 
 def test_the_page_names_the_commit_it_was_built_from():
     snap = {"stanje": "nema_prenosa", "provereno": 0, "sada": None, "danas": [], "dan": "2026-11-20"}
-    assert 'Verzija 31ce3a4</span></footer>' in page(snap, cyr=False, site="https://zailiprotiv.rs/", tz=TZ, version="31ce3a4")
+    assert 'Verzija 31ce3a4</span><span class="tema"' in page(snap, cyr=False, site="https://zailiprotiv.rs/", tz=TZ, version="31ce3a4")
     assert 'class="ver"' not in page(snap, cyr=False, site="https://zailiprotiv.rs/", tz=TZ)
 
 

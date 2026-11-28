@@ -296,7 +296,9 @@ def card_css() -> str:
     light, dark = (dict(re.findall(r"--(" + "|".join(names) + r"): (#[0-9a-fA-F]+)", part)) for part in
                    (text.split("prefers-color-scheme: dark")[0], text.split("prefers-color-scheme: dark")[1].split("}")[0]))
     say = lambda vals: "; ".join(f"--{k}: {v}" for k, v in vals.items())
-    return (f":root {{ {say(light)}; }}\n@media (prefers-color-scheme: dark) {{ :root {{ {say(dark)}; }} }}\n"
+    # the reader's own choice of theme (data-theme on the root, 29 Nov 2026) wins over the system's either way
+    return (f":root {{ {say(light)}; }}\n@media (prefers-color-scheme: dark) {{ :root:not([data-theme=\"light\"]) {{ {say(dark)}; }} }}\n"
+            f":root[data-theme=\"dark\"] {{ {say(dark)}; }}\n"
             + "\n".join(m.strip() for m in CARDS.findall(text)))
 
 

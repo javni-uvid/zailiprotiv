@@ -14,7 +14,9 @@
   /* the site's scale of letter sizes (its style.css): every font-size here is one of these, which a test checks */
   --t-1: .8rem; --t-2: .875rem; --t-3: 1rem; --t-4: 1.125rem; --t-5: 1.25rem; --t-6: 1.5rem; --t-7: 1.875rem; --t-8: 2.25rem;
   --t-h1: clamp(1.7rem, 7vw, 2.4rem); --t-d1: clamp(2rem, 7vw, 3.4rem); --t-d2: clamp(3rem, 16vw, 5rem); }
-@media (prefers-color-scheme: dark) { :root { --bg: #111318; --fg: #f1f1ee; --muted: #a8adb8; --line: #30343c; --za: #7cc0f5; --protiv: #ff9a52; --c-av: #818cf8; --c-sl: #ef3a5d; --c-mn: #12a594; --ok: #4ade80; --stop: #f87171; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111318; --fg: #f1f1ee; --muted: #a8adb8; --line: #30343c; --za: #7cc0f5; --protiv: #ff9a52; --c-av: #818cf8; --c-sl: #ef3a5d; --c-mn: #12a594; --ok: #4ade80; --stop: #f87171; } }
+:root[data-theme="dark"] { --bg: #111318; --fg: #f1f1ee; --muted: #a8adb8; --line: #30343c; --za: #7cc0f5; --protiv: #ff9a52; --c-av: #818cf8; --c-sl: #ef3a5d; --c-mn: #12a594; --ok: #4ade80; --stop: #f87171; }
+:root[data-theme="dark"] { color-scheme: dark; } :root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 /* Reading on a phone (29 Nov 2026, the maintainer: "2 da", of the phone checklist): running text 18 px, side lines 14,
@@ -333,7 +335,8 @@ main:has(#deo[data-stanje="nema_prenosa"]) > .rules-cta { order: 16; }
 /* kartice { */
 .ml-box { --ml-bg: #111318; --ml-fg: #ffffff; --ml-soft: #c9ccd3; --ml-line: #3a3f4a; --ml-go: #7cc0f5; --ml-dot: #ff9a52; --ml-stop: #f87171;
   order: 36; margin: 1.4rem 0 0; border-radius: 14px; padding: 1.3rem 1.25rem 1.15rem; background: var(--ml-bg); color: var(--ml-fg); border: 1px solid var(--ml-line); scroll-margin-top: 1rem; }
-@media (prefers-color-scheme: dark) { .ml-box { --ml-bg: #222834; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ml-box { --ml-bg: #222834; } }
+:root[data-theme="dark"] .ml-box { --ml-bg: #222834; }
 main:has(#deo[data-stanje="nema_prenosa"]) > .ml-box { order: 7; }
 .ml-k { margin: 0; font-size: var(--t-1); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ml-go); }
 .ml-box h2 { font-size: var(--t-7); line-height: 1.15; margin: .25rem 0 .7rem; color: inherit; text-wrap: balance; } .ml-box a { color: inherit; } .ml-box a:hover { color: var(--ml-go); }
@@ -381,7 +384,8 @@ main:has(#deo[data-stanje="nema_prenosa"]) > .ml-box { order: 7; }
 .ml { order: 36; position: relative; margin: 1rem 0 0; border: 1px solid var(--line); border-radius: 12px; } main:has(#deo[data-stanje="nema_prenosa"]) > .ml { order: 7; }
 .ml > summary { display: flex; align-items: center; gap: .7rem; padding: .5rem 3.2rem .5rem .9rem; cursor: pointer; list-style: none; min-height: 3.2rem; } .ml > summary::-webkit-details-marker { display: none; }
 .ml-n { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; } .ml-p { background: var(--za); color: #fff; font-weight: 600; font-size: var(--t-2); border-radius: 8px; padding: .6rem .9rem; }
-@media (prefers-color-scheme: dark) { .ml-p { color: #111318; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ml-p { color: #111318; } }
+:root[data-theme="dark"] .ml-p { color: #111318; }
 .ml[open] > summary .ml-p { display: none; } .ml .ml-box { margin: 0; border-radius: 0 0 11px 11px; border-width: 1px 0 0; }
 .ml-x { order: 36; align-self: flex-end; position: relative; z-index: 1; width: 2.75rem; height: 2.75rem; margin: -3.1rem .2rem .35rem auto; border: 0; background: none; color: var(--muted); font-size: var(--t-5); cursor: pointer; }
 main:has(#deo[data-stanje="nema_prenosa"]) > .ml-x { order: 7; } .ml[open] + .ml-x { display: none; }
@@ -481,3 +485,7 @@ main > .rc { order: 11; } main:has(#deo[data-stanje="nema_prenosa"]) > .rc { ord
    line. Headings and paragraphs break a word longer than their column. */
 @media (max-width: 19em) { .top { flex-wrap: wrap; } .top .brand { white-space: normal; } }
 h1, h2, h3, p { overflow-wrap: break-word; }
+/* The reader's theme (29 Nov 2026): three buttons a finger high, the chosen one pressed. */
+.tema { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 1rem 0 .4rem; color: var(--muted); font-size: var(--t-2); }
+.tema button { min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg); font: inherit; cursor: pointer; }
+.tema button[aria-pressed="true"] { border-color: var(--fg); font-weight: 700; }

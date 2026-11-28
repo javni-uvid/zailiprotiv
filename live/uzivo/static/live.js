@@ -1,5 +1,20 @@
 
 (function () {
+  // The reader's theme (29 Nov 2026): light, dark or as the device; kept in this browser only ("zip.tema"), sent nowhere.
+  // Applied before the first paint by the head's own line; here only the buttons.
+  (function () {
+    var bs = document.querySelectorAll("[data-tema]"), root = document.documentElement;
+    if (!bs.length) return;
+    function mark() { var now = root.getAttribute("data-theme") || ""; for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", String(bs[i].getAttribute("data-tema") === now)); }
+    for (var i = 0; i < bs.length; i++) bs[i].addEventListener("click", function () {
+      var t = this.getAttribute("data-tema");
+      try { if (t) localStorage.setItem("zip.tema", t); else localStorage.removeItem("zip.tema"); } catch (e) {}
+      if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+      mark();
+    });
+    mark();
+    var g = bs[0].closest("[hidden]"); if (g) g.hidden = false;
+  })();
   var base = document.body.getAttribute("data-base");
   // The clock beside the speaker: the seconds the page was given, plus those passed since; never back within a turn.
   var got = Date.now(), last = { od: "", s: 0 };

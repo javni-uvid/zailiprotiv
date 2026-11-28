@@ -6,6 +6,8 @@ from functools import lru_cache
 from .names import cyrillic
 
 TEXT = {
+    # the reader's theme (29 Nov 2026): kept in this browser only
+    "tema": "Tema", "tema_light": "Svetla", "tema_dark": "Tamna", "tema_auto": "Kao na uređaju",
     "title": "Skupština uživo: ko sada govori",
     # The tab's title and the description, what a search engine shows (26 Nov 2026, the maintainer: "Uradi sve po tvojim
     # preporukama"): what people type first ("skupstina uzivo": 367 times shown, 1 click), the site's name last.
