@@ -7,7 +7,7 @@ import json
 import os
 from pathlib import Path
 
-from zailiprotiv import jsonfile
+from zailiprotiv import duzina, jsonfile  # duzina: the length of sentences (29 Nov 2026)
 
 from zailiprotiv.cli import common
 from zailiprotiv.cli.common import _batch_client, _debated, _pending, _waiting
@@ -75,8 +75,9 @@ def summaries_cmd(args) -> int:
             if name not in todo:
                 law = next(l for l in everything if l.get("bill_file") == name)
                 todo[name] = (law, json.loads((Path(args.bills) / name).read_text(encoding="utf-8")), out_dir / name)
-        requests = {name: {"model": summaries.MODEL, "max_tokens": batch.ROOM, "system": batch.cached(summaries.SYSTEM),
-                           "messages": [{"role": "user", "content": summaries.material(law, memo)}]}
+        requests = {name: {"model": summaries.MODEL, "max_tokens": batch.ROOM,
+                           "system": batch.cached(summaries.SYSTEM + "\n\n" + duzina.RULE_CYR),
+                           "messages": batch.messages(kind, name, summaries.material(law, memo), state)}
                     for name, (law, memo, _) in todo.items()}
         replies = batch.run(client, state, kind, requests, args.wait)
         for name, text in sorted((replies or {}).items()):
@@ -87,6 +88,13 @@ def summaries_cmd(args) -> int:
                 failed += 1
                 print(f"  failed {law['title'][:90]}: {e}")
                 continue
+            long_ = duzina.judge(state, kind, name, duzina.fields(result["summary"], ("ukratko", "razlozi", "promene", "sredstva")))
+            if long_:  # asked once more next run, with what was too long (29 Nov 2026)
+                state.refuse(kind, name, text, long_)
+                failed += 1
+                print(f"  asked again {law['title'][:90]}: " + "; ".join(long_)[:200])
+                continue
+            state.accept(kind, name)
             target.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             done += 1
     print(f"summaries written: {done}, failed: {failed}, bills without a memorandum: {skipped}; "
@@ -114,7 +122,7 @@ def export(args) -> int:
         limits = summaries.DEEP_LIMITS if args.deep else None
         (to / (name.removesuffix(".json") + ".txt")).write_text(summaries.material(law, memo, limits),
                                                                  encoding="utf-8")
-    (to / "RULES.txt").write_text(summaries.SYSTEM, encoding="utf-8")
+    (to / "RULES.txt").write_text(summaries.SYSTEM + "\n\n" + duzina.RULE_CYR, encoding="utf-8")
     print(f"pending: {len(pending)}, exported: {len(chosen)} to {to}")
     return 0
 
@@ -138,6 +146,7 @@ def import_summaries(args) -> int:
             if law is None:
                 raise ValueError("no such bill")
             summary = summaries.parse(json.dumps(item["summary"], ensure_ascii=False))
+            duzina.judge(None, "summaries", name, duzina.fields(summary, ("ukratko", "razlozi", "promene", "sredstva")))
         except ValueError as e:
             refused += 1
             print(f"  refused {name}: {e}")
@@ -163,7 +172,7 @@ def debates_export(args) -> int:
     for law, bill, n, final, item in chosen:
         text = debates.material(law, bill, n, final, seated, item, df)
         (to / (law["bill_file"].removesuffix(".json") + ".txt")).write_text(text, encoding="utf-8")
-    (to / "RULES.txt").write_text(debates.SYSTEM, encoding="utf-8")
+    (to / "RULES.txt").write_text(debates.SYSTEM + "\n\n" + duzina.RULE_CYR, encoding="utf-8")
     print(f"exported: {len(chosen)} to {to}")
     return 0
 
@@ -198,6 +207,8 @@ def profiles_import(args) -> int:
         try:
             reply, material = json.loads(f.read_text(encoding="utf-8")), json.loads((src / f.name).read_text(encoding="utf-8"))
             bad = profiles.check(reply, material)
+            if not bad:
+                duzina.judge(None, "profiles", f.name, duzina.fields(reply, ("tacke",)))
         except (ValueError, KeyError, TypeError, OSError) as e:
             bad = [f"nečitljivo: {e}"]
         if bad:
@@ -234,6 +245,7 @@ def debates_import(args) -> int:
         law, bill, n, final, item = by_bill[name]
         try:
             debate, dropped = debates.parse(entry["debate"], n, debates.speaker_groups(n, final, seated))
+            duzina.judge(None, "debates", name, duzina.fields(debate, ("predlagac", "podrska", "zamerke")))
         except (ValueError, AttributeError) as e:
             print(f"  refused {name}: {e}")
             refused += 1
@@ -287,7 +299,7 @@ def profiles_batch(args) -> int:
         material = materials[name]
         try:
             reply = profiles.reply_json(text)
-            bad = profiles.check(reply, material)
+            bad = profiles.check(reply, material) or duzina.judge(state, kind, name, duzina.fields(reply, ("tacke",)))
             result = None if bad else profiles.record(reply, material, model)
         except (ValueError, KeyError, TypeError, AttributeError) as e:
             bad = [f"nečitljivo: {type(e).__name__}: {e}"]
@@ -337,7 +349,7 @@ def debates_batch(args) -> int:
                 chosen[name] = (law, n, final, text)
         elif name in wanted or (i < args.top and not done and not state.gave_up(kind, name)):
             chosen[name] = (law, n, final, text)
-    requests = {name: {"model": model, "max_tokens": batch.ROOM, "system": batch.cached(debates.SYSTEM),
+    requests = {name: {"model": model, "max_tokens": batch.ROOM, "system": batch.cached(debates.SYSTEM + "\n\n" + duzina.RULE_CYR),
                        "messages": batch.messages(kind, name, text, state)}
                 for name, (law, n, final, text) in chosen.items()}
     replies = batch.run(client, state, kind, requests, args.wait, force=bool(only))
@@ -352,6 +364,12 @@ def debates_batch(args) -> int:
             state.refuse(kind, name, reply, [str(e) or type(e).__name__])
             refused += 1
             print(f"  refused {name}: {e}")
+            continue
+        long_ = duzina.judge(state, kind, name, duzina.fields(debate, ("predlagac", "podrska", "zamerke")))
+        if long_:  # asked once more next run, with what was too long (29 Nov 2026); quotes are not counted
+            state.refuse(kind, name, reply, long_)
+            refused += 1
+            print(f"  asked again {name}: " + "; ".join(long_)[:200])
             continue
         (out / name).write_text(json.dumps(debates.record(law, text, debate, model, dropped),
                                            ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
