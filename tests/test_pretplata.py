@@ -460,7 +460,7 @@ def test_the_card_shows_the_mails_three_parts_and_a_sample_only_when_there_is_on
 def test_the_sample_is_the_days_mail_with_what_it_is_on_top():
     day = date(2026, 11, 19)
     html = pretplata.sample(FakeMail(), day, False)
-    assert html.startswith("<html><body><div") and "Primer: ovako izgleda mejl" in html and "AI model" in html and 'href="/#mejl"' in html
+    assert html.startswith("<html><body><div") and "Primer: ovako izgleda mejl" in html and "AI model" not in html and 'href="/#mejl"' in html
     assert "Пример" in pretplata.sample(FakeMail(), day, True) and 'href="/cir/#mejl"' in pretplata.sample(FakeMail(), day, True)
     assert pretplata.sample(lambda *a: None, day, False) == ""
     slip = lambda *a: mejl.Mail("n", "Čupić je iznео načela", "<html><body>x</body></html>")  # noqa: E731

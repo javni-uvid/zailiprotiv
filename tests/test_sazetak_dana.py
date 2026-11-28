@@ -99,9 +99,9 @@ def test_a_day_from_the_notes_is_labelled_so_on_the_day_page_and_the_live_page()
         "vrsta": "dan", "kratko": "Potvrđeni su mandati.", "izvor": "beleske", "model": "claude-opus-5-5",
         "odluke": [{"vreme": "11:20", "sta": "Potvrđeni su mandati poslanika."}]}}
     html = page._steps(snap, cyr=False, tz=ZoneInfo("Europe/Belgrade"))
-    assert "iz privremenih stenografskih beleški Skupštine" in html and "iz automatskog prepisa zvuka, ne iz stenograma" not in html
+    assert "Iz privremenih stenografskih beleški Skupštine" in html and "z automatskog prepisa zvuka, ne iz stenograma" not in html
     snap["sazetak"]["izvor"] = "prepis"
-    assert "iz automatskog prepisa zvuka, ne iz stenograma" in page._steps(snap, cyr=False, tz=ZoneInfo("Europe/Belgrade"))
+    assert "Iz automatskog prepisa zvuka, ne iz stenograma" in page._steps(snap, cyr=False, tz=ZoneInfo("Europe/Belgrade"))
 
 
 def test_a_day_again_from_the_kept_transcript_keeps_the_days_stretches(tmp_path, monkeypatch):

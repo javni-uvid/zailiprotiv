@@ -297,3 +297,13 @@ changes an earlier one says so. Dates are the maintainer's decisions unless said
   `--bez-modela` prints the prompt and the material. Days with a summary exist so far only for the Fifteenth's first
   sitting (17, 18, 19, 24 and 25 Nov 2026), so the rule is "where the sitting's days have summaries". The site shows it on
   the sittings page's card and on the sitting's page (28 Nov 2026, `docs/decisions/site.md`).
+- **No sentence about who wrote it, the link to how** (28 Nov 2026, the maintainer, of the site: "Skloni 'napisao AI
+  model' od svugde i ostavi samo kako računamo", "Skloni od svugde duge rečenice gde pominješ AI i samo stavi link taj";
+  of the live page and the mail: "3 skloni"; of the warnings: "1 moze"). On the live page, in the mail and in the
+  notification what said a model wrote a text (and which) went: the day's summary and its card, the steps, the paragraph
+  before a break, a speech's topic, the transcript's lead, the mail's descriptions and its sample's banner. What it is
+  from stays ("Iz automatskog prepisa zvuka…", "Iz privremenih stenografskih beleški Skupštine…"), and every warning
+  word for word ("može da pogreši", "nije citat", "Zvaničan tekst je stenogram Skupštine", "Kad Skupština objavi
+  stenografske beleške, one su izvor"), as on the site (#368). Beside each on the page the site's "Kako računamo"
+  (`kako-racunamo#sazetak-dana`); the mail keeps its link to the method page at its foot; a notification has no link.
+  The page for the maintainer (what the summary's lines rest on, a weaker model's warning) keeps the model's name.

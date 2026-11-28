@@ -58,7 +58,7 @@ TEXT = {
     "said_all": "Ceo prepis dana",
     "said_link": "prepis",
     "said_title": "Automatski prepis dana",
-    "said_lead": "Šta je ko rekao za govornicom, zapisano automatski (Whisper) sa zvuka prenosa, komad po komad dok "
+    "said_lead": "Šta je ko rekao za govornicom, zapisano automatski sa zvuka prenosa, komad po komad dok "
                  "govor traje. Prepis greši u imenima, brojevima i na mestima gde se govornici smenjuju, pa nije "
                  "citat: za citat služe stenografske beleške Skupštine, koje sajt objavljuje kad stignu. Ništa nije "
                  "prepričano ni skraćeno.",
@@ -76,8 +76,8 @@ TEXT = {
     "st_often": "Najviše puta za govornicom",
     "st_times": "puta",
     "st_brief": "Dan ukratko",
-    "st_brief_src": "Napisao model (%1) iz automatskog prepisa zvuka; može da pogreši, i nije citat.",
-    "st_brief_src_notes": "Napisao model (%1) iz privremenih stenografskih beleški Skupštine; može da pogreši, i nije citat.",
+    "st_brief_src": "Iz automatskog prepisa zvuka; može da pogreši, i nije citat.",
+    "st_brief_src_notes": "Iz privremenih stenografskih beleški Skupštine; može da pogreši, i nije citat.",
     "st_item": "Završena %1. tačka dnevnog reda",
     "st_item_src": "Po stranici sednice na sajtu Skupštine.",
     "st_items_more": "Završene su i ove tačke",
@@ -107,18 +107,18 @@ TEXT = {
     "steps_then": "Šta se desilo",
     "steps_rules": "Šta o ovom koraku kaže Poslovnik",
     "steps_said": "po rečima predsedavajućeg, prepoznato automatski sa zvuka prenosa i provereno uz dnevni red i sliku prenosa; i dalje može da pogreši",
-    "steps_model": "prepoznao model (Claude Haiku) iz automatskog prepisa zvuka prenosa; svaki korak počiva na rečenici iz prepisa, a i dalje može da pogreši",
-    "sum_note_notes": "Napisao model (%1) iz privremenih stenografskih beleški Skupštine (neredigovanih i neautorizovanih): može da pogreši, i nije citat.",
-    "sum_note": "Napisao model (%1) iz automatskog prepisa zvuka, ne iz stenograma: može da pogreši u imenima i brojevima, i nije citat. Kad Skupština objavi stenografske beleške, one su izvor.",
+    "steps_model": "iz automatskog prepisa zvuka prenosa; svaki korak počiva na rečenici iz prepisa, a i dalje može da pogreši",
+    "sum_note_notes": "Iz privremenih stenografskih beleški Skupštine (neredigovanih i neautorizovanih): može da pogreši, i nije citat.",
+    "sum_note": "Iz automatskog prepisa zvuka, ne iz stenograma: može da pogreši u imenima i brojevima, i nije citat. Kad Skupština objavi stenografske beleške, one su izvor.",
     "br_h": "Ukratko, do pauze",
     "br_resume": "Nastavak po najavi u %1",
     "br_measures": "Mere predsedavajućeg",
-    "br_src": "Pasus je napisao model (Claude Haiku) iz automatskog prepisa zvuka, ne iz stenograma: može da pogreši i nije citat. Glasanja je pročitao model, a prikazuju se samo kad se brojevi sabiraju. Mere broji program iz koraka dana, prepoznatih automatski. Kad Skupština objavi stenografske beleške, one su izvor.",
-    "rz_src": "Temu ispod govora napisao je model (Claude Haiku) iz automatskog prepisa tog govora, kad se govor završi: o čemu je govor, ne šta je rečeno. Rečenica iz koje se tema vidi mora da stoji u prepisu, a model je još jednom proverava; može da pogreši i nije citat. Govor bez teme: nije prošla proveru ili je kraći od pola minuta. Zvaničan tekst je stenogram Skupštine.",
+    "br_src": "Pasus je iz automatskog prepisa zvuka, ne iz stenograma: može da pogreši i nije citat. Glasanja se prikazuju samo kad se brojevi sabiraju. Mere broji program iz koraka dana, prepoznatih automatski. Kad Skupština objavi stenografske beleške, one su izvor.",
+    "rz_src": "Tema ispod govora je iz automatskog prepisa tog govora, kad se govor završi: o čemu je govor, ne šta je rečeno. Rečenica iz koje se tema vidi mora da stoji u prepisu, a tema se još jednom proverava; može da pogreši i nije citat. Govor bez teme: nije prošla proveru ili je kraći od pola minuta. Zvaničan tekst je stenogram Skupštine.",
     "nt_res": "Sednica je nastavljena",
     "nt_res_body": "Pauza je gotova. Prenos uživo i ko sada govori u Skupštini.",
     "nt_sum": "Sažetak dana je spreman",
-    "nt_sum_body": "Šta je Narodna skupština danas uradila i odlučila, ukratko. Napisao model iz automatskog prepisa.",
+    "nt_sum_body": "Šta je Narodna skupština danas uradila i odlučila, ukratko. Iz automatskog prepisa.",
     "steps_site": "sajt Skupštine",
     "steps_published": "Reč po reč sa stranice sednice, pročitano do %1; Skupština piše posle događaja.",
     "dl_src": "automatski · može da pogreši",
@@ -150,8 +150,7 @@ TEXT = {
     "ml_3": "ko je šta rekao",
     "ml_when": "Stiže kad se sednica završi.",
     "ml_sample": "Pogledaj primer",
-    "ml_sample_top": "Primer: ovako izgleda mejl, sa poslednjim danom sednice. Sažetak piše AI model iz automatskog "
-                     "prepisa i može da pogreši.",
+    "ml_sample_top": "Primer: ovako izgleda mejl, sa poslednjim danom sednice. Sažetak je iz automatskog prepisa i može da pogreši.",
     "ml_sample_back": "Prijavi se na mikrofonu",
     "ml_label": "E-adresa",
     "ml_button": "Prijavi me",
@@ -246,6 +245,7 @@ TEXT = {
     "checked": "provereno pre",
     "s": "s",
     "how_title": "Kako ovo radi",
+    "how_word": "Kako računamo",  # the site's words for its method page, beside what a model wrote (28 Nov 2026)
     "how": "Ime čitamo automatski iz potpisa ispod govornika u prenosu Skupštine, s jednim kadrom na oko pet "
            "sekundi, isto za svakog govornika. Ime poredimo sa spiskom poslanika ovog sajta; ime kog na spisku "
            "nema prikazujemo samo kad je jasno pročitano. Govor traje dok se u potpisu vidi isto ime, a završava "

@@ -340,7 +340,7 @@ def build(day: date, summary: dict, measures: list[Measure] | None = None, roll:
 
     if people:
         parts.append(heading("Govorili su", f"{len(people)} {plural(len(people), 'poslanik', 'poslanika', 'poslanika')}, po listama, najduže prvo. "
-                             "Opise je napisao model iz automatskog prepisa i može da pogreši."))
+                             "Opis je iz automatskog prepisa i može da pogreši."))
         for name, colour, rows in by_lists(people, roll):
             out = ""
             for k, (mp, about) in enumerate(rows):
