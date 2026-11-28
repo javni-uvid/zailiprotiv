@@ -158,9 +158,9 @@ def test_page_both_scripts():
     assert "Petar Petrović" in lat and 'href="https://zailiprotiv.rs/poslanik/petrovic-petar"' in lat
     assert "<title>Skupština uživo: prenos i ko sada govori · Za ili Protiv</title>" in lat and "Lista za primer" in lat
     assert '<meta name="description" content="Prenos Narodne skupštine uživo: ko je sada za govornicom i koliko dugo, prepis i snimak svakog govora. Deo sajta Za ili Protiv.">' in lat
-    assert '<p class="hero-k">Za ili Protiv: Jutrić, Kafica, Skupštinica</p>' in lat  # the hook stays on the page itself
-    # its title is the h1, for those who listen; a skip link and the footer's links as a nav (28 Nov 2026)
-    assert '<h1 class="sr">Skupština uživo: ko sada govori</h1>' in lat and lat.count("<h1") == 1
+    # the hook is the page's h1 (the maintainer's words, 23 Nov 2026), heard first by those who listen, without
+    # capitals since 28 Nov 2026; a skip link and the footer's links as a nav
+    assert "<h1>Za ili Protiv: Jutrić, Kafica, Skupštinica</h1>" in lat and lat.count("<h1") == 1
     assert '<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>' in lat and '<main id="sadrzaj">' in lat
     assert '<nav class="foot-nav" aria-label="Za ili Protiv">' in lat
     cyr = page(snap, cyr=True, site="https://zailiprotiv.rs/", tz=TZ)
@@ -1800,7 +1800,8 @@ def test_the_days_cards_tell_what_happened_before_who_spoke():
     assert kickers[1:5] == ["Dan ukratko", "Završena 2. tačka dnevnog reda", "Mere predsedavajućeg", "Najviše vremena za govornicom"]
     assert kickers[-2:] == ["Šta sledi", "Ko su ljudi koji govore i kako glasaju?"]
     brief, item, measures = cards[1:4]
-    assert "Skupština je izabrala predsednika." in brief and "Napisao model" in brief and 'data-t="7"' in brief
+    assert "Skupština je izabrala predsednika." in brief and "Napisao model" in brief
+    assert "data-t=" not in brief  # each card waits for the reader's tap (28 Nov 2026), no time by its length
     assert "Izbor predsednika" in item and "140 glasova" in item and "na sajtu Skupštine" in item
     assert "Potvrđivanje mandata" not in "".join(cards)  # finished on another day
     assert '<p class="st-big">2</p>' in measures and "<b>2</b> opomenu" in measures and "Petroviću" not in measures  # kinds, no names

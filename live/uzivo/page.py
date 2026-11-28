@@ -667,10 +667,8 @@ def _cards(snap: dict, turns: list[dict], shade: dict[str, str], *, cyr: bool, s
         when = _t("h_today", cyr).capitalize() + ", " + (cyrillic(_date(snap["dan"])) if cyr else _date(snap["dan"]))
     whole = sum(r[1] for r in rows)
     def card(kicker: str, body: str, read: str = "") -> str:
-        """A card; one with a text to read stays six seconds and one more for every 22 letters, 16 at most."""
-        secs = min(16, 6 + len(read) // 22)
-        stay = f' data-t="{secs}"' if secs > 6 else ""
-        return f'<section class="st-c"{stay}><p class="st-k">{kicker}</p>{body}</section>'
+        """A card; it stays until the reader taps on (28 Nov 2026: no longer six seconds and more by its length)."""
+        return f'<section class="st-c"><p class="st-k">{kicker}</p>{body}</section>'
     out = [card(escape(when), f'<p class="st-big">{_dur(whole, cyr)}</p><p class="st-s">{t("st_total")}</p>'
                               f'<p class="st-row"><b>{len(turns)}</b> {t("n_turns")} · <b>{len(rows)}</b> {t("n_people")}</p>')]
     out += _cards_of_the_day(snap, card, cyr=cyr)
@@ -1714,7 +1712,7 @@ def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiti
 <header class="top"><a class="brand" href="{escape(home)}">{brand}</a><span class="top-r"><a class="top-support" href="{escape(home + "podrzi")}" aria-label="{t("support_cta")}"><img src="{escape(site) + "caslav-srce.webp" if off else "/caslav.webp"}" alt="" width="36" height="33"><span>{sup[0]}<span class="lg"> {sup[1]}</span></span></a><a class="top-script" href="{other}" hreflang="{"sr-Latn" if cyr else "sr-Cyrl"}" aria-label="{other_label}"><span class="lg">{other_label}</span><span class="sm">{"Lat" if cyr else "Ћир"}</span></a></span></header>
 <main id="sadrzaj">
 <p class="sr" id="ko" aria-live="polite"></p>
-<section class="hero"><h1 class="sr">{t("title")}</h1><p class="hero-k">{t("h1")}</p></section>
+<section class="hero"><h1>{t("h1")}</h1></section>
 {player(snap, cyr=cyr, live=live, tz=tz, speech=speech)}
 {rec_card(cyr=cyr, site=site)}
 {_shared_words(snap, cyr=cyr, live=bool(live) and snap["stanje"] != "nema_prenosa")}
