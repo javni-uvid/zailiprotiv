@@ -1152,7 +1152,7 @@ em.prev.now { color: var(--fg); border-color: var(--fg); }
   .home-intro .standfirst { display: none; }
   .st-card.home-card .sz-h { font-size: var(--t-5); }
 }
-.home-next { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.home-next { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 .home-next li { margin: 0; }
 .home-next a, .home-doors a, .home-mail { display: flex; flex-direction: column; gap: .2rem; padding: .9rem 1rem; border: 2px solid var(--fg); border-radius: 12px; text-decoration: none; color: inherit; min-height: 2.75rem; height: 100%; box-sizing: border-box; }
 .home-next b { font-family: var(--serif); font-size: var(--t-5); line-height: 1.2; }
@@ -1165,11 +1165,11 @@ em.prev.now { color: var(--fg); border-color: var(--fg); }
 .home-mail b { font-size: var(--t-4); }
 .home-btn { flex: none; padding: .6rem .9rem; border-radius: 8px; background: var(--fg); color: var(--bg); font-weight: 700; font-size: var(--t-2); }
 .home-mail:hover .home-btn { opacity: .88; }
-.home-doors { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0 0 1.4rem; }
+.home-doors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
 .home-doors a { border-width: 1px; }
 .home-doors b { font-size: var(--t-4); }
 .home-support { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; margin: 0 0 1.4rem; color: var(--muted); font-size: var(--t-2); }
-@media (min-width: 900px) { .home-doors { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 900px) { .home-doors { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .home-mail { flex-wrap: wrap; } .home-btn { width: 100%; text-align: center; } }
 .live[hidden] { display: none; }
 /* "Podrži": who makes the site, and what the money pays for (23 Nov 2026) */
@@ -1475,6 +1475,12 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
 .sc-dl a { display: flex; flex-direction: column; gap: .3rem; padding: .75rem 1.1rem; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
 .sc-dl a:hover .sc-dt { text-decoration: underline; }
 .sc-dt { font-family: var(--serif); font-size: var(--t-4); line-height: 1.25; }
+/* A day as a row of results (29 Nov 2026, C's rows): the date a block in front, the rest beside it. */
+.sc-dl.dr a { flex-direction: row; align-items: flex-start; gap: .9rem; }
+.dr-d { flex: none; width: 3.6rem; padding: .35rem 0 .4rem; border-radius: 10px; text-align: center; font-size: var(--t-1); line-height: 1.2; color: var(--muted);
+  background: color-mix(in srgb, var(--fg) 7%, transparent); }
+.dr-d b { display: block; font-family: var(--serif); font-size: var(--t-6); line-height: 1.1; color: var(--fg); }
+.dr-c { display: flex; flex-direction: column; gap: .35rem; flex: 1; min-width: 0; }
 .sc-dw { display: block; min-width: 1.5rem; }
 .sc-df { display: flex; align-items: center; gap: .9rem; }
 .sc-fc { display: inline-flex; flex: none; } .sc-fc .tf-w { width: 36px; height: 36px; margin-right: -8px; } .sc-fc .tf { width: 32px; height: 32px; }

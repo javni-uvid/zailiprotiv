@@ -489,8 +489,11 @@ def render(*, common: dict, env, out: Path, root: Path, days: dict | None = None
     every = [t for day in convs[newest] for t in day["govori"]]
     people, lists, whole = sums(every)
     days_ = sorted([x for x in listed if x["conv"] == newest], key=lambda x: x["day"], reverse=True)
+    # the convocation's days as the sittings page draws them (29 Nov 2026): date block, title, time by list, faces
+    from zailiprotiv import pages_lists
+    rows = pages_lists.floor_card(convs[newest], root=root, conv=newest, facts=facts, colours=live.LIST_COLOURS)["days"]
     (out / INDEX).write_text(env.get_template("govornici.html").render(
-        **common, root="", conv=newest, people=people, lists=lists, whole=dur(whole), days=days_,
+        **common, root="", conv=newest, people=people, lists=lists, whole=dur(whole), days=days_, rows=rows, card_css=css,
         trend=trend(convs[newest])), encoding="utf-8")
     return sorted(listed, key=lambda x: x["day"], reverse=True)
 

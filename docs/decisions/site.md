@@ -483,6 +483,16 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   so there, as before. Nothing is left out. The same order for every law and every sitting: one with no law (the
   Fifteenth's first) shows its other roll calls among the numbers, as before. Pictures:
   `zailiprotiv-dirigent\slicni-sajtovi\gradjeno-posle`.
+- **A sitting's days as rows of results** (29 Nov 2026, the maintainer: "1 može tvoja preporuka", with C's day rows from the
+  analysis of similar sites; learned from Flashscore and Abgeordnetenwatch's list of votes). Each day of a sitting is a
+  row: the date as a block in front (the day's number large, the month under it; a screen reader hears the whole date),
+  then the day summary's title, its time by list as long as the day was against the longest, its three longest
+  speakers' faces, its time and how many spoke; the whole row leads to the day page. One macro (`macros.day_rows`) on
+  "Sednice" (in a sitting's fold), in the home page card's fold, and on "Ko koliko govori", whose list of days was dates
+  and counts in a line (it now has the cards' styles and, under the titles, "Napisao AI model"). The day page has no
+  list of days. No new words: the month is the date's own. The home page's next tiles and doors no longer widen the
+  page with a larger browser text (`minmax(min(100%, 15rem), 1fr)`, `minmax(0, 1fr)`). Pictures:
+  `zailiprotiv-dirigent\slicni-sajtovi\gradjeno\c-pre`, `c-posle`.
 
 ## Design rules
 
