@@ -568,3 +568,12 @@ until the next ▶. To measure after a sitting week against 20 Nov: the share in
   larger text the chips, the "Poslovnik" links, the agenda and the speakers' time wrap or narrow, so the page stays
   390 px at 2x text (it was 457). "Dan u karticama" waits for a tap on each card, its bar saying where and not when.
   Hover styles only where there is a mouse. The skip link and the footer's nav of the day before stay.
+- **The phone rules, variant 2: the site's order** (28 Nov 2026, the maintainer: "Možemo sa 1 i 2, pa onda možda 3").
+  Between sittings the page opens with the day's card: its heading ("Poslednji dan sednice, …", moved from the list of
+  speeches, so it is not said twice) and the four who spoke longest, with faces and minutes, by the same sum as "Ko je
+  koliko govorio" for everyone (`page._day_card`); then the recording, with one primary button ("Pusti snimak dana")
+  and "Slušaj samo zvuk" as a link under it. On the air, and in a break, the speaker's box comes first, then the
+  broadcast. "Obavesti me" and the mail stay right after the first thing (between sittings after the recording, as
+  before; on the air after the broadcast, no longer under the day's steps), so the asks are not pushed to the foot and
+  their counted uses can be read in visits before and after. "Šta se desilo" shows the last three, the rest on a tap.
+  The card is inside `#deo`, which the script replaces whole every 20 s: nothing it fills has moved. No new words.

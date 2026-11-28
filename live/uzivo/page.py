@@ -178,6 +178,8 @@ def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = Fal
             more += f' · <a href="{escape(site + ("cir/" if cyr else "") + "poslanik/" + n["adresa"])}">{t("news_page")}</a>'
         out.append(f'<p class="news"><b>{t("news")}</b> {text}{more}</p>')
     out.append(_agenda(snap, cyr=cyr))
+    card = _day_card(snap, cyr=cyr, site=site)
+    out.append(card)
     out.append('<section class="sp-top">')
     said = ""
     if snap["stanje"] == "govori" and cur:
@@ -211,7 +213,7 @@ def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = Fal
             for c in snap["titl"]) + "</ol>")
     out.append("</section>" + (_group_time(snap, cyr=cyr, tz=tz) if config.SHOW_GROUP_TIME else ""))
     out.append(f'<section class="said-sec">{said}</section>{_steps(snap, cyr=cyr, tz=tz, site=site)}<section class="day">')
-    if snap.get("ranije") and snap["danas"]:
+    if snap.get("ranije") and snap["danas"] and not card:
         when = _date(snap["dan"])
         chip = _chip(t("dl_recording"), t("from_recording")) if snap.get("snimak") else ""
         out.append(f'<div class="sec-h"><h2>{t("last_day")}, {escape(cyrillic(when) if cyr else when)}</h2>{chip}</div>')
@@ -483,7 +485,7 @@ def _steps(snap: dict, *, cyr: bool, tz: ZoneInfo, site: str = "") -> str:
         body = '<ol class="steps">' + "".join(li("", ("mk-odluka", ""), f'<p class="st-said">{s(e["opis"])}</p>') for e in written) + "</ol>"
         chip = _chip(t("steps_site"), escape(_fill(_t("steps_published", cyr), _clock(max(e["t"] for e in written), tz))))
     else:
-        first, rest = rows[:8], rows[8:]
+        first, rest = rows[:3], rows[3:]  # the last three, the rest on a tap (28 Nov 2026, variant 2)
         body = '<ol class="steps">' + "".join(r[1] for r in first) + "</ol>"
         if rest:
             body += (f'<details class="dl-more"><summary>{t("dl_more")} ({len(rest)})</summary>'
@@ -1031,6 +1033,42 @@ def _dur(sec: int, cyr: bool = False) -> str:
     h, m = divmod(max(60, sec) // 60, 60)
     hour, minute = ("ч", "мин") if cyr else ("h", "min")
     return f"{h} {hour} {m} {minute}" if h else f"{m} {minute}"
+
+
+def _day_card(snap: dict, *, cyr: bool, site: str, top: int = 4) -> str:
+    """Between sittings the page opens with the day (28 Nov 2026, the maintainer: "Možemo sa 1 i 2", variant 2 of the
+    phone rules): the day's heading, and the four who spoke longest with their faces and minutes, by the same sum as
+    "Ko je koliko govorio" below for everyone. Nothing while the broadcast is on: then the speaker comes first."""
+    if snap["stanje"] != "nema_prenosa" or not snap.get("danas"):
+        return ""
+    t = lambda k: escape(_t(k, cyr))
+    by: dict[str, list] = {}
+    for d in snap["danas"]:
+        row = by.setdefault(d["ime"], [0, d.get("adresa", ""), "", d.get("lista") or ""])
+        row[0] += max(0, d.get("sekundi", 0))
+        row[2] = row[2] or d.get("foto") or ""
+    rows = sorted(by.items(), key=lambda kv: -kv[1][0])[:top]
+    if len(rows) < 2:
+        return ""
+    shade = _shades(snap["danas"])
+    if snap.get("ranije"):
+        when = _date(snap["dan"])
+        chip = _chip(t("dl_recording"), t("from_recording")) if snap.get("snimak") else ""
+        head = f'<div class="sec-h"><h2>{t("last_day")}, {escape(cyrillic(when) if cyr else when)}</h2>{chip}</div>'
+    else:
+        head = f'<h2>{t("today")}</h2>'
+    faces = []
+    for name, (sec, slug, foto, lista) in rows:
+        img = (f'<img src="{escape(site)}foto/{escape(foto)}" width="56" height="56" alt="" loading="lazy">'
+               if foto and str(foto).replace(".", "").replace("-", "").isalnum() else '<i aria-hidden="true"></i>')
+        who = escape(_name(given_first(name), cyr))
+        last = escape(_name(given_first(name).split(" ")[-1], cyr))
+        body = f'{img}<b>{last}</b><span>{_dur(sec, cyr)}</span>'
+        link = (f'<a href="{escape(site + ("cir/" if cyr else "") + "poslanik/" + slug)}" aria-label="{who}, {_dur(sec, cyr)}">{body}</a>'
+                if slug else f'<span aria-label="{who}, {_dur(sec, cyr)}">{body}</span>')
+        faces.append(f'<li class="dc-{shade.get(lista, "lx")}">{link}</li>')
+    return (f'<section class="day-card">{head}<p class="dc-k">{t("totals")}</p>'
+            f'<ul class="dc-faces">{"".join(faces)}</ul></section>')
 
 
 def _totals(turns: list[dict], *, cyr: bool, site: str, top: int = 5, shade: dict[str, str] | None = None) -> str:
