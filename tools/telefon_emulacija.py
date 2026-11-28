@@ -77,8 +77,9 @@ MEASURE = r"""() => {
   // what reaches past the screen, outside a scrolling box (the widest culprit is usually the last listed)
   const wide = all.filter(e => e.getBoundingClientRect().right > vw + 1.5 && !inScroller(e)
     && getComputedStyle(e).position !== 'fixed').map(name);
+  // text cut off by its box (a nowrap line that spills over but stays readable is not counted)
   const clipped = all.filter(e => { const s = getComputedStyle(e);
-    return (s.overflowX === 'hidden' || s.textOverflow === 'ellipsis' || s.whiteSpace === 'nowrap')
+    return (s.overflowX === 'hidden' || s.overflowX === 'clip' || s.textOverflow === 'ellipsis')
       && e.scrollWidth > e.clientWidth + 2 && (e.innerText || '').trim().length > 1 && e.children.length < 4
       && !e.matches('.sr, .sr *, .visually-hidden'); }).map(e => name(e) + ' «' + e.innerText.trim().slice(0, 20) + '»');
   const by = {}; let chars = 0;
