@@ -5,6 +5,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("zip.tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <title>{% block title %}Za ili Protiv{% endblock %}</title>
 <meta name="description" content="{% block description %}Zakoni Narodne skupštine Srbije, šta predlagač kaže da menjaju, i kako je glasao svaki poslanik.{% endblock %}">
 {% block robots %}<meta name="robots" content="max-image-preview:large">{% endblock %}<meta property="og:site_name" content="Za ili Protiv">
@@ -88,6 +89,7 @@
     </nav>
   </div>
   {{ family_foot("lat", root ~ "index.html")|safe }}
+  <p class="tema" role="group" aria-label="Tema" hidden>Tema: <button type="button" data-tema="light">Svetla</button><button type="button" data-tema="dark">Tamna</button><button type="button" data-tema="">Kao na uređaju</button></p>
   <p class="foot-fine">Podaci: <a href="https://www.parlament.gov.rs">Narodna skupština Republike Srbije</a>, poimenični rezultati glasanja i predlozi zakona; preuzeto {{ fetched }}. Sajt izgrađen {{ built }}. {% if analytics %}Bez kolačića. Posete se samo broje (Cloudflare Web Analytics: bez kolačića, bez praćenja pojedinaca); osim toga ništa sa drugih servera.{% else %}Bez kolačića, analitike i ičega sa drugih servera.{% endif %}</p>
 </footer>
 {# Only on the project's own hosts (25 Nov 2026): a local build, a test or a copy from disk counts no visits. In this form only (publish.ANALYTICS). #}

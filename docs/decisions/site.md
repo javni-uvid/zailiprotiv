@@ -501,6 +501,18 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   their colours by vote and, under a mouse, the MP's name, group and vote above the key ("Svako sedište je jedan
   poslanik: pređi mišem."); every MP's vote and page are in the roll call, as before. Without the script the link still
   leads to the roll call. Gone: the sentence "Dodirni salu za spisak poslanika po glasu.", which the link replaces.
+- **The reader's theme** (29 Nov 2026, the maintainer: "4 može"; the words his to see after, as he let this build's go in:
+  "Može bez mog odobrenja za rečenice"). The page follows the device as before; in the footer of every page "Tema:
+  Svetla · Tamna · Kao na uređaju", three buttons a finger high, the chosen one pressed (`aria-pressed`). The choice is
+  kept in this browser only (`localStorage` "zip.tema", as the ballot keeps its own), sent nowhere, and set on the
+  root before the first paint by one line in the head (`data-theme`), so nothing flashes or shifts (measured: the
+  first frame's background is the chosen one, layout shift 0). Every dark rule of the site is written for it: the
+  system's dark unless the reader chose light, and dark whenever they chose dark (the family's pattern in `osnova.css`),
+  also in the cards the day pages take from the live page (`pages_govornici.themed`, the site's copy only). Without the
+  script the control is not shown and the page follows the device. **The live page is not changed** (the maintainer:
+  "Za mikrofon se suzdrži"): it follows the device, it is another host, so a choice made here does not reach it, and
+  the site's copy of it (`mikrofon`) follows the device too. "Politika o privatnosti" says the choice stays in the
+  browser.
 
 ## Design rules
 

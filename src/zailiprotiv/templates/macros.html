@@ -37,7 +37,8 @@
    the day page's "Sažetak dana" does in its own page: the site's stylesheet takes the base colours from the family only. #}
 {% macro card_tokens() %}<style>.st-card { --fg: #fff; --bg: #111318; --line: #3a3f4a; --muted: #c9ccd3; }
 .sc-days { --fg: #111; --bg: #fff; --muted: #5b616b; --line: #e3e5ea; }
-@media (prefers-color-scheme: dark) { .sc-days { --fg: #eee; --bg: #1b1e25; --muted: #aab0bb; --line: #343946; } }</style>{% endmacro %}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sc-days { --fg: #eee; --bg: #1b1e25; --muted: #aab0bb; --line: #343946; } }
+:root[data-theme="dark"] .sc-days { --fg: #eee; --bg: #1b1e25; --muted: #aab0bb; --line: #343946; }</style>{% endmacro %}
 {# A fold that links lead to opens as the page is read, right after its own markup, when the link's target is the fold or
    inside it: nothing below it is drawn yet, so nothing moves (29 Nov 2026: arriving at an area's "#prati" from a law,
    the script opened it after the first paint and the list of laws jumped 244 px). site.js still opens it on a later

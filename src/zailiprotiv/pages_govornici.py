@@ -296,8 +296,20 @@ def card_css() -> str:
     light, dark = (dict(re.findall(r"--(" + "|".join(names) + r"): (#[0-9a-fA-F]+)", part)) for part in
                    (text.split("prefers-color-scheme: dark")[0], text.split("prefers-color-scheme: dark")[1].split("}")[0]))
     say = lambda vals: "; ".join(f"--{k}: {v}" for k, v in vals.items())
-    return (f":root {{ {say(light)}; }}\n@media (prefers-color-scheme: dark) {{ :root {{ {say(dark)}; }} }}\n"
-            + "\n".join(m.strip() for m in CARDS.findall(text)))
+    # the reader's own choice of theme (data-theme on the root, 29 Nov 2026) wins over the system's either way
+    return (f":root {{ {say(light)}; }}\n@media (prefers-color-scheme: dark) {{ :root:not([data-theme=\"light\"]) {{ {say(dark)}; }} }}\n"
+            f":root[data-theme=\"dark\"] {{ {say(dark)}; }}\n"
+            + "\n".join(themed(m.strip()) for m in CARDS.findall(text)))
+
+
+def themed(css: str) -> str:
+    """A rule the live page's cards keep for a dark system, as the site writes it (29 Nov 2026): also when the reader
+    chose dark on the site, and not when they chose light. The live page itself is not changed (it follows the system)."""
+    def one(m):
+        sel, body = m.group(1).strip(), m.group(2)
+        return (f'@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {sel} {{ {body} }} }}\n'
+                f':root[data-theme="dark"] {sel} {{ {body} }}')
+    return re.sub(r"@media \(prefers-color-scheme: dark\) \{ ([^{}]+?) \{ ([^{}]*?) \} \}", one, css)
 
 
 CHAIR = "Predsedavajući"

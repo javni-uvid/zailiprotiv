@@ -122,6 +122,10 @@ def test_site_builds_every_page(built):
     for page in out.rglob("*.html"):
         text = page.read_text()
         # The site's own script only, nothing from other servers, no plain http.
+        # the reader's theme, set before the first paint (29 Nov 2026): one line in the head, the site's own
+        # (the site's copy of the live page follows the device, as the live page does until it is done with the maintainer)
+        assert text.count('<script>try{var t=localStorage.getItem("zip.tema");') == (page.name != "mikrofon.html"), page
+        text = text.replace('<script>try{var t=localStorage.getItem("zip.tema");', "", 1)
         if page.name == "pretraga.html":  # and the search's two scripts, both from the site itself
             assert re.findall(r'<script src="(?!site\.js)([^"?]+)', text) == ["pagefind/pagefind-ui.js", "pretraga.js"]
             text = re.sub(r'<script src="(?:pagefind/pagefind-ui|pretraga)\.js[^>]*>', "", text)

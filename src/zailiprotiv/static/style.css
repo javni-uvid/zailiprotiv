@@ -14,11 +14,17 @@
   --t-h1: var(--ju-t-h1); --t-d1: clamp(2.2rem, 6vw, 3.6rem); --t-d2: clamp(3.6rem, 12vw, 5.2rem);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --za: #7cc0f5; --protiv: #ff9a52; --protiv-bar: #ff9a52; --uzdrzan: #7d8390; --nije_glasao: #4a505c; --nije_prisutan: #2a2e36;
     --za-soft: #18293a; --protiv-soft: #33241a; --warn: #e3b25e; --warn-soft: #2f2716; --uzdrzan-text: #9aa0ab;
   }
 }
+:root[data-theme="dark"] {
+    --za: #7cc0f5; --protiv: #ff9a52; --protiv-bar: #ff9a52; --uzdrzan: #7d8390; --nije_glasao: #4a505c; --nije_prisutan: #2a2e36;
+    --za-soft: #18293a; --protiv-soft: #33241a; --warn: #e3b25e; --warn-soft: #2f2716; --uzdrzan-text: #9aa0ab;
+}
+/* The reader's own choice of theme (29 Nov 2026), kept in this browser only: forms and scrollbars follow it too. */
+:root[data-theme="dark"] { color-scheme: dark; } :root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -1085,7 +1091,8 @@ table.ballot { width: 100%; border-collapse: collapse; border-top: 2px solid var
 /* The groups' colours in the newest convocation's bars (site.GROUP_COLOURS; the same hues as the live page), the
    "prethodni saziv" mark on what is the earlier convocation's, and a place kept for the new one's. */
 :root { --g-av: #3730a3; --g-sl: #e11d48; --g-mn: #0f9d8a; }
-@media (prefers-color-scheme: dark) { :root { --g-av: #818cf8; --g-sl: #ef3a5d; --g-mn: #12a594; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --g-av: #818cf8; --g-sl: #ef3a5d; --g-mn: #12a594; } }
+:root[data-theme="dark"] { --g-av: #818cf8; --g-sl: #ef3a5d; --g-mn: #12a594; }
 .g-av { background: var(--g-av); } .g-sl { background: var(--g-sl); } .g-mn { background: var(--g-mn); }
 .hc-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 2px; margin-right: .35rem; }
 em.prev { font-style: normal; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: var(--t-1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .12rem .5rem; margin-left: .4rem; vertical-align: middle; white-space: nowrap; }
@@ -1438,7 +1445,8 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
    day page's "Sažetak dana" (its summary, numbers, longest speakers, time by list), its days folded at its foot and
    open beside it on a wide screen; then each convocation's numbers and its sittings by year. */
 .st-card { border-radius: 16px; background: #111318; color: #fff; margin: .6rem 0 1.6rem; overflow: hidden; }
-@media (prefers-color-scheme: dark) { .st-card { border: 1px solid #3a3f4a; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .st-card { border: 1px solid #3a3f4a; } }
+:root[data-theme="dark"] .st-card { border: 1px solid #3a3f4a; }
 .st-card a { color: inherit; }
 .sc-main { padding: 1.1rem 1.1rem .6rem; }
 .st-card .sz-k { margin: 0; font-size: var(--t-1); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #7cc0f5; }
@@ -1470,7 +1478,8 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
 /* the days, folded at the card's foot: a light panel, as the day page's speakers in its dark card */
 .st-card > .sc-days { margin: 0; }
 .sc-days { background: #fff; color: #111; }
-@media (prefers-color-scheme: dark) { .sc-days { background: #1b1e25; color: #eee; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sc-days { background: #1b1e25; color: #eee; } }
+:root[data-theme="dark"] .sc-days { background: #1b1e25; color: #eee; }
 .sc-days > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.2rem; padding: .4rem 1.1rem; cursor: pointer; list-style: none; font-weight: 700; text-decoration: none; }
 .sc-days > summary::-webkit-details-marker { display: none; }
 .sc-days > summary::after { content: "▾"; color: var(--muted); } .sc-days[open] > summary::after { content: "▴"; }
@@ -1521,3 +1530,8 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
    "Zakoni", the MPs' list and a law's roll call were 13 to 14 px). Last, so it holds over the lists' own sizes. */
 @media (max-width: 640px) { select, .chips select, .roll-filter select, textarea, input[type=search], input[type=email], input[type=text],
   .hero-finder input { font-size: var(--ju-t-3); } }  /* 16 px: what one types keeps the family's 16, so a field's hint fits (29 Nov 2026) */
+/* The reader's theme (29 Nov 2026): three buttons a finger high, the chosen one pressed. */
+.tema { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 1rem 0 .4rem; color: var(--muted); font-size: var(--t-2); }
+.tema button { min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg); font: inherit; cursor: pointer; }
+.tema button[aria-pressed="true"] { border-color: var(--fg); font-weight: 700; }
+.tema[hidden] { display: none; }  /* without the script the page simply follows the device */
