@@ -19,11 +19,7 @@
 {% macro marked() %}<p class="sc-mark">Napisao AI model · {{ how("sazetak-dana") }}</p>{% endmacro %}
 {# A sitting's days, each a way to its day page: its date, its summary's title, its time by list (the bar as long as
    the day was, against the sitting's longest) and its three longest speakers. #}
-{% macro days_list(days) %}<ul class="sc-dl">{% for d in days %}<li id="dan-{{ d.day }}"><a href="govornici/{{ d.day }}.html">
-  <span class="meta">{{ d.when }}</span>{% if d.title %}<b class="sc-dt">{{ d.title }}</b>{% endif %}
-  <span class="sc-dw" style="width:{{ d.width }}%">{{ by_list(d.split, "", false) }}</span>
-  <span class="sc-df"><span class="sc-fc">{% for f in d.top %}{{ face(f) }}{% endfor %}</span><span class="meta">{{ d.time }} · {{ d.people }} govornika</span></span>
-</a></li>{% endfor %}</ul>
+{% macro days_list(days) %}{% from "macros.html" import day_rows with context %}{{ day_rows(days) }}
 {% if days|selectattr("title")|list %}{{ marked() }}{% endif %}{% endmacro %}
 {% macro days_fold(days, id, open_=false) %}<details class="sc-days" id="{{ id }}" data-wide{% if open_ %} open{% endif %}>
   <summary><span class="sc-dn">Dani sednice <span class="count">{{ days|length }}</span></span><span class="sc-mini" aria-hidden="true">{% for d in days|reverse %}<i style="height:{{ [d.width, 12]|max }}%"></i>{% endfor %}</span></summary>

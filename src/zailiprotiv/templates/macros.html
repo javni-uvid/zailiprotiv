@@ -292,3 +292,14 @@
 </section>
 {% endif %}
 {%- endmacro %}
+
+{# A sitting's days as rows (29 Nov 2026, the maintainer: "1 može tvoja preporuka", with C's day rows): the date as a block
+   in front, then the day summary's title, its time by list as long as the day was against the longest, its three longest
+   speakers' faces, its time and how many spoke; each a way to its day page. The block is for the eye; the whole date is
+   said to a screen reader. Rows from pages_lists.floor_card; the faces' and the lists' styles are the cards' (card_css). #}
+{% macro day_rows(days) %}<ul class="sc-dl dr">{% for d in days %}{% set w = d.when.split(" ") %}<li id="dan-{{ d.day }}"><a href="{{ root }}govornici/{{ d.day }}.html">
+  <span class="dr-d" aria-hidden="true"><b>{{ d.day[8:]|int }}</b>{{ w[1] if w|length > 1 else "" }}</span>
+  <span class="dr-c"><span class="sr">{{ d.when }}</span>{% if d.title %}<b class="sc-dt">{{ d.title }}</b>{% endif %}
+  {% if d.split %}<span class="sc-dw" style="width:{{ d.width }}%"><span class="sc-lb" role="img" aria-label="{% for x in d.split %}{{ x.name }} {{ x.pct|round|int }}%{{ ', ' if not loop.last }}{% endfor %}">{% for x in d.split %}<i class="{{ x.cls }}" style="width:{{ x.pct }}%"></i>{% endfor %}</span></span>{% endif %}
+  <span class="sc-df"><span class="sc-fc">{% for f in d.top %}<span class="tf-w {{ f.cls or 'c-mn' }}">{% if f.foto %}<img class="tf" src="{{ root }}foto/{{ f.foto }}" width="44" height="44" alt="" loading="lazy">{% else %}<span class="tf" aria-hidden="true">{{ f.initials }}</span>{% endif %}</span>{% endfor %}</span><span class="meta">{{ d.time }} · {{ d.people }} govornika</span></span></span>
+</a></li>{% endfor %}</ul>{% endmacro %}

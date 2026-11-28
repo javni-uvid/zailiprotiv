@@ -27,11 +27,7 @@
  </div>
  {% if L.days and full %}<details class="sc-days" id="dani-sednice" data-wide{% if now_on %} open{% endif %}>
   <summary><span class="sc-dn">Dani sednice <span class="count">{{ L.days|length }}</span></span><span class="sc-mini" aria-hidden="true">{% for d in L.days|reverse %}<i style="height:{{ [d.width, 12]|max }}%"></i>{% endfor %}</span></summary>
-  <ul class="sc-dl">{% for d in L.days %}<li id="dan-{{ d.day }}"><a href="govornici/{{ d.day }}.html">
-  <span class="meta">{{ d.when }}</span>{% if d.title %}<b class="sc-dt">{{ d.title }}</b>{% endif %}
-  <span class="sc-dw" style="width:{{ d.width }}%">{{ by_list(d.split, "", false) }}</span>
-  <span class="sc-df"><span class="sc-fc">{% for f in d.top %}{{ face(f) }}{% endfor %}</span><span class="meta">{{ d.time }} · {{ d.people }} govornika</span></span>
-  </a></li>{% endfor %}</ul>
+  {% from "macros.html" import day_rows with context %}{{ day_rows(L.days) }}
   {% if L.days|selectattr("title")|list %}{{ marked() }}{% endif %}
  </details>{{ opens_on_target() }}{% endif %}
 </section>{% endmacro %}
