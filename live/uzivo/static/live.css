@@ -411,7 +411,10 @@ main:has(#deo[data-gore="pauza"]) .pills .listen-live { order: 2; } main:has(#de
 
 /* "podeli" beside a speech (25 Nov 2026): in the small line, with a place to press 44 px high around it; under the player
    the way back to the broadcast, or that a shared speech has no recording yet. */
-.share-turn { position: relative; display: inline-block; margin: 0 0 0 .35rem; padding: 0; border: 0; background: none; color: var(--fg); font: 600 var(--t-1)/1.45 system-ui, sans-serif; white-space: nowrap; cursor: pointer; } .share-turn::after { content: ""; position: absolute; inset: -.9rem -.6rem; } .share-turn span { text-decoration: underline; text-underline-offset: 2px; } .share-turn .ic-share { margin-right: .3rem; }
+.share-turn { position: relative; display: inline-block; margin: 0 0 0 .35rem; padding: 0; border: 0; background: none; color: var(--fg); font: 600 var(--t-1)/1.45 system-ui, sans-serif; white-space: nowrap; cursor: pointer; } .share-turn::after { content: ""; position: absolute; inset: -.25rem -.6rem -1.35rem; }
+/* The place to press "podeli" reaches down, not up into the speaker's name (29 Nov 2026: on the live page it took 75 by 21
+   px of the name's link); where it still meets another link, that link is on top and keeps its whole place. */
+.turns .tn a, .turns .ts a, .turns a.time, .turns summary { position: relative; z-index: 1; } .share-turn span { text-decoration: underline; text-underline-offset: 2px; } .share-turn .ic-share { margin-right: .3rem; }
 .tn .ko { display: inline; font: inherit; color: inherit; }
 /* } kartice */
 main > .govor-no, main > .govor-live { order: 10; align-self: flex-start; margin: .6rem 0 0; } main:has(#deo[data-stanje="nema_prenosa"]) > .govor-no, main:has(#deo[data-stanje="nema_prenosa"]) > .govor-live { order: 3; }

@@ -453,6 +453,13 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
 - **The home page has no note at its foot** (28 Nov 2026, the maintainer: "Izbaci ovaj višak teksta", of the paragraph
   "Glasovi su iz poimeničnih rezultata… sažetke i preglede rasprave piše AI model i tako su označeni."). What it said is on
   "Kako računamo" and by each thing itself (a law's source, the summary's mark "Napisao AI model").
+- **Nothing the keyboard reaches under the phone's bar; no field that makes iOS zoom** (29 Nov 2026, the conductor, of
+  the phone checklist, `zailiprotiv-dirigent\slicni-sajtovi\PRAKSE.md`; plain failures of a rule, no look changed).
+  Tabbing at 390 px through ten published pages (home, Zakoni in both scripts, Sednice, a day, an MP, a law, the
+  Fifteenth's MPs, Oblasti, Nedelje) left 6 to 20 links a page wholly under the bottom bar (WCAG 2.4.11); on a phone
+  the page's `scroll-padding-bottom` is now the bar's height and the microphone's circle over it, and none is (the same
+  ten pages from **pregled**). The selects of Zakoni, the MPs' list and a law's roll call were 13 to 14 px, and iOS
+  zooms a page when a field under 16 px is touched; on a phone every select is 16 px (`--t-3`), the inputs were already.
 
 ## Design rules
 

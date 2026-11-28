@@ -1206,6 +1206,9 @@ em.prev.now { color: var(--fg); border-color: var(--fg); }
   .dno :focus-visible { outline: 3px solid var(--za); outline-offset: -3px; }
   body:has(.q-item:not(.answered) .q-answers) { padding-bottom: 0; } body:has(.q-item:not(.answered) .q-answers) .dno { display: none; }  /* the answers stand there */
 }
+/* What the keyboard reaches is not under the bar (WCAG 2.4.11, 29 Nov 2026: tabbing at 390 px left 6 to 20 links a page
+   wholly under it): a focused link, or a target scrolled to, stops above the bar and the microphone's circle over it. */
+@media (max-width: 640px) { html { scroll-padding-bottom: calc(var(--dno) + 2.25rem + env(safe-area-inset-bottom)); } }
 @media (max-width: 359px) { .dno > a, .dno summary { font-size: var(--t-1); letter-spacing: -.02em; } }
 /* The row of icons while the page is read down (site.js sets .dno-away); never where motion is to be spared: the bar
    then stays full. */
@@ -1481,3 +1484,6 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
   .st-nums > :last-child:nth-child(odd) { grid-column: auto; }
   .st-nums b { font-size: var(--t-6); } .st-nums span { font-size: var(--t-1); overflow-wrap: anywhere; }
 }
+/* A field is never under 16 px on a phone, so iOS does not zoom the page when it is touched (29 Nov 2026: the selects of
+   "Zakoni", the MPs' list and a law's roll call were 13 to 14 px). Last, so it holds over the lists' own sizes. */
+@media (max-width: 640px) { select, .chips select, .roll-filter select, textarea { font-size: var(--t-3); } }
