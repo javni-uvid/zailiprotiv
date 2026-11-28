@@ -194,7 +194,7 @@ def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = Fal
         elif snap["stanje"] != "nepoznato":
             above = f'<p class="state">{t("none")}</p>'
         out.append(above)
-        pause = _break(snap, cyr=cyr, tz=tz) + _pause(snap, cyr=cyr, tz=tz, site=site)
+        pause = _break(snap, cyr=cyr, tz=tz, site=site) + _pause(snap, cyr=cyr, tz=tz, site=site)
         out.append('</section><section class="sp">' + pause)
         above += pause
     if snap["provereno"] and above:  # when it was checked, of what stands above it; with nothing there it says nothing
@@ -220,7 +220,7 @@ def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = Fal
     if snap["danas"]:
         every = snap["danas"] + ([cur] if snap["stanje"] == "govori" and cur else [])
         shade = _shades(every)  # the headline, the day in cards and its strip are off (24 Nov 2026, the maintainer)
-        chip_ = _chip(t("dl_src"), t("rz_src")) if any(d.get("rezime") for d in snap["danas"]) else ""
+        chip_ = _chip(t("dl_src"), t("rz_src") + _how(site, cyr)) if any(d.get("rezime") for d in snap["danas"]) else ""
         out.append(f'<div class="sec-h"><h2>{t("all_turns")}</h2>{chip_}</div>')
         rows = [_turn(d, snap, cyr=cyr, site=site, tz=tz) for d in snap["danas"]]
         # A long day's list was half the page on a phone: the latest turns stand (the list is newest first), the
@@ -322,6 +322,13 @@ def _agenda(snap: dict, *, cyr: bool) -> str:
         title = f'<a href="{escape(a["url"])}">{title}</a>'
     return (f'<details class="agenda" id="dnevni-red"><summary>{head}</summary><p class="meta">{title}</p>'
             f'<ol>{"".join(rows)}</ol>{_chip(t("ag_src"), t("ag_note"))}</details>')
+
+
+def _how(site: str, cyr: bool) -> str:
+    """The site's "Kako računamo" beside what a model wrote (28 Nov 2026, the maintainer: "3 skloni", as on the site:
+    no sentence about who wrote it, the link to how)."""
+    return (f' <a class="how" href="{escape(site)}{"cir/" if cyr else ""}kako-racunamo#sazetak-dana">{escape(_t("how_word", cyr))}</a>'
+            if site else "")
 
 
 def _chip(label: str, full: str) -> str:
@@ -484,7 +491,7 @@ def _steps(snap: dict, *, cyr: bool, tz: ZoneInfo, site: str = "") -> str:
         full = t("steps_model" if any(e.get("model") for e in heard) else "steps_said")
         if decisions:
             full = full.rstrip(".") + ". " + escape(_fill(_t("sum_note_notes" if summary.get("izvor") == "beleske" else "sum_note", cyr), _model(summary)))
-        chip = _chip(t("dl_src"), full)
+        chip = _chip(t("dl_src"), full + (_how(site, cyr) if any(e.get("model") for e in heard) or decisions else ""))
         if site:
             body += (f'<p class="dl-foot rk-f"><a class="rk-l" href="{escape(site + ("cir/" if cyr else "") + "poslovnik-clanovi#pojmovi")}">'
                      f'{BOOK}{t("rules_word")}</a></p>')
@@ -671,7 +678,7 @@ def _cards(snap: dict, turns: list[dict], shade: dict[str, str], *, cyr: bool, s
         return f'<section class="st-c"><p class="st-k">{kicker}</p>{body}</section>'
     out = [card(escape(when), f'<p class="st-big">{_dur(whole, cyr)}</p><p class="st-s">{t("st_total")}</p>'
                               f'<p class="st-row"><b>{len(turns)}</b> {t("n_turns")} · <b>{len(rows)}</b> {t("n_people")}</p>')]
-    out += _cards_of_the_day(snap, card, cyr=cyr)
+    out += _cards_of_the_day(snap, card, cyr=cyr, site=site)
     name, sec, _ = rows[0]
     out.append(card(t("st_most"), f'<p class="st-name">{n(given_first(name))}</p><p class="st-big">{_dur(sec, cyr)}</p>'
                                   f'<p class="st-s">{escape(headline(turns, cyr=cyr, when=_when(snap, cyr)))}</p>'))
@@ -741,7 +748,7 @@ def transcript_page(data: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str 
 <header class="top"><a class="brand" href="{escape(home)}">{brand}</a><span class="top-r"><a href="{base}">{t("said_back")}</a></span></header>
 <main class="said-page">
 <h1>{t("said_title")}{", " + escape(cyrillic(when) if cyr else when) if when else ""}</h1>
-<p class="lead">{t("said_lead")}</p>
+<p class="lead">{t("said_lead")}{_how(site, cyr)}</p>
 <p class="meta">{t("said_fix")}</p>
 {body}
 <p><a href="{base}">← {t("said_back")}</a></p>
@@ -852,7 +859,7 @@ def _model(summary: dict) -> str:
     return f"Claude {parts[1].capitalize()}" if len(parts) > 1 else "Claude Haiku"
 
 
-def _cards_of_the_day(snap: dict, card, *, cyr: bool) -> list[str]:
+def _cards_of_the_day(snap: dict, card, *, cyr: bool, site: str = "") -> list[str]:
     """What happened, as cards: the model's sentence of the day (said to be the model's); each agenda item the
     sitting's page has as finished that day, with the sentence of fact kept with it (three at most, the rest as a
     list); the chair's measures among the day's shown steps, counted by kind."""
@@ -861,7 +868,7 @@ def _cards_of_the_day(snap: dict, card, *, cyr: bool) -> list[str]:
     out = []
     s = snap.get("sazetak")
     if isinstance(s, dict) and s.get("vrsta") == "dan" and s.get("kratko"):
-        out.append(card(t("st_brief"), f'<p class="st-text">{n(s["kratko"])}</p><p class="st-src">{escape(_fill(_t("st_brief_src_notes" if s.get("izvor") == "beleske" else "st_brief_src", cyr), _model(s)))}</p>', s["kratko"]))
+        out.append(card(t("st_brief"), f'<p class="st-text">{n(s["kratko"])}</p><p class="st-src">{escape(_fill(_t("st_brief_src_notes" if s.get("izvor") == "beleske" else "st_brief_src", cyr), _model(s)))}{_how(site, cyr)}</p>', s["kratko"]))
     done = [x for x in (snap.get("dnevni_red") or {}).get("tacke") or []
             if x.get("stanje") == "gotova" and x.get("izvor") == "sajt" and x.get("kada") == snap.get("dan")]
     for x in done[:3]:
@@ -916,7 +923,7 @@ def _resumes_at(text: str, after: float, tz: ZoneInfo) -> str:
     return f"{h}:{mi:02d}" if 0 < (end - start).total_seconds() <= 6 * 3600 else ""
 
 
-def _break(snap: dict, *, cyr: bool, tz: ZoneInfo) -> str:
+def _break(snap: dict, *, cyr: bool, tz: ZoneInfo, site: str = "") -> str:
     """The stretch just ended, while its break lasts (24 Nov 2026, the maintainer's request): the model's paragraph,
     as its own; what the code counts beside it, not the model (the chair's measures of the stretch, the votes that
     add up), and the hour the chair said the break ends. Gone once anyone speaks or a step is heard after the break;
@@ -949,7 +956,7 @@ def _break(snap: dict, *, cyr: bool, tz: ZoneInfo) -> str:
                  and abs(e["t"] - b) <= 2), None)
     hour = _resumes_at(said.get("tekst", ""), said["t"], tz) if said else ""
     when = f'<p class="br-when">{escape(_fill(_t("br_resume", cyr), hour))}</p>' if hour else ""
-    return (f'<section class="br"><div class="sec-h"><h2>{t("br_h")} ({_clock(b, tz)})</h2>{_chip(t("dl_src"), t("br_src"))}</div>'
+    return (f'<section class="br"><div class="sec-h"><h2>{t("br_h")} ({_clock(b, tz)})</h2>{_chip(t("dl_src"), t("br_src") + _how(site, cyr))}</div>'
             f'{when}<p class="br-text">{n(s["ukratko"])}</p>{f"<ul>{rows}</ul>" if rows else ""}</section>')
 
 

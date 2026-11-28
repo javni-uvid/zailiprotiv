@@ -1569,7 +1569,10 @@ def test_the_models_steps_take_the_rules_place():
                       ("Rezultat glasanja", "za 136"), ("Rezultat glasanja", ""),
                       ("Izbor", "Aleksandar Čupić"), ("Pauza", "deset minuta")]
     assert all(r["model"] for r in rows)
-    assert "prepoznao model (Claude Haiku)" in page_._steps(snap, cyr=False, tz=TZ)
+    steps = page_._steps(snap, cyr=False, tz=TZ, site="https://zailiprotiv.rs/")
+    # no sentence about who wrote it, the site's link to how (28 Nov 2026, the maintainer: "3 skloni")
+    assert "iz automatskog prepisa zvuka prenosa" in steps and "model" not in steps.split("dl_src")[0].lower().split("<details class=\"chip\">")[-1]
+    assert 'kako-racunamo#sazetak-dana">Kako računamo</a>' in steps
     # a break still waits for nobody at the rostrum after it
     late = {**snap, "danas": [{"od": now - 2500, "do": now - 100}]}
     assert ("Pauza", "deset minuta") not in [(r["naslov"], r["opis"]) for r in steps_shown(late)]
@@ -1715,7 +1718,7 @@ def test_the_day_is_one_line_of_time_with_a_mark_for_each_kind():
     measures = [r for r in rows if "mk-mera" in r]
     assert len(measures) == 2 and "Opomena" in measures[1] and "Bakiću" in measures[1] and "mk-mera-teska" in measures[0]
     assert '<i aria-hidden="true">3</i>' in html and "Prelazak na 3. tačku dnevnog reda" in html and "Pretres je otvoren" in html
-    assert '<details class="chip"><summary>automatski · može da pogreši</summary>' in html and "Claude Haiku" in html
+    assert '<details class="chip"><summary>automatski · može da pogreši</summary>' in html and "Claude Haiku" not in html
     assert "Aleksandar Čupić" in page_._steps({**snap, "sazetak": None}, cyr=False, tz=TZ)  # no summary: the step tells it
     assert "Одлука" in page_._steps(snap, cyr=True, tz=TZ)
 
@@ -1800,7 +1803,8 @@ def test_the_days_cards_tell_what_happened_before_who_spoke():
     assert kickers[1:5] == ["Dan ukratko", "Završena 2. tačka dnevnog reda", "Mere predsedavajućeg", "Najviše vremena za govornicom"]
     assert kickers[-2:] == ["Šta sledi", "Ko su ljudi koji govore i kako glasaju?"]
     brief, item, measures = cards[1:4]
-    assert "Skupština je izabrala predsednika." in brief and "Napisao model" in brief
+    assert "Skupština je izabrala predsednika." in brief and "Iz automatskog prepisa zvuka; može da pogreši, i nije citat." in brief
+    assert "Napisao model" not in brief
     assert "data-t=" not in brief  # each card waits for the reader's tap (28 Nov 2026), no time by its length
     assert "Izbor predsednika" in item and "140 glasova" in item and "na sajtu Skupštine" in item
     assert "Potvrđivanje mandata" not in "".join(cards)  # finished on another day
@@ -3104,8 +3108,9 @@ def test_a_break_shows_what_happened_until_it():
             "sazetak": {"vrsta": "deo", "ukratko": "Raspravljalo se o odborima.", "t_od": at(11, 0), "t_do": b + 1,
                         "tok": [{"vreme": "13:00", "sta": "Glasano o predlogu.", "glasovi": "za 136, protiv 2"}],
                         "govornici": [{"ime": "Petrović Petar", "o_cemu": "o tajnoj temi"}]}}
-    html = page_._break(snap, cyr=False, tz=TZ)
-    assert "Raspravljalo se o odborima." in html and "u 15:10" in html and "Claude Haiku" in html
+    html = page_._break(snap, cyr=False, tz=TZ, site="https://zailiprotiv.rs/")
+    assert 'kako-racunamo#sazetak-dana">Kako računamo</a>' in html
+    assert "Raspravljalo se o odborima." in html and "u 15:10" in html and "Claude Haiku" not in html
     assert "1 × opomena (12:10)" in html and "09:10" not in html  # the stretch's measures only
     assert '<b class="v-za">za 136</b>' in html and "tajnoj" not in html
     assert html in page_.fragment({**snap, "danas": []}, cyr=False, site="https://zailiprotiv.rs/", tz=TZ)
@@ -3209,7 +3214,7 @@ def test_a_speech_that_has_ended_gets_its_topic_checked_twice(tmp_path, monkeypa
     html = page_.fragment({"stanje": "nepoznato", "provereno": base + 900, "sada": None, "ranije": False, "dan": t.day, "dnevni_red": None,
                            "hronika": [], "sazetak": None, "danas": [{**speech, "rezime": "O sastavu odbora."}]},
                           cyr=False, site="https://zailiprotiv.rs/", tz=TZ)
-    assert '<p class="rz">O sastavu odbora.</p>' in html and "Claude Haiku" in html
+    assert '<p class="rz">O sastavu odbora.</p>' in html and "Claude Haiku" not in html
     assert html.index("Svi govori, redom") < html.index("sub\">Ko je koliko") if "Ko je koliko" in html else True
 
 
