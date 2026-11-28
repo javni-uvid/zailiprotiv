@@ -565,8 +565,6 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 
 /* The quiz moves on by itself after a vote: a line that fills while the result is shown. */
 .q-next { position: relative; padding-top: .9rem; }
-.q-auto { position: absolute; left: 0; top: 0; height: 3px; width: 0; background: var(--fg); }
-.q-auto.run { width: 100%; transition: width 4s linear; }
 
 /* Who stands out: short boards with faces, on "Poslanici" and "Varnice". */
 .faces-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 1.6rem 2.6rem; margin: 1.4rem 0 .6rem; }
