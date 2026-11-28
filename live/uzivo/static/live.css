@@ -14,6 +14,9 @@
   /* the site's scale of letter sizes (its style.css): every font-size here is one of these, which a test checks */
   --t-1: .8rem; --t-2: .875rem; --t-3: 1rem; --t-4: 1.125rem; --t-5: 1.25rem; --t-6: 1.5rem; --t-7: 1.875rem; --t-8: 2.25rem;
   --t-h1: clamp(1.7rem, 7vw, 2.4rem); --t-d1: clamp(2rem, 7vw, 3.4rem); --t-d2: clamp(3rem, 16vw, 5rem); }
+/* Reading on a phone (29 Nov 2026, the maintainer: "2 da", of the phone checklist): running text 18 px, side lines 14,
+   nothing under 14. The scale's steps are remapped, so every rule keeps its step: 16 becomes 18, 12.8 becomes 14. */
+@media (max-width: 640px) { :root { --t-1: .875rem; --t-3: 1.125rem; } body { font-size: var(--t-4); } }
 @media (prefers-color-scheme: dark) { :root { --bg: #111318; --fg: #f1f1ee; --muted: #a8adb8; --line: #30343c; --za: #7cc0f5; --protiv: #ff9a52; --c-av: #818cf8; --c-sl: #ef3a5d; --c-mn: #12a594; --ok: #4ade80; --stop: #f87171; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -128,6 +131,7 @@ main:has(#deo[data-stanje="nema_prenosa"]) > .add-home { order: 6; }
 .sec-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .6rem; }
 .sec-h h2 { margin-bottom: 0; }
 .chip > summary { cursor: pointer; list-style: none; display: inline-block; font-size: var(--t-1); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: .15rem .6rem; white-space: nowrap; }
+@media (max-width: 640px) { .turns .rz, .st-what, .chip p { font-size: var(--t-3); } }  /* what was said, a step, a chip's text: read, not side lines */
 .chip[open] { flex-basis: 100%; } .chip p { margin: .4rem 0 0; font-size: var(--t-2); color: var(--muted); line-height: 1.45; max-width: 42rem; }
 .agenda .chip { margin-top: .2rem; }
 /* } kartice */

@@ -13,6 +13,9 @@
   --t-1: var(--ju-t-1); --t-2: var(--ju-t-2); --t-3: var(--ju-t-3); --t-4: var(--ju-t-4); --t-5: var(--ju-t-5); --t-6: var(--ju-t-6); --t-7: var(--ju-t-7); --t-8: var(--ju-t-8);
   --t-h1: var(--ju-t-h1); --t-d1: clamp(2.2rem, 6vw, 3.6rem); --t-d2: clamp(3.6rem, 12vw, 5.2rem);
 }
+/* Reading on a phone (29 Nov 2026, the maintainer: "2 da", of the phone checklist): running text 18 px, side lines 14,
+   nothing under 14. The scale's steps are remapped, so every rule keeps its step: 16 becomes 18, 12.8 becomes 14. */
+@media (max-width: 640px) { :root { --t-1: var(--t-2); --t-3: 1.125rem; } body { font-size: var(--t-4); } }
 @media (prefers-color-scheme: dark) {
   :root {
     --za: #7cc0f5; --protiv: #ff9a52; --protiv-bar: #ff9a52; --uzdrzan: #7d8390; --nije_glasao: #4a505c; --nije_prisutan: #2a2e36;
