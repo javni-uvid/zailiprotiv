@@ -16,7 +16,7 @@
 {% macro face(f, big=false) %}<span class="tf-w {{ f.cls or 'c-mn' }}{{ ' nb' if big }}">{% if f.foto %}<img class="tf" src="foto/{{ f.foto }}" width="44" height="44" alt="" loading="lazy">{% else %}<span class="tf" aria-hidden="true">{{ f.initials }}</span>{% endif %}</span>{% endmacro %}
 {# Time by list as one bar in the lists' colours; the key names each. #}
 {% macro by_list(split, cls="", key=true) %}{% if split %}<span class="sc-lb{{ cls }}" role="img" aria-label="{% for x in split %}{{ x.name }} {{ x.pct|round|int }}%{{ ', ' if not loop.last }}{% endfor %}">{% for x in split %}<i class="{{ x.cls }}" style="width:{{ x.pct }}%"></i>{% endfor %}</span>{% if key %}<span class="sc-lk">{% for x in split %}<span><i class="{{ x.cls }}"></i>{{ x.name }} {{ x.time }}</span>{% endfor %}</span>{% endif %}{% endif %}{% endmacro %}
-{% macro marked() %}<p class="sc-mark">Napisao AI model · {{ how("sazetak-dana") }}</p>{% endmacro %}
+{% macro marked() %}<p class="sc-mark">{{ how("sazetak-dana") }}</p>{% endmacro %}
 {# A sitting's days, each a way to its day page: its date, its summary's title, its time by list (the bar as long as
    the day was, against the sitting's longest) and its three longest speakers. #}
 {% macro days_list(days) %}{% from "macros.html" import day_rows with context %}{{ day_rows(days) }}

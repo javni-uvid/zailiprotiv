@@ -8,8 +8,8 @@ change, and how every MP voted on it.
 **Status:** live. Six convocations (9th to 14th, 2012 to now): about 2,100 laws, each with its final roll call by
 group and by MP; about 1,000 MPs; the stenographic notes of every sitting since 2012, word for word, each speech
 with its own address and searchable; bills in procedure; and visitors' own votes ("Glasaj i ti"). What an AI model
-wrote (summaries of memoranda and debates, overviews of what an MP says) is labelled as such, with the model's
-name. Every page is also in Cyrillic, under `cir/`.
+wrote (summaries of memoranda and debates, overviews of what an MP says, day and sitting summaries) links to "Kako
+računamo", which says how it is written and by which model. Every page is also in Cyrillic, under `cir/`.
 
 ## Principles
 

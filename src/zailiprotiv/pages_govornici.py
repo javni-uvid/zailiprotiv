@@ -476,8 +476,7 @@ def render(*, common: dict, env, out: Path, root: Path, days: dict | None = None
                                     for c in day.get("predsedavajuci") or []], key=lambda t: t["od"])
             for t in turns:
                 if t.get("said"):
-                    t["said_note"] = ("Zapisao AI model za prepoznavanje govora (Whisper" + (f", {model}" if model else "")
-                                      + ") sa snimka; može da sadrži greške i nije citat. Zvaničan tekst je stenogram "
+                    t["said_note"] = ("Automatski prepis snimka; može da sadrži greške i nije citat. Zvaničan tekst je stenogram "
                                       "Skupštine, koji ovde zamenjuje prepis kad bude objavljen.")
             summary = day_summary(root, conv, day["dan"])
             listed_html = cards(day, turns, facts=facts, summary=summary)
