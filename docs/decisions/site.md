@@ -420,6 +420,36 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   sittings page's days (`#dan-<date>`); `site.js` still opens a fold on a later change of the address. Without the script
   the fold stays closed, as before. Not the cause, measured: the font arriving late (the fallback's measures match, 0.004
   with it held back 3 s), and the folds that stand open on a wide screen (`data-wide`; "Sednice", "Nedelje", at most 0.002).
+- **The home page as "Skupština danas"** (28 Nov 2026; the maintainer, of the analysis and three proposals in
+  `zailiprotiv-dirigent\pocetna\` (`ANALIZA.md`, `galerija.html`): "1 možemo sa tvojim predlogom / 2 A / 3 važi / 4
+  dobro", that is proposal A with B's row of doors, A's title, A's new sentences, and the mail as a link). What was
+  measured (**visits**, 30 days, and the counter's sums): the live page had 55,700 views and the site 21,100, the home
+  page some 26% of the site's; a sitting's hour up to 5,590 views, a quiet one 10 to 70; the home page's live strip the
+  most taken way to the live page (399 on 24 Nov); its search field used 18 times in 13 days; its support card once in
+  six days; none of the 124 subscribers to the day's mail from the home page, which had no invitation; and the newest
+  content (the sitting's and the days' summaries) not on it, its "latest adopted" from 31 Aug. It was 7.9 phone screens
+  with four lists of laws and "Varnice" twice. Now, in this order: the live page's strip (on a phone without its two
+  small lines, as since 25 Nov); the title, h1 and `<title>` "Za ili Protiv: Skupština Srbije iz prve ruke" with the
+  line under it; the latest sitting as the card of "Sednice" (`pages_lists.lead`, its rule; its days open while a sitting
+  is on); what comes next, each only when it has something to say (a sitting convened, the bills that wait with the
+  vote, the quiz: no tile says "0"); the day's summary by mail in the live page's own words, a link to its form
+  (`#mejl`), so the home page takes and keeps nothing; the site's parts as four doors, "Delovi sajta" (Poslanici with
+  the convocation's MPs, Zakoni with the count since 2012, Varnice, Poslovnik, which takes the place of the Rules' strip
+  of 25 Nov); support in one line. 4.5 phone screens (4.7 in Cyrillic). Gone to their own pages, a door or the menu
+  away: the search field (the header's search stays), the law that divided the chamber, the lists of laws ("Zakoni"),
+  the picked votes, "Varnice" twice, the new convocation's box (its seats and speakers are on "Sednice" and its MPs'
+  page), the support card. **Between sittings** (`site.quiet`, `QUIET_DAYS`): more than 14 days after the latest
+  sitting's last day (read from the recording, else the day it began) and none on, what comes next stands above the card,
+  which is shorter (title, numbers, three faces, the bar; no summary's paragraph, lead law or days). Two weeks, as a
+  sitting's own days can lie five days apart (the Fifteenth's first, 19 and 24 Nov) and its card must not shrink between
+  them, and past two weeks it is no longer what is new; the same rule for every convocation. The counted uses stay: the
+  strip's `sajt.mikrofon-pocetna`, `podrzi.klik-pocetna`; the mail card and the convened sitting's tile lead to the live
+  page and count as any other link there (`sajt.mikrofon`). The live service takes nothing from the home page (its
+  footer links to it). The stylesheet's rules for the old page's parts went, with the order rules of 13 and 20 Nov that
+  rearranged it on a phone (the document's order is the order seen, rule 9); with them went one that hid every
+  `.hc-agenda` on a phone, so "Sednice"'s "Dnevni red" no longer opens to nothing there. No new sentence but those
+  approved: "Kviz", "{n} poslanika, {convocation} saziv", "{N} zakona od 2012.", "Šta znače kvorum, replika, opomena
+  i hitni postupak.", "Delovi sajta".
 
 ## Design rules
 
@@ -575,7 +605,8 @@ show otherwise, unlike the six principles above). A change to a page is checked 
   The maintainer's two pictures of 23 Nov said it the other way round: "za ili protiv" gave the Cyrillic home page
   first of the plain results, while "zailiprotiv" was corrected by Google to "za ili protiv" and then showed the
   live page 8th. The project's Instagram (its only profile) is in `sameAs` and in both footers (`rel="me"`, a plain link). All four home pages are in the index, read that morning (`search.py` `home_pages`). Google titles
-  the home page by its h1, which has no name in it; the h1 is the maintainer's choice and waits for them.
+  the home page by its h1, which has no name in it; the h1 is the maintainer's choice and waits for them. Chosen on 28 Nov
+  2026: "Za ili Protiv: Skupština Srbije iz prve ruke" (below, "The home page as Skupština danas").
 - **A sitemap date only when the page's text changed** (26 Nov 2026): on 26 Nov 7,066 of the sitemap's 7,254
   `<lastmod>` said 25 Nov, and Google ignores a sitemap's dates once they prove wrong. The rule was already the
   text of `<main>` (`tools/indexnow.py`, the hashes and days in the Actions cache `.cache/indexnow.json`, carried

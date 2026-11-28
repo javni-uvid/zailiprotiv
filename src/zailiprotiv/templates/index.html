@@ -1,204 +1,68 @@
 {% extends "base.html" %}
-{% from "macros.html" import bar, chamber, plural, how with context %}
-{% block title %}Za ili Protiv: svako glasanje u Skupštini Srbije od 2012.{% endblock %}
+{% from "macros.html" import plural, chamber, how, card_tokens, opens_on_target, mic_strip, live_bar with context %}
+{% block title %}Za ili Protiv: Skupština Srbije iz prve ruke{% endblock %}
 {% block soon %}{% endblock %}
+{# The home page as "Skupština danas" (28 Nov 2026, the maintainer: "možemo sa tvojim predlogom", of proposal A with B's
+   doors; drafts and pictures in zailiprotiv-dirigent\pocetna\). What is new first: the live page's strip, the latest
+   sitting as the card of "Sednice", what comes next, the day's summary by mail, then the site's parts as four doors.
+   The lists stay on their own pages (design rule 3). After weeks with no sitting day (`home_quiet`, site.py) what
+   comes next stands above a shorter card. #}
+{% macro face(f, big=false) %}<span class="tf-w {{ f.cls or 'c-mn' }}{{ ' nb' if big }}">{% if f.foto %}<img class="tf" src="foto/{{ f.foto }}" width="44" height="44" alt="" loading="lazy">{% else %}<span class="tf" aria-hidden="true">{{ f.initials }}</span>{% endif %}</span>{% endmacro %}
+{% macro by_list(split, cls="", key=true) %}{% if split %}<span class="sc-lb{{ cls }}" role="img" aria-label="{% for x in split %}{{ x.name }} {{ x.pct|round|int }}%{{ ', ' if not loop.last }}{% endfor %}">{% for x in split %}<i class="{{ x.cls }}" style="width:{{ x.pct }}%"></i>{% endfor %}</span>{% if key %}<span class="sc-lk">{% for x in split %}<span><i class="{{ x.cls }}"></i>{{ x.name }} {{ x.time }}</span>{% endfor %}</span>{% endif %}{% endif %}{% endmacro %}
+{% macro marked() %}<p class="sc-mark">Napisao AI model · {{ how("sazetak-dana") }}</p>{% endmacro %}
+{# The latest sitting (pages_lists.lead, the rule of "Sednice"): whole, with its summary, five faces, the lead law and
+   its days; short, with its title, numbers, three faces and the bar. #}
+{% macro sitting_card(L, full=true) %}{% set S = L.summary %}{% set link_s = ("sednica/" ~ L.slug ~ ".html") if L.slug else L.url %}
+{% set now_on = live and L.conv == floor_now_conv|string %}
+<section class="st-card home-card{{ ' has-days' if L.days and full }}{{ ' home-short' if not full }}" aria-labelledby="home-s">
+ <div class="sc-main">
+  <p class="sz-k">{{ L.conv_name }} saziv · {{ L.short }}</p>
+  {% if S %}<h2 class="sz-h" id="home-s">{{ S.naslov }}</h2>{% if full %}<p class="sz-p">{{ S.kratko }}</p>{% endif %}{{ marked() }}
+  {% else %}<h2 class="sz-h" id="home-s"><a href="{{ link_s }}">{{ L.short }}</a></h2>{% if not L.days %}<p class="sc-when">{{ L.starts|day }}</p>{% endif %}{% endif %}
+  <ul class="sc-chips">{% if now_on and live_page %}<li class="on"><a href="{{ live_page }}" data-cir-href="{{ live_page }}cir/">● Uživo</a></li>{% endif %}{% if L.days|length > 1 %}<li><b>{{ L.days|length }}</b> dana</li>{% endif %}{% if L.people %}<li><b>{{ L.people }}</b> govornika</li>{% endif %}{% if L.time %}<li><b>{{ L.time }}</b> za govornicom</li>{% endif %}{% if L.n %}<li><b>{{ L.n }}</b> {{ "zakon" if L.n == 1 else "zakona" }}</li><li class="z"><b>{{ L.za }}</b> za</li><li class="p"><b>{{ L.against }}</b> protiv</li>{% elif L.others %}<li><b>{{ L.others }}</b> {{ plural(L.others, "ostalo glasanje", "ostala glasanja", "ostalih glasanja") }}</li>{% endif %}</ul>
+  {% if L.top %}<ul class="sc-faces">{% for f in (L.top if full else L.top[:3]) %}<li>{% if f.slug %}<a href="poslanik/{{ f.slug }}.html">{% endif %}{{ face(f, true) }}<b>{{ f.name }}</b><span>{{ f.time }}</span>{% if f.slug %}</a>{% endif %}</li>{% endfor %}</ul>{% endif %}
+  {% if L.split %}{{ by_list(L.split, " big") }}{% endif %}
+  {% if full and L.lead_law %}<a class="law-chamber sitting-lead sc-law" href="zakon/{{ L.lead_law.slug }}.html">{{ chamber(L.lead_law.counts) }}<span class="hero-meta">Najviše glasova protiv na ovoj sednici:</span> <span class="sitting-lead-law">{{ L.lead_law.short }}</span></a>{% endif %}
+  <p class="sc-go"><a href="{{ link_s }}">{{ L.short }} →</a></p>
+ </div>
+ {% if L.days and full %}<details class="sc-days" id="dani-sednice" data-wide{% if now_on %} open{% endif %}>
+  <summary><span class="sc-dn">Dani sednice <span class="count">{{ L.days|length }}</span></span><span class="sc-mini" aria-hidden="true">{% for d in L.days|reverse %}<i style="height:{{ [d.width, 12]|max }}%"></i>{% endfor %}</span></summary>
+  <ul class="sc-dl">{% for d in L.days %}<li id="dan-{{ d.day }}"><a href="govornici/{{ d.day }}.html">
+  <span class="meta">{{ d.when }}</span>{% if d.title %}<b class="sc-dt">{{ d.title }}</b>{% endif %}
+  <span class="sc-dw" style="width:{{ d.width }}%">{{ by_list(d.split, "", false) }}</span>
+  <span class="sc-df"><span class="sc-fc">{% for f in d.top %}{{ face(f) }}{% endfor %}</span><span class="meta">{{ d.time }} · {{ d.people }} govornika</span></span>
+  </a></li>{% endfor %}</ul>
+  {% if L.days|selectattr("title")|list %}{{ marked() }}{% endif %}
+ </details>{{ opens_on_target() }}{% endif %}
+</section>{% endmacro %}
+{# What comes next, each only when it has something to say (no tile says "0"). #}
+{% macro next_tiles() %}{% if coming or stats.waiting or quiz_laws %}
+<ul class="home-next">
+  {% if coming %}<li><a href="{{ live_page or 'u-proceduri.html#sednice' }}"{% if live_page %} data-cir-href="{{ live_page }}cir/"{% endif %}><span class="home-k">Sazvano</span><b>{{ coming[0].title|latin }}</b>{% if coming[0].starts %}<span>{{ coming[0].starts[:10]|day }}</span>{% endif %}</a></li>{% endif %}
+  {% if stats.waiting %}<li><a href="{{ "glasaj.html" if votes_api else "u-proceduri.html" }}"><span class="home-k">U proceduri</span><b>{{ stats.waiting }}</b><span>{{ plural(stats.waiting, "predlog zakona čeka", "predloga zakona čekaju", "predloga zakona čeka") }}{% if votes_api %}. Glasaj o njima pre poslanika{% endif %}</span></a></li>{% endif %}
+  {% if quiz_laws %}<li><a href="glasaj.html"><span class="home-k">Kviz</span><b>Kako ti glasaš?</b><span>{{ quiz_laws|length }} {{ plural(quiz_laws|length, "zakon", "zakona", "zakona") }}, tri dugmeta.</span></a></li>{% endif %}
+</ul>{% endif %}{% endmacro %}
 {% block main %}
-{# On the home page the bar leads to "Ko sada govori" alone, which has the broadcast on it (19 Nov 2026, the maintainer's
-   decision); where the live page is, its strip stands in the bar's place, a sitting on or not (22 Nov 2026). #}
-{% from "macros.html" import live_bar, mic_strip with context %}{% if live_page %}{{ mic_strip() }}{% else %}{{ live_bar(false) }}{% endif %}
-{# The way to the Rules, after the live page's strip and in its form (25 Nov 2026): the page's own name, and what is on it. #}
-{% if rule_terms %}{% from "rules_icons.html" import icon %}<section class="mic to-rules" aria-labelledby="tr">
-<span class="mic-ic" aria-hidden="true">{{ icon("") }}</span>
-<h2 class="mic-m" id="tr"><a href="poslovnik-clanovi.html">Poslovnik Narodne skupštine</a></h2>
-<p class="mic-s">Šta po Poslovniku Skupštine znače <a href="poslovnik-clanovi.html#pojam-otvaranje-sednice">kvorum</a>, <a href="poslovnik-clanovi.html#pojam-replika">replika</a>, <a href="poslovnik-clanovi.html#pojam-opomena">opomena</a>, <a href="poslovnik-clanovi.html#pojam-hitni-postupak">hitni postupak</a> i <a href="poslovnik-clanovi.html#pojmovi">drugi pojmovi sa sednice</a>, iz teksta članova.</p>
-</section>{% endif %}
-<section class="home-hero">
-  <div class="hero-text">
-    <h1>Za ili Protiv: svaki glas i svaka reč iz Skupštine</h1>
-    <p class="standfirst">Svaki zakon, svaki poslanik, svaki glas i svaki govor. Iz dokumenata same Skupštine.</p>
-    <div class="finder hero-finder js-only" hidden>
-      <label class="sr" for="q">Zakon ili poslanik</label>
-      <input id="q" type="search" placeholder="Zakon ili poslanik, npr. budžet ili Jovanov" autocomplete="off">
-      <ul id="hits" class="hits" hidden></ul>
-    </div>
-  </div>
-  {% if divisive %}
-  {% set c = divisive.final.counts %}
-  <div class="hero-card">
-    <a class="hero-vote" href="zakon/{{ divisive.slug }}.html">
-      <span class="hero-kicker">Zakon koji je najviše podelio salu u poslednjih godinu dana{% if newer %} <em class="prev">prethodni saziv</em>{% endif %}</span>
-      {{ chamber(c) }}
-      <span class="hero-law">{% if divisive.aka %}{{ divisive.aka[0][:1]|upper }}{{ divisive.aka[0][1:] }}{% else %}{{ divisive.law.short }}{% endif %}</span>
-      <span class="hero-meta">{{ divisive.law.passed|day }}{% if divisive.urgent %} · hitan postupak{% endif %}{% if divisive.against %} · protiv: {% for g, n in divisive.against[:3] %}{{ g }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</span>
-    </a>
-    {% if divisive.gist %}<p class="hero-gist">{{ divisive.gist|latin|truncate(170, killwords=False, end="…") }}</p>{% endif %}
-    <p class="hero-more"><a href="zakon/{{ divisive.slug }}.html">Ceo zakon, glasanje i rasprava</a></p>
-  </div>
-  {% endif %}
+{% if live_page %}{{ mic_strip() }}{% else %}{{ live_bar(false) }}{% endif %}
+<section class="home-intro">
+  <h1>Za ili Protiv: Skupština Srbije iz prve ruke</h1>
+  <p class="standfirst">Svaki zakon, svaki poslanik, svaki glas i svaki govor. Iz dokumenata same Skupštine.</p>
 </section>
-{% if newer %}
-{# The newest convocation before its first law: who sits in it, who has spoken, what its first sitting decides (site.py). #}
-<section class="home-conv" aria-labelledby="hc">
-  <p class="kicker">Novi saziv · od {{ newer.since|day_of }}</p>
-  {% for n in notices_now %}<p class="hc-news"><b>Novo:</b> {{ n.tekst }} <a href="{{ n.url }}">{{ n.izvor or "izvor" }}</a>{% if n.adresa %} · <a href="poslanik/{{ n.adresa }}.html">stranica poslanika</a>{% endif %}</p>{% endfor %}
-  <h2 id="hc"><a href="{{ newer.page }}">{{ newer.name }} saziv: {{ newer.n }} poslanika, {{ newer.new }} bez ijednog glasanja od 2012.</a></h2>
-  <div class="hc-seats" role="img" aria-label="Mandati po poslaničkim grupama">{% for g in newer.seats %}<i class="{{ g.cls or "hc-s" ~ (loop.index0 if loop.index0 < 4 else 4) }}" style="flex-grow:{{ g.n }}"></i>{% endfor %}</div>
-  <ul class="hc-key">{% for g in newer.seats %}<li><i class="{{ g.cls or "hc-s" ~ (loop.index0 if loop.index0 < 4 else 4) }}"></i><span>{{ g.name }}</span><b>{{ g.n }}</b></li>{% endfor %}</ul>
-  <div class="hc-cols">
-    {% if newer.top %}<div>
-      <h3><a href="govornici.html">Ko je do sada najviše govorio</a></h3>
-      <ol class="hc-top">{% for t in newer.top %}<li><a href="poslanik/{{ t.slug }}.html">{% if t.photo %}<img src="foto/{{ t.photo }}" alt="" width="42" height="56" loading="lazy">{% else %}<img src="bez-slike.svg" alt="" width="42" height="56" loading="lazy">{% endif %}<span><b>{{ t.name|given_first }}</b><small><i class="hc-dot {{ t.cls }}"></i>{{ t.group or "van poslaničkih grupa" }}</small></span><em>{{ t.time }}</em></a></li>{% endfor %}</ol>
-      <p class="label">Vreme dok je ime u potpisu prenosa, {{ newer.days }} {{ plural(newer.days, "dan", "dana", "dana") }} sednice, isto pravilo za svakog. <a href="govornici.html">Svi govornici i vreme po grupama</a></p>
-    </div>{% endif %}
-    <div>
-      {% if newer.sitting %}<h3><a href="{{ newer.sitting.url }}">{{ newer.sitting.label }}: šta se odlučuje</a></h3>
-      <ol class="hc-agenda">{% for a in newer.sitting.agenda %}<li>{{ a }}</li>{% endfor %}</ol>{% endif %}
-    </div>
-  </div>
-  <p class="label">Novi saziv još nije usvojio nijedan zakon; glasanja će biti ovde od prve sednice na kojoj se glasa. Sve označeno sa „prethodni saziv“ je iz prethodnog, četrnaestog saziva.</p>
-</section>
-{% endif %}
-{% if of_conv %}<p class="note">Novi saziv još nije usvojio zakone. Dok ih ne usvoji, ovde su zakoni prethodnog, {{ (of_conv|lower)[:-1] }}og saziva.</p>{% endif %}
-
-{% macro row(it, n) -%}
-<li class="row">
-  {% if n %}<span class="row-n">{{ n }}</span>{% endif %}
-  <div class="row-main">
-    <a class="row-title" href="zakon/{{ it.slug }}.html">{{ it.law.short }}</a>
-    <p class="row-meta">{{ it.law.passed|day }}{% if it.urgent %} · hitan postupak{% endif %}{% if it.debate and it.debate.amendments %} · {{ it.debate.amendments }} {{ plural(it.debate.amendments, "amandman", "amandmana", "amandmana") }}{% endif %}{% if it.areas %} · <a class="tag" href="oblast/{{ it.areas[0]|area_slug }}.html">{{ it.areas[0]|latin }}</a>{% endif %}</p>
-  </div>
-  {% if it.final %}<div class="row-vote">{{ bar(it.final.counts) }}<span class="row-score"><span class="t-za">{{ it.final.counts.za }}</span> : <span class="t-protiv">{{ it.final.counts.protiv }}</span></span></div>{% endif %}
-</li>
-{%- endmacro %}
-
-{% if quiz_laws %}
-{% set q = (quiz_laws|rejectattr("slug", "equalto", divisive.slug if divisive else "")|list or quiz_laws)[0] %}
-<section class="home-quiz" aria-labelledby="hq">
-  <div class="hq-text">
-    <h2 id="hq">Kako ti glasaš?</h2>
-    <p>{{ quiz_laws|length }} {{ plural(quiz_laws|length, "zakon", "zakona", "zakona") }}, tri dugmeta. Na kraju vidiš šta bi prošlo da se ti pitaš i koliko puta glasaš kao većina u sali.</p>
-  </div>
-  <div class="hq-try">
-    <p class="hq-law">{% if q.opis %}{{ q.opis }}{% else %}{{ q.gist|latin|truncate(180, killwords=False, end="…") }}{% endif %}</p>
-    <p class="hq-buttons"><a class="hq-btn hq-za" href="kviz/podelili-salu.html?z={{ q.slug }}&amp;g=z" rel="nofollow">Za</a><a class="hq-btn hq-protiv" href="kviz/podelili-salu.html?z={{ q.slug }}&amp;g=p" rel="nofollow">Protiv</a><a class="hq-btn hq-uzd" href="kviz/podelili-salu.html?z={{ q.slug }}&amp;g=u" rel="nofollow">Uzdržan</a></p>
-  </div>
-</section>
-{% endif %}
-
-<div class="home-now">
-<section>
-  {% if newer %}<div class="ph-new"><p class="kicker">{{ newer.name }} saziv</p><p><b>Još nema usvojenih zakona.</b> Prvo glasanje novog saziva biće ovde, sa glasom svakog poslanika, čim Skupština objavi rezultat.</p></div>{% endif %}
-  <h2>Poslednje usvojeno{% if newer %} <em class="prev">prethodni saziv</em>{% endif %}</h2>
-  {% if last_sitting %}<p class="meta">{{ last_sitting[0].law.passed|day }} · {{ last_sitting|length }} {{ plural(last_sitting|length, "zakon", "zakona", "zakona") }} na sednici, oni sa najviše glasova protiv prvi</p>{% endif %}
-  <ol class="rows compact">
-  {% for it in (last_sitting or latest)[:5] %}{{ row(it, none) }}{% endfor %}
-  </ol>
-  <p>{% if last_sitting|length > 5 %}<a href="sednica/{{ last_sitting_slug }}.html">Još <span class="wide-only">{{ last_sitting|length - 5 }}</span><span class="phone-only">{{ last_sitting|length - 3 }}</span> sa ove sednice</a> · {% endif %}<a href="zakoni.html">Svi zakoni</a> · <a href="zakoni.xml">RSS</a></p>
-</section>
-<aside class="home-side">
-  <a class="side-box" href="{{ "glasaj.html" if votes_api else "u-proceduri.html" }}">
-    <b>{{ stats.waiting }}</b>
-    <span>{{ plural(stats.waiting, "predlog zakona čeka", "predloga zakona čekaju", "predloga zakona čeka") }} u proceduri{% if votes_api %}. <u>Glasaj o njima pre poslanika</u>{% endif %}</span>
-    {% if coming %}<span class="side-note">Sazvano: {{ coming[0].title|latin }}{% if coming[0].starts %}, {{ coming[0].starts[:10]|day }}{% endif %}</span>{% endif %}
-  </a>
-  <a class="side-box" href="{{ newer15.mps_page if newer15 else "poslanici.html" }}">
-    <b>Nađi svog poslanika</b>
-    <span>Svaki glas, šta najčešće govori i s kim se prepire.</span>
-  </a>
-  <a class="side-box" href="nedelje.html">
-    <b>Nedelja u Skupštini</b>
-    <span>Pregled svake nedelje, na sajtu ili kroz RSS.</span>
-  </a>
-</aside>
-</div>
-
-{% if spotlight %}
-<section class="spotlight" aria-labelledby="izdvojeno">
-  <h2 id="izdvojeno">Izdvojena glasanja{% if newer %} <em class="prev">prethodni saziv</em>{% endif %}</h2>
-  <p class="meta">Zakoni koje javnost zna pod drugim imenom i zakoni koji su najviše podelili Skupštinu u {{ "prethodnom" if newer else "ovom" }} sazivu. Bira ih isto pravilo, ne urednik.</p>
-  <ol class="spot">
-  {% for it in spotlight %}
-    <li>
-      <div class="spot-main">
-        <h3><a href="zakon/{{ it.slug }}.html">{% if it.aka %}{{ it.aka[0][:1]|upper }}{{ it.aka[0][1:] }}{% else %}{{ it.law.short }}{% endif %}</a></h3>
-        {% if it.gist %}<p class="spot-gist">{{ it.gist|latin|truncate(200, killwords=False, end="…") }}</p>{% endif %}
-        <p class="row-meta">{{ it.law.passed|day }}{% if it.urgent %} · hitan postupak{% endif %}{% if it.against %} · protiv: {% for g, n in it.against[:3] %}{{ g }} {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %} · {{ it.why|lower }}</p>
-      </div>
-      <a class="spot-vote" href="zakon/{{ it.slug }}.html" aria-label="{{ it.final.counts.za }} za, {{ it.final.counts.protiv }} protiv">{{ chamber(it.final.counts) }}</a>
-    </li>
-  {% endfor %}
-  </ol>
-  <p class="spot-more"><a class="phone-only" href="zakoni.html">Svi zakoni</a><span class="phone-only"> · </span><a href="grupe.html">Kako glasaju poslaničke grupe</a> · <a href="brojke.html">Skupština u brojkama</a></p>
-</section>
-{% endif %}
-
-{% if floor_top %}
-<section class="home-floor home-floor-low" aria-labelledby="hf">
-  {% if newer and newer15 and newer15.notes %}{% set nt = newer15.notes %}
-  <div class="home-floor-head"><h2><a href="{{ nt.page }}">Varnice u sali</a> <em class="prev now">{{ newer.name|lower }} saziv</em></h2><p>Iz stenografskih beleški novog saziva, doslovno.</p></div>
-  <ol class="floor-firsts">
-    {% for key, label, at in [("speeches", "govora, najviše u sazivu", "aktivnost"), ("points", "ukazivanja na Poslovnik", "aktivnost"), ("measures", "mera predsedavajućeg", "mere"), ("harsh", "teških reči", "reci")] %}
-    {% set r = nt[key] %}{% if r %}
-    <li><a href="{% if r.who.slug %}poslanik/{{ r.who.slug }}.html{% else %}{{ nt.page }}{% endif %}">
-      <img src="{{ "foto/" ~ r.who.photo if r.who.photo else "bez-slike.svg" }}" alt="" width="60" height="80" loading="lazy">
-      <span><b>{{ r.harsh|length if key == "harsh" else r[key] }}</b><span class="ff-what">{{ label }}</span><span class="ff-who">{{ r.who.name }}</span></span>
-    </a></li>{% endif %}{% endfor %}
-  </ol>
-  <p class="hook-more"><a href="{{ nt.page }}">Ko najviše govori, replicira i dobija opomene u novom sazivu</a></p>
-  {% elif newer and newer15 and newer15.counted %}{% set k = newer15.counted %}
-  <div class="ph-new ph-has"><p class="kicker">{{ newer.name }} saziv · iz stenografskih beleški</p>
-  <p><b>{{ k.speeches }}</b> govora, <b>{{ k.points }}</b> ukazivanja na povredu Poslovnika, <b>{{ k.harsh }}</b> teških reči sa našeg spiska, <b>{{ k.measures }}</b> mera predsedavajućeg, za {{ k.days }} {{ "dan" if k.days == 1 else "dana" }}.{% if k.lead.points %} Najviše ukazivanja: {% for r in k.lead.points[:1] %}<a href="poslanik/{{ r.slug }}.html">{{ r.name|given_first }}</a> ({{ r.n }}){% endfor %}.{% endif %} <a href="{{ newer15.floor_page }}">Varnice u novom sazivu</a></p></div>
-  {% elif newer %}<div class="ph-new"><p class="kicker">{{ newer.name }} saziv</p><p><b>Replike, opomene i teške reči novog saziva</b> stižu kad obradimo stenografske beleške prve sednice. Do tada: <a href="govornici.html">ko je koliko govorio</a>, mereno sa snimka.</p></div>{% endif %}
-  <div class="home-floor-head">
-    <h2 id="hf"><a href="{{ floor_top.page }}">Varnice u sali</a>{% if newer %} <em class="prev">prethodni saziv</em>{% endif %}</h2>
-    <p>Replike, opomene i teške reči, doslovno iz stenograma.</p>
-  </div>
-  <ol class="floor-firsts">
-    {% for key, label, at in [("speeches", "govora, najviše u sazivu", "aktivnost"), ("points", "ukazivanja na Poslovnik", "aktivnost"), ("measures", "mera predsedavajućeg", "mere"), ("harsh", "teških reči", "reci")] %}
-    {% set r = floor_top[key] %}
-    {% if r %}
-    <li><a href="{% if r.who.slug %}poslanik/{{ r.who.slug }}.html#{{ at }}{% else %}{{ floor_top.page }}{% endif %}">
-      <img src="{{ "foto/" ~ r.who.photo if r.who.photo else "bez-slike.svg" }}" alt="" width="60" height="80" loading="lazy">
-      <span><b>{{ r.harsh|length if key == "harsh" else r[key] }}</b><span class="ff-what">{{ label }}</span><span class="ff-who">{{ r.who.name }}</span></span>
-    </a></li>
-    {% endif %}
-    {% endfor %}
-  </ol>
-  <p class="hook-more"><a href="{{ floor_top.page }}">Ko najviše govori, replicira i dobija opomene</a> <span class="label">{% if notes_all %}Brojano u beleškama svih sednica saziva koje je Skupština objavila.{% else %}Brojano u pročitanim beleškama, ne u svim sednicama.{% endif %}</span></p>
-</section>
-{% endif %}
-
-{% if support %}<section class="home-support" aria-labelledby="hs">
-  <svg class="hs-mark" viewBox="0 0 120 76" aria-hidden="true"><path class="m-za" d="M 14 66 A 46 46 0 0 1 83 26.2"/><path class="m-protiv" d="M 89.6 30.8 A 46 46 0 0 1 106 66"/></svg>
-  <div class="hs-text">
-    <p class="kicker">Podrži sajt</p>
-    <h2 id="hs">Besplatan, bez reklama, bez ičega od trećih strana</h2>
-    <p>Ako ti je koristan, podrži rad na njemu. Uplata skeniranjem koda u aplikaciji banke traje minut; podrška ne kupuje ništa, ista pravila važe za sve.</p>
-  </div>
-  <div class="hs-go">
-    <a class="support-cta" data-don="pocetna" href="podrzi.html"><svg class="heart" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 22.9 8.6 21.5 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg> Podrži sajt</a>
-    <span class="hs-sum">{% if support_amounts|length > 1 %}{{ support_amounts[:-1]|join(", ") }} ili {% endif %}{{ support_amounts[-1] }} din, ili koliko želiš</span>
-  </div>
-</section>
-{% endif %}
-<section id="zakoni">
-  <h2 id="lista-naslov">Zakoni koji su podelili Skupštinu</h2>
-  <div class="finder js-only" hidden>
-    <div class="chips" role="group" aria-label="Prikaži">
-      <button type="button" class="chip on" data-f="protiv">Najviše glasova protiv</button>
-      <button type="button" class="chip" data-f="novi">Najnoviji</button>
-      <button type="button" class="chip" data-f="hitan">Hitan postupak</button>
-      <button type="button" class="chip" data-f="finance">Budžet i finansije</button>
-      <button type="button" class="chip" data-f="treaty">Međunarodni ugovori</button>
-      <label class="sr" for="saziv">Saziv</label>
-      <select id="saziv"><option value="">Svi sazivi ({{ convs[-1].years[:4] }}–{{ convs[0].years[-4:] }})</option>{% for c in convs %}<option value="{{ c.n }}">{{ c.name }} saziv ({{ c.years }})</option>{% endfor %}</select>
-    </div>
-  </div>
-  <ol id="lista" class="rows">
-  {% for it in ranked %}{{ row(it, loop.index) }}{% endfor %}
-  </ol>
-  <p><button type="button" id="jos" class="link js-only" hidden>Prikaži još</button> <a href="zakoni.html">Svi zakoni</a></p>
-</section>
-
+{% if home_quiet %}{{ next_tiles() }}{% endif %}
+{% if lead %}{{ sitting_card(lead, full=not home_quiet) }}{% endif %}
+{% if not home_quiet %}{{ next_tiles() }}{% endif %}
+{% if live_page %}<a class="home-mail" href="{{ live_page }}#mejl" data-cir-href="{{ live_page }}cir/#mejl">
+  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  <span class="home-mail-t"><span class="home-k">Sažetak dana na mejl</span><b>Dan u Skupštini, u jednom mejlu</b><span>šta je odlučeno · ko je dobio opomenu · ko je šta rekao. Stiže kad se sednica završi.</span></span>
+  <span class="home-btn">Prijavi me</span>
+</a>{% endif %}
+<nav class="home-doors" aria-label="Delovi sajta">
+  <a href="{{ home_mps.page }}"><b>Poslanici</b><span>{{ home_mps.n }} poslanika, {{ home_mps.name|lower }} saziv</span></a>
+  <a href="zakoni.html"><b>Zakoni</b><span>{{ "{:,}".format(stats.all_laws).replace(",", ".") }} zakona od 2012.</span></a>
+  <a href="{{ home_floor }}"><b>Varnice</b><span>Replike, opomene i teške reči, doslovno iz stenograma.</span></a>
+  <a href="poslovnik-clanovi.html"><b>Poslovnik</b><span>Šta znače kvorum, replika, opomena i hitni postupak.</span></a>
+</nav>
+{% if support %}<p class="home-support"><a class="support-cta" data-don="pocetna" href="podrzi.html"><svg class="heart" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 22.9 8.6 21.5 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg> Podrži sajt</a> <span>Besplatan, bez reklama, bez ičega od trećih strana.</span></p>{% endif %}
 <p class="meta foot-note">Glasovi su iz poimeničnih rezultata koje Skupština objavljuje; uz svaki zakon je link na izvor. Kratki nazivi zakona su naši, pun naziv je na stranici zakona. Šta zakon menja navodi predlagač, ne mi; sažetke i preglede rasprave piše AI model i tako su označeni.</p>
+<style>{{ card_css|safe }}</style>{{ card_tokens() }}
 {% endblock %}

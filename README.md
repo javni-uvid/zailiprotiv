@@ -83,6 +83,10 @@ name. Every page is also in Cyrillic, under `cir/`.
 - **The live page on every page**: "Uživo" in the menu (red while a sitting is on), a strip on the home page with
   who speaks now, the next sitting's day and hour (one convened, or one begun going on, as the Assembly's page of it says) or the last day with its recording, and an announcement on the
   other pages from the day before a sitting until it starts.
+- **The home page** puts what is new first: the live page's strip, the latest sitting as the card of "Sednice" (its
+  summary, the longest speakers, its time by list, its days), what comes next (a sitting convened, the bills that wait,
+  the quiz), the day's summary by mail (a link to the live page's form) and the site's parts as four doors (Poslanici,
+  Zakoni, Varnice, Poslovnik). Two weeks after a sitting's last day, what comes next stands above a shorter card.
 - **On a phone** the menu is a bar at the bottom (Zakoni, Poslanici, Uživo, Glasaj, Još), always there: a row of
   icons while a page is read down, with its words again at the first move up.
 - **Sections** (Zakoni, Poslanici, Skupština): their pages share a heading and a switch between them, and the

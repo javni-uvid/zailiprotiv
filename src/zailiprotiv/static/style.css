@@ -286,9 +286,6 @@ td.lean { white-space: nowrap; }
 .period-sum { margin-top: 1rem; }
 @media (max-width: 640px) { .period-tabs { flex-wrap: nowrap; overflow-x: auto; } .period-tabs button { white-space: nowrap; } }
 
-/* Home page: votes picked out by a rule */
-.spotlight { padding: 2.2rem 0 1.4rem; border-bottom: 1px solid var(--line); }
-.spotlight > .meta { margin-top: -.3rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.2rem; }
 .card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 6px; padding: 1.1rem 1.2rem 1rem; }
 .card .kicker { margin-bottom: .4rem; }
@@ -314,7 +311,6 @@ td.lean { white-space: nowrap; }
 .roll-filter { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .6rem 0; }
 .roll-filter select { max-width: 100%; }
 /* Glasaj i ti */
-.spot-more { margin: 1.2rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
 .coming { margin: .8rem 0; }
 .coming h3 { margin: 0 0 .4rem; font-family: var(--serif); font-size: var(--t-5); }
 .coming ol { margin: .5rem 0 0; padding-left: 1.4rem; font-size: var(--t-2); }
@@ -417,23 +413,11 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 @media (max-width: 600px) { .nav-more > div { right: auto; left: 0; } }
 .proc-gist { margin: .25rem 0 .2rem; font-size: var(--t-3); line-height: 1.45; }
 
-/* Home: search first, then what is new */
-.home-hero { padding: 2.4rem 0 1.6rem; border-bottom: 1px solid var(--line); }
-.home-hero h1 { font-size: var(--t-d1); line-height: 1.03; letter-spacing: -.02em; margin: 0 0 .7rem; }
-.home-hero .standfirst { margin: 0 0 1.3rem; max-width: 36em; }
 .hero-finder { max-width: 42rem; margin: 0 0 .8rem; }
 .hero-finder input { font-size: var(--t-4); padding: .95rem 1.1rem; border-width: 2px; }
-.home-now { display: grid; grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: 2rem 3rem; padding: 1.2rem 0 1.6rem; border-bottom: 1px solid var(--line); }
-.home-side { display: flex; flex-direction: column; gap: 1rem; padding-top: 2.2rem; }
-.side-box { display: block; padding: 1.1rem 1.2rem; border: 2px solid var(--fg); text-decoration: none; color: inherit; }
-.side-box b { display: block; font-family: var(--serif); font-size: var(--t-7); line-height: 1.1; }
-.side-box span { display: block; margin-top: .3rem; line-height: 1.4; }
-.side-box .side-note { font-size: var(--t-2); color: var(--muted); }
-.side-box:hover { background: var(--card); }
 .side-vote { background: var(--fg); color: var(--bg); }
 .side-vote:hover { background: var(--fg); opacity: .9; }
 .side-vote b { font-size: var(--t-6); }
-@media (max-width: 760px) { .home-now { grid-template-columns: 1fr; } .home-side { padding-top: 0; } }
 .nav-more summary { text-decoration: none; white-space: nowrap; }
 @media (min-width: 900px) { .top nav { flex-wrap: nowrap; flex-shrink: 0; align-items: baseline; } }
 .top nav { align-items: baseline; }
@@ -486,10 +470,6 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 .brand-mark path { fill: none; stroke-width: 16; }
 .brand-mark .m-za { stroke: var(--za); } .brand-mark .m-protiv { stroke: var(--protiv); }
 
-/* Home, 13 Nov 2026: the lead vote as the chamber, the quiz as a band, two hooks, then the lists. */
-.home-hero { display: flex; flex-wrap: wrap; gap: 2rem 3.5rem; align-items: center; padding: 2.6rem 0 2.4rem; }
-.hero-text { flex: 1 1 26rem; min-width: 0; }
-.home-hero h1 { font-size: var(--t-d1); line-height: 1.05; }
 .hero-vote { flex: 0 1 23rem; min-width: 0; display: flex; flex-direction: column; gap: .5rem; text-decoration: none; color: inherit; }
 .hero-kicker, .hero-meta { font-size: var(--t-2); color: var(--muted); }
 .chamber { width: 100%; max-width: 340px; height: auto; display: block; }
@@ -516,11 +496,9 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 .hook-nums { margin: 0 0 1rem; display: grid; grid-template-columns: auto 1fr; gap: .45rem .9rem; align-items: baseline; }
 .hook-nums dt { font-family: var(--serif); font-size: var(--t-7); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .hook-nums dd { margin: 0; }
-.hook-more a { font-weight: 600; }
 .home-hooks .q { margin: 0 0 1.1rem; padding-left: .9rem; border-left: 4px solid var(--line); }
 .home-hooks .q-za, .home-hooks .q-vlada { border-left-color: var(--za); } .home-hooks .q-protiv { border-left-color: var(--protiv); }
 .home-hooks .q blockquote { font-size: var(--t-4); margin-bottom: .4rem; }
-.side-box b { font-size: var(--t-6); }
 @media (max-width: 600px) { .home-quiz { padding: 1.4rem 1.1rem; margin-left: -1rem; margin-right: -1rem; } }
 
 /* Portraits from the Assembly's list of MPs. */
@@ -534,16 +512,10 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 .law-head { flex: 1 1 26rem; min-width: 0; }
 .law-chamber { flex: 0 1 21rem; min-width: 0; }
 .score-rest { font-size: var(--t-3); font-weight: 400; color: var(--muted); }
-/* Selected votes on the home page: a list with the chamber, not cards. */
 .spot { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 0 3.5rem; }
 .spot li { display: flex; gap: 1.2rem; align-items: center; padding: 1.1rem 0; border-top: 1px solid var(--line); }
-.spot-main { flex: 1 1 0; min-width: 0; }
 .spot h3 { margin: 0 0 .3rem; font-family: var(--serif); font-size: var(--t-5); line-height: 1.2; }
 .spot h3 a { color: inherit; }
-.spot-gist { margin: 0 0 .4rem; font-size: var(--t-3); line-height: 1.45; }
-.spot-vote { flex: 0 0 9.5rem; text-decoration: none; }
-.spot-vote .chamber text { font-size: 28px; }
-@media (max-width: 520px) { .spot-vote { flex-basis: 6.5rem; } }
 /* Areas and filters as words, not pills. */
 .tag { border: 0; padding: 0; border-radius: 0; font-size: var(--t-2); text-decoration: underline; text-underline-offset: 2px; }
 .tags { gap: .2rem .8rem; }
@@ -677,13 +649,10 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 .floor.measures details > summary { text-decoration: none; font-weight: 400; }
 .likely { font-size: var(--t-1); font-weight: 600; padding: .05rem .4rem; border: 1px solid var(--muted); color: var(--muted); white-space: nowrap; }
 
-/* Home: the lead law as one card (the chamber, what the law is, what was said), and Varnice as four faces. */
-.home-hero { align-items: flex-start; }
-.hero-text { padding-top: 2.2rem; }
+/* The lead law as one card: the chamber, what the law is, what was said. */
 .hero-card { flex: 0 1 26rem; min-width: 0; border: 2px solid var(--fg); padding: 1.3rem 1.4rem 1.1rem; }
 .hero-card .hero-vote { flex: none; }
 .hero-card .chamber { max-width: 300px; margin: 0 auto; }
-.hero-gist { margin: .7rem 0 0; font-size: var(--t-3); line-height: 1.45; }
 .hero-said { margin: 1rem 0 0; padding-top: .9rem; border-top: 1px solid var(--line); }
 .hero-said .hero-kicker { margin: 0 0 .6rem; }
 .hero-said .q { margin: 0 0 .9rem; padding-left: .8rem; border-left: 4px solid var(--line); }
@@ -691,22 +660,6 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 .hero-said .q blockquote { font-size: var(--t-3); line-height: 1.4; margin: 0 0 .3rem; }
 .hero-said .q figcaption { font-size: var(--t-1); }
 .hero-more { margin: .2rem 0 0; font-weight: 600; }
-.home-floor { padding: 2rem 0 1.4rem; border-bottom: 1px solid var(--line); }
-.home-floor-head { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; align-items: baseline; }
-.home-floor-head h2 { margin: 0; } .home-floor-head h2 a { color: inherit; } .home-floor-head p { margin: 0; }
-.floor-firsts { list-style: none; margin: 1.1rem 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.2rem 2rem; }
-.floor-firsts a { display: flex; gap: .9rem; align-items: center; text-decoration: none; color: inherit; }
-.floor-firsts img { width: 3.75rem; height: 5rem; object-fit: cover; flex-shrink: 0; background: var(--card); }
-.floor-firsts a > span { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
-.floor-firsts b { font-family: var(--serif); font-size: var(--t-8); line-height: 1; font-variant-numeric: tabular-nums; }
-.ff-what { font-size: var(--t-2); color: var(--muted); }
-.ff-who { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-top: .15rem; }
-.home-floor .hook-more .label { font-weight: 400; margin-left: .6rem; }
-/* Varnice sits in the lead's left column, under the search. */
-.hero-text .home-floor { padding: 1.6rem 0 0; margin-top: 1.8rem; border-top: 1px solid var(--line); border-bottom: 0; }
-.hero-text .floor-firsts { grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: 1.1rem 1.6rem; }
-.hero-text .home-floor h2 { font-size: var(--t-6); }
-.hero-text { flex: 1.3 1 26rem; }
 
 /* The pages of stenographic notes (kept apart from the site, on beleske.zailiprotiv.rs). */
 .notes .turn { padding: 1rem 0; border-bottom: 1px solid var(--line); max-width: 42rem; scroll-margin-top: 1rem; }
@@ -749,15 +702,6 @@ p.measure-pre { margin: .2rem 0 .3rem; }
   .page-menu a { padding: .2rem 0; }
   main:has(.page-menu) [id] { scroll-margin-top: 6.2rem; }
 
-  /* Home: the question, the law of the day, the quiz, then the rest. */
-  main:has(> .home-hero) { display: flex; flex-direction: column; }
-  main:has(> .home-hero) > * { order: 5; }
-  main:has(> .home-hero) > .home-hero, main:has(> .home-hero) .hero-text { display: contents; }
-  main:has(> .home-hero) .hero-text > * { order: 0; }
-  main:has(> .home-hero) .hero-text > h1 { margin-top: 1.6rem; }
-  main:has(> .home-hero) .hero-card { order: 1; margin: 1.4rem 0 0; flex: none; }
-  main:has(> .home-hero) > .home-quiz { order: 2; margin-top: 1.4rem; }
-  main:has(> .home-hero) .hero-text > .home-floor { order: 3; margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 
   /* Long lists: the first of them, and a button for more (site.js marks the rest). */
   .capped > .over { display: none; }
@@ -1033,31 +977,13 @@ table.ballot { width: 100%; border-collapse: collapse; border-top: 2px solid var
 /* The strip of numbers is in its place before the script that works it, not put in above the law once it loads. */
 .q-wait .q-strip[hidden] { display: flex; }
 
-/* The home page on a phone, where four visits in five come from: "Kako ti glasaš?" with its three buttons
-   stands on the first screen, right under the search, and the law that divided the chamber follows it. On wider
-   screens nothing moves. */
-@media (max-width: 640px) {
-  main:has(> .home-hero) { display: flex; flex-direction: column; }
-  main:has(> .home-hero) > * { order: 3; }
-  main:has(> .home-hero) > .home-hero { display: contents; }
-  main:has(> .home-hero) .hero-text { order: 1; padding: 1.1rem 0 .9rem; }
-  main:has(> .home-hero) .home-hero h1 { font-size: var(--t-7); margin-bottom: .45rem; }
-  main:has(> .home-hero) .home-hero .standfirst { margin-bottom: .8rem; font-size: var(--t-3); }
-  main:has(> .home-hero) .hero-finder input { padding: .7rem .9rem; font-size: var(--t-3); }
-  main:has(> .home-hero) > .home-quiz { order: 2; margin: 0 0 1.4rem; padding: 1.1rem 1.1rem 1.2rem; gap: .9rem; }
-  main:has(> .home-hero) .hero-card { order: 3; margin: 0 0 1.6rem; }
-  /* the counts and the three links under the search follow the vote: the menu above holds the same links */
-  main:has(> .home-hero) .home-quiz h2 { font-size: var(--t-6); }
-  main:has(> .home-hero) .home-quiz .hq-text p { font-size: var(--t-2); margin: 0; }
-  main:has(> .home-hero) .home-quiz .hq-law { font-size: var(--t-3); line-height: 1.35; margin: 0 0 .7rem; }
-}
 
-/* The home page on a phone is a long way down: each of its three lists opens with three, and a link leads on. */
+/* On a phone a list of laws opens with three, and a link leads on. */
 .phone-only { display: none; }
 @media (max-width: 640px) {
   .phone-only { display: inline; }
   .wide-only { display: none; }
-  .home-now ol.rows > li:nth-child(n+4), .spotlight .spot > li:nth-child(n+4), #lista:not(.live) > li:nth-child(n+4) { display: none; }
+  #lista:not(.live) > li:nth-child(n+4) { display: none; }
 }
 
 /* On from one vote to the next: the quiz after a vote on a law's page, a first result halfway through the quiz,
@@ -1083,7 +1009,6 @@ table.ballot { width: 100%; border-collapse: collapse; border-top: 2px solid var
 .rec-group .meta { flex-basis: 100%; }
 .rec-part { border: 1px solid var(--line); border-radius: 999px; padding: .15rem .7rem; text-decoration: none; font-size: var(--t-2); }
 .rec-part:hover { border-color: var(--za); }
-main:has(> .home-hero) > .live { order: -1; margin-bottom: .2rem; }  /* above the home page's reordered parts on a phone */
 
 /* Who spoke how long (pages_govornici.py): a bar per speaker or list, longest first. */
 .gv { display: grid; gap: .5rem; margin: .4rem 0 1rem; }
@@ -1127,32 +1052,17 @@ main:has(> .home-hero) > .live { order: -1; margin-bottom: .2rem; }  /* above th
 .mp-floor-now > .label { margin: .7rem 0 0; }
 .mp-next { margin: 2.4rem 0 1rem; padding-top: 1rem; border-top: 2px solid var(--fg); } .mp-next li { margin: .35rem 0; font-weight: 600; }
 
-/* The home page's block for a new convocation before its first law (index.html, site.py): seats by group in greys
-   (colour stays for za and protiv), the longest on the floor, the first sitting's agenda. */
-.home-conv { margin: 1.6rem 0 2rem; padding: 1.3rem 1.3rem 1rem; border: 2px solid var(--fg); border-radius: 12px; }
-.home-conv h2 { margin: 0 0 1rem; font-size: var(--t-6); line-height: 1.2; } .home-conv h2 a { text-decoration: none; } .home-conv h2 a:hover { text-decoration: underline; }
+/* Seats by group (the groups' colours, or greys), and a sitting's agenda. */
 .hc-seats { display: flex; gap: 2px; height: 1.6rem; border-radius: 5px; overflow: hidden; } .hc-seats i { min-width: 4px; }
 .hc-s0 { background: var(--fg); } .hc-s1 { background: color-mix(in srgb, var(--fg) 58%, var(--bg)); } .hc-s2 { background: color-mix(in srgb, var(--fg) 38%, var(--bg)); }
 .hc-s3 { background: color-mix(in srgb, var(--fg) 24%, var(--bg)); } .hc-s4 { background: color-mix(in srgb, var(--fg) 14%, var(--bg)); }
 .hc-none { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--fg) 40%, var(--bg)) 0 2px, var(--bg) 2px 5px); }
 .hc-key { list-style: none; margin: .6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; font-size: var(--t-2); }
 .hc-key li { display: flex; align-items: center; gap: .45rem; margin: 0; } .hc-key i { width: .9rem; height: .9rem; border-radius: 3px; flex: none; border: 1px solid var(--line); } .hc-key b { font-variant-numeric: tabular-nums; }
-.hc-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.2rem 2.5rem; margin-top: 1.4rem; }
-.hc-cols h3 { margin: 0 0 .6rem; font-size: var(--t-3); }
-.hc-top { list-style: none; margin: 0 0 .6rem; padding: 0; } .hc-top li { margin: 0; border-top: 1px solid var(--line); }
-.hc-top a { display: flex; align-items: center; gap: .7rem; padding: .4rem 0; text-decoration: none; color: var(--fg); }
-.hc-top img { border-radius: 4px; object-fit: cover; flex: none; background: color-mix(in srgb, var(--fg) 8%, transparent); }
-.hc-top span { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; } .hc-top small { color: var(--muted); font-size: var(--t-1); }
-.hc-top em { font-style: normal; font-family: var(--serif); font-weight: 700; font-size: var(--t-4); white-space: nowrap; }
 .hc-agenda { margin: 0 0 .9rem; padding-left: 1.3rem; } .hc-agenda li { margin: .2rem 0; }
-.home-conv > .label { margin: 1rem 0 0; }
 /* "Podrži" (22 Nov 2026): no colour but the site's mark (design rule 2) */
-.home-support { margin: 2.2rem 0; padding: 1.4rem 1.5rem; border: 2px solid var(--fg); border-radius: 14px; display: grid; grid-template-columns: auto 1fr auto; gap: 1rem 1.6rem; align-items: center; background: color-mix(in srgb, var(--fg) 3%, var(--bg)); }
-.hs-mark { width: 4.2rem; height: auto; } .hs-mark path { fill: none; stroke-width: 16; } .hs-mark .m-za { stroke: var(--za); } .hs-mark .m-protiv { stroke: var(--protiv); }
-.home-support .kicker { margin: 0 0 .2rem; } .home-support h2 { margin: 0 0 .4rem; font-size: var(--t-5); line-height: 1.2; } .home-support .hs-text p:last-child { margin: 0; max-width: 40rem; color: var(--muted); }
-.hs-go { display: flex; flex-direction: column; align-items: center; gap: .45rem; text-align: center; } .hs-sum { font-size: var(--t-1); color: var(--muted); }
 .support-cta { display: inline-flex; align-items: center; gap: .45rem; padding: .75rem 1.3rem; border-radius: 999px; background: var(--fg); color: var(--bg); font-weight: 700; font-size: var(--t-3); text-decoration: none; white-space: nowrap; } .support-cta:hover { opacity: .88; }
-@media (max-width: 640px) { .home-support { grid-template-columns: 1fr; text-align: left; } .hs-mark { width: 3.2rem; } .hs-go { align-items: stretch; } .support-cta { justify-content: center; } }
+@media (max-width: 640px) { .support-cta { justify-content: center; } }
 .top nav .nav-support { display: inline-flex; align-items: center; gap: .35rem; padding: 0; line-height: 1; } .nav-support img { flex: none; width: 2.1rem; height: auto; display: block; }
 .ips-codes { list-style: none; margin: 1rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.2rem; }
 .ips-codes li { scroll-margin-top: 6rem; } .ips-codes li:target .ips-qr { outline: 3px solid var(--fg); outline-offset: 3px; } .ips-codes figure { margin: 0; } .ips-qr { display: block; width: 100%; max-width: 15rem; height: auto; background: #fff; border-radius: 6px; }
@@ -1166,11 +1076,6 @@ main:has(> .home-hero) > .live { order: -1; margin-bottom: .2rem; }  /* above th
 .g-av { background: var(--g-av); } .g-sl { background: var(--g-sl); } .g-mn { background: var(--g-mn); }
 .hc-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 2px; margin-right: .35rem; }
 em.prev { font-style: normal; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: var(--t-1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .12rem .5rem; margin-left: .4rem; vertical-align: middle; white-space: nowrap; }
-.ph-new { margin: 0 0 1.4rem; padding: .8rem 1rem; border: 1px dashed var(--fg); border-radius: 10px; } .ph-new p { margin: 0; } .ph-new .kicker { margin-bottom: .3rem; }
-.home-floor-low { margin: 2.4rem 0; padding-top: 1.6rem; border-top: 1px solid var(--line); }
-/* On a phone the new convocation's block comes right under the search, before the quiz and the earlier convocation's law. */
-@media (max-width: 760px) { main:has(> .home-hero) > .home-conv { order: 1; margin-top: .4rem; } }
-@media (max-width: 640px) { .hc-top li:nth-child(n+4) { display: none; } .home-conv { padding: 1rem 1rem .8rem; } }
 
 /* The newest convocation's panel on the pages that have a place for it (macros.newer_panel) */
 .newer-panel { margin: 1.2rem 0 2rem; padding: 1.1rem 1.2rem .9rem; border: 2px solid var(--fg); border-radius: 12px; }
@@ -1181,12 +1086,11 @@ em.prev { font-style: normal; font-family: system-ui, -apple-system, "Segoe UI",
 .members-h { margin: 1.2rem 0 .6rem; font-size: var(--t-5); }
 .np-table td:first-child { min-width: 9.5rem; } .np-table .hc-dot { margin-right: .45rem; }
 @media (max-width: 640px) { .np-table th:nth-child(5), .np-table td:nth-child(5), .np-table th:nth-child(3), .np-table td:nth-child(3) { display: none; } .np-table td:first-child { min-width: 0; } .np-table { font-size: var(--t-2); } .np-table th, .np-table td { padding: .45rem .3rem; } }
-.hc-news { margin: 0 0 1rem; padding: .7rem .9rem; border-radius: 8px; background: color-mix(in srgb, var(--fg) 6%, transparent); line-height: 1.45; } .hc-news b { text-transform: uppercase; letter-spacing: .06em; font-size: var(--t-1); margin-right: .3rem; }
 em.prev.now { color: var(--fg); border-color: var(--fg); }
 .np-tiles { list-style: none; margin: .4rem 0 .8rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .5rem; }
 .np-tiles li { margin: 0; } .np-tiles li > div { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 10px; }
 .np-tiles b { font-family: var(--serif); font-size: var(--t-6); line-height: 1.1; } .np-tiles span { font-size: var(--t-2); line-height: 1.3; margin-top: .2rem; }
-.np-lead { margin: .3rem 0; } .ph-has { border-style: solid; }
+.np-lead { margin: .3rem 0; }
 
 /* After a look at the design (20 Nov 2026). A number stands beside what it is compared with: the convocation
    before under each leading number, and every convocation as a column, from zero. */
@@ -1207,18 +1111,6 @@ em.prev.now { color: var(--fg); border-color: var(--fg); }
 /* An MP's count of votes for and against is as large as a headline, not the largest thing on the page: for most
    MPs it is what tells them apart least, and the tiles above carry what does. */
 .mp-outcome .big b { font-size: var(--t-d1); line-height: 1; }
-/* The home page: the card beside the headline is as tall as the headline's side, and on a phone the page is
-   shorter (the first sitting's agenda, the box that repeats "no laws yet" and the earlier convocation's
-   "Varnice" are a tap away, under "Skupština" and "Varnice"). */
-.home-hero { align-items: center; } .hero-text { padding-top: 0; }
-@media (max-width: 640px) {
-  .hc-agenda, .home-now .ph-new, .home-conv > .label, .home-now section > .meta { display: none; }
-  /* the list that divided the chamber opens "Zakoni", a tap away in the menu; two picked votes follow the card's one */
-  main:has(> .home-hero) > #zakoni, .spotlight .spot > li:nth-child(n+3) { display: none; }
-  .home-side { gap: .5rem; } .home-side .side-box { padding-top: .7rem; padding-bottom: .7rem; }
-  .home-conv .hc-cols h3 { margin-bottom: .3rem; }
-  .home-floor-low .floor-firsts ~ .home-floor-head, .home-floor-low .floor-firsts ~ .home-floor-head ~ * { display: none; }
-}
 
 /* The live page's way on the site (22 Nov 2026): "Uživo" in the menu, red while a sitting is on; the home page's
    strip; the announcement before a sitting (the live bar, its dot grey). */
@@ -1240,14 +1132,32 @@ em.prev.now { color: var(--fg); border-color: var(--fg); }
 .mic-go { grid-row: 1 / span 3; grid-column: 3; font-weight: 600; white-space: nowrap; }
 .mic [hidden] { display: none; }
 @media (max-width: 640px) { .mic { grid-template-columns: auto 1fr; } .mic-go { grid-column: 1 / -1; grid-row: auto; } }
-main:has(> .home-hero) > .mic { order: 1; margin-top: 1.4rem; }  /* on a phone under the search, above the rest */
-/* The way to the Rules: the strip's form, the whole of it a link by its name; the terms in the line keep their own. */
-.mic.to-rules { position: relative; grid-template-columns: auto 1fr; margin-top: 0; border-width: 1px; border-color: var(--muted); }
-main:has(> .home-hero) > .mic.to-rules { margin-top: 0; }
-.to-rules .mic-ic { background: none; border: 2px solid var(--fg); color: var(--fg); } .to-rules .rt-i { width: 1.4rem; height: 1.4rem; }
-.to-rules h2 { margin: 0; font-family: inherit; letter-spacing: 0; } .to-rules h2 a { text-decoration: none; } .to-rules h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
-.to-rules:hover { border-color: var(--fg); } .to-rules p { margin: 0; max-width: none; } .to-rules p a { position: relative; color: inherit; }
 .live.soon .live-dot { background: var(--muted); }
+/* The home page, "Skupština danas" (28 Nov 2026): the title, the latest sitting's card, what comes next, the day's mail,
+   the site's parts as four doors, support in a line. */
+.home-intro h1 { font-size: var(--t-7); line-height: 1.12; margin: .3rem 0 .3rem; }
+.home-intro .standfirst { margin: 0 0 1rem; color: var(--muted); }
+.home-card { margin: 0 0 1.4rem; }
+.home-short .sz-h { font-size: var(--t-5); }
+.home-next { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.home-next li { margin: 0; }
+.home-next a, .home-doors a, .home-mail { display: flex; flex-direction: column; gap: .2rem; padding: .9rem 1rem; border: 2px solid var(--fg); border-radius: 12px; text-decoration: none; color: inherit; min-height: 2.75rem; height: 100%; box-sizing: border-box; }
+.home-next b { font-family: var(--serif); font-size: var(--t-5); line-height: 1.2; }
+.home-next a > span:not(.home-k), .home-doors span, .home-mail-t > span:last-child { font-size: var(--t-2); color: var(--muted); line-height: 1.35; }
+.home-k { font-size: var(--t-1); letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.home-next a:hover, .home-doors a:hover { background: var(--card); }
+.home-mail { flex-direction: row; align-items: center; gap: .9rem; background: var(--card); border-width: 1px; margin: 0 0 1.4rem; height: auto; }
+.home-mail svg { flex: none; }
+.home-mail-t { display: flex; flex-direction: column; gap: .15rem; flex: 1; min-width: 0; }
+.home-mail b { font-size: var(--t-4); }
+.home-btn { flex: none; padding: .6rem .9rem; border-radius: 8px; background: var(--fg); color: var(--bg); font-weight: 700; font-size: var(--t-2); }
+.home-mail:hover .home-btn { opacity: .88; }
+.home-doors { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0 0 1.4rem; }
+.home-doors a { border-width: 1px; }
+.home-doors b { font-size: var(--t-4); }
+.home-support { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; margin: 0 0 1.4rem; color: var(--muted); font-size: var(--t-2); }
+@media (min-width: 900px) { .home-doors { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 480px) { .home-mail { flex-wrap: wrap; } .home-btn { width: 100%; text-align: center; } }
 .live[hidden] { display: none; }
 /* "Podrži": who makes the site, and what the money pays for (23 Nov 2026) */
 .who { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.2rem 1.6rem; align-items: center; margin: 1.6rem 0; }
@@ -1450,9 +1360,8 @@ details.fn-day { margin: 0; } .fn-day > summary { list-style: none; cursor: poin
   .day-rows { list-style: none; padding: 0; } .day-rows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .4rem; margin: 0; border-bottom: 1px solid var(--line); } .day-rows a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .parts-row { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: 0 -16px .6rem; padding: 0 16px; } .parts-list a { display: flex; align-items: center; min-height: 2.75rem; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
   .rules > h1 { margin-top: 1rem; } #pojmovi > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } #pojmovi { border-top: 0; margin-top: 0; padding-top: 0; }
-  main:has(> .home-hero) .home-hero .standfirst, main:has(> .home-hero) > .mic .mic-s, main:has(> .home-hero) > .mic .mic-go { display: none; }
-  main:has(> .home-hero) > .mic { padding: .7rem .9rem; margin-top: 1rem; } main:has(> .home-hero) > .mic .mic-m { font-size: var(--t-4); } main:has(> .home-hero) > .mic .mic-ic { width: 2.3rem; height: 2.3rem; }
-  main:has(> .home-hero) > .mic.to-rules { margin-top: 0; } .to-rules .mic-ic { grid-row: 1; }
+  main > .mic:has(~ .home-intro) .mic-s, main > .mic:has(~ .home-intro) .mic-go { display: none; }
+  main > .mic:has(~ .home-intro) { padding: .7rem .9rem; margin-top: 1rem; } main > .mic:has(~ .home-intro) .mic-m { font-size: var(--t-4); } main > .mic:has(~ .home-intro) .mic-ic { width: 2.3rem; height: 2.3rem; }
 }
 
 /* Lighter on a phone, the second round: the pages of the menu. */

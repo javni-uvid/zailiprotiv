@@ -276,25 +276,21 @@ def against_by_group(vote: dict) -> list[tuple[str, int]]:
     return sorted(c.items(), key=lambda kv: (-kv[1], collate(kv[0])))
 
 
-def spotlight(all_items: list[dict], current: list[dict], skip: str | None, n: int = 6) -> list[dict]:
-    """Votes picked out on the home page, by a rule rather than by hand: laws the public knows by another name
-    (one per name, newest first), then the most divided laws of the current convocation."""
-    out, names, keys = [], set(), {skip}
-    named = sorted((it for it in all_items if it["aka"] and it["final"]), key=lambda it: it["law"].get("passed") or "",
-                   reverse=True)
-    for it in named:
-        if it["aka"][0] in names or it["key"] in keys:
-            continue
-        names.add(it["aka"][0]); keys.add(it["key"])
-        out.append({**it, "why": "naziv iz javnosti", "share": against_share(it["final"]["counts"])})
-    out = out[:n - 2] if len(out) > n - 2 else out
-    for it in most_against(current, n * 2):
-        if len(out) >= n:
-            break
-        if it["key"] not in keys and not (it["aka"] and it["aka"][0] in names):
-            keys.add(it["key"])
-            out.append({**it, "why": "podelio Skupštinu"})
-    return sorted(out, key=lambda it: it["law"].get("passed") or "", reverse=True)
+QUIET_DAYS = 14
+
+
+def quiet(lead: dict | None, today, live: bool = False) -> bool:
+    """Whether the home page is between sittings (28 Nov 2026): no sitting is on and the latest sitting's last day
+    (its last day read from the recording, else the day it began) is more than QUIET_DAYS before today. Two weeks:
+    a sitting's own days can lie five days apart (the Fifteenth's first, 19 and 24 Nov), and its card must not shrink
+    between them; past two weeks it is no longer what is new."""
+    if live or not lead:
+        return False
+    last = max([d["day"] for d in lead.get("days") or []] + [lead.get("starts") or ""])
+    try:
+        return (today - dt.date.fromisoformat(last[:10])).days > QUIET_DAYS
+    except ValueError:
+        return False
 
 
 def most_against(items: list[dict], n: int) -> list[dict]:
@@ -1251,50 +1247,6 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
              "treaties": sum(1 for it in items if it["law"].get("kind") == "treaty"),
              "sittings": len({v["sitting"] for v in votes.values()}),
              "all_laws": sum(len(i) for i in items_by_conv.values()), "all_mps": len(people), "waiting": len(waiting)}
-    # The home page's lead: the law of the last year (of the convocation shown) with the largest share against.
-    newest = max((it["law"].get("passed") or "" for it in items), default="")
-    year_ago = f"{int(newest[:4]) - 1}{newest[4:]}" if newest else ""
-    divisive = (most_against([it for it in items if (it["law"].get("passed") or "") >= year_ago], 1) or most_against(items, 1) or [None])[0]
-    # The newest sitting's laws, the most votes against first (a sitting often passes a run of alike laws).
-    last_sitting = [it for it in items if it["final"] and it["final"]["sitting"] == next(
-        (x["final"]["sitting"] for x in items if x["final"]), None)]
-    last_sitting.sort(key=lambda it: -(it["final"]["counts"]["protiv"] or 0))
-    # The newest convocation on the home page while it has passed no law yet (19 Nov 2026, the maintainer's request):
-    # its seats by group, how many MPs have no vote in any convocation the site has, who has spoken the most by the
-    # recordings, and the agenda of its sitting (the nearest to come, or the last) as the Assembly lists it. All by rule, nothing chosen by hand.
-    newer = None
-    if members_conv and member_rows and members_conv != active:
-        secs = pages_members.by_group(member_rows)
-        seats = [{"name": x["name"], "n": len(x["rows"]), "none": bool(x.get("none")),
-                  "cls": GROUP_COLOURS.get(x["name"], "g-mn" if x.get("none") else "")} for x in secs if x["rows"]]
-        by_slug = {r["slug"]: r for r in member_rows}
-        top = sorted(((sl, x) for sl, x in floor_now.items() if sl in by_slug), key=lambda kv: (-kv[1]["sec"], kv[0]))[:5]
-        sitting = pages_mikrofon.current_sitting([s for s in pages_mikrofon.sittings(root, members_conv) if s["agenda"]])
-        sitting = sitting and {**sitting, "label": pages_mikrofon.label(sitting["title"])}
-        newer = {"conv": members_conv, "name": ORDINAL_NAME.get(members_conv, members_conv),
-                 "since": pages_members.since(members_conv), "page": pages_members.PAGE.format(conv=members_conv),
-                 "n": len(member_rows), "new": sum(1 for r in member_rows if r["new"]), "seats": seats,
-                 "top": [{"slug": sl, "name": by_slug[sl]["name"], "time": x["time"], "n": x["n"],
-                          "group": latin(by_slug[sl].get("group", "") or ""),
-                          "cls": GROUP_COLOURS.get(latin(by_slug[sl].get("group", "") or ""), "g-mn"),
-                          "photo": photo_of.get(by_slug[sl]["key"], "") or (photo_of.get(by_slug[sl]["mp"].key, "") if by_slug[sl]["mp"] else "")}
-                         for sl, x in top],
-                 "days": len(_days_now), "sitting": sitting}
-    (out / "index.html").write_text(env.get_template("index.html").render(
-        **common, divisive=divisive, newer=newer,
-        notices_now=[n for n in pages_mikrofon.notices(root) if n["od"] <= built[:10] <= (n["do"] or "9999")],
-        quiz_laws=quiz.laws, floor_top=floor.top.get(active),
-        last_sitting=last_sitting, last_sitting_slug=sitting_page(last_sitting[0]["final"]["sitting"], last_sitting[0]["final"]["sitting_title"]) if last_sitting else "",
-        stats=stats, coming=coming, of_conv=None if active == current else ORDINAL_NAME.get(active, active), latest=items[:6], contested=most_against(items, 9), root="",
-        spotlight=spotlight([it for its in items_by_conv.values() for it in its], items,
-                            (most_against(items, 1) or [{}])[0].get("key")),
-        # The pair of quotes is the lead law's when it has one, so the page reads on from the chamber above it.
-        featured=divisive if divisive and len(divisive["pair"]) == 2 else next(
-            (it for it in most_against(items, 9) if len(it["pair"]) == 2), None),
-        ranked=most_against([it for its in items_by_conv.values() for it in its], 8),
-        kinds_count=[(k, kinds.KINDS[k], n) for k, n in sorted(Counter(it["law"].get("kind", "other") for it in items)
-                                                                .items(), key=lambda kv: -kv[1]) if k in kinds.KINDS],
-        debated=sum(1 for it in items if it["said"])), encoding="utf-8")
     # What was corrected on the site, by hand, newest first (data/ispravke.json: [{"date", "text", "url", "where"}]).
     fixes = sorted(src.fixes, key=lambda c: c["date"], reverse=True)
     from zailiprotiv import pages_support
@@ -1321,12 +1273,24 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
                           facts_=pages_mikrofon.facts(
         stats=stats, numbers=numbers, items=items, most_against=most_against, active=active, totals=floor_totals))
     from zailiprotiv import pages_lists
-    by_area = pages_lists.render(area_slug=area_slug, common=common, conv_list=conv_list, env=env,
+    by_area, lead = pages_lists.render(area_slug=area_slug, common=common, conv_list=conv_list, env=env,
         items_by_conv=items_by_conv, key_votes=key_votes, numbers=numbers, out=out, rows_mp=rows_mp,
         recordings=src.recordings, floor_by_sitting=floor.by_sitting, quiz_themes=quiz.themes, waiting=waiting,
         others_by_sitting=other_votes.by_sitting(others),
         lead_from={"listed": pages_mikrofon.sittings(root, members_conv or NEWEST_), "root": root,
                    "days": src.recorded.get(members_conv or NEWEST_, []), "conv": members_conv or NEWEST_})
+    # The home page (28 Nov 2026, "Skupština danas"): the latest sitting as the card of "Sednice", what comes next, the
+    # day's summary by mail and the site's parts as four doors. After weeks with no sitting day what comes next stands
+    # above a shorter card (`quiet`); the same rule for every convocation.
+    from zailiprotiv import pages_govornici
+    mps_conv = members_conv if newer15 else active
+    (out / "index.html").write_text(env.get_template("index.html").render(
+        **common, lead=lead, home_quiet=quiet(lead, dt.date.today(), bool(common["live"])),
+        home_mps={"n": newer15["n"] if newer15 else stats["mps"], "name": ORDINAL_NAME.get(mps_conv, mps_conv),
+                  "page": newer15["mps_page"] if newer15 else "poslanici.html"},
+        home_floor=(newer15["notes"]["page"] if newer15 and newer15.get("notes") else
+                    floor.top[active]["page"] if floor.top.get(active) else "replike.html"),
+        quiz_laws=quiz.laws, stats=stats, coming=coming, card_css=pages_govornici.card_css(), root=""), encoding="utf-8")
     from zailiprotiv import downloads
     downloads.write(common=common, domain=domain, env=env, items_by_conv=items_by_conv, out=out, people=people)
     from zailiprotiv import feeds
