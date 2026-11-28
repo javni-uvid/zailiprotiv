@@ -237,4 +237,4 @@ def render(*, area_slug, common, conv_list, env, items_by_conv, key_votes, numbe
             mps=sum(1 for r in rows_mp if c in r["by_conv"]),
             first=min((it["law"].get("passed") or "9999" for it in items_by_conv[c]), default=""),
             last=max((it["law"].get("passed") or "" for it in items_by_conv[c]), default=""), root=""), encoding="utf-8")
-    return by_area
+    return by_area, top

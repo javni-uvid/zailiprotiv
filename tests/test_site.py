@@ -259,19 +259,37 @@ def test_visitors_votes_are_sent_only_when_an_address_is_set(tmp_path):
     assert "ulaze u zbir" in page and 'data-api="https://glasovi.example/"' in page and "nije istraživanje" in page
 
 
-def test_the_home_page_leads_to_the_rules_before_the_convocations(tmp_path):
-    """25 Nov 2026: a strip of its own after the live page's, on the home page only, once, in no convocation's box."""
+def test_the_home_page_puts_what_is_new_first(tmp_path):
+    """28 Nov 2026, "Skupština danas": the live page's strip, the title, the latest sitting's card, what comes next, the
+    day's mail, then the site's parts as four doors; the Rules are a door now, the lists their own pages'."""
     from pathlib import Path
-    here = Path(site.__file__).parent / "templates"
-    home = (here / "index.html").read_text(encoding="utf-8")
-    at = home.index('class="mic to-rules"')
-    assert home.index("mic_strip()") < at < home.index('class="home-hero"') < home.index('class="home-conv"')
-    assert home.count("poslovnik-clanovi.html#pojmovi") == 1 and "hc-rules" not in home
-    strip = home[at:home.index("</section>", at)]
-    heading = re.search(r"<h1>(.*?)</h1>", (here / "rules_cited.html").read_text(encoding="utf-8")).group(1)
-    assert f'<a href="poslovnik-clanovi.html">{heading}</a>' in strip  # the page's own name
-    terms = {t["id"] for t in json.loads((here.parents[2] / "data/poslovnik/pojmovi.json").read_text(encoding="utf-8"))}
-    assert set(re.findall(r"#pojam-([a-z-]+)", strip)) <= terms
+    home = (Path(site.__file__).parent / "templates" / "index.html").read_text(encoding="utf-8")
+    block = home[home.index("{% block main %}"):]
+    order = ["mic_strip()", 'class="home-intro"', "sitting_card(lead", 'class="home-mail"', 'class="home-doors"']
+    assert [block.index(x) for x in order] == sorted(block.index(x) for x in order)
+    assert block.index("sitting_card(lead") < block.index("{% if not home_quiet %}{{ next_tiles() }}")
+    assert block.index("{% if home_quiet %}{{ next_tiles() }}") < block.index("sitting_card(lead")
+    assert 'href="poslovnik-clanovi.html"' in block and 'id="lista"' not in block and 'id="q"' not in block
+    out = tmp_path / "_site"
+    site.build(data(tmp_path), out, "zailiprotiv.rs")
+    page = (out / "index.html").read_text(encoding="utf-8")
+    assert "<title>Za ili Protiv: Skupština Srbije iz prve ruke</title>" in page
+    assert '<h1>Za ili Protiv: Skupština Srbije iz prve ruke</h1>' in page and page.count("<h1") == 1
+    assert '<nav class="home-doors" aria-label="Delovi sajta">' in page
+    assert "Šta znače kvorum, replika, opomena i hitni postupak." in page and " zakona od 2012.</span>" in page
+    assert re.search(r"<span>\d+ poslanika, \w+ saziv</span>", page)
+    assert "0 predloga zakona" not in page  # a tile with nothing to say is left out
+
+
+def test_the_home_page_is_quiet_after_two_weeks_without_a_sitting_day():
+    """The rule by the latest sitting's last day, the same for every convocation (site.quiet, 28 Nov 2026)."""
+    import datetime as dt
+    lead = {"starts": "2026-11-17", "days": [{"day": "2026-11-19"}, {"day": "2026-11-25"}]}
+    day = dt.date.fromisoformat
+    assert not site.quiet(lead, day("2026-11-28")) and not site.quiet(lead, day("2026-12-09"))
+    assert site.quiet(lead, day("2026-12-10")) and not site.quiet(lead, day("2026-12-10"), live=True)
+    assert site.quiet({"starts": "2026-07-01", "days": []}, day("2026-11-28"))  # a sitting with roll calls only
+    assert not site.quiet(None, day("2026-11-28")) and not site.quiet({"starts": "", "days": []}, day("2026-11-28"))
 
 
 def test_links_without_html_when_published(tmp_path):
@@ -282,7 +300,7 @@ def test_links_without_html_when_published(tmp_path):
     assert 'content="https://zailiprotiv.rs/zakon/zakon-o-oruzju"' in law and "zakon-o-oruzju.png" in law
     assert "www.parlament.gov.rs" in law and not re.search(r'href="(?!https?:)[^"]*\.html', law)
     home = (out / "index.html").read_text()
-    assert 'href="zakoni"' in home and 'href="./"' in home and 'href="zakon/zakon-o-oruzju"' in home
+    assert 'href="zakoni"' in home and 'href="./"' in home and 'href="zakon/zakon-o-oruzju"' in (out / "zakoni.html").read_text()
     assert "zakon/zakon-o-oruzju</loc>" in (out / "sitemap.xml").read_text() and ".html" not in (out / "sitemap.xml").read_text()
     assert "/zakon/zakon-o-oruzju\"" in (out / "zakoni.xml").read_text()
     # A page named like a folder is no exception (26 Nov 2026): GitHub Pages serves podaci.html at /podaci, the folder is podaci/.
@@ -913,7 +931,7 @@ def test_a_new_convocations_members_before_its_first_roll_call(tmp_path):
               if '<p class="crumbs">' in f.read_text() and "Petnaesti saziv</a></p>" not in f.read_text()}
     assert crumbs and all('<p class="crumbs"><a href="../poslanici-15.html">Poslanici</a>' in t for t in crumbs.values())
     assert any(n.endswith("-glasovi.html") for n in crumbs)
-    assert '<a class="side-box" href="poslanici-15.html">' in (out / "index.html").read_text()
+    assert '<a href="poslanici-15.html"><b>Poslanici</b><span>3 poslanika, petnaesti saziv</span></a>' in (out / "index.html").read_text()
     # what the quiz and the new list say of their convocation (27 Nov 2026, the maintainer: "Idi sa tvojim predlozima")
     assert "iz prethodnog saziva i vidi" in (out / "kviz" / "podelili-salu.html").read_text()
     assert "Glasanja o zakonima ovog saziva biće na stranicama poslanika od prvog zakona." in listing

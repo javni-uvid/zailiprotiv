@@ -361,7 +361,8 @@ issue #7 once the Fifteenth is current.
   and the live page. What is the earlier convocation's wears "prethodni saziv" (the law that divided the chamber,
   the last adopted, the picked votes, "Varnice u sali", which moved below them), and a dashed box holds the place of
   the new one's first laws and of its replies and measures. All by rule; the block goes when the new convocation
-  becomes the current one.
+  becomes the current one. Since 28 Nov 2026 the home page has no such block and its h1 is "Za ili Protiv: Skupština
+  Srbije iz prve ruke" (`site.md`, "The home page as Skupština danas").
 - **The new convocation on every page with a place for it** (19 Nov 2026, the maintainer's request). `newer15` in
   `site.py` (computed before any of these pages is rendered, and a global): the groups with seats, new MPs and time
   on the floor, the sittings as the Assembly lists them with their agenda, the days read from the recordings and the
