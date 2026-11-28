@@ -19,6 +19,7 @@ TEXT = {
     "status_off": "Ne zaseda",
     "status_down": "Trenutno ne pratimo prenos",  # the site's copy while this service is down (page's `off`)
     "h1": "Za ili Protiv: Jutrić, Kafica, Skupštinica",
+    "skip": "Preskoči na sadržaj",  # the site's own words for its skip link
     "title_tail": "Skupština uživo",  # after a speech's title in the tab
     "st_today": "Sednica danas u %1",
     "st_tomorrow": "Sednica sutra u %1",
