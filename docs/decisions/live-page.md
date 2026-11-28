@@ -545,3 +545,7 @@ until the next ▶. To measure after a sitting week against 20 Nov: the share in
   and 1.35rem down (75 by 44 px), and the links it may still meet (the name, a time, the line's own links, a fold) are on
   top and keep their whole place. In the "kartice" part, so the site's day pages take it at their next build; the live
   page at the service's next release.
+- **Reading text 18 px on a phone** (29 Nov 2026, the maintainer: "2 da"; the decision is in `site.md`). `live.css`'s scale is
+  remapped up to 640 px as the site's (16 → 18, 12.8 → 14), and a speech's subject, a day's step and a chip's text are a
+  step up there. Measured with the rules put into the published page: characters under 14 px 13% → 0, under 16 49% → 32%
+  (the 14 px side lines), 5.6 → 6.2 screens. Needs the service's release.

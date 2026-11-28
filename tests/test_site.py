@@ -1045,10 +1045,11 @@ def test_a_new_convocations_notes_are_counted_before_it_has_a_law(tmp_path, monk
 def test_letter_sizes_are_the_scale():
     """Every letter size in the stylesheet is a step of the one scale (the --t- variables), so a page does not grow
     twenty sizes again; the menu's and the tabs' letters, sized to fit a phone's row, and an SVG's are the exceptions,
-    and the phone's bar's words while it is a row of icons (0: still the links' names, not seen; 27 Nov 2026)."""
+    and the phone's bar's words while it is a row of icons (0: still the links' names, not seen; 27 Nov 2026), and a
+    field's 16 px on a phone, where the scale's 16 has become 18 (var(--ju-t-3), 29 Nov 2026)."""
     from pathlib import Path
     css = (Path(site.__file__).parent / "static" / "style.css").read_text(encoding="utf-8")
-    fit = {"clamp(.72rem, 4.3vw, 1rem)", "clamp(.68rem, 3.55vw, .95rem)", "clamp(.68rem, 3.65vw, 1rem)", "clamp(.64rem, 3.05vw, .95rem)", "clamp(.8rem, 3.7vw, .95rem)", "inherit", ".8em", "25px", "28px", "0"}
+    fit = {"clamp(.72rem, 4.3vw, 1rem)", "clamp(.68rem, 3.55vw, .95rem)", "clamp(.68rem, 3.65vw, 1rem)", "clamp(.64rem, 3.05vw, .95rem)", "clamp(.8rem, 3.7vw, .95rem)", "inherit", ".8em", "25px", "28px", "0", "var(--ju-t-3)"}
     sizes = {v.strip() for v in re.findall(r"font-size:\s*([^;}]+)", css)}
     assert {v for v in sizes if not re.fullmatch(r"var\(--t-(\d|h1|d1|d2)\)", v)} <= fit
     assert not re.search(r"font:\s*\d+\s+[\d.]+rem", css)

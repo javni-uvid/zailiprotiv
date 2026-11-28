@@ -460,6 +460,18 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   the page's `scroll-padding-bottom` is now the bar's height and the microphone's circle over it, and none is (the same
   ten pages from **pregled**). The selects of Zakoni, the MPs' list and a law's roll call were 13 to 14 px, and iOS
   zooms a page when a field under 16 px is touched; on a phone every select is 16 px (`--t-3`), the inputs were already.
+- **Reading text 18 px on a phone, side lines 14, nothing under 14** (29 Nov 2026, the maintainer: "2 da", of the phone
+  checklist, `zailiprotiv-dirigent\slicni-sajtovi\PRAKSE.md`: Apple 17 pt, GOV.UK 19 px; the site's running text was 16
+  and much of what carries data 12.8). Up to 640 px the scale's steps are remapped, so every rule keeps its step: 16
+  becomes 18 (`--t-3`, and the body), 12.8 becomes 14 (`--t-1`); 14 stays for side lines, the larger steps stay. The
+  same in the live page's own scale (`live.css`), and on a phone a speech's subject, a step of the day and a chip's
+  text, read rather than side lines, are a step up. A field keeps the family's 16 px (`--ju-t-3`): over iOS's line,
+  and its hint still fits. Measured at 390 px in Cyrillic on the pages **pregled** built: characters under 14 px from
+  1–32% of a page to 0 on all seven (home, Sednice, a day, an MP, a law, Zakoni, the live page); running text at 18 px
+  (a law's page 20,457 characters at 18, none at 16); what is still under 16 is the 14 px of side lines (pills, a
+  row's meta line, the doors' lines). Pages grow 3–7% (home 4.4 → 4.5 screens, a day 9.7 → 10.1), the texts' pages
+  more (a law 16.6 → 19.3, "Kako računamo" 24.6 → 29.8). Twenty-one page types looked at in both scripts: nothing wider
+  than the screen, nothing wrapping badly. The mail is not changed.
 
 ## Design rules
 
