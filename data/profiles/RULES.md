@@ -24,6 +24,8 @@ Pravila:
 - Tekst tačaka piši ćirilicom, jednostavnim rečima.
 - Ako nema bar 3 tačke koje se ponavljaju, vrati manje; ne izmišljaj.
 
+Dužina: rečenica ima najviše 25 reči, pasus najviše 5 rečenica; dužu rečenicu podeli na dve. Doslovni navodi se ne skraćuju i ne broje.
+
 Izlaz: SAMO upiši JSON fajl na zadatu putanju, oblika:
 {"mp": "<kao u ulazu>", "tacke": [{"tekst": "…", "govori": ["id", "id"], "citat": {"tekst": "…", "govor": "id"}}]}
 Zatim pokreni proveru (`zailiprotiv profiles-import DIR --check <izlazni fajl>`) i ispravi sve što javi.

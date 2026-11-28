@@ -180,7 +180,8 @@ def system(root: Path) -> str:
     """The rules a model writes an overview under (data/profiles/RULES.md), for a batch: the reply is the JSON
     itself, instead of a file written by hand."""
     rules = (root / "profiles" / "RULES.md").read_text(encoding="utf-8").split("\nIzlaz:")[0].rstrip()
-    return rules + """
+    from zailiprotiv import duzina  # 29 Nov 2026: the length of sentences and paragraphs
+    return rules + "\n\n" + duzina.RULE + """
 
 Izlaz: SAMO JSON objekat, bez ijedne reči pre ili posle, oblika:
 {"mp": "<kao u ulazu>", "tacke": [{"tekst": "…", "govori": ["id", "id"], "citat": {"tekst": "…", "govor": "id"}}]}"""

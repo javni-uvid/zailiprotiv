@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from zailiprotiv import summaries
+from zailiprotiv import duzina, summaries
 
 MEMO = {"sections": {"reasons": "Разлог за доношење закона је усклађивање са прописима ЕУ.",
                      "funds": "За спровођење овог закона нису потребна средства из буџета.", "explained": "x" * 20000}}
@@ -35,7 +35,7 @@ def test_summary_keeps_only_expected_fields():
     assert out["summary"] == {"ukratko": "Закон уређује заштиту потрошача, према предлагачу.",
                               "razlozi": ["усклађивање"], "promene": ["нова правила"],
                               "sredstva": "Нису потребна средства."}
-    assert client.asked[0]["model"] == summaries.MODEL and client.asked[0]["system"] == summaries.SYSTEM
+    assert client.asked[0]["model"] == summaries.MODEL and client.asked[0]["system"] == summaries.SYSTEM + "\n\n" + duzina.RULE_CYR
     assert out["fingerprint"] == summaries.fingerprint(summaries.material(LAW, MEMO))
 
 

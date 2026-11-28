@@ -244,6 +244,19 @@ as the change. The principles and the rules of work are in AGENTS.md.
     with no heading of their own: the chair's, by their sense, but the notes do not say so.
   - `govor.roll_call` counts semicolons and dashes, so a long chair's speech of the Thirteenth with an agenda and vote
     counts in it would be a roll call too: it matters only where `govor` runs (the Fifteenth's days).
+- **A sentence up to 25 words, a paragraph up to 5 sentences** (29 Nov 2026, the maintainer: "2 može", of a rule for every
+  model-written text). The rule (`duzina.RULE`, `RULE_CYR`) goes to the model beside each kind's rules: bill
+  summaries, debate summaries (both in batches, a call and the `RULES.txt` of writing by hand), MP overviews
+  (`profiles.system` and `data/profiles/RULES.md`) and a sitting's summary (`tools/sazetak_sednice.py`). It is its own
+  part of the prompt, not in a text's fingerprint, so no existing text is marked stale or written again for it (a
+  rewrite is a paid run and his word). When a text is written, `duzina.over` names each sentence over 25 words and
+  each paragraph over 5 sentences, a verbatim quote counting as one word and never shortened (principle 6); a batch's
+  reply over it is refused once, so the next run asks again with those notes (`batch.messages`), and a second reply
+  still long is kept with a warning in the run's log; a sitting's summary is asked again at once; texts written by hand
+  get the warning. The day's summary is written by the live service (`live/uzivo/sudija.py`) and waits for the work
+  on the live page with the maintainer. Existing texts over the rule (29 Nov 2026): bill summaries 1,817 of 2,055
+  (5,746 sentences), debate summaries 103 of 103 (731 sentences, 1 paragraph), MP overviews 179 of 299 (328
+  sentences), day summaries 5 of 5 (4 sentences, 5 paragraphs), the sitting's 1 of 1 (2 sentences, 1 paragraph).
 
 ## The data runs
 

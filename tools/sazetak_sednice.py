@@ -22,6 +22,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(REPO / "src"), str(REPO / "live")]
+from zailiprotiv import duzina  # noqa: E402  the length of sentences and paragraphs (29 Nov 2026)
 from uzivo import config, sudija  # noqa: E402
 
 PROMPT = f"""Pišeš sažetak cele sednice Narodne skupštine Srbije iz sažetaka njenih dana. Ti sažeci su jedini izvor: ne
@@ -93,14 +94,18 @@ def shape(s: dict | None) -> list[str]:
 
 def write(ask, text: str, source: str, model: str) -> tuple[dict | None, list[str]]:
     """The sitting's summary asked of `model`, checked, asked once more with what was wrong: (summary, []) or
-    (None, what the last reply failed)."""
+    (None, what the last reply failed). A sentence or paragraph longer than the rule (duzina, 29 Nov 2026) is asked
+    once more too; a second answer still long is kept, with a warning: the length is never a reason to drop it."""
     note, failed = "", ["nije pitano"]
-    for _ in range(2):
-        s = sudija.reply_json(ask(PROMPT, "Sažeci dana sednice:\n\n" + text + note, 32000, "medium", model))
+    for attempt in range(2):
+        s = sudija.reply_json(ask(PROMPT + "\n\n" + duzina.RULE, "Sažeci dana sednice:\n\n" + text + note, 32000, "medium", model))
         failed = shape(s) or unfounded(s, source)
-        if not failed:
+        long_ = [] if failed else duzina.over(duzina.fields(s, ("kratko", "ukratko")))
+        if not failed and (not long_ or attempt == 1):
+            if long_:
+                print("kept, still long: " + "; ".join(long_)[:300])
             return {k: s[k].strip() for k in ("naslov", "kratko", "ukratko")}, []
-        note = "\n\nPrethodni odgovor nije prošao proveru: " + "; ".join(failed) + ". Napiši ga ponovo po pravilima."
+        note = "\n\nPrethodni odgovor nije prošao proveru: " + "; ".join(failed or long_) + ". Napiši ga ponovo po pravilima."
     return None, failed
 
 

@@ -9,6 +9,8 @@ written again only when the memorandum changes.
 from __future__ import annotations
 
 import hashlib
+
+from zailiprotiv import duzina  # the length of sentences: its own part of the prompt, not in the fingerprint
 import json
 import os
 import re
@@ -90,7 +92,7 @@ def summarize(law: dict, memo: dict, client=None) -> dict:
         import anthropic
         client = anthropic.Anthropic()
     text = material(law, memo)
-    reply = client.messages.create(model=MODEL, max_tokens=1500, system=SYSTEM,
+    reply = client.messages.create(model=MODEL, max_tokens=1500, system=SYSTEM + "\n\n" + duzina.RULE_CYR,
                                    messages=[{"role": "user", "content": text}])
     answer = "".join(b.text for b in reply.content if getattr(b, "type", "") == "text")
     return record(law, memo, parse(answer), MODEL,
