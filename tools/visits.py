@@ -50,6 +50,27 @@ def came_from(variables: dict, own: set):
             break
 
 
+def inside(variables: dict):
+    """From which of our pages to which (28 Nov 2026): page views whose referrer is one of our own hosts, summed by the
+    page it came from and the page opened. A browser sends its own site's whole address as the referrer (only another
+    site's is cut to the host), so this is what readers open next from a page, as sums: nothing about any one reader,
+    and no row seen fewer than three times. Both hosts' "/" are told apart by the host."""
+    dims = "refererHost refererPath requestHost requestPath"
+    print("\nFrom our page to our page  (page views; the page it came from -> the page opened)")
+    shown = 0
+    for r in groups(dims, variables, 400, "count_DESC"):
+        d = r["dimensions"]
+        host = d["refererHost"] or ""
+        if r["count"] < LEAST or not (host == "zailiprotiv.rs" or host.endswith(".zailiprotiv.rs")):
+            continue
+        if host == d["requestHost"] and (d["refererPath"] or "/") == (d["requestPath"] or "/"):
+            continue  # the same page again (a reload, a link within it)
+        print(f"  {r['count']:>6}  {host}{d['refererPath'] or '/'}  ->  {d['requestHost']}{d['requestPath']}")
+        shown += 1
+        if shown == 60:
+            break
+
+
 def main(hours: int):
     until = datetime.now(timezone.utc)
     since = until - timedelta(hours=hours)
@@ -68,6 +89,7 @@ def main(hours: int):
             if r["count"] >= LEAST:
                 print(f"  {r['count']:>6} {r['sum']['visits']:>6}  {r['dimensions'][dim] or '(none)'}")
     came_from(variables, {r["dimensions"]["requestHost"] for r in total})
+    inside(variables)
     rows = groups("datetimeHour", variables, hours + 2, "datetimeHour_ASC")
     print("\nBy hour, UTC  (page views / visits)")
     for r in rows:
