@@ -46,7 +46,8 @@ it. Dates are the maintainer's decisions unless said otherwise.
 - **Update README.md with every feature**, and this file with every decision.
 - **A development environment may not reach parlament.gov.rs, the subdomains or the buckets; GitHub's runners can.**
   Read the outside through workflows: **peek** (a page's text), **health**, **visits** (Cloudflare's counts; which site sent
-  readers to which page on which day, never the other site's page, as browsers send only its host; how long
+  readers to which page on which day, never the other site's page, as browsers send only its host; from which of our
+  pages to which, as sums (28 Nov 2026: a browser sends its own site's whole address); how long
   the live page is in view (`tools/watching.py`: its part asked every 5 s while in view, summed per hour), what was started on it by hour (`tools/uses.py`), what
   Cloudflare stopped, Google Search), **dns-check**, **probe**. Never ask the maintainer to paste secrets in chat.
 - **Ask the Assembly little.** Requests name the project in the User-Agent and wait a second between pages;
