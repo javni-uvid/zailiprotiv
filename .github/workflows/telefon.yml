@@ -1,0 +1,62 @@
+# The published pages on emulated phones, measured on a runner rather than on the workers' computer, which has no
+# memory to spare for a browser over forty pages (28 Nov 2026, the conductor). Runs tools/telefon_emulacija.py against
+# zailiprotiv.rs and mikrofon.zailiprotiv.rs as a reader's browser would (a generic User-Agent, a pause between pages,
+# the counter and the analytics blocked, so nothing is counted), and uploads what it measured (telefon.json) and the
+# pictures of the pages that failed, for three days. Reads only the published site; needs no secret and writes nothing.
+name: telefon
+
+on:
+  workflow_dispatch:
+    inputs:
+      strane:
+        description: "Page names from the tool's list, separated by spaces (empty: one page of every kind)"
+        required: false
+        default: ""
+        type: string
+      podesavanja:
+        description: "Settings, separated by commas (c320, c390, c412, w390, tekst130, tekst200, zoom200, prisilne, bez-pokreta, razmaci, …)"
+        required: false
+        default: "c320,c390,tekst200,razmaci"
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: telefon
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Browsers
+        run: |
+          pip install uv==0.13.9
+          uvx --from playwright==1.65.2 playwright install --with-deps chromium webkit
+      - name: Measure
+        env:
+          STRANE: ${{ inputs.strane }}
+          PODESAVANJA: ${{ inputs.podesavanja }}
+        run: |
+          # shellcheck disable=SC2086  # the names are words on purpose
+          uv run tools/telefon_emulacija.py _telefon $STRANE --sve --podesavanja "$PODESAVANJA"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: telefon-json
+          path: _telefon/telefon.json
+          retention-days: 3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: telefon-slike
+          path: _telefon/*.png
+          retention-days: 3
+          if-no-files-found: ignore

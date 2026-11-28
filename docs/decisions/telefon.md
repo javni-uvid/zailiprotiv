@@ -36,7 +36,9 @@ below the tables.
 
 ## How it is checked
 
-- **`uv run tools/telefon_emulacija.py <out dir> [page …]`** loads the published home page, "Sednice", a day, an MP,
+- **`gh workflow run telefon`** (inputs `strane`, `podesavanja`) runs the tool on a runner over one page of every kind
+  (`--sve`, 44 pages) and keeps `telefon.json` and pictures of what fails; the workers' computer has no memory for it.
+  **`uv run tools/telefon_emulacija.py <out dir> [page …]`** loads the published home page, "Sednice", a day, an MP,
   a law, "Zakoni" and the live page on emulated phones: Chromium at 360/390/412/430 px and WebKit at 390/430, the
   browser's text at 1.3× and 2×, page zoom 130% and 200%, forced colours, reduced motion and WCAG 1.4.12's text
   spacing; it writes what overflows and why, clipped text, sizes, small targets, what moves, the headings and the
@@ -219,3 +221,6 @@ below the tables.
 - **Hover only where there is a mouse** (28 Nov 2026, rule 78): every rule with `:hover` on the site (the live
   page later) stands under `@media (hover: hover)` (a rule mixing hover with focus is split, the focus part staying as it
   was), so a tap on a phone does not leave a button or a fold looking hovered. A new hover style goes under it too.
+- **Measured on a runner, not on the workers' computer** (28 Nov 2026, the conductor, after a run over all the site's
+  kinds of page was stopped there for lack of memory): the **telefon** workflow runs the tool with `--sve`; locally only
+  one page at a time, when a fix needs a look.
