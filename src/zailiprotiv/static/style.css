@@ -1170,6 +1170,7 @@ em.prev.now { color: var(--fg); border-color: var(--fg); }
 .home-next a, .home-doors a, .home-mail { display: flex; flex-direction: column; gap: .2rem; padding: .9rem 1rem; border: 2px solid var(--fg); border-radius: 12px; text-decoration: none; color: inherit; min-height: 2.75rem; height: 100%; box-sizing: border-box; }
 .home-next b { font-family: var(--serif); font-size: var(--t-5); line-height: 1.2; }
 .home-next a > span:not(.home-k), .home-doors span, .home-mail-t > span:last-child { font-size: var(--t-2); color: var(--muted); line-height: 1.35; }
+h2.home-k { margin: 0; font-family: inherit; line-height: 1.3; }  /* a block's heading in the look of its kicker (29 Nov 2026) */
 .home-k { font-size: var(--t-1); letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
 @media (hover: hover) { .home-next a:hover, .home-doors a:hover { background: var(--card); } }
 .home-mail { flex-direction: row; align-items: center; gap: .9rem; background: var(--card); border-width: 1px; margin: 0 0 1.4rem; height: auto; }
