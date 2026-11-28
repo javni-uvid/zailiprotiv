@@ -525,6 +525,11 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   ("Prikupljeno …"). Unchanged, as they are the explanation: "Kako računamo" (which model writes what), "Podrži" (what
   the money pays for), the downloads' line. The live page and the mail are not changed (the maintainer does them
   later); the day pages still show what the live page's own words say of a step or a speech's subject.
+- **The home page's blocks have headings** (29 Nov 2026, the conductor, from the phone worker's look at the page with a
+  screen reader). After the h1 every block has an h2 in the look it had: the sitting card's title; "Sazvano", "U
+  proceduri", "Kviz" and "Sažetak dana na mejl", their kickers until now; "Delovi sajta" and "Podrži sajt" for the
+  doors and the support line, for screen readers only. Read with the accessibility tree in both scripts: one h1 first,
+  then h2s in the order seen. No new words.
 
 ## Design rules
 
