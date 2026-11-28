@@ -58,6 +58,9 @@ h3 { font-size: var(--t-3); margin: 1.4rem 0 .4rem; }
 .note { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .4rem 1rem; }
 .note.small { padding: .5rem .8rem; }
 .bar { display: flex; height: 10px; overflow: hidden; background: var(--nije_prisutan); margin: .4rem 0 .2rem; min-width: 120px; }
+/* A thin line of the page's colour between a bar's parts: neighbours such as "protiv" and "uzdržan" are 1.07:1 to
+   each other, and WCAG 1.4.11 asks 3:1 or a gap (the UK Analysis Function's remedy; 28 Nov 2026). */
+.bar > * + * { box-shadow: inset 1.5px 0 0 var(--bg); }
 .bar span { display: block; height: 100%; }
 .v-za { background: var(--za); } .v-protiv { background: var(--protiv-bar); } .v-uzdrzan { background: var(--uzdrzan); }
 .v-nije_glasao { background: var(--nije_glasao); } .v-nije_prisutan { background: var(--nije_prisutan); }
@@ -196,6 +199,10 @@ main section > ul, main section > p, .debate ul, main details > p { max-width: 4
 .row-vote { flex: 1 1 260px; min-width: 0; display: flex; align-items: center; gap: .9rem; }
 .row-vote .bar { flex: 1; margin: 0; }
 .row-score { font-weight: 700; font-size: var(--t-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* "Zakoni" says which number is which in words, not by colour alone (WCAG 1.4.1, 28 Nov 2026), and each number takes
+   the width of three figures, so the numbers and the words stand one under the other from row to row. */
+.row-score.worded { font-weight: 600; font-size: var(--t-2); } .row-score.worded b { display: inline-block; min-width: 3ch; text-align: right; font-weight: 700; font-size: var(--t-3); }
+.row-vote:has(.worded) { gap: .6rem; } .row-vote:has(.worded) .bar { min-width: 90px; }
 .finder { margin: 0 0 .6rem; position: relative; }
 .finder[hidden], .js-only[hidden] { display: none; }
 input[type=search] { width: 100%; height: 3rem; padding: 0 .9rem; border: 2px solid var(--fg); border-radius: 0; background: var(--bg); color: var(--fg); font: inherit; }
@@ -612,13 +619,13 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 .law-floor-note { margin: 1rem 0 1.6rem; padding: .7rem 0 .7rem 1rem; border-left: 4px solid var(--fg); max-width: 42rem; }
 
 /* The chamber with a seat for each MP (the law's page, with the page's script). */
-.chamber .s-uzdrzan { fill: var(--uzdrzan); } .chamber .s-nije_glasao { fill: var(--nije_glasao); } .chamber .s-nije_prisutan { fill: var(--nije_prisutan); stroke: var(--nije_glasao); stroke-width: .8; }
+.chamber .s-uzdrzan { fill: var(--uzdrzan); } .chamber .s-nije_glasao { fill: var(--bg); stroke: var(--fg); stroke-width: 1.6; } .chamber .s-nije_prisutan { fill: var(--nije_prisutan); stroke: var(--nije_glasao); stroke-width: .8; }
 .chamber.seated a { cursor: pointer; }
 .chamber.seated a:hover circle, .chamber.seated a:focus circle { stroke: var(--fg); stroke-width: 2.2; r: 5.5px; }
 .chamber.seated a:focus { outline: none; }
 .chamber-key { margin: .3rem 0 0; font-size: var(--t-1); line-height: 1.5; color: var(--muted); }
 .key-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin: 0 .25rem 0 0; vertical-align: baseline; }
-.key-dot.s-uzdrzan { background: var(--uzdrzan); } .key-dot.s-nije_glasao { background: var(--nije_glasao); } .key-dot.s-nije_prisutan { background: var(--nije_prisutan); border: 1px solid var(--nije_glasao); }
+.key-dot.s-uzdrzan { background: var(--uzdrzan); } .key-dot.s-nije_glasao { background: var(--bg); border: 2px solid var(--fg); box-sizing: border-box; } .key-dot.s-nije_prisutan { background: var(--nije_prisutan); border: 1px solid var(--nije_glasao); }
 .chamber .s-prazno { fill: none; stroke: var(--line); stroke-width: 1; }
 .chamber-who { margin: .3rem 0 0; font-size: var(--t-2); min-height: 2.7em; line-height: 1.35; color: var(--muted); }
 .chamber-who.on { color: var(--fg); font-weight: 600; }
