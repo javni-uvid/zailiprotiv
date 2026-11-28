@@ -1146,11 +1146,11 @@ em.prev.now { color: var(--fg); border-color: var(--fg); }
 .home-intro .standfirst { margin: 0 0 1rem; color: var(--muted); }
 .home-card { margin: 0 0 1.4rem; }
 .home-short .sz-h { font-size: var(--t-5); }
-.home-card .sz-h { font-size: var(--t-6); }  /* smaller than the page's title (29 Nov 2026, direction A) */
+.st-card.home-card .sz-h { font-size: var(--t-6); }  /* smaller than the page's title (29 Nov 2026, direction A) */
 @media (max-width: 640px) {
   .home-intro h1 { font-size: var(--t-6); }  /* two lines at most, in either script */
   .home-intro .standfirst { display: none; }
-  .home-card .sz-h { font-size: var(--t-5); }
+  .st-card.home-card .sz-h { font-size: var(--t-5); }
 }
 .home-next { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 .home-next li { margin: 0; }

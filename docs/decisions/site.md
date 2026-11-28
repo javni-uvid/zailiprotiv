@@ -472,6 +472,17 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   row's meta line, the doors' lines). Pages grow 3–7% (home 4.4 → 4.5 screens, a day 9.7 → 10.1), the texts' pages
   more (a law 16.6 → 19.3, "Kako računamo" 24.6 → 29.8). Twenty-one page types looked at in both scripts: nothing wider
   than the screen, nothing wrapping badly. The mail is not changed.
+- **Direction A: the numbers first** (29 Nov 2026, the maintainer: "1 može tvoja preporuka", of the analysis of similar
+  sites, `zailiprotiv-dirigent\slicni-sajtovi\`; learned from the UK Parliament's votes, 102 / 291 at the top, and C-SPAN's
+  bar of the Senate). The latest sitting's card, on the home page and on "Sednice", begins with its numbers, its time by
+  list and its faces, then its title and summary: in the document, so sight and order agree (rule 9). On the home page
+  its title is smaller than the page's (24 px against 30 on a wide screen, 20 against 24 on a phone), and on a phone the
+  h1 is two lines in either script and the line under it is not shown. A law's page has its result right under the
+  title ("130 za · 40 protiv"), then who voted against, then the chamber, then the official title, the other names, the
+  summary, "Prati mejlom" and the facts (adopted, procedure, debate, share against, area); a law with no roll call says
+  so there, as before. Nothing is left out. The same order for every law and every sitting: one with no law (the
+  Fifteenth's first) shows its other roll calls among the numbers, as before. Pictures:
+  `zailiprotiv-dirigent\slicni-sajtovi\gradjeno-posle`.
 
 ## Design rules
 
