@@ -737,7 +737,6 @@ def transcript_page(data: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str 
 <title>{t("said_title")}{", " + escape(cyrillic(when) if cyr else when) if when else ""} · {"За или Против" if cyr else "Za ili Protiv"}</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="{escape(site)}favicon.svg">
-<script>try{{var t=localStorage.getItem("zip.tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <style>{CSS}</style>
 </head>
 <body>
@@ -1708,7 +1707,6 @@ def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiti
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">"""}
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
-<script>try{{var t=localStorage.getItem("zip.tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <style>{CSS}</style>
 </head>
 <body data-base="{base}"{f' data-api="{escape(api)}"' if api.startswith("https://") else ""}{f' data-uzivo-host="{escape(off)}"' if isinstance(off, str) and off else ""}>
@@ -1728,7 +1726,7 @@ def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiti
 {mail_back}<details class="how"><summary>{t("how_title")}</summary><p>{t("how")}</p><p>{t("yt_live_note")} {t("sp_how")} {t("listen_live_note")}</p><p>{t("nt_how")}</p><p>{t("pr_how")}</p><p>{t("rk_how")}</p><p>{t("why_how")}</p>{how_time}</details>
 </main>
 <dialog class="og" id="og" aria-labelledby="og-h"><div class="og-in"><button type="button" class="og-x" aria-label="{t("og_close")}">×</button><div class="og-b"></div></div></dialog>
-<footer><nav class="foot-nav" aria-label="{"За или Против" if cyr else "Za ili Protiv"}">{"За или Против" if cyr else "Za ili Protiv"}: <a href="{escape(home)}">zailiprotiv.rs</a> · <a href="{escape(site + ("cir/" if cyr else "") + "poslovnik-clanovi#pojmovi")}">{t("rules_word")}</a> · <a href="https://www.instagram.com/zailiprotiv.rs/" rel="me">{"Инстаграм" if cyr else "Instagram"}</a></nav>{(". " + t("counted")) if analytics else ""}{uses}.{f' <span class="ver">{t("version")} {escape(version)}</span>' if version else ""}<span class="tema" role="group" aria-label="{t("tema")}" hidden>{t("tema")}: <button type="button" data-tema="light">{t("tema_light")}</button><button type="button" data-tema="dark">{t("tema_dark")}</button><button type="button" data-tema="">{t("tema_auto")}</button></span></footer>
+<footer><nav class="foot-nav" aria-label="{"За или Против" if cyr else "Za ili Protiv"}">{"За или Против" if cyr else "Za ili Protiv"}: <a href="{escape(home)}">zailiprotiv.rs</a> · <a href="{escape(site + ("cir/" if cyr else "") + "poslovnik-clanovi#pojmovi")}">{t("rules_word")}</a> · <a href="https://www.instagram.com/zailiprotiv.rs/" rel="me">{"Инстаграм" if cyr else "Instagram"}</a></nav>{(". " + t("counted")) if analytics else ""}{uses}.{f' <span class="ver">{t("version")} {escape(version)}</span>' if version else ""}</footer>
 <script>{SCRIPT}</script>
 {_beacon(analytics)}
 </body>
