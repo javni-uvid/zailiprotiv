@@ -491,3 +491,18 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 /* At the reader's larger text what is kept on one line wraps, and a grid's column narrows (83). */
 @media (max-width: 19em) { .chip > summary, .rk-l { white-space: normal; } .chip p, .st-title, .agenda li > span, .tv span { overflow-wrap: anywhere; }
   .tr { grid-template-columns: minmax(0, 1fr) minmax(0, 6.5rem); } .agenda li { grid-template-columns: 1.3rem minmax(0, 1fr); } }
+/* Variant 2 of the phone rules (28 Nov 2026, the maintainer: "Možemo sa 1 i 2"): the site's order. Between sittings the
+   day's card with faces first, then the recording, with one primary button; on the air the speaker first, then the
+   broadcast, and the two asks ("Obavesti me", the mail) right after the first thing, not at the foot. */
+#deo > .day-card { order: 2; margin: .9rem 0 0; padding: 1rem 1rem 1.1rem; border: 2px solid var(--fg); border-radius: 14px; }
+.day-card h2 { margin: 0; font-size: var(--t-5); line-height: 1.2; } .day-card .sec-h { margin: 0; }
+.dc-k { margin: .5rem 0 0; font-size: var(--t-2); font-weight: 700; color: var(--muted); }
+.dc-faces { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; text-align: center; }
+.dc-faces a, .dc-faces li > span { display: flex; flex-direction: column; align-items: center; gap: .15rem; min-height: 44px; text-decoration: none; color: inherit; }
+.dc-faces img, .dc-faces i { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid var(--line); background: var(--line); }
+.dc-c-av img, .dc-c-av i { border-color: var(--c-av); } .dc-c-sl img, .dc-c-sl i { border-color: var(--c-sl); } .dc-c-mn img, .dc-c-mn i { border-color: var(--c-mn); }
+.dc-faces b { font-size: var(--t-2); line-height: 1.2; } .dc-faces span span, .dc-faces a > span { font-size: var(--t-2); color: var(--muted); }
+@media (max-width: 19em) { .dc-faces { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dc-faces b { overflow-wrap: anywhere; } }
+main:has(#deo[data-stanje="nema_prenosa"]) .play.listen { background: none; color: #fff; border: 0; box-shadow: none; text-decoration: underline; font-weight: 600; }
+#deo:not([data-stanje="nema_prenosa"]) > .sp-top { order: 2; } #deo:not([data-stanje="nema_prenosa"]) > .sp { order: 3; }
+main:has(#deo:not([data-stanje="nema_prenosa"])) > .ml, main:has(#deo:not([data-stanje="nema_prenosa"])) > .ml-x { order: 12; }
