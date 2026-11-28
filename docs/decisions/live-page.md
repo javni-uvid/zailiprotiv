@@ -549,3 +549,12 @@ until the next ▶. To measure after a sitting week against 20 Nov: the share in
   remapped up to 640 px as the site's (16 → 18, 12.8 → 14), and a speech's subject, a day's step and a chip's text are a
   step up there. Measured with the rules put into the published page: characters under 14 px 13% → 0, under 16 49% → 32%
   (the 14 px side lines), 5.6 → 6.2 screens. Needs the service's release.
+
+- **A title for those who listen, and room for bigger text** (28 Nov 2026, the conductor, from `telefon.md` rules 83,
+  86, 87): the page's h1 was its hook ("Za ili Protiv: Jutrić, Kafica, Skupštinica"), 12.8 px in capitals, so a screen
+  reader heard that as the page's title; the h1 is now the title ("Skupština uživo: ko sada govori", the page's own
+  words), heard but not shown, and the hook stays as it looked. A skip link ("Preskoči na sadržaj", the site's) and
+  the footer's links as a nav. At the browser's text at 1.3x the top bar ran past the screen (435 px on a 390 px
+  phone, 654 px at 2x): it wraps under `@media (max-width: 19em)`, a query in em that follows the reader's text size
+  and matches no phone at the usual size; a step's text column is `minmax(0, 1fr)`. At the usual size the page is the
+  same pixel for pixel.

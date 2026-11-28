@@ -158,7 +158,11 @@ def test_page_both_scripts():
     assert "Petar Petrović" in lat and 'href="https://zailiprotiv.rs/poslanik/petrovic-petar"' in lat
     assert "<title>Skupština uživo: prenos i ko sada govori · Za ili Protiv</title>" in lat and "Lista za primer" in lat
     assert '<meta name="description" content="Prenos Narodne skupštine uživo: ko je sada za govornicom i koliko dugo, prepis i snimak svakog govora. Deo sajta Za ili Protiv.">' in lat
-    assert "<h1>Za ili Protiv: Jutrić, Kafica, Skupštinica</h1>" in lat  # the hook stays on the page itself
+    assert '<p class="hero-k">Za ili Protiv: Jutrić, Kafica, Skupštinica</p>' in lat  # the hook stays on the page itself
+    # its title is the h1, for those who listen; a skip link and the footer's links as a nav (28 Nov 2026)
+    assert '<h1 class="sr">Skupština uživo: ko sada govori</h1>' in lat and lat.count("<h1") == 1
+    assert '<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>' in lat and '<main id="sadrzaj">' in lat
+    assert '<nav class="foot-nav" aria-label="Za ili Protiv">' in lat
     cyr = page(snap, cyr=True, site="https://zailiprotiv.rs/", tz=TZ)
     assert "Петар Петровић" in cyr and "https://zailiprotiv.rs/cir/poslanik/petrovic-petar" in cyr
     assert "<title>Скупштина уживо: пренос и ко сада говори · За или Против</title>" in cyr
