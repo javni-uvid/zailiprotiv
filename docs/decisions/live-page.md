@@ -558,3 +558,13 @@ until the next ▶. To measure after a sitting week against 20 Nov: the share in
   phone, 654 px at 2x): it wraps under `@media (max-width: 19em)`, a query in em that follows the reader's text size
   and matches no phone at the usual size; a step's text column is `minmax(0, 1fr)`. At the usual size the page is the
   same pixel for pixel.
+- **The phone rules, variant 1: the look as it was** (28 Nov 2026, the maintainer, of the gallery's three: "Možemo sa
+  1 i 2, pa onda možda 3"; of cards that wait: "5 Može"; `telefon.md`). The h1 is the hook again, as decided on 23 Nov
+  2026 ("Za ili Protiv: Jutrić, Kafica, Skupštinica", the maintainer's words, which Google titles the page by), now
+  without capitals and at the side lines' size, so a screen reader hears the page's name first (the hidden title of
+  the day before is gone). What is read is read at 18 px on a phone: the agenda's items and a chip's sentence too (a
+  later rule had taken the chip back to 14). The times, the "Poslovnik" links and the chips get an area round them
+  that is not drawn, to 44 px where the row allows. Dark mode's grey a step lighter (#c3c7cf). At the reader's
+  larger text the chips, the "Poslovnik" links, the agenda and the speakers' time wrap or narrow, so the page stays
+  390 px at 2x text (it was 457). "Dan u karticama" waits for a tap on each card, its bar saying where and not when.
+  Hover styles only where there is a mouse. The skip link and the footer's nav of the day before stay.
