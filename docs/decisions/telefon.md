@@ -216,3 +216,6 @@ below the tables.
   the other; the chamber's seat that did not vote is a dark ring, no longer a grey 1.31:1 to the absent seats' grey,
   and its dot in the key a ring too, so it stays in forced colours (which drop backgrounds); a bar's parts are parted
   by a thin line of the page's colour, as neighbours such as "protiv" and "uzdržan" are 1.07:1 to each other.
+- **Hover only where there is a mouse** (28 Nov 2026, rule 78): every rule with `:hover` on the site (the live
+  page later) stands under `@media (hover: hover)` (a rule mixing hover with focus is split, the focus part staying as it
+  was), so a tap on a phone does not leave a button or a fold looking hovered. A new hover style goes under it too.
