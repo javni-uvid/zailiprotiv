@@ -87,6 +87,7 @@ name. Every page is also in Cyrillic, under `cir/`.
   summary, the longest speakers, its time by list, its days), what comes next (a sitting convened, the bills that wait,
   the quiz), the day's summary by mail (a link to the live page's form) and the site's parts as four doors (Poslanici,
   Zakoni, Varnice, Poslovnik). Two weeks after a sitting's last day, what comes next stands above a shorter card.
+- **On a phone** running text is 18 px and side lines 14 (the scale's steps remapped up to 640 px), on the site and the live page.
 - **On a phone** the menu is a bar at the bottom (Zakoni, Poslanici, Uživo, Glasaj, Još), always there: a row of
   icons while a page is read down, with its words again at the first move up.
 - **Sections** (Zakoni, Poslanici, Skupština): their pages share a heading and a switch between them, and the

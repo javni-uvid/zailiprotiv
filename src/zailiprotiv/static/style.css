@@ -22,6 +22,9 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+/* Reading on a phone (29 Nov 2026, the maintainer: "2 da", of the phone checklist): running text 18 px, side lines 14,
+   nothing under 14. The scale's steps are remapped, so every rule keeps its step: 16 becomes 18, 12.8 becomes 14. */
+@media (max-width: 640px) { :root { --t-1: var(--t-2); --t-3: 1.125rem; } body { font-size: var(--t-4); } }
 a { color: var(--fg); text-underline-offset: 2px; }
 a:hover { color: var(--za); }
 main { max-width: 1120px; margin: 0 auto; padding: 0 20px 4rem; }
@@ -1486,4 +1489,5 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
 }
 /* A field is never under 16 px on a phone, so iOS does not zoom the page when it is touched (29 Nov 2026: the selects of
    "Zakoni", the MPs' list and a law's roll call were 13 to 14 px). Last, so it holds over the lists' own sizes. */
-@media (max-width: 640px) { select, .chips select, .roll-filter select, textarea { font-size: var(--t-3); } }
+@media (max-width: 640px) { select, .chips select, .roll-filter select, textarea, input[type=search], input[type=email], input[type=text],
+  .hero-finder input { font-size: var(--ju-t-3); } }  /* 16 px: what one types keeps the family's 16, so a field's hint fits (29 Nov 2026) */
