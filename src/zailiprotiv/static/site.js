@@ -247,12 +247,12 @@ document.addEventListener("DOMContentLoaded", function () {
     Object.keys(by).forEach(function (k) { by[k].sort(function (x, y) { return x.group.localeCompare(y.group, "sr") || x.name.localeCompare(y.name, "sr"); }); });
     var seats = Array.prototype.slice.call(svg.querySelectorAll("circle"));
     var left = by.za.concat(by.uzdrzan, by.nije_glasao, by.nije_prisutan), right = by.protiv.slice().reverse();
+    // A seat is coloured by its MP's vote and named under the mouse; no seat is a link (29 Nov 2026): the whole chamber is
+    // one link to the roll call, where each MP's vote and page are.
     function seat(c, mp) {
-      var a = document.createElementNS(NS, "a"), t = document.createElementNS(NS, "title");
-      a.setAttribute("href", mp.href);
+      var t = document.createElementNS(NS, "title");
       t.textContent = mp.name + (mp.group ? ", " + mp.group : "") + ": " + WORD[mp.vote];
-      c.setAttribute("class", "s-" + mp.vote);
-      c.parentNode.insertBefore(a, c); a.appendChild(t); a.appendChild(c);
+      c.setAttribute("class", "s-" + mp.vote); c.appendChild(t);
     }
     if (left.length + right.length > seats.length) return;  // more names than seats: leave the picture of the count
     left.forEach(function (mp, i) { seat(seats[i], mp); });
@@ -261,24 +261,17 @@ document.addEventListener("DOMContentLoaded", function () {
     svg.classList.add("seated");
     var key = document.querySelector("#sala .chamber-key");
     if (key) {
-      // The name under the pointer (or the focused seat) is written out at once, above the key.
-      var small = phone && phone.matches;  // a finger cannot hit one seat: there the chamber opens the list by vote
-      var who = document.createElement("p"), rest = small ? "Dodirni salu za spisak poslanika po glasu." : "Svako sedište je jedan poslanik: pređi mišem ili dodirni.";
-      svg.addEventListener("click", function (e) {
-        if (!(phone && phone.matches)) return;
-        e.preventDefault();
-        var d = table.closest("details");
-        if (d) { d.open = true; d.scrollIntoView(); }
-      });
-      who.className = "chamber-who"; who.setAttribute("aria-live", "polite"); who.textContent = rest;
-      key.parentNode.insertBefore(who, key);
-      var show = function (e) {
-        var a = e.target.closest ? e.target.closest("a") : null;
-        who.textContent = a ? a.querySelector("title").textContent : rest;
-        who.classList.toggle("on", !!a);
-      };
-      svg.addEventListener("mouseover", show); svg.addEventListener("focusin", show);
-      svg.addEventListener("mouseleave", function () { who.textContent = rest; who.classList.remove("on"); });
+      // Under a mouse the seat's MP is written out above the key (a finger has the link to the list instead).
+      if (!(phone && phone.matches) && matchMedia("(hover: hover)").matches) {
+        var who = document.createElement("p"), rest = "Svako sedište je jedan poslanik: pređi mišem.";
+        who.className = "chamber-who"; who.setAttribute("aria-hidden", "true"); who.textContent = rest;
+        key.parentNode.insertBefore(who, key);
+        svg.addEventListener("mouseover", function (e) {
+          var c = e.target.closest ? e.target.closest("circle") : null, n = c && c.querySelector("title");
+          who.textContent = n ? n.textContent : rest; who.classList.toggle("on", !!n);
+        });
+        svg.addEventListener("mouseleave", function () { who.textContent = rest; who.classList.remove("on"); });
+      }
       key.hidden = false;
       key.innerHTML = ['uzdrzan', 'nije_glasao', 'nije_prisutan'].filter(function (k) { return by[k].length; }).map(function (k) {
           return '<span class="key-dot s-' + k + '"></span>' + WORD[k] + ' ' + by[k].length; }).join(' · ') +

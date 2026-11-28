@@ -493,6 +493,14 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   list of days. No new words: the month is the date's own. The home page's next tiles and doors no longer widen the
   page with a larger browser text (`minmax(min(100%, 15rem), 1fr)`, `minmax(0, 1fr)`). Pictures:
   `zailiprotiv-dirigent\slicni-sajtovi\gradjeno\c-pre`, `c-posle`.
+- **A law's chamber is one picture and one link** (29 Nov 2026, the maintainer: "3 može", of the phone checklist: WCAG
+  2.5.8). `site.js` made each of its 250 seats a link of 8 by 8 px to its MP (250 tab stops; on a phone a finger could
+  not hit one, so a tap opened the list instead). Now the chamber and the words under it ("Kako je glasao svaki
+  poslanik", the roll call's own title) are one link to that roll call (`#glasovi`), which it opens: one tab stop, 222 px
+  high; a screen reader hears the picture's text ("130 za, 40 protiv, od 250 poslanika") and the words. The seats keep
+  their colours by vote and, under a mouse, the MP's name, group and vote above the key ("Svako sedište je jedan
+  poslanik: pređi mišem."); every MP's vote and page are in the roll call, as before. Without the script the link still
+  leads to the roll call. Gone: the sentence "Dodirni salu za spisak poslanika po glasu.", which the link replaces.
 
 ## Design rules
 

@@ -93,7 +93,7 @@ name. Every page is also in Cyrillic, under `cir/`.
 - **Sections** (Zakoni, Poslanici, Skupština): their pages share a heading and a switch between them, and the
   section is marked in the top bar and in the phone's bar on each of its pages.
 - **A sitting's days** are rows with the date in front, the day's title, its time by list, faces and time (Sednice, the home card, Ko koliko govori).
-- **A law's page** opens with its result, who voted against and the chamber; what the law is and its facts follow.
+- **A law's page** opens with its result, who voted against and the chamber (one link to how every MP voted); what the law is and its facts follow.
 - **Search** over the site and every speech; **feeds** (new laws, bills, per area, per MP, weeks); **downloads**
   (CSV, JSON) under CC BY 4.0; **method** ("Kako računamo"): how every figure is made.
 
