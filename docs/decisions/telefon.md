@@ -224,3 +224,6 @@ below the tables.
 - **Measured on a runner, not on the workers' computer** (28 Nov 2026, the conductor, after a run over all the site's
   kinds of page was stopped there for lack of memory): the **telefon** workflow runs the tool with `--sve`; locally only
   one page at a time, when a fix needs a look.
+- **The runner reads with a phone's font** (29 Nov 2026): the first runs of **telefon** found six pages wider than
+  320 px that fit on a phone; the runner's `system-ui` was DejaVu Sans, much wider than Android's Roboto (and Windows'
+  Segoe UI, where they fit). The workflow installs Roboto and makes it `system-ui` and `sans-serif` before measuring.

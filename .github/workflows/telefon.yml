@@ -42,6 +42,21 @@ jobs:
         run: |
           pip install uv==0.13.9
           uvx --from playwright==1.65.2 playwright install --with-deps chromium webkit
+      - name: The phone's font
+        # On Android the system font is Roboto; the runner's own, DejaVu Sans, is much wider, and the first runs
+        # (28 Nov 2026) found pages wider than 320 px that are not, on a phone or with Windows' Segoe UI.
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-roboto
+          mkdir -p ~/.config/fontconfig
+          cat > ~/.config/fontconfig/fonts.conf <<'XML'
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+          <fontconfig>
+            <alias><family>sans-serif</family><prefer><family>Roboto</family></prefer></alias>
+            <alias><family>system-ui</family><prefer><family>Roboto</family></prefer></alias>
+          </fontconfig>
+          XML
+          fc-match system-ui; fc-match sans-serif
       - name: Measure
         env:
           STRANE: ${{ inputs.strane }}
