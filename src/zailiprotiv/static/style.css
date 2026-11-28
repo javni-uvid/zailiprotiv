@@ -289,7 +289,7 @@ td.lean { white-space: nowrap; }
 .period-sum { margin-top: 1rem; }
 @media (max-width: 640px) { .period-tabs { flex-wrap: nowrap; overflow-x: auto; } .period-tabs button { white-space: nowrap; } }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1.2rem; }
 .card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 6px; padding: 1.1rem 1.2rem 1rem; }
 .card .kicker { margin-bottom: .4rem; }
 .card h3 { margin: 0 0 .2rem; font-family: var(--serif); font-size: var(--t-5); line-height: 1.25; }
@@ -345,7 +345,7 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 .q-gist { font-size: var(--t-5); line-height: 1.5; margin: 0 0 1rem; }
 .q-more { margin: 0 0 1.4rem; }
 .q-more summary { cursor: pointer; font-size: var(--t-3); text-decoration: underline; text-underline-offset: 2px; }
-.q-sides { margin: .8rem 0 0; display: grid; gap: .8rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); font-size: var(--t-3); line-height: 1.5; }
+.q-sides { margin: .8rem 0 0; display: grid; gap: .8rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); font-size: var(--t-3); line-height: 1.5; }
 .q-sides dt { font-weight: 700; }
 .q-sides dd { margin: .15rem 0 0; }
 .q-answers { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
@@ -577,7 +577,7 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 /* The laws' list: the convocation's three most divided laws as chambers. */
 .lead-laws { margin: 1.2rem 0 1.6rem; }
 .lead-laws h2 { font-size: var(--t-4); margin: 0 0 .8rem; padding-bottom: .45rem; border-bottom: 2px solid var(--fg); }
-.lead-laws ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.4rem 2.6rem; }
+.lead-laws ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.4rem 2.6rem; }
 .lead-laws a { display: flex; flex-direction: column; gap: .3rem; text-decoration: none; color: inherit; }
 .lead-laws .chamber { max-width: 15rem; }
 .lead-law { font-family: var(--serif); font-weight: 700; font-size: var(--t-4); line-height: 1.25; text-decoration: underline; text-underline-offset: 3px; }
@@ -607,7 +607,7 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 .floor-list .floor-head { display: flex; align-items: center; gap: .7rem; margin: 0 0 .4rem; }
 .floor-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 2.6rem; }
 .floor-pair { display: flex; align-items: center; gap: .5rem; text-decoration: none; color: inherit; }
-.floor-pair > span { display: flex; flex-direction: column; margin-left: .3rem; line-height: 1.3; }
+.floor-pair > span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: break-word; margin-left: .3rem; line-height: 1.3; }
 .floor-pair b { text-decoration: underline; text-underline-offset: 3px; }
 .law-floor-note { margin: 1rem 0 1.6rem; padding: .7rem 0 .7rem 1rem; border-left: 4px solid var(--fg); max-width: 42rem; }
 
@@ -692,12 +692,12 @@ p.measure-pre { margin: .2rem 0 .3rem; }
 .more-btn { display: none; }
 @media (max-width: 640px) {
   /* The head: one row, the name and the tools; the menu is the bar at the bottom (.dno). */
-  .top { position: relative; background: var(--bg); margin: 0; padding: 0 16px; display: block; border-bottom-width: 2px; }
-  .top .brand { height: 3.3rem; font-size: var(--t-5); }
+  .top { position: relative; background: var(--bg); margin: 0; padding: 0 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: .6rem; border-bottom-width: 2px; }
+  .top .brand { min-height: 3.3rem; font-size: var(--t-5); }
   .top .brand-mark { width: 1.9rem; }
   .top nav { display: block; position: static; }
   .top nav > a, .top nav > a.nav-live { display: none; }
-  .top nav .nav-tools { position: absolute; right: 16px; top: .5rem; margin: 0; }
+  .top nav { align-self: flex-start; } .top nav .nav-tools { margin: .5rem 0 0; }
   .top nav .script-switch { padding: .25rem .5rem; font-size: var(--t-2); font-weight: 600; color: var(--fg); border-radius: 8px; }
   .nav-tools { gap: .3rem; }
   .nav-more { position: static; }
@@ -784,7 +784,7 @@ p.measure-pre { margin: .2rem 0 .3rem; }
 .foot-fine { margin: 0; padding-top: 1.1rem; border-top: 1px solid var(--line); font-size: var(--t-1); line-height: 1.55; }
 @media (max-width: 760px) {
   .site-foot { padding: 0 16px 2rem; margin-top: 2.2rem; }
-  .foot-top { grid-template-columns: 1fr 1fr; gap: 1.6rem 1.5rem; padding: 1.6rem 0 1.4rem; }
+  .foot-top { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, calc(50% - .75rem))), 1fr)); gap: 1.6rem 1.5rem; padding: 1.6rem 0 1.4rem; }
   .foot-brand { grid-column: 1 / -1; }
   .foot-col a { padding: .7rem 0; }
 }
@@ -864,11 +864,11 @@ p.measure-pre { margin: .2rem 0 .3rem; }
 /* The outcome on a law's page: who voted against as a list of groups with their number first, and the facts as a
    small table of label and value instead of one long dotted line. */
 .outcome div.against h2 { font-size: var(--t-2); font-weight: 500; margin: .9rem 0 .3rem; border: 0; padding: 0; font-family: inherit; }
-.outcome div.against ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .15rem 1.5rem; font-size: var(--t-3); }
+.outcome div.against ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .15rem 1.5rem; font-size: var(--t-3); }
 .outcome div.against li { display: grid; grid-template-columns: 1.8rem 1fr; gap: .4rem; align-items: baseline; }
 .outcome div.against li b { text-align: right; font-variant-numeric: tabular-nums; }
 .facts-grid { margin: 1rem 0 0; padding-top: .7rem; border-top: 1px solid var(--line); font-size: var(--t-2); }
-.facts-grid div { display: grid; grid-template-columns: 7.5rem 1fr; gap: .8rem; padding: .12rem 0; }
+.facts-grid div { display: grid; grid-template-columns: min(7.5rem, 45%) minmax(0, 1fr); gap: .8rem; padding: .12rem 0; }
 .facts-grid dt { color: var(--muted); } .facts-grid dd { margin: 0; }
 
 /* "Glasaj i ti": the visitor's ballot ("Moj listić"), the quiz and the newest bill as two cards, the table of
@@ -1223,6 +1223,13 @@ em.prev.now { color: var(--fg); border-color: var(--fg); }
    wholly under it): a focused link, or a target scrolled to, stops above the bar and the microphone's circle over it. */
 @media (max-width: 640px) { html { scroll-padding-bottom: calc(var(--dno) + 2.25rem + env(safe-area-inset-bottom)); } }
 @media (max-width: 359px) { .dno > a, .dno summary { font-size: var(--t-1); letter-spacing: -.02em; } }
+/* Bigger text does not widen the page (28 Nov 2026, docs/decisions/telefon.md rule 83): at the browser's text at 2x
+   every page but the home page grew to 400-530 px on a 390 px phone. A word in a heading, paragraph or fact longer than its
+   column breaks rather than push the page wide; grids of cards take min(100%, ...) so a column in rem never asks for more than the screen. */
+h1, h2, h3, p, dd, .fn-day h3 > :first-child { overflow-wrap: break-word; } .fn-day h3 > :first-child { min-width: 0; }
+/* What is kept on one line at the usual size may wrap once the reader's text is large: a query in em follows the
+   browser's text size (19em is 304 px at the usual 16 px, so no phone matches it then; at 1.3x it is 399 px). */
+@media (max-width: 19em) { .fn-day h3 { flex-wrap: wrap; } .subtabs.law-kinds { flex-wrap: wrap; border-radius: 1.5rem; } .subtabs.law-kinds a { flex: 1 1 auto; } .facts-grid dd .how, .fn-day h3 span, .subtabs.law-kinds a { white-space: normal; text-align: center; } }
 /* The row of icons while the page is read down (site.js sets .dno-away); never where motion is to be spared: the bar
    then stays full. */
 @media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
@@ -1406,7 +1413,7 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
 /* Following an MP by mail (25 Nov 2026, variant B): a quiet row under the name, opening in place. On a phone the box
    takes the page's width, from under the portrait. */
 .prati { margin: .1rem 0 1rem; }
-.prati > summary { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 .95rem; border: 1px solid #9a9a9a; border-radius: 999px; font-size: var(--t-2); font-weight: 600; cursor: pointer; list-style: none; text-decoration: none; }
+.prati > summary { max-width: 100%; box-sizing: border-box; display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 .95rem; border: 1px solid #9a9a9a; border-radius: 999px; font-size: var(--t-2); font-weight: 600; cursor: pointer; list-style: none; text-decoration: none; }
 .prati > summary::-webkit-details-marker { display: none; }
 .prati[open] > summary { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 .prati-box { margin: .8rem 0 0; padding: .8rem .9rem .9rem; border-radius: 10px; background: var(--card); max-width: 34rem; }
@@ -1482,6 +1489,7 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
 /* the sittings below: a row each, its numbers as pills; a sitting with days read opens them the same way */
 .st-rows { list-style: none; padding: 0; margin: 0 0 .8rem; }
 .st-rows > li { border-bottom: 1px solid var(--line); }
+.st-rows > li > a > :first-child { min-width: 0; }
 .st-rows > li > a { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .55rem 0; text-decoration: none; color: inherit; min-height: 2.75rem; }
 .sr-t { display: flex; flex-direction: column; } .sr-t b { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 .sr-p { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem; flex: none; max-width: 45%; }

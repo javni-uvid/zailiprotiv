@@ -203,3 +203,11 @@ below the tables.
 - **The base and the tool** (28 Nov 2026, the conductor, on the worker's proposal): the rules live here, the dated
   notes and pictures in the conductor's folder; `tools/telefon_emulacija.py` measures the published pages and builds
   nothing.
+- **Bigger text does not widen the page** (28 Nov 2026, rule 83): at the browser's text at 2x every page but the home
+  page was 400-530 px wide on a 390 px phone. Grids of cards take `minmax(min(100%, …), 1fr)`, the footer's columns
+  fall to one when two do not fit, the phone's head is a row that wraps (the tools no longer laid over the name),
+  headings, paragraphs and facts break a word longer than their column, and what stays on one line at the usual size
+  (a time beside a date, "Kako računamo", the four tabs of "Skupština") may wrap under `@media (max-width: 19em)`: a
+  query in em follows the browser's text size, so no phone matches it at the usual 16 px. Checked by pictures of the
+  pages at 320 and 390 px before and after, pixel for pixel the same. WCAG 1.4.12's spacing does not cut "podeli" or
+  "Poslanici" (they spill over and stay readable; the tool counted any `nowrap` overflow as cut, no longer).
