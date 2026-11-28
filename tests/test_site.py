@@ -143,6 +143,8 @@ def test_site_builds_every_page(built):
             assert text.count("<script>") == 1
             text = text.replace("<script>", "", 1)
         text = re.sub(r'<script type="application/ld\+json">.*?</script\s*>', "", text, flags=re.S | re.I)  # data for search engines, not code
+        # a fold a link leads to opens as the page is read (macros.opens_on_target, 29 Nov 2026): the site's own, inline
+        text = re.sub(r"<script>\(function \(d\) \{ try \{ var t = location\.hash.*?</script>", "", text, flags=re.S)
         here = "/" if page.name == "404.html" else "../" if page.parent != out else ""  # the 404 page is served at any depth
         assert re.findall(r"<script\b[^>]*>", text, re.I) == [f'<script src="{here}site.js?v='
                                                       + re.search(r'data-v="(\w+)"', text).group(1) + '" defer>']

@@ -620,9 +620,10 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 
 /* The chamber with a seat for each MP (the law's page, with the page's script). */
 .chamber .s-uzdrzan { fill: var(--uzdrzan); } .chamber .s-nije_glasao { fill: var(--bg); stroke: var(--fg); stroke-width: 1.6; } .chamber .s-nije_prisutan { fill: var(--nije_prisutan); stroke: var(--nije_glasao); stroke-width: .8; }
-.chamber.seated a { cursor: pointer; }
-.chamber.seated a:hover circle, .chamber.seated a:focus circle { stroke: var(--fg); stroke-width: 2.2; r: 5.5px; }
-.chamber.seated a:focus { outline: none; }
+.chamber.seated circle:hover { stroke: var(--fg); stroke-width: 2.2; r: 5.5px; }
+.chamber-go { display: block; color: inherit; text-decoration: none; }
+.chamber-go > span { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.chamber-go:hover > span { color: var(--za); }
 .chamber-key { margin: .3rem 0 0; font-size: var(--t-1); line-height: 1.5; color: var(--muted); }
 .key-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin: 0 .25rem 0 0; vertical-align: baseline; }
 .key-dot.s-uzdrzan { background: var(--uzdrzan); } .key-dot.s-nije_glasao { background: var(--bg); border: 2px solid var(--fg); box-sizing: border-box; } .key-dot.s-nije_prisutan { background: var(--nije_prisutan); border: 1px solid var(--nije_glasao); }
@@ -739,8 +740,6 @@ p.measure-pre { margin: .2rem 0 .3rem; }
   .mp-tiles small { font-size: var(--t-1); color: var(--muted); }
 
   /* The chamber: a finger cannot hit a seat, so the whole of it opens the list by vote. */
-  #sala .chamber.seated { cursor: pointer; }
-  #sala .chamber.seated a { pointer-events: none; }
 
   /* Things to press are at least a finger high. */
   .pages a, .pages span { min-width: 2.6rem; min-height: 2.6rem; display: inline-flex; align-items: center; justify-content: center; }
