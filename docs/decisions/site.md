@@ -530,6 +530,12 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   proceduri", "Kviz" and "Sažetak dana na mejl", their kickers until now; "Delovi sajta" and "Podrži sajt" for the
   doors and the support line, for screen readers only. Read with the accessibility tree in both scripts: one h1 first,
   then h2s in the order seen. No new words.
+- **The quiz waits for the reader** (29 Nov 2026, the maintainer: "5 Može", asked whether what moves by itself should
+  wait). After a vote the law's result was shown and the quiz moved on after 4 s, with a running line, unless the
+  reader touched, scrolled or asked for less motion (13 and 20 Nov 2026); arriving with a vote from the home page's
+  buttons started the same clock. Now nothing moves by itself: the result stays, the focus is on "Sledeći zakon" (or
+  "Vidi rezultat"), and that button or a law's number in the strip moves on. The counts of the steps (`kviz.*`) are as
+  before. The live page's own moving parts wait for the work on it with the maintainer.
 
 ## Design rules
 
