@@ -62,6 +62,9 @@ def item_no(sentence: str) -> int:
 
 # A sentence ends at . ! ? and a space, but not after a number before a small letter: "19. novembra", "24. novembra",
 # "10.00 časova" (20 Nov 2026: the Assembly's "Trećeg dana rada, 19. novembra …" was cut at the date and dropped).
+# A number after an article, paragraph or item ("članom 126.", "stav 2.", "tačke 5.") ends no sentence, though a capital
+# follows (the act's name: "Poslovnika Narodne skupštine").
+_CITED = re.compile(r"\b(?:[čc]lan(?:a|om|u)?|[čc]l\.|stav(?:a|om|u)?|ta[čc]k(?:a|e|om|i|u))\s+\d+\.$", re.I)
 _SENTENCE = re.compile(r"(?<=[.!?])(?<!\d\.)\s+|(?<=\d\.)\s+(?=[A-ZČĆŠŽĐА-ЯЂЈЉЊЋЏ])")
 LONGEST_LINE = 220
 
@@ -194,12 +197,14 @@ def page_sentences(page: str) -> list[str]:
         if cut > 0:
             text = text[:cut]
     start = max(text.rfind("Претрага сајта"), 0)
-    out = []
+    pieces: list[str] = []
     for s in _SENTENCE.split(text[start:]):
         s = latin(s.strip())
-        if len(s.split()) >= 6 and len(s) < 700:
-            out.append(s)
-    return out
+        if pieces and _CITED.search(pieces[-1]):  # "u skladu sa članom 126." goes on: "Poslovnika …" (28 Nov 2026)
+            pieces[-1] += " " + s
+        else:
+            pieces.append(s)
+    return [s for s in pieces if len(s.split()) >= 6 and len(s) < 700]
 
 
 class Watcher(threading.Thread):

@@ -3874,3 +3874,29 @@ def test_a_speakers_sheet_is_given_by_address():
     assert "Одбор за права детета" in sheet(facts, "petrovic-petar", cyr=True, site="https://zailiprotiv.rs/")
     for unknown in ("nepoznat", "../x", "bez-funkcija", ""):  # unknown, not an address, offices not said
         assert sheet(facts, unknown, cyr=False, site="https://zailiprotiv.rs/") == ""
+
+
+def test_the_assemblys_report_is_cut_at_sentences_and_stands_under_its_own_day():
+    """28 Nov 2026, the conductor on the test instance: "u skladu sa članom 126." was cut from "Poslovnika …", and the
+    report of the 24th ("Četvrtog dana rada, 24. novembra …"), posted the next morning, stood under the 25th."""
+    from uzivo.hronika import page_sentences
+    from uzivo import page as page_
+    html = ("<p>Претрага сајта Пре преласка на одлучивање Народна скупштина је у складу са чланом 126. Пословника Народне "
+            "скупштине констатовала оставке потпредседнице Владе. Седница је почела у уторак 24. новембра 2026. "
+            "Нова реченица почиње великим словом овде.</p>")
+    said = page_sentences(html)
+    assert said[0].endswith("članom 126. Poslovnika Narodne skupštine konstatovala ostavke potpredsednice Vlade.")
+    assert said[1] == "Sednica je počela u utorak 24. novembra 2026." and len(said) == 3  # a date still ends one
+    url = "https://www.parlament.gov.rs/x"
+    report = [{"t": 500, "izvor": "sajt", "vrsta": "Sajt Skupštine", "url": url, "tekst": t} for t in (
+        "Četvrtog dana rada, 24. novembra 2026. godine, Narodna skupština je izabrala generalnog sekretara.",
+        "Narodna skupština nastavlja rad u sredu, 25. novembra 2026. godine, sa početkom u 10.00 časova.")]
+    own = [{"t": 900 + i, "izvor": "sajt", "vrsta": "Sajt Skupštine", "url": url, "tekst": f"Narodna skupština je danas usvojila odluku broj {i} o radu."}
+           for i in range(5)]
+    snap = {"stanje": "nema_prenosa", "provereno": 0, "dan": "2026-11-25", "danas": [], "hronika": report + own}
+    html = page_._steps(snap, cyr=False, tz=TZ, site="https://zailiprotiv.rs/")
+    assert "Četvrtog dana rada" not in html and "nastavlja rad u sredu" not in html  # the 24th's, not shown on the 25th
+    assert html.count("odluku broj") == 5 and '<ol class="steps no-time">' in html  # the day's own, three and a fold
+    assert html.index('class="dl-more"') > html.index("odluku broj", html.index("odluku broj", html.index("odluku broj") + 1) + 1)
+    assert '<span class="time"></span>' not in html  # no empty column for a time it has not
+    assert page_._steps({**snap, "dan": "2026-11-24"}, cyr=False, tz=TZ).count("Četvrtog dana rada") == 1  # its own day
