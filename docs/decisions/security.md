@@ -40,6 +40,9 @@ The site is static and public, with no accounts and nothing private about a visi
   run, which CodeQL rightly flagged as a way to poison the cache **pages** restores); its job may only read the
   repository, has no secret and keeps no token, and its input reaches the script through `env` only; it publishes
   nothing and keeps the pages asked for three days.
+  **telefon** (28 Nov 2026, the conductor) reads only the published site, as a reader's browser: started by hand, its
+  job may only read the repository, has no secret and keeps no token, its inputs (page names, settings) reach the script
+  through `env` only, Playwright is named by version, and it keeps the numbers and pictures three days.
 - **The live service (`live/`).** Behind Cloudflare's tunnel with no port open to the network; not root, no
   capabilities, images and packages named by content (`live-service.md`). Two containers (25 Nov 2026): what reads video
   from outside (ffmpeg, yt-dlp, tesseract) has neither the key of the readers' addresses nor the maintainer's own address; what

@@ -1,10 +1,14 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["playwright"]
+# dependencies = ["playwright==1.65.2"]  # the same in .github/workflows/telefon.yml
 # ///
 """The published pages on emulated phones, against the phone rules (docs/decisions/telefon.md).
 
-    uv run tools/telefon_emulacija.py <out dir> [name ...]
+    uv run tools/telefon_emulacija.py <out dir> [name ...] [--sve] [--podesavanja c390,tekst200,...]
+
+`--sve` takes one page of every kind the site builds (ALL below, both scripts where the words differ in width) and
+keeps a picture only of a page that is wider than its screen or cuts text; `--podesavanja` the settings to run (all of
+RUNS when not given). The **telefon** workflow runs it on a runner (the workers' computer has no memory for forty pages).
 
 Seven pages (the home page, "Sednice", a day, an MP, a law, "Zakoni", the live page), each loaded once per setting:
 Chromium at 360, 390, 412 and 430 px and WebKit (Safari's engine) at 390 and 430; the browser's text size 1.3x and
@@ -36,6 +40,21 @@ PAGES = [
     ("zakoni", "https://zailiprotiv.rs/cir/zakoni"),
     ("uzivo", "https://mikrofon.zailiprotiv.rs/cir/"),
 ]
+Z = "https://zailiprotiv.rs/"
+# One page of every kind the site builds (28 Nov 2026), Cyrillic, and Latin for the widest lists and a law
+ALL = PAGES[:-1] + [(n, Z + u) for n, u in (
+    ("zakon-lat", "zakon/zakon-o-posebnim-postupcima-radi-realizacije-projekta-revitalizacije-i-razvoja"),
+    ("zakoni-lat", "zakoni"), ("predlog", "cir/predlog/zakon-o-akreditaciji"), ("u-proceduri", "cir/u-proceduri"),
+    ("oblasti", "cir/oblasti"), ("oblast", "cir/oblast/drugi-odnosi-od-interesa-za-republiku"),
+    ("poslanici", "cir/poslanici-15"), ("poslanici-14", "cir/poslanici"), ("poslanik-glasovi", "cir/poslanik/jovanov-milenko-glasovi"),
+    ("poslanik-govori", "cir/poslanik/jovanov-milenko-govori"), ("poslanik-stari", "cir/poslanik/jovanov-milenko"),
+    ("grupe", "cir/grupe"), ("grupa", "cir/grupa/10-ds"), ("prisustvo", "cir/prisustvo"),
+    ("sednica", "cir/sednica/10-sednica-drugog-redovnog-zasedanja-narodne-skupstine-u-2012-godini-17102"),
+    ("nedelje", "cir/nedelje"), ("nedelja", "cir/nedelja/2026-36"), ("saziv", "cir/saziv-14"), ("brojke", "cir/brojke"),
+    ("varnice", "cir/replike"), ("razmene", "cir/razmene"), ("ko-najvise", "cir/ko-najvise"), ("govornici", "cir/govornici"),
+    ("kviz", "cir/kviz/budzet-i-finansije"), ("glasaj", "cir/glasaj"), ("pretraga", "cir/pretraga"),
+    ("poslovnik", "cir/poslovnik-clanovi"), ("kako-racunamo", "cir/kako-racunamo"), ("o-projektu", "cir/o-projektu"),
+    ("privatnost", "cir/privatnost"), ("podrzi", "cir/podrzi"), ("podaci", "cir/podaci"), ("404", "cir/404"))]
 # A generic browser's signature: nothing about the project in what it sends
 ANDROID = ("Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) "
            "Chrome/131.0.0.0 Mobile Safari/537.36")
@@ -47,6 +66,7 @@ SPACING = ("* { line-height:1.5 !important; letter-spacing:.12em !important; wor
 
 # (name, engine, css width, height, device scale, default font px, media, injected css)
 RUNS = [
+    ("c320", "chromium", 320, 700, 3, None, {}, None),
     ("c360", "chromium", 360, 780, 3, None, {}, None),
     ("c390", "chromium", 390, 844, 3, None, {}, None),
     ("c412", "chromium", 412, 915, 2.625, None, {}, None),
@@ -103,6 +123,16 @@ MEASURE = r"""() => {
     const t = p.textContent.trim().replace(/\s+/g, ' ');
     return {lines: Math.round(p.getBoundingClientRect().height / lh), words: t.split(/(?<=[.!?…])\s+/).map(x => x.split(/\s+/).length)}; });
   const sentences = paras.flatMap(p => p.words);
+  // the scale of headings (telefon.md 15, 48, 49) and the outline (86)
+  const body = 16, h1 = document.querySelector('h1');
+  const msizes = new Set(); const mw = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+  while (mw.nextNode()) { const p = mw.currentNode.parentElement; if (mw.currentNode.textContent.trim() && p && vis(p)) msizes.add(Math.round(parseFloat(getComputedStyle(p).fontSize) * 10) / 10); }
+  const levels = [...document.querySelectorAll('main h1, main h2, main h3, main h4')].filter(vis).map(h => +h.tagName[1]);
+  const skips = levels.filter((l, i) => i && l > levels[i - 1] + 1).length;
+  // tables wider than their box outside a scrolling box (36, 54), and how many keep their header in view (55)
+  const tables = [...main.querySelectorAll('table')].filter(vis);
+  const tables_wide = tables.filter(t => t.getBoundingClientRect().width > vw + 1 && !inScroller(t)).length;
+  const tables_long = tables.filter(t => t.getBoundingClientRect().height > vh);
   return {
     width: vw, page_width: document.documentElement.scrollWidth, wider: document.documentElement.scrollWidth > vw + 1,
     wide_by: count(wide), clipped: count(clipped), root_px: parseFloat(getComputedStyle(document.documentElement).fontSize),
@@ -112,6 +142,10 @@ MEASURE = r"""() => {
     moving: count(moving), headings: heads.slice(0, 20),
     paragraphs: paras.length, over8_lines: paras.filter(p => p.lines > 8).length, over10_lines: paras.filter(p => p.lines > 10).length,
     sentences: sentences.length, over25_words: sentences.filter(n => n > 25).length, longest_sentence: Math.max(0, ...sentences),
+    h1_ratio: h1 ? +(parseFloat(getComputedStyle(h1).fontSize) / body).toFixed(2) : null, h1_count: document.querySelectorAll('h1').length,
+    sizes_main: [...msizes].sort((a, b) => a - b), heading_skips: skips,
+    tables: tables.length, tables_wide, tables_long: tables_long.length,
+    tables_long_sticky: tables_long.filter(t => [...t.querySelectorAll('th')].some(th => getComputedStyle(th).position === 'sticky')).length,
   };
 }"""
 
@@ -121,12 +155,16 @@ def main() -> None:
         sys.exit(__doc__)
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
-    only = set(sys.argv[2:])
-    pages = [p for p in PAGES if not only or p[0] in only]
+    args = sys.argv[2:]
+    pick = args[args.index("--podesavanja") + 1].split(",") if "--podesavanja" in args else None
+    names = {a for a in args if not a.startswith("--") and (not pick or a != ",".join(pick))}
+    pages = [p for p in (ALL if "--sve" in args else PAGES) if not names or p[0] in names]
+    runs = [r for r in RUNS if not pick or r[0] in pick]
+    every = "--sve" in args
     res: dict = {}
     with sync_playwright() as p:
         browsers = {}
-        for run, engine, w, h, dsf, font, media, css in RUNS:
+        for run, engine, w, h, dsf, font, media, css in runs:
             if engine not in browsers:
                 try:
                     browsers[engine] = getattr(p, engine).launch()
@@ -151,7 +189,8 @@ def main() -> None:
                         page.add_style_tag(content=css)
                         page.wait_for_timeout(300)
                     r = page.evaluate(MEASURE)
-                    page.screenshot(path=str(out / f"{name}-{run}.png"))
+                    if not every or r["wider"] or r["clipped"]:
+                        page.screenshot(path=str(out / f"{name}-{run}.png"))
                 except Exception as e:  # noqa: BLE001  one page failing does not stop the others
                     r = {"error": str(e)[:300]}
                 res.setdefault(name, {})[run] = r

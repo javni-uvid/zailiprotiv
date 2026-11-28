@@ -160,6 +160,7 @@ What a workflow read or wrote is committed with `tools/predaj.sh`, which ends re
 | security | on code or workflow changes, Mondays, by hand | zizmor (the workflows), pip-audit (the packages), CodeQL (the code) |
 | visits | by hand | Cloudflare's counts; the live page's uses by hour, from our counter; with options, what Cloudflare stopped, Google Search's numbers and which kinds of page Google indexed |
 | peek, dns-check | by hand | a page's text as seen from outside; DNS and the buckets |
+| telefon | by hand | the published pages on emulated phones (`tools/telefon_emulacija.py`: widths, bigger text, spacing), measured on a runner; the numbers and the pictures of what fails, for three days |
 | files, trial, probe, sample, fixtures | by hand | the downloads' bucket; a build with all notes; inside scanned bill PDFs; another model's writing; test fixtures |
 
 Dependabot proposes updates to the actions and the Python packages once a month.
@@ -187,7 +188,7 @@ tools/                        reports run by the workflows: visits, blocked, sea
                               (what following an area, or with --zakoni a law, would have sent on a past morning, sending nothing);
                               pretplate: subscribers counted by sitting day, run by hand
                               telefon_emulacija: the published pages on emulated phones (widths, bigger text, forced
-                              colours, reduced motion), against docs/decisions/telefon.md; by hand, builds nothing
+                              colours, reduced motion), against docs/decisions/telefon.md; run by the telefon workflow
 worker/                       the visitors' votes counter (Cloudflare Worker, D1)
 live/                         "Ko sada govori": the live broadcast's caption read, a page of its own (Docker; README there)
 data/<N>/                     one folder per convocation (9 to 15)
