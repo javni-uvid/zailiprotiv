@@ -6,7 +6,7 @@
  "sittings": 16,
  "points": [
   {
-   "tekst": "Navodi da je prethodna vlada ostavila težak ekonomski nasleđeni minus, pre svega visok javni dug i veliku nezaposlenost, i da za to snosi odgovornost bivši režim.",
+   "tekst": "Наводи да је претходна влада оставила тежак економски наслеђени минус, пре свега висок јавни дуг и велику незапосленост, и да за то сноси одговорност бивши режим.",
    "govora": 4,
    "sazivi": [
     "9",
@@ -19,7 +19,7 @@
    }
   },
   {
-   "tekst": "Navodi da država ne sme da bude najveći poslodavac, da javna preduzeća ne mogu biti generator razvoja i da to mora da bude privatni sektor, a da država treba da bude servis privrede i građana.",
+   "tekst": "Наводи да држава не сме да буде највећи послодавац, да јавна предузећа не могу бити генератор развоја и да то мора да буде приватни сектор, а да држава треба да буде сервис привреде и грађана.",
    "govora": 3,
    "sazivi": [
     "10"
@@ -31,7 +31,7 @@
    }
   },
   {
-   "tekst": "Navodi da su krediti u Agrobanci i Razvojnoj banci Vojvodine davani po vezi i na „časnu reč“, a da je račun za to plaćao građani i privreda Srbije.",
+   "tekst": "Наводи да су кредити у Агробанци и Развојној банци Војводине давани по вези и на „časnu reč“, а да је рачун за то плаћао грађани и привреда Србије.",
    "govora": 3,
    "sazivi": [
     "10"
@@ -43,7 +43,7 @@
    }
   },
   {
-   "tekst": "Navodi da je borba protiv korupcije i sive ekonomije neophodna i da u njoj ne sme biti zaštićenih, i da zakoni koje podržava služe toj borbi.",
+   "tekst": "Наводи да је борба против корупције и сиве економије неопходна и да у њој не сме бити заштићених, и да закони које подржава служе тој борби.",
    "govora": 3,
    "sazivi": [
     "10"
@@ -55,7 +55,7 @@
    }
   },
   {
-   "tekst": "Zamera pokrajinskoj vlasti u AP Vojvodini i Bojanu Pajtiću zbog trošenja javnog novca, uključujući novac uložen u Razvojnu banku Vojvodine.",
+   "tekst": "Замера покрајинској власти у АП Војводини и Bojanu Pajtiću због трошења јавног новца, укључујући новац уложен у Развојну банку Војводине.",
    "govora": 3,
    "sazivi": [
     "9",

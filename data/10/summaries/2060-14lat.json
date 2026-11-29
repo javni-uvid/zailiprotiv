@@ -2,18 +2,18 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "d979bffc1465aa4e81041319a43e4e456881cd03bcf6c2d25faa1d2974c904eb",
  "summary": {
-  "ukratko": "Zakon potvrđuje Sporazum između Vlade Republike Srbije i Vlade Republike Azerbejdžan o saradnji u oblasti odbrane, kojim se utvrđuju osnovni ciljevi i principi odbrambene saradnje dviju država. Према образложењу предлагача, Sporazum uspostavlja pravni okvir za saradnju nadležnih organa dviju strana.",
+  "ukratko": "Закон потврђује Споразум између Владе Републике Србије и Владе Републике Азербејџан о сарадњи у области одбране, којим се утврђују основни циљеви и принципи одбрамбене сарадње двију држава. Према образложењу предлагача, Споразум успоставља правни оквир за сарадњу надлежних органа двију страна.",
   "razlozi": [
-   "Ustavni osnov za donošenje zakona je član 99. stav 1. tačka 4. Ustava Republike Srbije, prema kojem Narodna skupština potvrđuje međunarodne ugovore kada je zakonom predviđena obaveza njihovog potvrđivanja.",
-   "Sporazum opredeljuje osnovne ciljeve i principe odbrambene saradnje između vlada Republike Srbije i Republike Azerbejdžan, u cilju doprinosa razvoju bilateralnih odnosa, miru i bezbednosti u svetu.",
-   "Prvenstveni cilj je uspostavljanje pravnog okvira za saradnju u oblasti odbrambene i bezbednosne politike, vojnog obrazovanja i obuke, vojnoekonomske i naučnotehničke saradnje, vojne medicine i veterine.",
-   "Sporazum obuhvata i druge oblasti od zajedničkog interesa."
+   "Уставни основ за доношење закона је члан 99. став 1. тачка 4. Устава Републике Србије, према којем Народна скупштина потврђује међународне уговоре када је законом предвиђена обавеза њиховог потврђивања.",
+   "Споразум опредељује основне циљеве и принципе одбрамбене сарадње између влада Републике Србије и Републике Азербејџан, у циљу доприноса развоју билатералних односа, миру и безбедности у свету.",
+   "Првенствени циљ је успостављање правног оквира за сарадњу у области одбрамбене и безбедносне политике, војног образовања и обуке, војноекономске и научнотехничке сарадње, војне медицине и ветерине.",
+   "Споразум обухвата и друге области од заједничког интереса."
   ],
   "promene": [
-   "Potvrđuje se Sporazum između Vlade Republike Srbije i Vlade Republike Azerbejdžan o saradnji u oblasti odbrane.",
-   "Uspostavlja se pravni okvir za saradnju ugovornih strana i njihovih nadležnih organa u navedenim oblastima."
+   "Потврђује се Споразум између Владе Републике Србије и Владе Републике Азербејџан о сарадњи у области одбране.",
+   "Успоставља се правни оквир за сарадњу уговорних страна и њихових надлежних органа у наведеним областима."
   ],
-  "sredstva": "Предлагач наводи да за спровођење закона nisu potrebna dodatna finansijska sredstva, jer su sredstva potrebna za sprovođenje Sporazuma predviđena finansijskim planom Ministarstva odbrane."
+  "sredstva": "Предлагач наводи да за спровођење закона нису потребна додатна финансијска средства, јер су средства потребна за спровођење Споразума предвиђена финансијским планом Министарства одбране."
  },
  "usage": {},
  "law": "Zakon o potvrđivanju Sporazuma između Vlade Republike Srbije i Vlade Republike Azerbejdžan o saradnji u oblasti odbrane",

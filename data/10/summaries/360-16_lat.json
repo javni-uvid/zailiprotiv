@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "e2e8c32cedf4ccdecfb46d026f5b592f1ceb974596c22bd627125c583f3dca3f",
  "summary": {
-  "ukratko": "Zakon menja Zakon o poreskom postupku i poreskoj administraciji. Prema predlagaču, uređuje odlaganje plaćanja dugovanog poreza na rate, otpis kamate, naplatu poreza predajom stvari i pojedina pitanja objavljivanja podataka o poreskim dužnicima, dodele i oduzimanja PIB-a.",
+  "ukratko": "Закон мења Закон о пореском поступку и пореској администрацији. Према предлагачу, уређује одлагање плаћања дугованог пореза на рате, отпис камате, наплату пореза предајом ствари и поједина питања објављивања података о пореским дужницима, доделе и одузимања ПИБ-а.",
   "razlozi": [
-   "Predlagač navodi normalizaciju poslovanja poreskih obveznika nakon poteškoća u prethodnom periodu.",
-   "Cilj je omogućiti blagovremeno izmirivanje poreskih obaveza u narednom periodu.",
-   "Predlagač navodi pravnotehničko usaglašavanje pojedinih odredaba zakona radi primene sa manje tumačenja i bržeg poreskog postupka.",
-   "Predlagač navodi pravnu sigurnost i transparentnost u vođenju poreske politike."
+   "Предлагач наводи нормализацију пословања пореских обвезника након потешкоћа у претходном периоду.",
+   "Циљ је омогућити благовремено измиривање пореских обавеза у наредном периоду.",
+   "Предлагач наводи правнотехничко усаглашавање појединих одредаба закона ради примене са мање тумачења и бржег пореског поступка.",
+   "Предлагач наводи правну сигурност и транспарентност у вођењу пореске политике."
   ],
   "promene": [
-   "Odlaganje plaćanja dugovanog poreza na rate može se odobriti najduže do 60 meseci, umesto dosadašnjih 24.",
-   "Sredstvo obezbeđenja se neće zahtevati za dugovani porez do 1.500.000 dinara za pravna lica i preduzetnike, odnosno do 200.000 dinara za fizička lica.",
-   "Predviđen je otpis dela kamate za poreske obveznike koji redovno izmiruju rate i tekuće obaveze, a prelaznim odredbama i za dugove dospele do dana stupanja na snagu zakona do 2.000.000 dinara.",
-   "Poreska uprava objavljuje podatke o poreskim dužnicima dva puta godišnje, umesto kvartalno, i može naplatiti porez predajom stvari na osnovu akta Vlade.",
-   "Zastarelost prava Poreske uprave na utvrđivanje i naplatu poreza ne teče za vreme dok je plaćanje odloženo, a PIB se može oduzeti i kada je zabrana raspolaganja novčanim sredstvima trajala duže od godinu dana."
+   "Одлагање плаћања дугованог пореза на рате може се одобрити најдуже до 60 месеци, уместо досадашњих 24.",
+   "Средство обезбеђења се неће захтевати за дуговани порез до 1.500.000 динара за правна лица и предузетнике, односно до 200.000 динара за физичка лица.",
+   "Предвиђен је отпис дела камате за пореске обвезнике који редовно измирују рате и текуће обавезе, а прелазним одредбама и за дугове доспеле до дана ступања на снагу закона до 2.000.000 динара.",
+   "Пореска управа објављује податке о пореским дужницима два пута годишње, уместо квартално, и може наплатити порез предајом ствари на основу акта Владе.",
+   "Застарелост права Пореске управе на утврђивање и наплату пореза не тече за време док је плаћање одложено, а ПИБ се може одузети и када је забрана располагања новчаним средствима трајала дуже од годину дана."
   ],
-  "sredstva": "Predlagač navodi da za sprovođenje ovog zakona nije potrebno obezbediti dodatna finansijska sredstva u budžetu Republike Srbije."
+  "sredstva": "Предлагач наводи да за спровођење овог закона није потребно обезбедити додатна финансијска средства у буџету Републике Србије."
  },
  "usage": {},
  "law": "Zakon o izmenama i dopunama Zakona o poreskom postupku i poreskoj administraciji",

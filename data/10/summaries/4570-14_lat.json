@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "0a58b27d52086ed755f9fb97a7269069a66358fd22cf134bb8e1679e1604e8b5",
  "summary": {
-  "ukratko": "Predlog zakona menja i dopunjuje Zakon o odbrani. Prema obrazloženju predlagača, cilj je otklanjanje uočenih problema i nedostataka u primeni propisa o sistemu odbrane i usklađivanje sa promenama u pravnom sistemu nakon poslednjih izmena zakona iz 2009. godine.",
+  "ukratko": "Предлог закона мења и допуњује Закон о одбрани. Према образложењу предлагача, циљ је отклањање уочених проблема и недостатака у примени прописа о систему одбране и усклађивање са променама у правном систему након последњих измена закона из 2009. године.",
   "razlozi": [
-   "Predlagač navodi da su uočeni problemi i nedostaci u primeni propisa i akata kojima se uređuje sistem odbrane.",
-   "Predlagač navodi potrebu usklađivanja sa promenama u pravnom sistemu Republike Srbije nakon izmena zakona iz 2009. godine („Službeni glasnik RS”, broj 88/09).",
-   "Predlagač navodi da je cilj otklanjanje višestrukog uređivanja istih ili sličnih nadležnosti u više zakona i nejasno ili neprecizno uređenih nadležnosti.",
-   "Predlagač navodi da se predlog po hitnom postupku zasniva na potrebi usaglašavanja planova odbrane sa Planom odbrane Republike Srbije koji je Vlada usvojila 27. decembra 2013. godine."
+   "Предлагач наводи да су уочени проблеми и недостаци у примени прописа и аката којима се уређује систем одбране.",
+   "Предлагач наводи потребу усклађивања са променама у правном систему Републике Србије након измена закона из 2009. године („Службени гласник РС”, број 88/09).",
+   "Предлагач наводи да је циљ отклањање вишеструког уређивања истих или сличних надлежности у више закона и нејасно или непрецизно уређених надлежности.",
+   "Предлагач наводи да се предлог по хитном поступку заснива на потреби усаглашавања планова одбране са Планом одбране Републике Србије који је Влада усвојила 27. децембра 2013. године."
   ],
   "promene": [
-   "Briše se stav 5 člana 2, a definicija subjekata sistema odbrane prenosi se u član 4, koji se menja i dopunjuje radi preciznijeg uređenja pojmova.",
-   "Menja se član 7, kojim se preciznije propisuju osnovna dokumenta u odbrani prema njihovim funkcijama u planiranju.",
-   "Menjaju se nadležnosti predsednika Republike iz člana 11 (proširuje se davanje saglasnosti na nacrte osnovnih dokumenata planiranja, a brišu se tačke 5, 9 i 12).",
-   "Menjaju se nadležnosti Vlade iz člana 12 (uvodi se usvajanje Procene izazova, rizika i pretnji, akcioni planovi i Srednjoročni plan i program razvoja sistema odbrane, a brišu se ovlašćenja uređena drugim zakonima).",
-   "Uvode se nova ili preciznije uređena pitanja: znak i obeležja Ministarstva odbrane (član 14a), inspekcijski nadzor (čl. 16–18 i novi član 17a), upravljanje saobraćajem na unutrašnjim plovnim putevima (novi član 21a) i evidencija o nestalim pripadnicima oružanih snaga (novi član 23a)."
+   "Брише се став 5 члана 2, а дефиниција субјеката система одбране преноси се у члан 4, који се мења и допуњује ради прецизнијег уређења појмова.",
+   "Мења се члан 7, којим се прецизније прописују основна документа у одбрани према њиховим функцијама у планирању.",
+   "Мењају се надлежности председника Републике из члана 11 (проширује се давање сагласности на нацрте основних докумената планирања, а бришу се тачке 5, 9 и 12).",
+   "Мењају се надлежности Владе из члана 12 (уводи се усвајање Процене изазова, ризика и претњи, акциони планови и Средњорочни план и програм развоја система одбране, а бришу се овлашћења уређена другим законима).",
+   "Уводе се нова или прецизније уређена питања: знак и обележја Министарства одбране (члан 14а), инспекцијски надзор (чл. 16–18 и нови члан 17а), управљање саобраћајем на унутрашњим пловним путевима (нови члан 21а) и евиденција о несталим припадницима оружаних снага (нови члан 23а)."
   ],
-  "sredstva": "Predlagač navodi da za sprovođenje ovog zakona nije potrebno obezbediti dodatna sredstva u budžetu Republike Srbije, jer se njime ne stvaraju dodatne obaveze za budžet."
+  "sredstva": "Предлагач наводи да за спровођење овог закона није потребно обезбедити додатна средства у буџету Републике Србије, јер се њиме не стварају додатне обавезе за буџет."
  },
  "usage": {},
  "law": "Zakon o izmenama i dopunama Zakona o odbrani",

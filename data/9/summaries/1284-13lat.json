@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "04eded28c916c64fedc47e8e75b808f6d696f305c617f7717c8585d4f52997dc",
  "summary": {
-  "ukratko": "Zakon uređuje zaštitu mentalnog zdravlja, kao i način, postupak, organizaciju i uslove lečenja i smeštaja lica sa mentalnim smetnjama u stacionarnim i drugim zdravstvenim ustanovama. Predlagač navodi da u Srbiji ne postoji poseban zakon o ovoj oblasti.",
+  "ukratko": "Закон уређује заштиту менталног здравља, као и начин, поступак, организацију и услове лечења и смештаја лица са менталним сметњама у стационарним и другим здравственим установама. Предлагач наводи да у Србији не постоји посебан закон о овој области.",
   "razlozi": [
-   "Predlagač navodi potrebu da se oblast mentalnog zdravlja uredi potpunije, radi višeg nivoa kvaliteta zaštite u skladu sa savremenim dostignućima.",
-   "Predlagač navodi da pitanja zaštite prava lica sa mentalnim smetnjama nisu potpuno uređena postojećim zakonima, uključujući informisanu saglasnost, prisilno zadržavanje i lečenje u psihijatrijskoj ustanovi.",
-   "Predlagač navodi da zakon proizlazi iz Strategije razvoja zaštite mentalnog zdravlja („Službeni glasnik RS”, broj 8/07) i obaveza iz Deklaracije o mentalnom zdravlju i Akcionog plana sa ministarske konferencije u Helsinkiju 2005. godine.",
-   "Predlagač navodi da se lečenje u zajednici, prema naučnim dokazima, pokazuje kao efikasna alternativa bolničkom lečenju."
+   "Предлагач наводи потребу да се област менталног здравља уреди потпуније, ради вишег нивоа квалитета заштите у складу са савременим достигнућима.",
+   "Предлагач наводи да питања заштите права лица са менталним сметњама нису потпуно уређена постојећим законима, укључујући информисану сагласност, присилно задржавање и лечење у психијатријској установи.",
+   "Предлагач наводи да закон произлази из Стратегије развоја заштите менталног здравља („Службени гласник РС”, број 8/07) и обавеза из Декларације о менталном здрављу и Акционог плана са министарске конференције у Хелсинкију 2005. године.",
+   "Предлагач наводи да се лечење у заједници, према научним доказима, показује као ефикасна алтернатива болничком лечењу."
   ],
   "promene": [
-   "Unapređuju se prava lica sa mentalnim smetnjama i predviđa se formiranje organizacionih jedinica zdravstvenih ustanova za njihovo lečenje.",
-   "Uvodi se individualni plan lečenja lica sa mentalnim smetnjama.",
-   "Uređuju se dobrovoljni smeštaj, razlozi za zadržavanje i smeštaj bez pristanka u psihijatrijsku ustanovu, kao i otpust iz ustanove.",
-   "Uređuju se prava i dužnosti lica sa mentalnim smetnjama u psihijatrijskoj ustanovi, primena fizičkog sputavanja i izolacije te posebni oblici lečenja.",
-   "Uvodi se kaznena politika za kršenje pojedinih odredbi zakona."
+   "Унапређују се права лица са менталним сметњама и предвиђа се формирање организационих јединица здравствених установа за њихово лечење.",
+   "Уводи се индивидуални план лечења лица са менталним сметњама.",
+   "Уређују се добровољни смештај, разлози за задржавање и смештај без пристанка у психијатријску установу, као и отпуст из установе.",
+   "Уређују се права и дужности лица са менталним сметњама у психијатријској установи, примена физичког спутавања и изолације те посебни облици лечења.",
+   "Уводи се казнена политика за кршење појединих одредби закона."
   ],
-  "sredstva": "Predlagač navodi da za sprovođenje zakona nisu potrebna dodatna sredstva iz budžeta Republike Srbije, u odnosu na sredstva već obezbeđena za zdravstvene ustanove iz Plana mreže zdravstvenih ustanova."
+  "sredstva": "Предлагач наводи да за спровођење закона нису потребна додатна средства из буџета Републике Србије, у односу на средства већ обезбеђена за здравствене установе из Плана мреже здравствених установа."
  },
  "usage": {},
  "law": "Zakon o zaštiti lica sa mentalnim smetnjama",

@@ -2,19 +2,19 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "dbea14219999ce3ffcf70e9ad98ee7ff5a74c6e0ddefc6ca32ac21f60ac1d08a",
  "summary": {
-  "ukratko": "Zakon potvrđuje Sporazum između Vlade Republike Srbije i Vlade Ruske Federacije o statusu srpskih vojnih memorijala na teritoriji Ruske Federacije i ruskih vojnih memorijala na teritoriji Republike Srbije. Predlagač navodi da ova oblast dosad nije bila regulisana međudržavnim sporazumom.",
+  "ukratko": "Закон потврђује Споразум између Владе Републике Србије и Владе Руске Федерације о статусу српских војних меморијала на територији Руске Федерације и руских војних меморијала на територији Републике Србије. Предлагач наводи да ова област досад није била регулисана међудржавним споразумом.",
   "razlozi": [
-   "Oblast zaštite vojnih memorijala nije regulisana međudržavnim sporazumom između Vlade Republike Srbije i Vlade Ruske Federacije.",
-   "Predlagač navodi zajednički interes da se pitanja iz ove oblasti urede na sveobuhvatan način, radi zaštite vojnih memorijala.",
-   "Vlada je Zaključkom 05 Broj: 018-1700/2013 od 7. marta 2013. godine utvrdila osnovu za vođenje pregovora i zaključivanje sporazuma.",
-   "Zaključkom o izmeni Zaključka 05 Broj: 018-2934/2013 od 5. aprila 2013. godine ovlašćen je član Vlade da u ime Vlade potpiše sporazum."
+   "Област заштите војних меморијала није регулисана међудржавним споразумом између Владе Републике Србије и Владе Руске Федерације.",
+   "Предлагач наводи заједнички интерес да се питања из ове области уреде на свеобухватан начин, ради заштите војних меморијала.",
+   "Влада је Закључком 05 Број: 018-1700/2013 од 7. марта 2013. године утврдила основу за вођење преговора и закључивање споразума.",
+   "Закључком о измени Закључка 05 Број: 018-2934/2013 од 5. априла 2013. године овлашћен је члан Владе да у име Владе потпише споразум."
   ],
   "promene": [
-   "Zakonom se potvrđuje Sporazum između Vlade Republike Srbije i Vlade Ruske Federacije o statusu vojnih memorijala.",
-   "Sporazumom se uređuje status srpskih vojnih memorijala na teritoriji Ruske Federacije.",
-   "Sporazumom se uređuje status ruskih vojnih memorijala na teritoriji Republike Srbije."
+   "Законом се потврђује Споразум између Владе Републике Србије и Владе Руске Федерације о статусу војних меморијала.",
+   "Споразумом се уређује статус српских војних меморијала на територији Руске Федерације.",
+   "Споразумом се уређује статус руских војних меморијала на територији Републике Србије."
   ],
-  "sredstva": "Predlagač navodi da za sprovođenje ovog zakona nije potrebno angažovati dodatna finansijska sredstva u budžetu Republike Srbije."
+  "sredstva": "Предлагач наводи да за спровођење овог закона није потребно ангажовати додатна финансијска средства у буџету Републике Србије."
  },
  "usage": {},
  "law": "Zakon o potvrđivanju Sporazuma između Vlade Republike Srbije i Vlade Ruske Federacije o statusu srpskih vojnih memorijala na teritoriji Ruske Federacije i ruskih vojnih memorijala na teritoriji Republike Srbije",

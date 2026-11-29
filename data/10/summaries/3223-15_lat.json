@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "aecec2308aac68961192f1f2e7713780bf8e6ac648280055bd3e28f007d1f035",
  "summary": {
-  "ukratko": "Predlagač navodi da zakon menja Zakon o podsticajima u poljoprivredi i ruralnom razvoju, u delu koji se odnosi na vrste podsticaja, način obračuna i isplate osnovnih podsticaja u biljnoj proizvodnji, regres, premiju za mleko i klasifikaciju pojedinih podsticaja.",
+  "ukratko": "Предлагач наводи да закон мења Закон о подстицајима у пољопривреди и руралном развоју, у делу који се односи на врсте подстицаја, начин обрачуна и исплате основних подстицаја у биљној производњи, регрес, премију за млеко и класификацију појединих подстицаја.",
   "razlozi": [
-   "Predlagač navodi potrebu za unapređenjem osnovnih elemenata poljoprivredne politike i politike ruralnog razvoja usled promena ekonomskog i tržišnog ambijenta nakon globalne ekonomske krize.",
-   "Predlagač navodi smanjenje investicija u sektoru poljoprivrede, netržišno prelivanje dobiti između učesnika u tržišnom lancu i sporiji rast primarne poljoprivredne proizvodnje u odnosu na mogućnosti.",
-   "Predlagač navodi cilj ravnomerne raspodele osnovnih podsticaja u biljnoj proizvodnji i regresa, uz smanjena budžetska izdvajanja za podsticaje u poljoprivredi.",
-   "Predlagač navodi da se usklađuje klasifikacija podsticaja sa programskim budžetom, kao i da se ograničenjem premije za mleko stvara mogućnost da se u narednom periodu uvede premija prema kategorijama kvaliteta mleka, radi usklađivanja sa EU."
+   "Предлагач наводи потребу за унапређењем основних елемената пољопривредне политике и политике руралног развоја услед промена економског и тржишног амбијента након глобалне економске кризе.",
+   "Предлагач наводи смањење инвестиција у сектору пољопривреде, нетржишно преливање добити између учесника у тржишном ланцу и спорији раст примарне пољопривредне производње у односу на могућности.",
+   "Предлагач наводи циљ равномерне расподеле основних подстицаја у биљној производњи и регреса, уз смањена буџетска издвајања за подстицаје у пољопривреди.",
+   "Предлагач наводи да се усклађује класификација подстицаја са програмским буџетом, као и да се ограничењем премије за млеко ствара могућност да се у наредном периоду уведе премија према категоријама квалитета млека, ради усклађивања са ЕУ."
   ],
   "promene": [
-   "Kreditna podrška se uređuje kao posebna vrsta podsticaja, a ne kao mera direktnih plaćanja.",
-   "Podsticaji se isplaćuju na namenski račun korisnika kod poslovne banke, do iznosa utvrđenog posebnim aktom Vlade, a kod zahteva po redosledu podnošenja.",
-   "Osnovni podsticaji za biljnu proizvodnju i regres za gorivo, đubrivo i/ili seme utvrđuju se do 6.000 dinara po hektaru, a premija za mleko do sedam dinara po litru.",
-   "Regres za premiju osiguranja, podsticaji za savetodavne i stručne poslove prebacuju se u podsticaje za mere ruralnog razvoja; briše se deo koji se odnosi na kreditnu podršku u direktnim plaćanjima.",
-   "Podaci iz Registra uzimaju se na dan 30. oktobra prethodne godine umesto na dan 31. marta tekuće godine, uz izuzetak za biljnu proizvodnju u 2016. godini (podaci na dan 31. decembra 2015. godine)."
+   "Кредитна подршка се уређује као посебна врста подстицаја, а не као мера директних плаћања.",
+   "Подстицаји се исплаћују на наменски рачун корисника код пословне банке, до износа утврђеног посебним актом Владе, а код захтева по редоследу подношења.",
+   "Основни подстицаји за биљну производњу и регрес за гориво, ђубриво и/или семе утврђују се до 6.000 динара по хектару, а премија за млеко до седам динара по литру.",
+   "Регрес за премију осигурања, подстицаји за саветодавне и стручне послове пребацују се у подстицаје за мере руралног развоја; брише се део који се односи на кредитну подршку у директним плаћањима.",
+   "Подаци из Регистра узимају се на дан 30. октобра претходне године уместо на дан 31. марта текуће године, уз изузетак за биљну производњу у 2016. години (подаци на дан 31. децембра 2015. године)."
   ],
-  "sredstva": "Predlagač navodi da za sprovođenje ovog zakona nije potrebno obezbediti dodatna sredstva u budžetu Republike Srbije, jer su podsticaji već uspostavljeni kao kategorija prava za koja se svake budžetske godine obezbeđuju sredstva u budžetu."
+  "sredstva": "Предлагач наводи да за спровођење овог закона није потребно обезбедити додатна средства у буџету Републике Србије, јер су подстицаји већ успостављени као категорија права за која се сваке буџетске године обезбеђују средства у буџету."
  },
  "usage": {},
  "law": "Zakon o izmenama i dopunama Zakona o podsticajima u poljoprivredi i ruralnom razvoju",

@@ -6,7 +6,7 @@
  "sittings": 3,
  "points": [
   {
-   "tekst": "Navodi da je država izgradnjom kanalizacije, postrojenja za preradu otpadnih voda, auto-puteva i pruga uradila ono što niko ranije nije, i nabraja konkretne projekte i gradove.",
+   "tekst": "Наводи да је држава изградњом канализације, постројења за прераду отпадних вода, ауто-путева и пруга урадила оно што нико раније није, и набраја конкретне пројекте и градове.",
    "govora": 5,
    "sazivi": [
     "13"
@@ -18,7 +18,7 @@
    }
   },
   {
-   "tekst": "Navodi da pojedini poslanici u raspravi ne govore o konkretnim projektima iz budžeta i da iznose tvrdnje koje po njemu nisu tačne.",
+   "tekst": "Наводи да поједини посланици у расправи не говоре о конкретним пројектима из буџета и да износе тврдње које по њему нису тачне.",
    "govora": 5,
    "sazivi": [
     "13"
@@ -30,7 +30,7 @@
    }
   },
   {
-   "tekst": "Brani uklanjanje Starog savskog mosta i izgradnju novog, navodeći da je to planirano decenijama u urbanističkim planovima i saobraćajnim analizama Beograda.",
+   "tekst": "Брани уклањање Старог савског моста и изградњу новог, наводећи да је то планирано деценијама у урбанистичким плановима и саобраћајним анализама Београда.",
    "govora": 3,
    "sazivi": [
     "13"
@@ -42,7 +42,7 @@
    }
   },
   {
-   "tekst": "Tvrdi da je poslanik Veselinović radio za HDZ, da je dobio stan od hrvatske države i da je učestvovao u uništavanju „Tesla banke“.",
+   "tekst": "Тврди да је посланик Веселиновић радио за HDZ, да је добио стан од хрватске државе и да је учествовао у уништавању „Tesla banke“.",
    "govora": 3,
    "sazivi": [
     "13"

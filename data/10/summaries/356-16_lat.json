@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "91c3084b7035c43707a71e0b58738d6049d327f4cab7e38827c96cd39acc8248",
  "summary": {
-  "ukratko": "Zakon uređuje oblasti delovanja javnog zdravlja, nadležnosti, planiranje i sprovođenje aktivnosti za očuvanje i unapređenje zdravlja stanovništva, kao i obezbeđivanje potrebnih finansijskih sredstava. Predlagač navodi da je cilj ostvarivanje javnog interesa stvaranjem uslova za očuvanje i unapređenje zdravlja stanovništva putem sveobuhvatnih aktivnosti društva.",
+  "ukratko": "Закон уређује области деловања јавног здравља, надлежности, планирање и спровођење активности за очување и унапређење здравља становништва, као и обезбеђивање потребних финансијских средстава. Предлагач наводи да је циљ остваривање јавног интереса стварањем услова за очување и унапређење здравља становништва путем свеобухватних активности друштва.",
   "razlozi": [
-   "Predlagač navodi da je važeći Zakon o javnom zdravlju iz 2009. godine zasnovan na tadašnjem znanju i iskustvu, a da su od tada nastale izmene i usvojeni novi javnozdravstveni dokumenti u Evropi i svetu.",
-   "Predlagač navodi da su propisi o javnom zdravlju, kojih ima preko 170, raspršeni i da je njihovo sprovođenje u nadležnosti više ministarstava, zbog čega se zapažaju problemi u efikasnoj primeni i preklapanja nadležnosti.",
-   "Predlagač navodi da je potrebno uskladiti zakon sa 10 ključnih oblasti delovanja javnog zdravlja, u skladu sa preporukama Regionalne kancelarije Svetske zdravstvene organizacije za Evropu.",
-   "Predlagač navodi da važeći zakon nije predvideo da se javno zdravlje sprovodi u svim politikama, dok se novim zakonom uvodi pristup „zdravlje u svim politikama“."
+   "Предлагач наводи да је важећи Закон о јавном здрављу из 2009. године заснован на тадашњем знању и искуству, а да су од тада настале измене и усвојени нови јавноздравствени документи у Европи и свету.",
+   "Предлагач наводи да су прописи о јавном здрављу, којих има преко 170, распршени и да је њихово спровођење у надлежности више министарстава, због чега се запажају проблеми у ефикасној примени и преклапања надлежности.",
+   "Предлагач наводи да је потребно ускладити закон са 10 кључних области деловања јавног здравља, у складу са препорукама Регионалне канцеларије Светске здравствене организације за Европу.",
+   "Предлагач наводи да важећи закон није предвидео да се јавно здравље спроводи у свим политикама, док се новим законом уводи приступ „здравље у свим политикама“."
   ],
   "promene": [
-   "Uvodi se Nacionalni savet za javno zdravlje, koji obrazuje Vlada, radi koordinacije ministarstava i nezavisnih stručnjaka.",
-   "Uređuje se društvena briga za javno zdravlje na nivou Republike Srbije, autonomne pokrajine i jedinice lokalne samouprave, a predlagač navodi da je to novina u odnosu na važeći zakon.",
-   "Uređuju se poslovi saveta za zdravlje koji se obrazuju u jedinicama lokalne samouprave.",
-   "Utvrđuju se uslovi za rad instituta/zavoda za javno zdravlje kao nosilaca aktivnosti, izvori finansiranja, obrazovanje kadrova, izveštavanje i saradnja, uz ovlašćenje jedinicama lokalne samouprave da finansiraju programe javnog zdravlja.",
-   "Nadzor vrši ministarstvo nadležno za poslove zdravlja i inspekcijski organi, a propisana je prekršajna odgovornost instituta/zavoda, pravnih lica, preduzetnika, fizičkih lica i odgovornih lica."
+   "Уводи се Национални савет за јавно здравље, који образује Влада, ради координације министарстава и независних стручњака.",
+   "Уређује се друштвена брига за јавно здравље на нивоу Републике Србије, аутономне покрајине и јединице локалне самоуправе, а предлагач наводи да је то новина у односу на важећи закон.",
+   "Уређују се послови савета за здравље који се образују у јединицама локалне самоуправе.",
+   "Утврђују се услови за рад института/завода за јавно здравље као носилаца активности, извори финансирања, образовање кадрова, извештавање и сарадња, уз овлашћење јединицама локалне самоуправе да финансирају програме јавног здравља.",
+   "Надзор врши министарство надлежно за послове здравља и инспекцијски органи, а прописана је прекршајна одговорност института/завода, правних лица, предузетника, физичких лица и одговорних лица."
   ],
-  "sredstva": "Predlagač navodi da su za sprovođenje zakona obezbeđena sredstva Zakonom o budžetu Republike Srbije za 2016. godinu (143.700.000 dinara i 685.000.000 dinara za programske aktivnosti javnog zdravlja) i Finansijskim planom Republičkog fonda za zdravstveno osiguranje za 2016. godinu (2.650.000.000 dinara), te da nisu uočeni novi troškovi, već samo preraspodela u budžetima jedinica lokalne samouprave."
+  "sredstva": "Предлагач наводи да су за спровођење закона обезбеђена средства Законом о буџету Републике Србије за 2016. годину (143.700.000 динара и 685.000.000 динара за програмске активности јавног здравља) и Финансијским планом Републичког фонда за здравствено осигурање за 2016. годину (2.650.000.000 динара), те да нису уочени нови трошкови, већ само прерасподела у буџетима јединица локалне самоуправе."
  },
  "usage": {},
  "law": "Zakon o javnom zdravlju",

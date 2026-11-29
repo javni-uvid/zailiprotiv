@@ -6,7 +6,7 @@
  "sittings": 10,
  "points": [
   {
-   "tekst": "Navodi da budžetski deficit raste i da je javni dug za nekoliko godina naglo porastao.",
+   "tekst": "Наводи да буџетски дефицит расте и да је јавни дуг за неколико година нагло порастао.",
    "govora": 2,
    "sazivi": [
     "9",
@@ -19,7 +19,7 @@
    }
   },
   {
-   "tekst": "Podržava mere za smanjenje budžetskog deficita u budžetu za 2013. godinu i u rebalansu za 2013. godinu.",
+   "tekst": "Подржава мере за смањење буџетског дефицита у буџету за 2013. годину и у ребалансу за 2013. годину.",
    "govora": 2,
    "sazivi": [
     "9"
@@ -31,7 +31,7 @@
    }
   },
   {
-   "tekst": "Navodi da Dontova formula ide u korist najjače stranke, a glasovi ispod izbornog cenzusa se preliju na stranke koje su ga prešle.",
+   "tekst": "Наводи да Донтова формула иде у корист најјаче странке, а гласови испод изборног цензуса се прелију на странке које су га прешле.",
    "govora": 2,
    "sazivi": [
     "11"
@@ -43,7 +43,7 @@
    }
   },
   {
-   "tekst": "Navodi da je naplata doprinosa za PIO fond veća kada je zaposlenost veća.",
+   "tekst": "Наводи да је наплата доприноса за ПИО фонд већа када је запосленост већа.",
    "govora": 2,
    "sazivi": [
     "10",

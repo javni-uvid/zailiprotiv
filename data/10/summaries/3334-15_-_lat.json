@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "dfe978e7714b0e00baeb1dd33d3dbf915199868d27a4748edd9fcae1586503f8",
  "summary": {
-  "ukratko": "Zakon o izmenama i dopunama Zakona o zdravstvenoj zaštiti uređuje preuzimanje osnivačkih prava nad kliničko-bolničkim centrima od strane Republike i na nov način uređuje dopunski rad zdravstvenih radnika, zdravstvenih saradnika i drugih zaposlenih u zdravstvu. Prema predlagaču, deo odredbi o specijalizaciji stranih državljana, licenciranju i dopunskom radu se briše.",
+  "ukratko": "Закон о изменама и допунама Закона о здравственој заштити уређује преузимање оснивачких права над клиничко-болничким центрима од стране Републике и на нов начин уређује допунски рад здравствених радника, здравствених сарадника и других запослених у здравству. Према предлагачу, део одредби о специјализацији страних држављана, лиценцирању и допунском раду се брише.",
   "razlozi": [
-   "Kliničko-bolnički centar obavlja sekundarnu i tercijarnu zdravstvenu zaštitu i visoko specijalizovanu delatnost, a predlagač navodi da je od posebnog značaja za Republiku.",
-   "Predlagač navodi da osnivačka prava nad kliničko-bolničkim centrima treba da vrši Republika, jer je to, prema njegovom mišljenju, usklađeno s ostalim odredbama Zakona.",
-   "Predlagač navodi da se dopunski rad uređuje na nov način, radi praćenja i kontrole njegove primene u zdravstvu.",
-   "Predlagač navodi da je celishodnije da specijalizaciju stranih državljana odobrava ministarstvo zdravlja one države u kojoj stranac obavlja zdravstvenu delatnost, a da se upis vrši na fakultetima u Republici Srbiji prema međusobnom sporazumu."
+   "Клиничко-болнички центар обавља секундарну и терцијарну здравствену заштиту и високо специјализовану делатност, а предлагач наводи да је од посебног значаја за Републику.",
+   "Предлагач наводи да оснивачка права над клиничко-болничким центрима треба да врши Република, јер је то, према његовом мишљењу, усклађено с осталим одредбама Закона.",
+   "Предлагач наводи да се допунски рад уређује на нов начин, ради праћења и контроле његове примене у здравству.",
+   "Предлагач наводи да је целисходније да специјализацију страних држављана одобрава министарство здравља оне државе у којој странац обавља здравствену делатност, а да се упис врши на факултетима у Републици Србији према међусобном споразуму."
   ],
   "promene": [
-   "Osnivač kliničko-bolničkog centra postaje Republika.",
-   "Direktora, zamenika direktora i članove upravnog i nadzornog odbora kliničko-bolničkog centra imenuje i razrešava Vlada, a Vlada daje saglasnost na statut klinike, kliničkog centra, instituta i Zavoda za zdravstvenu zaštitu radnika Ministarstva unutrašnjih poslova čiji je osnivač Republika.",
-   "Briše se stav 2 člana 185, kojim je bila uređena specijalizacija stranih državljana.",
-   "Briše se članova 198a i 198b; prema obrazloženju, zdravstveni saradnici se licenciraju u nadležnim komorama odnosno udruženjima. Briše se i čl. 200. i 201.",
-   "Dopunski rad se uređuje na nov način: zdravstveni radnik, zdravstveni saradnik i drugo zaposleno lice koji radi puno radno vreme može kod drugog poslodavca obavljati poslove iz svoje struke van redovnog radnog vremena, na osnovu ugovora u ukupnom trajanju do jedne trećine punog radnog vremena. O ugovoru se obaveštava direktor ustanove, a primerak se u roku od 15 dana dostavlja zdravstvenoj inspekciji."
+   "Оснивач клиничко-болничког центра постаје Република.",
+   "Директора, заменика директора и чланове управног и надзорног одбора клиничко-болничког центра именује и разрешава Влада, а Влада даје сагласност на статут клинике, клиничког центра, института и Завода за здравствену заштиту радника Министарства унутрашњих послова чији је оснивач Република.",
+   "Брише се став 2 члана 185, којим је била уређена специјализација страних држављана.",
+   "Брише се чланова 198а и 198б; према образложењу, здравствени сарадници се лиценцирају у надлежним коморама односно удружењима. Брише се и чл. 200. и 201.",
+   "Допунски рад се уређује на нов начин: здравствени радник, здравствени сарадник и друго запослено лице који ради пуно радно време може код другог послодавца обављати послове из своје струке ван редовног радног времена, на основу уговора у укупном трајању до једне трећине пуног радног времена. О уговору се обавештава директор установе, а примерак се у року од 15 дана доставља здравственој инспекцији."
   ],
-  "sredstva": "Predlagač navodi da je za preuzimanje osnivačkih prava nad kliničko-bolničkim centrima i za kapitalna ulaganja potrebno obezbediti 150.000.000 dinara iz budžeta Republike Srbije, koja su opredeljena za 2016. godinu, jer ta odredba stupa na snagu 1. januara 2016. godine."
+  "sredstva": "Предлагач наводи да је за преузимање оснивачких права над клиничко-болничким центрима и за капитална улагања потребно обезбедити 150.000.000 динара из буџета Републике Србије, која су опредељена за 2016. годину, јер та одредба ступа на снагу 1. јануара 2016. године."
  },
  "usage": {},
  "law": "Zakon o izmenama i dopunama Zakona o zdravstvenoj zaštiti",

@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "bf5f1eb4d33dbf45cd076a2be158ae7c1681a07b97052d25622dc6e6df408e0e",
  "summary": {
-  "ukratko": "Predlog zakona uređuje istraživanje nesreća i nezgoda u vazdušnom, železničkom i vodnom saobraćaju. Prema образложењу, predviđa osnivanje jednog Centra za istraživanje nesreća u vazdušnom, železničkom i vodnom saobraćaju, koji bi bio nezavisan od nadležnih organa i učesnika u saobraćaju.",
+  "ukratko": "Предлог закона уређује истраживање несрећа и незгода у ваздушном, железничком и водном саобраћају. Према образложењу, предвиђа оснивање једног Центра за истраживање несрећа у ваздушном, железничком и водном саобраћају, који би био независан од надлежних органа и учесника у саобраћају.",
   "razlozi": [
-   "Predlagač navodi usklađivanje sa propisima Evropske unije i standardima Međunarodne organizacije civilnog vazduhoplovstva (ICAO) i Međunarodne pomorske organizacije (IMO).",
-   "Predlagač navodi da u oblasti železničkog i vodnog saobraćaja nije obrazovano telo za istraživanje nesreća, dok u vazdušnom saobraćaju takvo telo postoji od 2010. godine.",
-   "Predlagač navodi da je projekat Twinning Light preporučio izradu jedinstvenog zakona i osnivanje jednog tela za istrage u sva tri vida saobraćaja.",
-   "Predlagač navodi da je cilj unapređenje bezbednosti kroz pouzdane, nepristrasne i nezavisne istrage, odvojene od sudskih i internih istraga."
+   "Предлагач наводи усклађивање са прописима Европске уније и стандардима Међународне организације цивилног ваздухопловства (ICAO) и Међународне поморске организације (IMO).",
+   "Предлагач наводи да у области железничког и водног саобраћаја није образовано тело за истраживање несрећа, док у ваздушном саобраћају такво тело постоји од 2010. године.",
+   "Предлагач наводи да је пројекат Twinning Light препоручио израду јединственог закона и оснивање једног тела за истраге у сва три вида саобраћаја.",
+   "Предлагач наводи да је циљ унапређење безбедности кроз поуздане, непристрасне и независне истраге, одвојене од судских и интерних истрага."
   ],
   "promene": [
-   "Uvodi se Centar za istraživanje nesreća u vazdušnom, železničkom i vodnom saobraćaju, sa svojstvom pravnog lica i sedištem u Beogradu.",
-   "Centar sprovodi tehničke istrage i daje bezbednosne preporuke, koje se donose naredbom i upućuju nadležnim stranama i organima.",
-   "Utvrđuju se istražni postupci posebno za vazdušni, železnički, pomorski i unutrašnji vodni saobraćaj, uključujući rokove za pokretanje bezbednosne istrage u pomorskoj i unutrašnjoj plovidbi.",
-   "Propisuje se obaveza obaveštavanja ministarstva nadležnog za saobraćaj i nadležnih međunarodnih organizacija o početku istrage u roku od sedam dana.",
-   "Propisuju se službene legitimacije za glavnog istražitelja i zaposlene koji rade na istragama, kao i obaveza čuvanja poverljivosti podataka i dokaza."
+   "Уводи се Центар за истраживање несрећа у ваздушном, железничком и водном саобраћају, са својством правног лица и седиштем у Београду.",
+   "Центар спроводи техничке истраге и даје безбедносне препоруке, које се доносе наредбом и упућују надлежним странама и органима.",
+   "Утврђују се истражни поступци посебно за ваздушни, железнички, поморски и унутрашњи водни саобраћај, укључујући рокове за покретање безбедносне истраге у поморској и унутрашњој пловидби.",
+   "Прописује се обавеза обавештавања министарства надлежног за саобраћај и надлежних међународних организација о почетку истраге у року од седам дана.",
+   "Прописују се службене легитимације за главног истражитеља и запослене који раде на истрагама, као и обавеза чувања поверљивости података и доказа."
   ],
-  "sredstva": "Predlagač navodi da su za sprovođenje zakona u 2016. godini potrebna okvirna sredstva od 37.971.000 dinara, namenjena zapošljavanju šest novih zaposlenih i pokrivanju tekućih rashoda, uz obezbeđenje sredstava u budžetu Republike Srbije."
+  "sredstva": "Предлагач наводи да су за спровођење закона у 2016. години потребна оквирна средства од 37.971.000 динара, намењена запошљавању шест нових запослених и покривању текућих расхода, уз обезбеђење средстава у буџету Републике Србије."
  },
  "usage": {},
  "law": "Zakon o istraživanju nesreća u vazdušnom, železničkom i vodnom saobraćaju",

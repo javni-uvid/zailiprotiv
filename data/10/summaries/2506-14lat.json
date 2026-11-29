@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "10c07e32bd19252ee14fc8e5ef54bfb67ec183d0a146c8d054b6c735ff19b963",
  "summary": {
-  "ukratko": "Prema predlagaču, zakon uređuje uslove za izvoz i uvoz naoružanja i vojne opreme, pružanje brokerskih usluga i tehničke pomoći, transport i tranzit, kao i postupke izdavanja dozvola i ovlašћenja nadležnih organa.",
+  "ukratko": "Према предлагачу, закон уређује услове за извоз и увоз наоружања и војне опреме, пружање брокерских услуга и техничке помоћи, транспорт и транзит, као и поступке издавања дозвола и овлашћења надлежних органа.",
   "razlozi": [
-   "Usklађivanje sa novim pravilima i procedurama Evropske unije i primena Zajedničke pozicije EU.",
-   "Primena međunarodnih sporazuma i režima (Vasenarski aranžman, Grupa nuklearnih snabdevača, Australijska grupa, Zanger komitet, Režim kontrole raketne tehnologije), uз uslov za status u tim režimima.",
-   "Zaštita odbrambenih, bezbednosnih i spoljnopolitičkih interesa Republike Srbije i poštovanje međunarodnih obaveza, uključujući rešenja iz Ugovora o trgovini oružjem UN (ATT).",
-   "Zakon o spoljnoj trgovini naoružanjem, vojnom opremom i robom dvostruke namene iz 2005. godine je, prema predlagaču, u velikoj meri prevaziđen."
+   "Усклађивање са новим правилима и процедурама Европске уније и примена Заједничке позиције ЕУ.",
+   "Примена међународних споразума и режима (Васенарски аранжман, Група нуклеарних снабдевача, Аустралијска група, Зангер комитет, Режим контроле ракетне технологије), уз услов за статус у тим режимима.",
+   "Заштита одбрамбених, безбедносних и спољнополитичких интереса Републике Србије и поштовање међународних обавеза, укључујући решења из Уговора о трговини оружјем УН (ATT).",
+   "Закон о спољној трговини наоружањем, војном опремом и робом двоструке намене из 2005. године је, према предлагачу, у великој мери превазиђен."
   ],
   "promene": [
-   "Izvoz i uvoz naoružanja i vojne opreme uređuje se posebnim zakonom, odvojeno od robe dvostruke namene.",
-   "Izvoz, uvoz, brokerske usluge i tehnička pomoć vrše se na osnovu dozvole Ministarstva.",
-   "Vlada utvrđuje Nacionalnu kontrolnu listu naoružanja i vojne opreme, usklađenu sa listom EU.",
-   "Uvodi se Registar lica ovlašćenih za obavljanje poslova, uz obavezu obaveštavanja o promenama u roku od 15 dana.",
-   "Zabranjuje se tehnička pomoć koja je namenjena oružju za masovno uništavanje ili državama pod embargom, a uvodi se i obaveza potvrde krajnjeg korisnika (End User Certificate)."
+   "Извоз и увоз наоружања и војне опреме уређује се посебним законом, одвојено од робе двоструке намене.",
+   "Извоз, увоз, брокерске услуге и техничка помоћ врше се на основу дозволе Министарства.",
+   "Влада утврђује Националну контролну листу наоружања и војне опреме, усклађену са листом ЕУ.",
+   "Уводи се Регистар лица овлашћених за обављање послова, уз обавезу обавештавања о променама у року од 15 дана.",
+   "Забрањује се техничка помоћ која је намењена оружју за масовно уништавање или државама под ембаргом, а уводи се и обавеза потврде крајњег корисника (Енд User Certificate)."
   ],
-  "sredstva": "Predlagač navodi da za sprovođenje ovog zakona nije potrebno obezbediti dodatna finansijska sredstva u budžetu Republike Srbije."
+  "sredstva": "Предлагач наводи да за спровођење овог закона није потребно обезбедити додатна финансијска средства у буџету Републике Србије."
  },
  "usage": {},
  "law": "Zakon o izvozu i uvozu naoružanja i vojne opreme",

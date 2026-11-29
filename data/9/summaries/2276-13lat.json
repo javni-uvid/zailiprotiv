@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "aeff31027cdd8b931bc175831825e56698f0f9b2df0aaa809b7a5ac9b21b0619",
  "summary": {
-  "ukratko": "Zakon uređuje vođenje poslovnih knjiga, priznavanje i vrednovanje imovine, obaveza, prihoda i rashoda, kao i sastavljanje, dostavljanje i obelodanjivanje finansijskih izveštaja pravnih lica i preduzetnika. Prema obrazloženju predlagača, ovim zakonom se materija korporativnog računovodstva izdvaja iz aktuelnog Zakona o računovodstvu i reviziji, a revizija se uređuje posebnim zakonom.",
+  "ukratko": "Закон уређује вођење пословних књига, признавање и вредновање имовине, обавеза, прихода и расхода, као и састављање, достављање и обелодањивање финансијских извештаја правних лица и предузетника. Према образложењу предлагача, овим законом се материја корпоративног рачуноводства издваја из актуелног Закона о рачуноводству и ревизији, а ревизија се уређује посебним законом.",
   "razlozi": [
-   "Usklađivanje sa Četvrtom i Sedmom direktivom Evropske unije, koje predlagač navodi kao osnovu za uređenje finansijskog izveštavanja privrednih društava.",
-   "Prilagođavanje računovodstvenih pravila ekonomskoj snazi i veličini pravnih lica, uvođenjem novih kriterijuma za razvrstavanje i kategorije mikro pravnih lica.",
-   "Uvođenje Međunarodnog standarda finansijskog izveštavanja za mala i srednja pravna lica (MSFI za MSP), koji je prepoznatljiv na širokom prostoru i zasnovan na istom okviru kao puni MRS/MSFI.",
-   "Unapređenje kontrole primene zakona i pojednostavljenje dostavljanja finansijskih izveštaja, uključujući elektronsko dostavljanje Agenciji za privredne registre."
+   "Усклађивање са Четвртом и Седмом директивом Европске уније, које предлагач наводи као основу за уређење финансијског извештавања привредних друштава.",
+   "Прилагођавање рачуноводствених правила економској снази и величини правних лица, увођењем нових критеријума за разврставање и категорије микро правних лица.",
+   "Увођење Међународног стандарда финансијског извештавања за мала и средња правна лица (MSFI за MSP), који је препознатљив на широком простору и заснован на истом оквиру као пуни MRS/MSFI.",
+   "Унапређење контроле примене закона и поједностављење достављања финансијских извештаја, укључујући електронско достављање Агенцији за привредне регистре."
   ],
   "promene": [
-   "Pravna lica se razvrstavaju na mikro, mala, srednja i velika prema novim kriterijumima o broju zaposlenih, poslovnom prihodu i vrednosti poslovne imovine.",
-   "Uvodi se kategorija mikro pravnih lica, koja sastavljaju Bilans stanja i Bilans uspeha, uz pojednostavljena pravila za vođenje poslovnih knjiga.",
-   "Velika pravna lica i javna društva i dalje primenjuju MRS/MSFI, a mala i srednja pravna lica primenjuju MSFI za MSP od finansijskih izveštaja sastavljenih na dan 31. decembra 2014. godine.",
-   "Finansijski izveštaji se Agenciji za privredne registre dostavljaju elektronskim putem, počev od godišnjih izveštaja za 2014. godinu, a za mikro pravna lica od godišnjih izveštaja za 2015. godinu; računovodstvene isprave mogu biti potpisane sertifikovanim elektronskim potpisom.",
-   "Poreska uprava se određuje kao nadzorni organ za proveru ispravnosti evidentiranja poslovnih promena u poslovnim knjigama, a rok za dostavljanje usvojenih i revidiranih finansijskih izveštaja Agenciji za privredne registre skraćuje se na 30. jun."
+   "Правна лица се разврставају на микро, мала, средња и велика према новим критеријумима о броју запослених, пословном приходу и вредности пословне имовине.",
+   "Уводи се категорија микро правних лица, која састављају Биланс стања и Биланс успеха, уз поједностављена правила за вођење пословних књига.",
+   "Велика правна лица и јавна друштва и даље примењују MRS/MSFI, а мала и средња правна лица примењују MSFI за MSP од финансијских извештаја састављених на дан 31. децембра 2014. године.",
+   "Финансијски извештаји се Агенцији за привредне регистре достављају електронским путем, почев од годишњих извештаја за 2014. годину, а за микро правна лица од годишњих извештаја за 2015. годину; рачуноводствене исправе могу бити потписане сертификованим електронским потписом.",
+   "Пореска управа се одређује као надзорни орган за проверу исправности евидентирања пословних промена у пословним књигама, а рок за достављање усвојених и ревидираних финансијских извештаја Агенцији за привредне регистре скраћује се на 30. јун."
   ],
-  "sredstva": "Predlagač navodi da je preliminarna procena Agencije za privredne registre za nabavku opreme i prilagođavanje informacionog sistema za elektronsko dostavljanje finansijskih izveštaja oko 2,6 miliona evra, što bi trebalo planirati kao rashod budžeta za 2014. godinu, uz mogućnost finansiranja iz donatorskih sredstava međunarodnih razvojnih institucija."
+  "sredstva": "Предлагач наводи да је прелиминарна процена Агенције за привредне регистре за набавку опреме и прилагођавање информационог система за електронско достављање финансијских извештаја око 2,6 милиона евра, што би требало планирати као расход буџета за 2014. годину, уз могућност финансирања из донаторских средстава међународних развојних институција."
  },
  "usage": {},
  "law": "Zakon o računovodstvu",

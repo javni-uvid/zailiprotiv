@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "60bcb62701d0db4fd29856d06df890b02318322374eaf6866cf44759e9f8bb12",
  "summary": {
-  "ukratko": "Predlagač navodi da zakon menja Zakon o biocidnim proizvodima zbog prestanka rada Agencije za hemikalije, tako što prenosi nadležnost na ministarstvo i zamenjuje naknade taksama koje su prihod budžeta Republike Srbije.",
+  "ukratko": "Предлагач наводи да закон мења Закон о биоцидним производима због престанка рада Агенције за хемикалије, тако што преноси надлежност на министарство и замењује накнаде таксама које су приход буџета Републике Србије.",
   "razlozi": [
-   "Agencija za hemikalije prestala je sa radom 29. septembra 2012. godine, a osnovni zakon je i dalje kao nadležan organ navodio tu agenciju.",
-   "Potrebno je usklađivanje sa Zakonom o budžetskom sistemu, koji zahteva reviziju naknada i taksi u posebnim zakonima.",
-   "Dosadašnji zajednički organ inspekcija, prema navodima, nije bio efikasan zbog nepostojanja podele nadležnosti između inspekcija.",
-   "Potreban je kontinuitet u funkcionisanju sistema upravljanja biocidnim proizvodima."
+   "Агенција за хемикалије престала је са радом 29. септембра 2012. године, а основни закон је и даље као надлежан орган наводио ту агенцију.",
+   "Потребно је усклађивање са Законом о буџетском систему, који захтева ревизију накнада и такси у посебним законима.",
+   "Досадашњи заједнички орган инспекција, према наводима, није био ефикасан због непостојања поделе надлежности између инспекција.",
+   "Потребан је континуитет у функционисању система управљања биоцидним производима."
   ],
   "promene": [
-   "Brisana je nadležnost Agencije za hemikalije; nadležan za propisivanje vrsta biocidnih proizvoda je ministar nadležan za poslove zaštite životne sredine.",
-   "Brisane su naknade koje su bile prihod Agencije za hemikalije, a umesto njih propisuju se takse koje su prihod budžeta Republike Srbije.",
-   "Precizirana je nadležnost inspekcija za zaštitu životne sredine, sanitarne, veterinarske i tržišne inspekcije u nadzoru nad biocidnim proizvodima.",
-   "Žalbe na rešenja inspektora rešavaju ministri nadležni za životnu sredinu, zdravlje, veterinu i trgovinu, a njihova rešenja su konačna uz mogućnost upravnog spora.",
-   "Uvedene su prelazne odredbe za okončanje započetih postupka i rok od tri meseca za donošenje podzakonskog propisa."
+   "Брисана је надлежност Агенције за хемикалије; надлежан за прописивање врста биоцидних производа је министар надлежан за послове заштите животне средине.",
+   "Брисане су накнаде које су биле приход Агенције за хемикалије, а уместо њих прописују се таксе које су приход буџета Републике Србије.",
+   "Прецизирана је надлежност инспекција за заштиту животне средине, санитарне, ветеринарске и тржишне инспекције у надзору над биоцидним производима.",
+   "Жалбе на решења инспектора решавају министри надлежни за животну средину, здравље, ветерину и трговину, а њихова решења су коначна уз могућност управног спора.",
+   "Уведене су прелазне одредбе за окончање започетих поступка и рок од три месеца за доношење подзаконског прописа."
   ],
-  "sredstva": "Predlagač navodi da za sprovođenje zakona nisu potrebna dodatna finansijska sredstva iz budžeta, jer su sredstva za ove poslove već obezbeđena i preuzeta od Agencije za hemikalije."
+  "sredstva": "Предлагач наводи да за спровођење закона нису потребна додатна финансијска средства из буџета, јер су средства за ове послове већ обезбеђена и преузета од Агенције за хемикалије."
  },
  "usage": {},
  "law": "Zakon o izmenama i dopunama Zakona o biocidnim proizvodima",

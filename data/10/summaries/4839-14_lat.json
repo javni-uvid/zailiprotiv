@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "bfcdd1672e9d9125b6dedb7d9c09d273d956498f04d6b0339ef9f4be3409fd0e",
  "summary": {
-  "ukratko": "Prema predlagaču, zakon uređuje usklађivanje Zakona o pomorskoj plovidbi sa Konvencijom Међународне организације рада о раду поморaca, уводи пomorske identifikacione karte i menja uslove za rad pomoraca. Predlagač navodi i usklađivanje sa Zakonom o prekršajima.",
+  "ukratko": "Према предлагачу, закон уређује усклађивање Закона о поморској пловидби са Конвенцијом Међународне организације рада о раду помораца, уводи поморске идентификационе карте и мења услове за рад помораца. Предлагач наводи и усклађивање са Законом о прекршајима.",
   "razlozi": [
-   "Predlagač navodi usklađivanje domaćeg zakonodavstva sa Konvencijom MOR o radu pomoraca, koja je stupila na snagu juna 2012. godine.",
-   "Predlagač navodi da srpski državljani koji rade kao pomorci imaju poteškoće zbog zabrane privremenog izlaska na kopno i zabrane tranzita bez vize, jer nemaju identifikacionu kartu pomorca u skladu sa Konvencijom.",
-   "Predlagač navodi usklađivanje sa Zakonom o putnim ispravama, prema kojem pomorska knjižica ne može da se koristi kao putna isprava.",
-   "Predlagač navodi usklađivanje sa Zakonom o prekršajima, koji je stupio na snagu 1. marta 2014. godine."
+   "Предлагач наводи усклађивање домаћег законодавства са Конвенцијом МОР о раду помораца, која је ступила на снагу јуна 2012. године.",
+   "Предлагач наводи да српски држављани који раде као поморци имају потешкоће због забране привременог изласка на копно и забране транзита без визе, јер немају идентификациону карту поморца у складу са Конвенцијом.",
+   "Предлагач наводи усклађивање са Законом о путним исправама, према којем поморска књижица не може да се користи као путна исправа.",
+   "Предлагач наводи усклађивање са Законом о прекршајима, који је ступио на снагу 1. марта 2014. године."
   ],
   "promene": [
-   "Pomorska knjižica se definiše kao javna isprava kojom se dokazuje osposobljenost, zdravstveno stanje, svojstvo člana posade i trajanje zaposlenja; više ne služi kao dokaz o državljanstvu ni kao putna isprava.",
-   "Uvode se pomorske identifikacione karte sa biometrijskim podatkom zasnovanim na otisku prsta, kao javne isprave kojima se dokazuju identitet i srpsko državljanstvo.",
-   "Uvodi se obaveza poslodavca da ugovor o radu pomorca registruje kod nadležnog organa prema sedištu poslodavca i da zaključi polisu osiguranja ili drugo finansijsko jemstvo za slučaj smrti ili povrede na radu pomorca.",
-   "Propisuje se da lice mlađe od 18 godina ne sme da bude zaposleno na brodu ako bi obavljanje poslova ugrozilo njegovo zdravlje ili bezbednost, i da poslodavac o svom trošku omogućava zdravstvene preglede pomoraca.",
-   "預viđa se prenošenje nadležnosti za donošenje dela podzakonskih akata sa ministarstva na Vladu."
+   "Поморска књижица се дефинише као јавна исправа којом се доказује оспособљеност, здравствено стање, својство члана посаде и трајање запослења; више не служи као доказ о држављанству ни као путна исправа.",
+   "Уводе се поморске идентификационе карте са биометријским податком заснованим на отиску прста, као јавне исправе којима се доказују идентитет и српско држављанство.",
+   "Уводи се обавеза послодавца да уговор о раду поморца региструје код надлежног органа према седишту послодавца и да закључи полису осигурања или друго финансијско јемство за случај смрти или повреде на раду поморца.",
+   "Прописује се да лице млађе од 18 година не сме да буде запослено на броду ако би обављање послова угрозило његово здравље или безбедност, и да послодавац о свом трошку омогућава здравствене прегледе помораца.",
+   "預виђа се преношење надлежности за доношење дела подзаконских аката са министарства на Владу."
   ],
-  "sredstva": "Predlagač navodi da za sprovođenje ovog zakona nije potrebno obezbediti sredstva u budžetu Republike Srbije."
+  "sredstva": "Предлагач наводи да за спровођење овог закона није потребно обезбедити средства у буџету Републике Србије."
  },
  "usage": {},
  "law": "Zakon o izmenama i dopunama Zakona o pomorskoj plovidbi",

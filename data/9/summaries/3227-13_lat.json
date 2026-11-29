@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "7fd5405e19bf02a1680517420fd33dcab328ce37c4858c908ae835b4ce8471ed",
  "summary": {
-  "ukratko": "Zakon menja Zakon o ministarstvima. Према образложењу предлагача, обављање послова државне управе организује се у оквиру 18 министарстава, а делокруг појединих министарстава се мења.",
+  "ukratko": "Закон мења Закон о министарствима. Према образложењу предлагача, обављање послова државне управе организује се у оквиру 18 министарстава, а делокруг појединих министарстава се мења.",
   "razlozi": [
-   "Предлагач наводи načelo racionalnosti u organizovanju poslova državne uprave.",
-   "Предлагач наводи grupisanje istovrsnih ili srodnih poslova i specijalizaciju poslova.",
-   "Предлагач наводи da se poslovi iz oblasti finansija i privrede, koji su se obavljali u jednom ministarstvu, grupišu u dva različita ministarstva.",
-   "Предлагач наводи potrebu da se obezbedi kontinuirano funkcionisanje organa državne uprave i da se otkloni mogućnost štetnih posledica po rad organa i organizacija."
+   "Предлагач наводи начело рационалности у организовању послова државне управе.",
+   "Предлагач наводи груписање истоврсних или сродних послова и специјализацију послова.",
+   "Предлагач наводи да се послови из области финансија и привреде, који су се обављали у једном министарству, групишу у два различита министарства.",
+   "Предлагач наводи потребу да се обезбеди континуирано функционисање органа државне управе и да се отклони могућност штетних последица по рад органа и организација."
   ],
   "promene": [
-   "Obavljanje poslova državne uprave organizuje se u okviru 18 ministarstava.",
-   "Ministarstvo finansija i privrede se deli na Ministarstvo finansija i Ministarstvo privrede.",
-   "Menja se delokrug pojedinih ministarstava radi racionalnijeg grupisanja poslova iz srodnih oblasti.",
-   "Uređuje se preuzimanje poslova i elemenata organizacije radi nastavka rada organa državne uprave.",
-   "Zakon stupa na snagu danom objavljivanja, pre osmog dana od dana objavljivanja."
+   "Обављање послова државне управе организује се у оквиру 18 министарстава.",
+   "Министарство финансија и привреде се дели на Министарство финансија и Министарство привреде.",
+   "Мења се делокруг појединих министарстава ради рационалнијег груписања послова из сродних области.",
+   "Уређује се преузимање послова и елемената организације ради наставка рада органа државне управе.",
+   "Закон ступа на снагу даном објављивања, пре осмог дана од дана објављивања."
   ],
-  "sredstva": "Предлагач наводи da za sprovođenje ovog zakona nije potrebno obezbediti dodatna sredstva u budžetu Republike Srbije."
+  "sredstva": "Предлагач наводи да за спровођење овог закона није потребно обезбедити додатна средства у буџету Републике Србије."
  },
  "usage": {},
  "law": "Zakon o izmenama i dopunama Zakona o ministarstvima",
