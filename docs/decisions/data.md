@@ -335,6 +335,10 @@ as the change. The principles and the rules of work are in AGENTS.md.
   to two who did not make it. The notes (52501, speech 00042) give the speaker: Стефан Јањић. The note is gone and the
   objection is his, split to 25 words. No other text of the model's holds such a note ("заменити:", "није
   релевантно", "TODO" and the like, over every summary, debate and overview).
+- **The debate summaries split** (29 Nov 2026): 103 summaries, 730 sentences, by the same checks and, for what MPs
+  say, principle 6 besides: every sentence that carries a claim keeps its speaker (name and group, or "Наводи и да…",
+  "Према њему…"), the speech verb as written, nothing softened or sharpened, quotes as the notes have them. Every
+  split that moved or added an attribution was read by hand.
 
 ## The data runs
 
