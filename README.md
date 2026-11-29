@@ -49,7 +49,8 @@ računamo", which says how it is written and by which model. Every page is also 
   its composition list them (`zailiprotiv offices`, beside the Assembly's news kept in `data/vesti.json`). The live page
   shows the speaker's under their portrait ("O govorniku").
 - **Varnice:** from the notes, by rule, with no model: the chair's measures, exchanges of replies, harsh words, who
-  speaks most; per convocation and over all of them.
+  speaks most; per convocation and over all of them. A name the notes plainly misspell is joined to its MP, and the
+  measure says how the notes write it.
 - **Skupština:** sittings, weeks, convocations, the Assembly in numbers. "Sednice" opens on the latest sitting as a card:
   its summary written from its days' summaries, its numbers, its longest speakers and its time by list, and its days folded
   in it, each with its title, time and faces; then each convocation's numbers and its sittings by year. A sitting's page
