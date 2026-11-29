@@ -343,6 +343,13 @@ as the change. The principles and the rules of work are in AGENTS.md.
   subject of every new sentence, the speech verb as written ("Тражи и да…", "Замера и што…"), no impersonal "наводи
   се", the quotes under each point untouched. With it every model-written text of the site keeps to 25 words a
   sentence.
+- **Splits that chose a reading about a person, settled or put back** (29 Nov 2026, the conductor's check of
+  #396–#412): a split that had to choose who says, asks or warns what is a statement about a person. Two were read in
+  the notes and stand (Понош, 14/2147-25: "затражили сте малу помоћ пријатеља… Послали сте то ЦеСИД-у и ЦРТА";
+  Влаховић, overview: the committee "су се залетели" in calling the amendments unconstitutional). Seventeen are put
+  back as the model wrote them, over 25 words: their list is in the pull request (#413 or the next). Nothing marks them
+  in code: `duzina` checks a text only when it is written, so an old sentence left long is no warning; a summary
+  written again will be split by the model itself.
 
 ## The data runs
 
