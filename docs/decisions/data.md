@@ -288,6 +288,15 @@ as the change. The principles and the rules of work are in AGENTS.md.
 - **The Fourteenth's bill summaries, the second and last batch** (29 Nov 2026): the other 207 files, 551 sentences
   (`2133` to `972-25` in name order), split by the same rules and checks. No bill summary of the Fourteenth has a
   sentence over 25 words now. The other convocations' summaries are not split (the maintainer: the Fourteenth only).
+- **Latin letters in the model's Cyrillic texts, made Cyrillic** (29 Nov 2026, the maintainer: "Popravi te greške").
+  Over every convocation's bill summaries, debate summaries and MP overviews (`tools/popravi_slova.py`): a Latin letter
+  inside a Cyrillic word ("подignu", "накнade") and a Serbian word written whole in Latin among Cyrillic ones ("Traži
+  да", "неregularnoj situaciji") made Cyrillic; 681 words in 360 files. Kept: a Roman numeral before a case mark (IУз,
+  IБ, IМ), names and phrases in Latin (a run of Latin words: "Banca Intesa", "UniCredit Bank Srbija a.d. Beograd"),
+  acronyms and units, anything in quotation marks, and an MP's quote from the notes as the notes have it. Nine words
+  are not letter slips but wrong words ("Бcertain", "терország", "правобранthemu"): left, their right form a guess.
+  Besides, a bad conversion of "nj" ("објединјује" → "обједињује", 9), one word broken in two ("неприм ерених"), a
+  doubled letter ("Стступање") and a missing space. Fingerprints are untouched, so nothing is written again.
 
 ## The data runs
 
