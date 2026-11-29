@@ -334,6 +334,14 @@ def qid(text: str) -> str:
 # A group's colour in the newest convocation's bars (19 Nov 2026, the maintainer's decision, as on the live page: an
 # exception to "colour only for za and protiv", in hues apart from those two; the key always names each group). The
 # MPs of no group share the third; a group not named here stays a shade of grey.
+def group_names(root: Path) -> dict[tuple[str, str], str]:
+    """A group's full name by (convocation, label as the roll calls write it, in Latin, without brackets), from the
+    Assembly's pages on its composition (data/group_names.json, read once on 29 Nov 2026); a label not joined has none."""
+    kept = json.loads((root / "group_names.json").read_text(encoding="utf-8")) if (root / "group_names.json").exists() else {}
+    return {(c, latin(label).strip("() ")): latin(name) for c, v in kept.get("conv", {}).items()
+            for label, name in v["names"].items()}
+
+
 def ladder_holds(groups: list[dict]) -> bool:
     """Whether the lists' colours still follow the rule they were chosen by (29 Nov 2026): a ladder of lightness by seats
     in the newest convocation, the list with most seats darkest (live page.LADDER). A list's seats are its members now.
@@ -770,6 +778,7 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
     for (key, g), how in line.items():
         lines_of[(finals[key]["conv"], g)].append((key, how))
     group_slug = {(c, g): f"{c}-{slug(g, 60)}" for (c, g), ls in lines_of.items() if len(ls) >= 5 and any(ch.isalnum() for ch in g)}  # no group (" ", "()"): no page
+    env.globals["group_full"] = group_names(root)
     # Portraits from the Assembly's list of MPs (data/photos/, the `photos` command), by the MP's key.
     photo_of = {}
     if src.photos is not None:

@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% set section = "poslanici" %}
 {% from "macros.html" import bar, plural, how with context %}
-{% block title %}{{ g.name }}, {{ g.conv_name }} saziv — Za ili Protiv{% endblock %}
+{% block title %}{{ group_full.get((g.conv, g.name)) or g.name }}, {{ g.conv_name }} saziv — Za ili Protiv{% endblock %}
 {% block description %}Poslanička grupa {{ g.name }} u {{ g.conv_name|lower }} sazivu: članovi, kako glasa po oblastima i na kojim zakonima se podelila.{% endblock %}
 {% block main %}
+{% set full = group_full.get((g.conv, g.name)) %}
 {% macro vrows(vs) -%}
 <ul class="rows compact">
 {% for v in vs %}
@@ -18,8 +19,8 @@
 </ul>
 {%- endmacro %}
 <p class="crumbs"><a href="../grupe.html">Poslaničke grupe</a> › {{ g.conv_name }} saziv</p>
-<h1>{{ g.name }}</h1>
-<p class="meta">{{ g.conv_name }} saziv · najviše {{ g.members }} {{ plural(g.members, "poslanik", "poslanika", "poslanika") }} na jednom glasanju · pod ovim nazivom u listinzima glasanja od {{ g.first|day_of }} do {{ g.last|day_of }}</p>
+<h1>{{ full or g.name }}</h1>
+<p class="meta">{% if full %}{{ g.name }} · {% endif %}{{ g.conv_name }} saziv · najviše {{ g.members }} {{ plural(g.members, "poslanik", "poslanika", "poslanika") }} na jednom glasanju · pod ovim nazivom u listinzima glasanja od {{ g.first|day_of }} do {{ g.last|day_of }}</p>
 
 <section class="outcome mp-outcome">
   <div class="big"><div class="t-za"><b>{{ g.lines.za or 0 }}</b><span>za</span></div><div class="t-protiv"><b>{{ g.lines.protiv or 0 }}</b><span>protiv</span></div></div>

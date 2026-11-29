@@ -553,6 +553,13 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   rem, so one at larger text), names breaking only between words, the fifth face left out; nothing scrolls sideways.
   The keys of "Sa kim glasa isto" and of the areas' words (method page, an MP's page and votes page) say "od svakih
   100" with both ends of each step, as the code computes them (`leaning`; the agreement table's thresholds).
+- **Groups' full names** (29 Nov 2026, the maintainer: "Možemo sa punim imenima gde ima smisla i ne zauzima puno"). Read
+  once from the Assembly's page of each convocation's groups (9th–15th; a page lists the groups as they were at the
+  convocation's end) into `data/group_names.json`, with the source. A roll call's label is joined by hand to the
+  name it abbreviates or begins: initials alone mislead (SPS and SDPS of the same words). The labels no name on the
+  page fits are listed as `unread` and keep their label alone. A group's page has the full name as its title and
+  the label beside the convocation under it; the list of groups and a law's table of groups give it as
+  `<abbr title>`, and the first "PG" of that table as "Poslanička grupa": nothing grows wider on a phone.
 
 ## Design rules
 

@@ -44,7 +44,7 @@ računamo", which says how it is written and by which model. Every page is also 
 - **Poslanici:** a page per MP, opening with a card of facts by one rule for all (presence, votes unlike the group,
   hours spoken, the longest speech, exchange partners, the most alike group), then key votes, votes against the
   group, activity on the floor, what they say and every speech linked to its notes; every vote on a page of its own;
-  a page per parliamentary group; presence ranked by one rule for all. **Funkcije u Skupštini** on every MP's page:
+  a page per parliamentary group, titled by its full name as the Assembly's page of its composition gives it; presence ranked by one rule for all. **Funkcije u Skupštini** on every MP's page:
   Speaker, deputy Speaker, a group's chair, each committee and delegation with the role, as the Assembly's pages of
   its composition list them (`zailiprotiv offices`, beside the Assembly's news kept in `data/vesti.json`). The live page
   shows the speaker's under their portrait ("O govorniku").
