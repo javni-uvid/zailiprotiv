@@ -339,6 +339,10 @@ as the change. The principles and the rules of work are in AGENTS.md.
   say, principle 6 besides: every sentence that carries a claim keeps its speaker (name and group, or "Наводи и да…",
   "Према њему…"), the speech verb as written, nothing softened or sharpened, quotes as the notes have them. Every
   split that moved or added an attribution was read by hand.
+- **The MP overviews split** (29 Nov 2026): 179 overviews, 328 points' sentences, by the debates' rules: the MP the
+  subject of every new sentence, the speech verb as written ("Тражи и да…", "Замера и што…"), no impersonal "наводи
+  се", the quotes under each point untouched. With it every model-written text of the site keeps to 25 words a
+  sentence.
 
 ## The data runs
 
