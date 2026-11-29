@@ -285,6 +285,9 @@ as the change. The principles and the rules of work are in AGENTS.md.
   joining words), changes a number or a quote, or leaves a sentence over 25 words; each split was read besides. The
   fingerprints are unchanged, so nothing is written again; a summary written again later loses the split. In batches by
   file: the first, 206 files, 632 sentences (the files 011-1054 to 213-25 in name order).
+- **The Fourteenth's bill summaries, the second and last batch** (29 Nov 2026): the other 207 files, 551 sentences
+  (`2133` to `972-25` in name order), split by the same rules and checks. No bill summary of the Fourteenth has a
+  sentence over 25 words now. The other convocations' summaries are not split (the maintainer: the Fourteenth only).
 
 ## The data runs
 
