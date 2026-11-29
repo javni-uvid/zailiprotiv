@@ -1087,11 +1087,12 @@ table.ballot { width: 100%; border-collapse: collapse; border-top: 2px solid var
 .support-order { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.2rem; margin: .8rem 0; } .support-order dt { color: var(--muted); } .support-order dd { margin: 0; } .acct { font-size: var(--t-4); font-variant-numeric: tabular-nums; letter-spacing: .02em; user-select: all; overflow-wrap: normal; }
 @media (max-width: 340px) { .acct { letter-spacing: 0; } }  /* the account number, whole, on a 320 px screen with Android's Roboto */
 
-/* The groups' colours in the newest convocation's bars (site.GROUP_COLOURS; the same hues as the live page), the
+/* The groups' colours in the newest convocation's bars (site.GROUP_COLOURS; the same as the live page's, page.LADDER:
+   a ladder of lightness by seats, 29 Nov 2026), the
    "prethodni saziv" mark on what is the earlier convocation's, and a place kept for the new one's. */
-:root { --g-av: #3730a3; --g-sl: #e11d48; --g-mn: #0f9d8a; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --g-av: #818cf8; --g-sl: #ef3a5d; --g-mn: #12a594; } }
-:root[data-theme="dark"] { --g-av: #818cf8; --g-sl: #ef3a5d; --g-mn: #12a594; }
+:root { --g-av: #804cfd; --g-sl: #c80543; --g-mn: #0f9e8f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --g-av: #a491fe; --g-sl: #fd1d5a; --g-mn: #1bdbbc; } }
+:root[data-theme="dark"] { --g-av: #a491fe; --g-sl: #fd1d5a; --g-mn: #1bdbbc; }
 .g-av { background: var(--g-av); } .g-sl { background: var(--g-sl); } .g-mn { background: var(--g-mn); }
 .hc-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 2px; margin-right: .35rem; }
 em.prev { font-style: normal; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: var(--t-1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .12rem .5rem; margin-left: .4rem; vertical-align: middle; white-space: nowrap; }
