@@ -568,6 +568,10 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   Sentences of 25 words or fewer, paragraphs of eight lines or fewer at 390 px; the players and recordings an item of
   their own. O projektu: 3 long paragraphs and 5 long sentences before, 1 and 0 after (the one left is a correction's
   record, kept as written). Podrži: the one long sentence split; its three "long paragraphs" are the payment codes.
+- **The Rules' retellings, shorter** (29 Nov 2026, the maintainer: "Pravi skraćivanje u našem klaudu ovde"). Our own
+  explanations in `data/poslovnik/pojmovi.json` have no sentence over 25 words (18 before), the meaning kept: a list
+  split into sentences, never into examples (the warning's grounds stay all of them). The Assembly's articles beside
+  them are word for word and stay as they are; they hold the 85 long sentences left on the page.
 
 ## Design rules
 
