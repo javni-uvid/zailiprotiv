@@ -778,7 +778,7 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
     for (key, g), how in line.items():
         lines_of[(finals[key]["conv"], g)].append((key, how))
     group_slug = {(c, g): f"{c}-{slug(g, 60)}" for (c, g), ls in lines_of.items() if len(ls) >= 5 and any(ch.isalnum() for ch in g)}  # no group (" ", "()"): no page
-    env.globals["group_full"] = group_names(root)
+    group_full = group_names(root)
     # Portraits from the Assembly's list of MPs (data/photos/, the `photos` command), by the MP's key.
     photo_of = {}
     if src.photos is not None:
@@ -961,6 +961,7 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
     env.filters["office_cards"] = lambda rows: office_cards.cards(rows, latin, env.filters["day_of"])
     env.globals["office_cards_shown"] = office_cards.SHOWN
     env.filters["grp"] = lambda g: g if any(ch.isalnum() for ch in g or "") else "Bez poslaničke grupe"  # a roll call's empty or "()"
+    env.globals["group_full"] = group_full  # a group's full name, data/group_names.json
     env.filters["given_first"] = given_first
     env.filters["locative"] = lambda name: name.lower()[:-1] + "om" if name.lower().endswith("i") else name.lower()  # Četrnaesti → (u) četrnaestom
     # A name the Assembly used for more than one law (the same law amended again): its pages' titles carry the day.
