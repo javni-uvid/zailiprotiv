@@ -1536,3 +1536,16 @@ def test_the_time_pills_say_what_they_measure():
         for words in (sed, one, oth):
             assert f'title="{words}"' in t and f'<span class="sr"> ({words})</span>' in t, (name, words)
     assert f'title="{one}"' in (here / "macros.html").read_text(encoding="utf-8")  # a day's row
+
+
+def test_a_groups_full_name_from_the_assemblys_page():
+    """29 Nov 2026, the maintainer: full names "gde ima smisla i ne zauzima puno"; read once, with the source."""
+    import json
+    from pathlib import Path
+    root = Path(site.__file__).parents[2] / "data"
+    full = site.group_names(root)
+    assert full[("14", "PG AV-SNSDS")] == "ALEKSANDAR VUČIĆ - Srbija ne sme da stane"
+    assert full[("12", "SPS")] == "Socijalistička partija Srbije" and full[("12", "SDPS")] == "Socijaldemokratska partija Srbije"
+    kept = json.loads((root / "group_names.json").read_text(encoding="utf-8"))
+    for c, v in kept["conv"].items():
+        assert v["source"].startswith("https://www.parlament.gov.rs/") and not set(v["names"]) & set(v["unread"]), c

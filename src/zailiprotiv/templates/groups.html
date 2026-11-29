@@ -24,7 +24,7 @@
   <table class="groups party">
     <thead><tr><th>Grupa</th><th class="num">Najviše članova</th><th class="num">Za</th><th class="num">Protiv</th><th class="num">Glasa kao većina grupe</th><th class="num">Prisutno</th></tr></thead>
     <tbody>
-    {% for g in groups %}<tr><td><a href="grupa/{{ g.slug }}.html">{{ g.name }}</a> <span class="meta nowrap">{{ g.first[:4] }}{% if g.last[:4] != g.first[:4] %}–{{ g.last[:4] }}{% endif %}</span></td><td class="num">{{ g.members }}</td><td class="num v-text-za">{{ g.lines.za or "" }}</td><td class="num v-text-protiv">{{ g.lines.protiv or "" }}</td><td class="num">{{ (100 * g.cohesion)|round|int }}%</td><td class="num">{% if g.presence %}{{ (100 * g.presence[0] / g.presence[1])|round|int }}%{% else %}—{% endif %}</td></tr>{% endfor %}
+    {% for g in groups %}<tr><td><a href="grupa/{{ g.slug }}.html">{% if group_full.get((g.conv, g.name)) %}<abbr title="{{ group_full[(g.conv, g.name)] }}">{{ g.name }}</abbr>{% else %}{{ g.name }}{% endif %}</a> <span class="meta nowrap">{{ g.first[:4] }}{% if g.last[:4] != g.first[:4] %}–{{ g.last[:4] }}{% endif %}</span></td><td class="num">{{ g.members }}</td><td class="num v-text-za">{{ g.lines.za or "" }}</td><td class="num v-text-protiv">{{ g.lines.protiv or "" }}</td><td class="num">{{ (100 * g.cohesion)|round|int }}%</td><td class="num">{% if g.presence %}{{ (100 * g.presence[0] / g.presence[1])|round|int }}%{% else %}—{% endif %}</td></tr>{% endfor %}
     </tbody>
   </table>
   </div>
