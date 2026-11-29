@@ -578,6 +578,10 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
 - **The warning's retelling follows Article 109 whole** (29 Nov 2026, the maintainer: "3 da"). It had left out
   "odnosno ometa govornika, ili na drugi način ugrožava slobodu govora"; that ground is now said in the Rules' own
   words, in a sentence of its own, and the next ground (addressing another MP directly) in the one after it.
+- **Politika o privatnosti, shorter** (29 Nov 2026, the maintainer: "1 da", of the proposal paragraph by paragraph).
+  No sentence over 25 words (13 before) and no paragraph over eight lines at 390 px (7 before): sentences split,
+  long paragraphs made two. Nothing promised or kept changed; "Čita ih samo da bi poslao mejl." stays said of
+  following, in a sentence of its own, as the maintainer asked.
 
 ## Design rules
 
