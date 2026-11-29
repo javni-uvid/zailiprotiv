@@ -575,6 +575,9 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
 - **O projektu keeps "inače na klik"** (29 Nov 2026, the maintainer: "4 da"). The shortened item on the players had
   dropped it; a link to a shared speech starts by itself only where the browser lets it, and otherwise waits for a
   click. That is a promise under principle 5, so it stays said.
+- **The warning's retelling follows Article 109 whole** (29 Nov 2026, the maintainer: "3 da"). It had left out
+  "odnosno ometa govornika, ili na drugi način ugrožava slobodu govora"; that ground is now said in the Rules' own
+  words, in a sentence of its own, and the next ground (addressing another MP directly) in the one after it.
 
 ## Design rules
 
