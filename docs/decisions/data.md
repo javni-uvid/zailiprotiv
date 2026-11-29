@@ -330,6 +330,11 @@ as the change. The principles and the rules of work are in AGENTS.md.
   "Amsterdam Trade Bank Netherlands", "Deutsche bank AG London". Found by rule: every word #399–#401 made Cyrillic
   beside a Latin word that stayed Latin, whose Cyrillic form is found nowhere in the texts but where it made it; the
   rule gives these and two Serbian words rightly converted (скраћеницом, цевовода). "ex situ" a split's reader found.
+- **A model's leftover note in a debate summary, mended from the notes** (29 Nov 2026): 14/2733-25, an objection read
+  "Ђорђе Комленски (ПГ ЗС-ПС) и Наталија? — није релевантно; заменити: Стефан Јањић (ПГ СЦ-СРЦЕ) наводи…", putting it
+  to two who did not make it. The notes (52501, speech 00042) give the speaker: Стефан Јањић. The note is gone and the
+  objection is his, split to 25 words. No other text of the model's holds such a note ("заменити:", "није
+  релевантно", "TODO" and the like, over every summary, debate and overview).
 
 ## The data runs
 
