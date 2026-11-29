@@ -1,7 +1,9 @@
-"""Latin letters inside an otherwise Cyrillic word, in the model's texts of every convocation, made Cyrillic:
-popravi_slova.py [--apply]. Kept: a Roman numeral before a Cyrillic case mark (IУз, IБ, IМ), a Latin acronym with a
-Cyrillic letter stuck to it (еIDAS: the Cyrillic letter goes Latin), and anything inside a quote. Doubtful (the word
-made Cyrillic is found nowhere else in the texts) is listed and left."""
+"""Latin letters in the model's Cyrillic texts of every convocation (bill and debate summaries, MP overviews), made
+Cyrillic: uv run python tools/popravi_slova.py [--apply] (29 Nov 2026). A Latin letter inside a Cyrillic word, and a
+Serbian word written whole in Latin alone among Cyrillic ones (its Cyrillic form found elsewhere in the texts). Kept:
+a Roman numeral before a case mark (IУз, IБ), runs of Latin words (names, phrases), acronyms (a Cyrillic look-alike
+stuck to one goes Latin: еIDAS), units, anything in quotation marks, and an MP's quote from the notes. GARBLED words
+are wrong words, not slips: listed, left."""
 import json, re, sys
 from collections import Counter
 from pathlib import Path
