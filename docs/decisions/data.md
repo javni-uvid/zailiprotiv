@@ -350,6 +350,13 @@ as the change. The principles and the rules of work are in AGENTS.md.
   back as the model wrote them, over 25 words: their list is in the pull request (#413 or the next). Nothing marks them
   in code: `duzina` checks a text only when it is written, so an old sentence left long is no warning; a summary
   written again will be split by the model itself.
+- **Typos and stray letters found while splitting, mended** (29 Nov 2026, under the maintainer's "Popravi te
+  greške"; `tools/greske_sazetaka.py`): only where the right word is certain from the sentence or the source (a
+  verb's letters, a name as the roll calls spell it, a term as the bill has it); letters of other alphabets to the
+  Serbian one meant (Devanagari ा, Ukrainian є, Macedonian ѓ, soft hyphens); annex letters as the bill writes them
+  (Aneks A, B, V, G, D → А, Б, В, Г, Д); the last Latin words in Cyrillic text. Never in an MP's quote from the notes,
+  a law's title or a fingerprint. Left where the right word is a guess (e.g. "Заявни захтев", "раслодом",
+  "неприходним условима", "делаборацију", ijekavian forms that may be the source's).
 
 ## The data runs
 
