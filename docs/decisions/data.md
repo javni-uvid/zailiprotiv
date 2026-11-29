@@ -307,6 +307,14 @@ as the change. The principles and the rules of work are in AGENTS.md.
   wrong word are put as their bill or the notes have it (након уступања, плурализам, правобраниоцу, успоставио,
   наменским, тероризма, вреднован, приступ, риболовних, наврши …; "Бcertain" before an MP's name dropped), and two
   slips of grammar ("нови пропис", "података"). Fingerprints untouched.
+- **One "dž" read as two letters, and the last Serbian Latin runs** (29 Nov 2026, the conductor's check of #400):
+  "уджбеника" → "уџбеника" (a Cyrillic д before a Latin ž, now merged by `tools/latinica.py`). By rule, no other
+  "дж" stands for "џ", and no word that must not merge was merged (коњунктура, ињекција, наџивети, поџупан: none; the
+  one "Танјуг" is in an MP's quote and the notes write it so). 29 runs of lowercase Serbian Latin words inside
+  Cyrillic texts, left by #400 because one word of each was unknown in Cyrillic, made Cyrillic ("udžbenici i nastavna
+  sredstva"), and one English slip put as its memorandum has it ("after stupanja na snagu" → "након ступања на снагу":
+  "koji su usvojeni nakon stupanja na snagu Zakona o pomorskoj plovidbi"). English and list marks stay ("design and
+  build", "A, B, C").
 
 ## The data runs
 
