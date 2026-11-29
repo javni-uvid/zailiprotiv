@@ -560,6 +560,10 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   page fits are listed as `unread` and keep their label alone. A group's page has the full name as its title and
   the label beside the convocation under it; the list of groups and a law's table of groups give it as
   `<abbr title>`, and the first "PG" of that table as "Poslanička grupa": nothing grows wider on a phone.
+- **The keys of vote words, simpler** (29 Nov 2026, the maintainer of the "od svakih 100" keys: "3 tek sad je
+  komplikovanije"). The method page says in one sentence what is counted, then a two-column table of the word and its
+  percent range, "do ispod" only where an edge would fall between two rows; the areas' key gives the steps toward
+  "za" and one line "isto tako prema protiv". An MP's page and votes page keep a short note and the link.
 
 ## Design rules
 
