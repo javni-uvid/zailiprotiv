@@ -88,20 +88,32 @@ _MONTHS = ("januar", "februar", "mart", "april", "maj", "jun", "jul", "avgust", 
 _WORK_DAY = re.compile(r"dana rada,? (\d{1,2})\. (" + "|".join(_MONTHS) + r")\w* (\d{4})", re.I)
 
 
-def _earlier_report(snap: dict) -> set:
-    """The readings of the Assembly's page that are an earlier day's report (28 Nov 2026: the report of a sitting day,
-    "Četvrtog dana rada, 24. novembra 2026. …", is posted the next morning, and stood under that next day): a reading
-    (the sentences new at one time) one of whose sentences opens a day's work before the day shown."""
-    day = str(snap.get("dan") or "")
-    out = set()
-    for e in snap.get("hronika") or []:
+def report_days(events: list[dict], read_day: str) -> list[str]:
+    """The day each of the Assembly's sentences tells of, for the events of one day in the order they were kept (29 Nov
+    2026, the maintainer: "Izveštaj za 24. sredi, da"): a sitting day's report is posted the next morning and opens
+    with that day ("Četvrtog dana rada, 24. novembra 2026. …"). Within one reading (the sentences new at one time, in
+    the page's order) a sentence that opens a day's work starts that day, and the sentences after it are that day's
+    until another such sentence; a sentence before any such, and every other event, is the reading's own day."""
+    out, now, at = [], None, None
+    for e in events:
         if e.get("izvor") != "sajt":
+            out.append(read_day)
             continue
+        if e.get("t") != at:
+            at, now = e.get("t"), None
         for d, m, y in _WORK_DAY.findall(e.get("tekst", "")):
             month = next(i for i, x in enumerate(_MONTHS, 1) if m.lower().startswith(x))
-            if f"{int(y):04d}-{month:02d}-{int(d):02d}" < day:
-                out.add(e["t"])
+            now = f"{int(y):04d}-{month:02d}-{int(d):02d}"
+        out.append(now or read_day)
     return out
+
+
+def _earlier_report(snap: dict) -> set:
+    """The Assembly's sentences in the shown day's events that tell of an earlier day (the service files them under
+    that day since 29 Nov 2026; this keeps an older snapshot right): their (t, text)."""
+    day = str(snap.get("dan") or "")
+    kept = list(reversed(snap.get("hronika") or []))  # the snapshot gives them newest first
+    return {(e["t"], e.get("tekst", "")) for e, d in zip(kept, report_days(kept, day)) if d < day}
 
 
 def steps_shown(snap: dict) -> list[dict]:
@@ -140,7 +152,7 @@ def steps_shown(snap: dict) -> list[dict]:
     debate, voting = "", False  # the current item's debate ("", "open", "closed") and whether a vote is open
     for e in sorted(snap.get("hronika") or [], key=lambda e: (e["t"], _PHASE.get(e.get("vrsta", ""), 9))):
         if e.get("izvor") == "sajt":
-            if e["t"] not in earlier:
+            if (e["t"], e.get("tekst", "")) not in earlier:
                 out.append({"t": e["t"], "izvor": "sajt", "naslov": "", "opis": e.get("tekst", ""), "url": e.get("url", "")})
             continue
         kind, more, t = e.get("vrsta", ""), "", e["t"]
@@ -252,7 +264,7 @@ def model_steps(snap: dict) -> list[dict]:
     for e in sorted(snap.get("hronika") or [], key=lambda e: (e["t"], order.get(e.get("vrsta", ""), 9))):
         src, kind, t = e.get("izvor"), e.get("vrsta", ""), e["t"]
         if src == "sajt":
-            if t not in earlier:
+            if (t, e.get("tekst", "")) not in earlier:
                 out.append({"t": t, "izvor": "sajt", "naslov": "", "opis": e.get("tekst", ""), "url": e.get("url", "")})
             continue
         if src == "prepis" and kind == "Reč ima":

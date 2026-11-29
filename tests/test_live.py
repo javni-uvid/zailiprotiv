@@ -3893,10 +3893,34 @@ def test_the_assemblys_report_is_cut_at_sentences_and_stands_under_its_own_day()
         "Narodna skupština nastavlja rad u sredu, 25. novembra 2026. godine, sa početkom u 10.00 časova.")]
     own = [{"t": 900 + i, "izvor": "sajt", "vrsta": "Sajt Skupštine", "url": url, "tekst": f"Narodna skupština je danas usvojila odluku broj {i} o radu."}
            for i in range(5)]
-    snap = {"stanje": "nema_prenosa", "provereno": 0, "dan": "2026-11-25", "danas": [], "hronika": report + own}
+    snap = {"stanje": "nema_prenosa", "provereno": 0, "dan": "2026-11-25", "danas": [], "hronika": (report + own)[::-1]}  # newest first
     html = page_._steps(snap, cyr=False, tz=TZ, site="https://zailiprotiv.rs/")
     assert "Četvrtog dana rada" not in html and "nastavlja rad u sredu" not in html  # the 24th's, not shown on the 25th
     assert html.count("odluku broj") == 5 and '<ol class="steps no-time">' in html  # the day's own, three and a fold
     assert html.index('class="dl-more"') > html.index("odluku broj", html.index("odluku broj", html.index("odluku broj") + 1) + 1)
     assert '<span class="time"></span>' not in html  # no empty column for a time it has not
     assert page_._steps({**snap, "dan": "2026-11-24"}, cyr=False, tz=TZ).count("Četvrtog dana rada") == 1  # its own day
+
+
+def test_a_report_is_filed_under_the_day_it_tells_of(tmp_path):
+    """29 Nov 2026, the maintainer: "Izveštaj za 24. sredi, da". The 24th's report, read on the morning of the 25th,
+    stands under the 24th, read from the kept files as they are; under the 25th it is gone; a sentence before any
+    day's opening, and a reading with none, stays the reading's day."""
+    from uzivo.steps import report_days
+    events = [{"t": 5, "izvor": "sajt", "tekst": "Uvodna rečenica bez datuma rada ovde stoji."},
+              {"t": 5, "izvor": "sajt", "tekst": "Četvrtog dana rada, 24. novembra 2026. godine, izabran je sekretar."},
+              {"t": 5, "izvor": "sajt", "tekst": "Narodna skupština nastavlja rad u sredu, 25. novembra 2026."},
+              {"t": 6, "izvor": "sajt", "tekst": "Peti dan: druga rečenica, bez otvaranja dana."},
+              {"t": 7, "izvor": "prepis", "vrsta": "Pauza", "tekst": "pauza"}]
+    assert report_days(events, "2026-11-25") == ["2026-11-25", "2026-11-24", "2026-11-24", "2026-11-25", "2026-11-25"]
+    path = tmp_path / "data" / "uzivo.json"
+    (tmp_path / "data" / "hronika").mkdir(parents=True)
+    (tmp_path / "data" / "dani").mkdir(parents=True)
+    own24 = [{"t": 1, "izvor": "prepis", "vrsta": "Pauza", "tekst": "pauza do jedanaest"}]
+    (tmp_path / "data" / "hronika" / "2026-11-24.json").write_text(json.dumps(own24), encoding="utf-8")
+    (tmp_path / "data" / "hronika" / "2026-11-25.json").write_text(json.dumps(events), encoding="utf-8")
+    t = Tracker(str(path), "Europe/Belgrade")
+    on24 = [e["tekst"] for e in t._filed_events("2026-11-24")]
+    assert on24 == ["pauza do jedanaest", events[1]["tekst"], events[2]["tekst"]]
+    on25 = [e["tekst"] for e in t._filed_events("2026-11-25")]
+    assert events[1]["tekst"] not in on25 and events[0]["tekst"] in on25 and "pauza" in on25

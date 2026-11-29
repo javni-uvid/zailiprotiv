@@ -81,6 +81,20 @@ class View:
         p = self.place
         return {"video": p["video"], "od": p["t"] - (p["sq"] - config.RECORDING_LEAD) * p["seg"]} if p else None
 
+    def _filed_events(self, day: str) -> list[dict]:
+        """The day's events as filed by what they tell of (29 Nov 2026, steps.report_days): its own, but for the
+        Assembly's sentences that report an earlier day, and the sentences of the next days' readings that report this
+        one (the report of a day is read the next morning). Read from the kept files as they stand: nothing is moved."""
+        from .steps import report_days
+        own = self.events if day == self.day else self._events_load(day)
+        out = [e for e, d in zip(own, report_days(own, day)) if d >= day]
+        f = self._events_file(day)
+        later = sorted(g.stem for g in f.parent.glob("*.json") if g.stem > day)[:2] if f and f.parent.exists() else []
+        for other in later:
+            events = self.events if other == self.day else self._events_load(other)
+            out += [e for e, d in zip(events, report_days(events, other)) if d == day and e.get("izvor") == "sajt"]
+        return out
+
     def _last_day(self) -> tuple[str, list[dict]]:
         """The latest earlier day with turns: its list stays on the page until the next sitting's broadcast is on."""
         if not self.days or not self.days.exists():
@@ -261,7 +275,7 @@ class View:
             agenda, own = self._agenda(self._shown_sitting(coming, day)), self._agenda(self._sitting(day))
             return {"stanje": self.status, "provereno": int(self.last_frame), "sada": current, "sazvano": coming,
                     "obavestenja": news[:3], "dnevni_red": agenda, **({"dnevni_red_dana": own} if own and own != agenda else {}), "bez_potpisa": unsigned, "hronika": [e if e.get("izvor") == "sajt" else {**e, "tekst": self.shown(e.get("tekst", ""))}
-                                for e in (self.events if day == self.day else self._events_load(day))[-150:][::-1]],
+                                for e in self._filed_events(day)[-150:][::-1]],
                     "dan": day, "ranije": day != today, "snimak": recorded, "datoteke": parts,
                     "danas": done[::-1], "sazetak": self._summary_shown(day), "titl": self._captions_shown(),
                     "vreme_grupa": groups, "predsedava": self._presiding_shown(),

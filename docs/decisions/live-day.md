@@ -316,3 +316,12 @@ changes an earlier one says so. Dates are the maintainer's decisions unless said
   later one (`steps._earlier_report`; the kept days need no change). When the report alone is the day's line it shows
   three, the rest on a tap, as the heard steps since variant 2, and it has no column for a time it does not have; on a
   phone the line of time is narrower, so the text stands nearer the edge.
+- **The Assembly's report under the day it tells of** (29 Nov 2026, the maintainer: "Izveštaj za 24. sredi, da"). A
+  sitting day's report is posted the next morning and opens with that day ("Četvrtog dana rada, 24. novembra 2026.
+  …"). Within one reading, a sentence that opens a day's work starts that day and the sentences after it are that
+  day's until another such sentence; a sentence before any, and a reading with none, are the reading's day
+  (`steps.report_days`). The snapshot of a day takes its own events but those that tell of an earlier day, and the
+  next two days' sentences that tell of it (`state_view._filed_events`), read from the kept files as they stand:
+  nothing in `/data` is moved, and the 24th's report read on the 25th now stands under the 24th. On a day with steps
+  heard the page still does not repeat the Assembly's sentences (the agenda gives each finished item's): they show
+  as the day's line only where nothing was heard.
