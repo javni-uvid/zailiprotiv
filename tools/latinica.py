@@ -42,7 +42,7 @@ def conv(t, notes):
         inq = any(a <= m.start() < b for a, b in spans)
         if CYR.search(w):
             if re.fullmatch(r"[IVX]+[А-ЯЂЈЉЊЋЏ][а-я]*", w) or re.search(r"[qwxyQWXY]", w): kept[w] += 1; continue
-            new = cyrillic.cyr(w.replace("дž", "џ"))
+            new = cyrillic.cyr(w.replace("дž", "џ").replace("Дž", "Џ"))
         else:
             # a single capital stays (a Roman numeral, a list's or an annex's mark) but for a word that opens a
             # sentence in Latin ("U skladu…", "S obzirom…")
