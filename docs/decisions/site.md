@@ -572,6 +572,9 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   explanations in `data/poslovnik/pojmovi.json` have no sentence over 25 words (18 before), the meaning kept: a list
   split into sentences, never into examples (the warning's grounds stay all of them). The Assembly's articles beside
   them are word for word and stay as they are; they hold the 85 long sentences left on the page.
+- **O projektu keeps "inače na klik"** (29 Nov 2026, the maintainer: "4 da"). The shortened item on the players had
+  dropped it; a link to a shared speech starts by itself only where the browser lets it, and otherwise waits for a
+  click. That is a promise under principle 5, so it stays said.
 
 ## Design rules
 
