@@ -109,12 +109,12 @@
 {% if not page_now %}<section id="sednice">
   <h2>Po sednicama, {{ c.years }} <span class="count">{{ c.sittings }} {{ plural(c.sittings, "pročitana", "pročitane", "pročitanih") }}</span></h2>
   <div class="scroll">
-  <table class="groups">
+  <div class="scroll"><table class="groups">
     <thead><tr><th>Sednica</th><th class="num">Dana</th><th class="num">Mere predsedavajućeg</th><th class="num">Razmene replika</th><th class="num">Ukazivanja na Poslovnik</th><th class="num">Pauze i prekidi</th></tr></thead>
     <tbody>
     {% for x in c.table %}<tr><td>{{ x.title }} <span class="meta nowrap">{{ x.date|day }}</span></td><td class="num">{{ x.days }}</td><td class="num">{{ x.measures or "" }}</td><td class="num">{{ x.exchanges or "" }}</td><td class="num">{{ x.points or "" }}</td><td class="num">{{ x.pauses or "" }}</td></tr>{% endfor %}
     </tbody>
-  </table>
+  </table></div>
   </div>
   <p class="label">{{ term("povreda-poslovnika", "Ukazivanje na Poslovnik") }}: govor poslanika koji na početku pominje povredu Poslovnika ili njegov član. Pauze i prekidi: mesta gde predsedavajući određuje pauzu ili prekida sednicu. Broj ne govori ko je za šta odgovoran: mere izriče predsedavajući.</p>
 </section>{% endif %}

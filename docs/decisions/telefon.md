@@ -227,3 +227,11 @@ below the tables.
 - **The runner reads with a phone's font** (29 Nov 2026): the first runs of **telefon** found six pages wider than
   320 px that fit on a phone; the runner's `system-ui` was DejaVu Sans, much wider than Android's Roboto (and Windows'
   Segoe UI, where they fit). The workflow installs Roboto and makes it `system-ui` and `sans-serif` before measuring.
+- **Every kind of page at the reader's 2x text** (29 Nov 2026, the pass over the whole site, PRIMENA): of 39 kinds of
+  page 16 ran past a 390 px screen, and Podrži past 320. Grids of tiles, faces and facts take `min(100%, …)`, a box that
+  scrolls never widens its parent (`.scroll`), the tables of groups that had no such box are in one, a row's title and
+  an `h4` break a word longer than their column; and under `@media (max-width: 19em)`, last in the sheet and with
+  `!important` where phone rules with doubled classes stood above it, tiles and facts go to one column, what is kept on
+  one line wraps (`.nowrap`, the Rules' counts, "za · protiv"), and inline text in the content may break a long word.
+  At the usual size the pages are the same pixel for pixel (images that had not decoded aside); the account number on
+  Podrži loses its letter spacing under 340 px so it stays whole.
