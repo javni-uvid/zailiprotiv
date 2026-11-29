@@ -315,6 +315,10 @@ as the change. The principles and the rules of work are in AGENTS.md.
   sredstva"), and one English slip put as its memorandum has it ("after stupanja na snagu" → "након ступања на снагу":
   "koji su usvojeni nakon stupanja na snagu Zakona o pomorskoj plovidbi"). English and list marks stay ("design and
   build", "A, B, C").
+- **The other convocations' texts split too** (29 Nov 2026, the maintainer: "Nastavi sa ostalim"): the bill summaries
+  of the Thirteenth to the Ninth, then the debate summaries, then the MP overviews, by the rules and checks of the
+  Fourteenth's, a pull request a convocation or kind. The Thirteenth: 188 summaries, 825 sentences. With it, "велици
+  порезни обвезници" → "велики" (9/2710-12; the maintainer: "Treba veliki").
 
 ## The data runs
 
