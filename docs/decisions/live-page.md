@@ -577,3 +577,8 @@ until the next ▶. To measure after a sitting week against 20 Nov: the share in
   before; on the air after the broadcast, no longer under the day's steps), so the asks are not pushed to the foot and
   their counted uses can be read in visits before and after. "Šta se desilo" shows the last three, the rest on a tap.
   The card is inside `#deo`, which the script replaces whole every 20 s: nothing it fills has moved. No new words.
+- **Under the recording only the sound's line** (29 Nov 2026, the maintainer, of the note "Snimak od 25. novembra (Videonet,
+  arhiva Skupštine) učitava se tek na klik. Zvuk radi i kad je ekran zaključan": "Od ovoga ostavi \"slusaj samo zvuk radi i sa
+  zakljucanim ekranom\""). The player's note is now `listen_note` alone ("Zvuk radi i kad je ekran zaključan."), also where a
+  shared speech starts by itself. Where the recording comes from and that it loads only on a click (principle 5: the page
+  says so) moved into "Kako ovo radi" as `archive_how`, beside the same sentence about YouTube; "O projektu" says it as before.
