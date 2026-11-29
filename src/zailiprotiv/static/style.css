@@ -1468,6 +1468,15 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
 .sc-faces li { flex: none; width: 4.8rem; text-align: center; } .sc-faces a { text-decoration: none; display: block; }
 .sc-faces .tf-w.nb { width: 60px; height: 60px; margin: 0 auto .3rem; } .sc-faces .nb .tf { width: 54px; height: 54px; }
 .sc-faces b { display: block; font-size: var(--t-1); line-height: 1.2; } .sc-faces li span:last-child { font-size: var(--t-1); color: #c9ccd3; }
+/* On a phone the row of faces fits the screen: four equal columns, the face as wide as its column allows, a name
+   wrapping inside it, the fifth face left out there (29 Nov 2026, the maintainer: "1 moze po preporuci"; it scrolled
+   sideways and cut the fourth). */
+@media (max-width: 640px) {
+  .sc-faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; overflow: visible; }
+  .sc-faces li { width: auto; min-width: 0; } .sc-faces li:nth-child(n+5) { display: none; }
+  .sc-faces .tf-w.nb { width: min(60px, 100%); height: auto; aspect-ratio: 1; } .sc-faces .nb .tf { width: 90%; height: 90%; }
+  .sc-faces b { overflow-wrap: anywhere; hyphens: auto; }
+}
 .sc-law { display: block; margin: .6rem 0 .3rem; color: #fff; text-decoration: none; } .sc-law .hero-meta { color: #c9ccd3; }
 .sc-go { margin: .2rem 0 0; font-weight: 700; } .sc-go a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 /* time by list: one bar in the lists' colours (the live page's, from its stylesheet), a key that names them */
