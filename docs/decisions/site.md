@@ -564,6 +564,10 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   komplikovanije"). The method page says in one sentence what is counted, then a two-column table of the word and its
   percent range, "do ispod" only where an edge would fall between two rows; the areas' key gives the steps toward
   "za" and one line "isto tako prema protiv". An MP's page and votes page keep a short note and the link.
+- **"O projektu" and "Podrži", shorter** (29 Nov 2026, the maintainer: "Pravi skraćivanje u našem klaudu ovde").
+  Sentences of 25 words or fewer, paragraphs of eight lines or fewer at 390 px; the players and recordings an item of
+  their own. O projektu: 3 long paragraphs and 5 long sentences before, 1 and 0 after (the one left is a correction's
+  record, kept as written). Podrži: the one long sentence split; its three "long paragraphs" are the payment codes.
 
 ## Design rules
 
