@@ -85,7 +85,7 @@ def test_site_builds_every_page(built):
     votes = (out / "poslanik" / "abramovic-nenad-glasovi.html").read_text()
     assert 'id="ukratko"' in mp and 'href="abramovic-nenad-glasovi.html"' in mp and "Po vrsti zakona" not in mp
     assert "Glasovi protiv" in votes and "Glasovi za" in votes and "Po vrsti zakona" in votes and 'href="abramovic-nenad.html"' in votes
-    assert "Sa kim glasa isto" not in mp  # fewer than ten votes in common with any group
+    assert "Sa kim glasa isto" not in mp and "slaganje" not in mp  # the table is gone (29 Nov 2026)
     # What a search result shows: the MP's own counts first, the same sentence for everyone; who they are as data.
     assert re.search(r'<meta name="description" content="Nenad Abramović, poslanik: od \d+ konačn\w+ glasanja o zakonima \d+ za, \d+ protiv', mp)
     assert '"@type": "Person"' in mp and '"url": "https://zailiprotiv.rs/poslanik/abramovic-nenad"' in mp

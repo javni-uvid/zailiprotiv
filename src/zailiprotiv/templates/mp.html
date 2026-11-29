@@ -38,7 +38,7 @@
 {{ floor_now_part(mp.slug) }}
 
 {% set shown = by_conv|selectattr("present")|list %}
-{% set menu = [("funkcije", "Funkcije", offices), ("kljucna", "Izdvojena glasanja", key_votes),("aktivnost", "Aktivnost", shown or spoke or floor), ("govori", "Govori", floor|selectattr("spoken")|list), ("replike", "Replike", exchanges), ("mere", "Mere", floor|selectattr("measure_events")|list), ("reci", "Teške reči", floor|selectattr("said")|list), ("iznosi", "Šta iznosi", profile), ("rasprave", "Iz rasprava", said), ("drugacije", "Drugačije od grupe", apart), ("slaganje", "Sa kim glasa isto", by_conv|selectattr("agree")|list), ("ostala", "Ostala glasanja", others)] %}
+{% set menu = [("funkcije", "Funkcije", offices), ("kljucna", "Izdvojena glasanja", key_votes),("aktivnost", "Aktivnost", shown or spoke or floor), ("govori", "Govori", floor|selectattr("spoken")|list), ("replike", "Replike", exchanges), ("mere", "Mere", floor|selectattr("measure_events")|list), ("reci", "Teške reči", floor|selectattr("said")|list), ("iznosi", "Šta iznosi", profile), ("rasprave", "Iz rasprava", said), ("drugacije", "Drugačije od grupe", apart), ("ostala", "Ostala glasanja", others)] %}
 <nav class="page-menu" aria-label="Na ovoj strani">{% for a, t, on in menu if on %}<a href="#{{ a }}">{{ t }}</a>{% endfor %}{% if record %}<a href="{{ mp.slug }}-glasovi.html">Svi glasovi →</a>{% endif %}</nav>
 {% if key_votes %}
 <section id="kljucna">
@@ -166,25 +166,6 @@
 
 {% if apart %}{{ block("Drugačije od većine svoje grupe", apart, "", true, "drugacije") }}{% endif %}
 
-{% if by_conv|selectattr("agree")|list %}
-<section id="slaganje" data-pagefind-ignore>
-  <h2>Sa kim glasa isto</h2>
-  {% for c in by_conv if c.agree %}
-  {% if by_conv|length > 1 %}<h3>{{ c.name }} saziv</h3>{% endif %}
-  <div class="scroll">
-  <table class="groups agree">
-    <thead><tr><th>Poslanička grupa</th><th>Glasa</th><th class="vote-cell"><span class="sr">Udeo kao traka</span></th><th class="num">Isto</th><th class="num">Od</th><th class="num">%</th></tr></thead>
-    <tbody>
-    {% for a in c.agree %}
-      <tr{% if a.own %} class="own"{% endif %}><td>{{ a.group }}{% if a.own %} <span class="meta">(svoja grupa)</span>{% endif %}</td><td class="lean">{% if a.share >= 0.95 %}skoro uvek isto{% elif a.share >= 0.75 %}uglavnom isto{% elif a.share > 0.25 %}mešovito{% elif a.share > 0.05 %}uglavnom drugačije{% else %}skoro uvek drugačije{% endif %}</td><td class="vote-cell"><span class="meter"><span style="width: {{ (100 * a.share)|round(1) }}%"></span></span></td><td class="num">{{ a.same }}</td><td class="num">{{ a.both }}</td><td class="num">{{ (100 * a.share)|round|int }}</td></tr>
-    {% endfor %}
-    </tbody>
-  </table>
-  </div>
-  {% endfor %}
-  <p class="label">U koliko konačnih glasanja o zakonima je poslanik glasao isto (za, protiv ili uzdržan) kao većina poslaničke grupe, od onih u kojima su glasali i poslanik i ta grupa (najmanje 10 takvih glasanja). Grupe su navedene kako ih Skupština piše u listingu glasanja. Izračunato iz poimeničnih glasanja, istim pravilom za sve; ovo nije ocena rada poslanika. {{ how("slaganje") }}</p>
-</section>
-{% endif %}
 
 
 

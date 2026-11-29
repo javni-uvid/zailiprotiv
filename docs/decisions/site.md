@@ -582,6 +582,11 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   No sentence over 25 words (13 before) and no paragraph over eight lines at 390 px (7 before): sentences split,
   long paragraphs made two. Nothing promised or kept changed; "Čita ih samo da bi poslao mejl." stays said of
   following, in a sentence of its own, as the maintainer asked.
+- **No "Sa kim glasa isto"** (29 Nov 2026, the maintainer: "Iskreno šta i dobijamo tom tabelom ili informacijom samo
+  neki random info, sklonimo to"). The MP's page has no table of how often the MP voted as each group's majority, nor
+  its menu entry; the method page no section on it nor its key. The computation stays (`site.py`, `agree`): the card's
+  fact "najsličnija od drugih grupa" uses it, on the MP's page and the live page's sheet; it now links nowhere, and
+  the card's section on the method page says how it is counted. Whether that fact goes too is the maintainer's to say.
 
 ## Design rules
 
