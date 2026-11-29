@@ -542,6 +542,11 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   The same rule as for the model's texts (`duzina`): a sentence up to 25 words, a paragraph up to 5 sentences, lists
   where a sentence enumerated. Nothing added or dropped; every anchor, link and number as it was. A paragraph that
   repeated its own opening ("Reči kao što su …" twice) is mended.
+- **The time pills say what they measure** (29 Nov 2026, the maintainer: "2 važi za oznake vremena"). A sitting's time at
+  the lectern, a speaker's time under a face, a day's row and the count of other roll calls carry a `title` and the same
+  words for a screen reader, nothing more on the page: "Vreme dok je ime govornika u potpisu prenosa, zbir za celu
+  sednicu.", "Vreme dok je ime govornika u potpisu prenosa.", "Glasanja koja nisu o zakonu: izbori, imenovanja,
+  odluke." (Cyrillic by the converter). "… govornika" and "… dana" are left as they are.
 
 ## Design rules
 

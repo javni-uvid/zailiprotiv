@@ -1523,3 +1523,16 @@ def test_a_fold_that_links_lead_to_opens_as_the_page_is_read(tmp_path):
         if 'id="prati"' in html:
             assert html.count(opener) >= 1 and html.index(opener) > html.index('id="prati"'), page
     assert led and all(p.exists() and opener in p.read_text(encoding="utf-8") for p in led)
+
+
+def test_the_time_pills_say_what_they_measure():
+    """29 Nov 2026, the maintainer: "2 važi za oznake vremena": a title and the same for a screen reader, nothing visible."""
+    from pathlib import Path
+    here = Path(site.__file__).parent / "templates"
+    sed, one = "Vreme dok je ime govornika u potpisu prenosa, zbir za celu sednicu.", "Vreme dok je ime govornika u potpisu prenosa."
+    oth = "Glasanja koja nisu o zakonu: izbori, imenovanja, odluke."
+    for name in ("index.html", "sittings.html"):
+        t = (here / name).read_text(encoding="utf-8")
+        for words in (sed, one, oth):
+            assert f'title="{words}"' in t and f'<span class="sr"> ({words})</span>' in t, (name, words)
+    assert f'title="{one}"' in (here / "macros.html").read_text(encoding="utf-8")  # a day's row
