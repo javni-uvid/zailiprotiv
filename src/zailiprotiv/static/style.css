@@ -1555,6 +1555,23 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
   .scroll:has(> .groups.party) { overflow-x: visible; }
   .groups.party thead th { position: sticky; top: 0; z-index: 1; background: var(--bg); }
 }
+/* Tables that are read a row at a time, on a phone a block per row (29 Nov 2026, tabele/B, C, D): the convocations
+   in numbers and a group's areas with each number by its column's word (`.gv-k`, as the law's groups), an MP's votes
+   with the date and the vote on one line and the law under them. No sideways scrolling, so no header to keep. */
+@media (max-width: 640px) {
+  .groups.stack thead, .record thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .groups.stack, .groups.stack tbody, .record, .record tbody { display: block; width: 100%; }
+  .groups.stack tr { display: flex; flex-wrap: wrap; gap: .1rem 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+  .groups.stack td, .record td { display: block; border: 0; padding: 0; white-space: normal !important; }
+  .groups.stack td:first-child { flex: 1 0 100%; }
+  .groups.stack td.num { text-align: left; font-weight: 600; font-variant-numeric: tabular-nums; } .groups.stack td.num:empty { display: none; }
+  .groups.stack .gv-k { color: var(--muted); font-weight: 400; }
+  .record tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .8rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+  .record td:first-child { color: var(--muted); font-size: var(--t-2); }
+  .record:not(.others) td:nth-child(2), .record.others td:nth-child(3) { grid-column: 1 / -1; }
+  .record:not(.others) td:nth-child(3) { grid-row: 1; grid-column: 2; text-align: right; font-weight: 600; }
+  .scroll:has(> .groups.stack), .scroll:has(> .record) { overflow-x: visible; }
+}
 /* At the reader's larger text (a query in em follows it; at the usual 16 px no phone matches), last in the sheet so it
    stands over the rules above (29 Nov 2026, the phone pass over every kind of page): one column of tiles and facts,
    what is kept on one line wraps, a row's parts go under each other; `!important`, as phone rules with doubled classes

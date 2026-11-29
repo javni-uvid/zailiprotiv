@@ -43,12 +43,12 @@
 <section>
   <h2>Po oblasti</h2>
   <div class="scroll">
-  <div class="scroll"><table class="groups">
+  <table class="groups stack">
     <thead><tr><th>Oblast</th><th>Većina grupe</th><th class="num">Za</th><th class="num">Protiv</th><th class="num">Uzdržana</th></tr></thead>
     <tbody>
-    {% for a in areas %}<tr><td><a href="../oblast/{{ a.label|area_slug }}.html">{{ a.label|latin }}</a></td><td class="lean">{{ a.word }}</td><td class="num v-text-za">{{ a.za or "" }}</td><td class="num v-text-protiv">{{ a.protiv or "" }}</td><td class="num">{{ a.uzdrzan or "" }}</td></tr>{% endfor %}
+    {% for a in areas %}<tr><td><a href="../oblast/{{ a.label|area_slug }}.html">{{ a.label|latin }}</a></td><td class="lean"><span class="gv-k">Većina grupe</span> {{ a.word }}</td><td class="num v-text-za">{% if a.za %}<span class="gv-k">Za</span> {{ a.za }}{% endif %}</td><td class="num v-text-protiv">{% if a.protiv %}<span class="gv-k">Protiv</span> {{ a.protiv }}{% endif %}</td><td class="num">{% if a.uzdrzan %}<span class="gv-k">Uzdržana</span> {{ a.uzdrzan }}{% endif %}</td></tr>{% endfor %}
     </tbody>
-  </table></div>
+  </table>
   </div>
   <p class="label">Oblasti sa pet zakona ili više; međunarodni ugovori nisu uračunati. {{ how("oblasti") }}</p>
 </section>

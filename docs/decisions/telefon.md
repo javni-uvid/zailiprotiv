@@ -254,3 +254,8 @@ below the tables.
   is narrowed on a phone to what is compared down its columns (the group, za, protiv, how often it votes as its
   majority), fits the screen and keeps its header in view; a group's size and presence are on its page, which its
   name links to. At the reader's larger text it scrolls in its box again.
+- **Tables read a row at a time are a block per row on a phone** (29 Nov 2026, the same pass): the convocations in
+  numbers (seven columns; narrowed would drop three numbers the convocation's page does not have) and a group's areas
+  (the areas' names kept even a narrowed table wider than the screen) each number by its column's word (`.gv-k`, the
+  header's words); an MP's votes the date and the vote on one line and the law under them. No sideways scrolling, so
+  no header to keep in view; on a wider screen they are tables as before.
