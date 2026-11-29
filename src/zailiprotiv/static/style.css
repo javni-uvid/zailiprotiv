@@ -581,7 +581,7 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 .method p { max-width: 42rem; }
 
 /* A page's lead: a few numbers in the headline face, each with its words. */
-.lead-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.2rem 2.6rem; margin: 1rem 0 1.4rem; padding: 1.2rem 0; border-top: 2px solid var(--fg); border-bottom: 1px solid var(--line); }
+.lead-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.2rem 2.6rem; margin: 1rem 0 1.4rem; padding: 1.2rem 0; border-top: 2px solid var(--fg); border-bottom: 1px solid var(--line); }
 .lead-nums p { margin: 0; display: flex; flex-direction: column; gap: .15rem; }
 .lead-nums b { font-family: var(--serif); font-size: var(--t-d1); line-height: 1; font-variant-numeric: tabular-nums; }
 .lead-nums span { font-size: var(--t-3); line-height: 1.35; }
@@ -1547,4 +1547,14 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
   .faces .face-who, .np-tiles span, .mp-facts li { min-width: 0; overflow-wrap: anywhere; }
   .subtabs.three-up { grid-template-columns: minmax(0, 1fr) !important; }
   main :is(a, b, span, strong, small) { overflow-wrap: anywhere; } .rc-sec, .dr-c, .kv-law { min-width: 0; }
+}
+/* On a phone what is read is at the reading size (29 Nov 2026, the maintainer: "Sredi i prilagodi"): the notes under a
+   part that say where it is from and how (`p.label`), the foot notes, the vote's fine print, the quiz's note and the
+   day summary's label are sentences, not labels, and go from 14 to 18 px, still grey; lines of names, dates and lists
+   (`row-meta`, `meta`) stay at 14. The law page to the scale (the maintainer: "Dobro"): its four sizes are 14, 18,
+   24 and the title's; the debate's lead number takes the title's size, the vote's buttons the text's. */
+@media (max-width: 640px) {
+  main p.label, main p.foot-note, .yv .yv-fine, .q-short, main p.label.sz-lab { font-size: var(--t-4); }
+  .law-floor .lead-nums b { font-size: var(--t-h1); }
+  .yv-btns button { font-size: var(--t-4); }
 }

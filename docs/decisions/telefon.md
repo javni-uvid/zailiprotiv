@@ -244,3 +244,8 @@ below the tables.
   also wider than it, so it scrolls sideways in its box, and a header cannot stick to the screen inside a box that
   scrolls (the roll call passes rule 55 by its filters). A header in view needs such tables narrowed or turned into
   blocks on a phone, as the law's table of groups is: a change of look, the maintainer's.
+- **What is read is at the reading size, and the law page to the scale** (29 Nov 2026, the maintainer: "Sredi i
+  prilagodi", "Dobro"). On a phone the notes that are sentences (`p.label`: where a part is from and how; the foot
+  notes; the vote's fine print; the quiz's note; the day summary's label) go from 14 to 18 px, grey as before; lines of
+  names, dates and lists stay at 14. The law page had seven sizes; it keeps 14, 18, 24 and the title's, the debate's
+  lead number taking the title's size and the vote's buttons the text's. Pages grow by 0 to 470 px (Varnice most).
