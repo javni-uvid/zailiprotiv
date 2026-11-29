@@ -705,7 +705,7 @@ def test_the_pages_uses_go_to_the_projects_own_counter_and_say_so():
     assert sent >= {"otvori", "1min", "5min", "15min", "30min", "snimak", "sajt"}
     for what in sent:
         assert f'"mikrofon.{what}"' in worker
-    assert 'path === "/e" && from === LIVE' in worker
+    assert 'path === "/e" && (from === LIVE || from === IZBORI)' in worker
 
 
 def test_specks_around_an_unknown_name_are_left_out():

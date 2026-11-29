@@ -715,6 +715,12 @@ show otherwise, unlike the six principles above). A change to a page is checked 
   more kept in the browser; never which answer or how many. The result opens after three answers, so a "finished" quiz
   is the result reached. **visits** (`tools/uses.py`) prints the steps by day and by quiz, with the results reached per
   quiz started. "Kako računamo" says so.
+- **The counter also sums izbornipodaci.rs's uses** (30 Nov 2026, the maintainer, of that site's analytics: "Želim što
+  detaljniju analizu kao na zailiprotiv", "Slobodno kači za ovo bez mog odobrenja"; in that project's session "Odobravam
+  brojace"; javni-uvid/izborna-analiza #41). `POST /e` from `https://izbornipodaci.rs` takes only the 26 `izbori.` names,
+  nobody else may send those, and nothing else of the counter is open to that origin. A sum per day in `events`, nothing
+  about who; no new table, secret or address. That site's own page says what is counted; this site's method page is
+  about this site's readers and is unchanged.
 
 ## Search engines
 
