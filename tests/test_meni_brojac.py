@@ -25,3 +25,14 @@ def test_the_visits_workflow_prints_the_bar_by_day():
     lines = uses.menu({"2026-11-27": {"meni.zakoni": 9, "meni.jos": 2, "mikrofon.pusti": 4}, "2026-11-26": {"kviz.kraj": 3}})
     assert len(lines) == 2 and lines[1].split() == ["2026-11-27", "9", "0", "0", "0", "2", "0"]
     assert uses.menu({}) == ["  nothing counted"]
+
+
+def test_izbornipodaci_may_send_only_its_own_names():
+    """Another site of the family adds to the sums of uses (30 Nov 2026): only "izbori." names, and only from there."""
+    worker = (ROOT / "worker/worker.js").read_text(encoding="utf-8")
+    events = worker[worker.index("const EVENTS"):worker.index("]);", worker.index("const EVENTS"))]
+    assert len(set(re.findall(r'"(izbori\.[a-z-]+)"', events))) == 26
+    assert 'const IZBORI = "https://izbornipodaci.rs";' in worker
+    assert 'from === IZBORI && !body.e.startsWith("izbori.")' in worker  # that site sends nothing else
+    assert '!uses && body.e.startsWith("izbori.")' in worker  # and no one else sends its names
+    assert 'path === "/e" && (from === LIVE || from === IZBORI)' in worker  # only /e is open to it

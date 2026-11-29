@@ -56,6 +56,13 @@ shown, pressed, refused at the browser's question, failed). The page "Podrži" (
 the device's mark. `GET /pregled` lists them under `uses`, by day, for the last two weeks. Each page sends each use at
 most once.
 
+**izbornipodaci.rs sends its uses here too** (30 Nov 2026, the maintainer, of that site's analytics: "Želim što detaljniju
+analizu kao na zailiprotiv", "Slobodno kači za ovo bez mog odobrenja"; javni-uvid/izborna-analiza #41): from that origin
+`POST /e` takes only the `izbori.` names in `EVENTS` (the search run, empty, a result opened; a filter, a sort, "more"; "Moja
+lista", a municipality chosen; the map; a document, print, a table saved; the header's tabs; the contents, the elections' row,
+the breadcrumbs; theme, script, a question in Analize, "forget"), and no other origin may send them. A sum per day and
+nothing else, in the same table; that site's "Šta sajt broji" says so to its readers.
+
 Four of them are also summed per hour (25 Nov 2026; UTC, the table `events_hours`: the hour, the use, how many, nothing
 else): `mikrofon.pusti`, `mikrofon.slusaj`, `mikrofon.1min`, `mikrofon.5min`. `GET /pregled` gives them under
 `uses_by_hour`, for the same two weeks, without an hour's sum under three (the overview is public, and a sum of one

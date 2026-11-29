@@ -35,6 +35,7 @@ import * as prati from "./prati.js";
 
 const SITE = "https://zailiprotiv.rs";
 const LIVE = "https://mikrofon.zailiprotiv.rs";
+const IZBORI = "https://izbornipodaci.rs";  // izborna-analiza's uses (30 Nov 2026): a sum per day, only "izbori." names
 // Mail goes out from the live page's own address (Cloudflare Email Service, the domain mikrofon.zailiprotiv.rs:
 // the site's own domain keeps its mail at Loopia); answers go to the project's address.
 const MAIL_FROM = { email: "sazetak@mikrofon.zailiprotiv.rs", name: "Za ili Protiv" };
@@ -134,7 +135,13 @@ const EVENTS = new Set(["kviz.kraj", "kviz.podeli", "kviz.podeljeno", "kviz.kopi
   "podrzi.klik-meni", "podrzi.klik-podnozje", "podrzi.klik-pocetna", "podrzi.otvori", "podrzi.od-mikrofona",
   "podrzi.kod", "podrzi.slika", "podrzi.kopiraj", "podrzi.paypal",
   // the phone's bar (27 Nov 2026): Zakoni, Poslanici, Uživo, Glasaj taken, "Još" opened, a row of "Još" taken
-  "meni.zakoni", "meni.poslanici", "meni.uzivo", "meni.glasaj", "meni.jos", "meni.jos-izbor"]);
+  "meni.zakoni", "meni.poslanici", "meni.uzivo", "meni.glasaj", "meni.jos", "meni.jos-izbor",
+   // izbornipodaci.rs (30 Nov 2026, javni-uvid/izborna-analiza #41): each once per page opened, from that site only
+   "izbori.pretraga", "izbori.pretraga-prazno", "izbori.pretraga-klik", "izbori.filter", "izbori.sortiranje", "izbori.vise",
+   "izbori.moja-lista", "izbori.vrata-opstina", "izbori.mapa", "izbori.slika", "izbori.dokument", "izbori.stampa",
+   "izbori.csv", "izbori.meni-pocetna", "izbori.meni-izbori", "izbori.meni-koordinatori", "izbori.meni-pracenje", "izbori.meni-analize",
+   "izbori.meni-vodic", "izbori.traka", "izbori.sadrzaj", "izbori.mrvice", "izbori.tema", "izbori.pismo",
+   "izbori.istrazi-pitanje", "izbori.zaboravi"]);
 
 // Of these, summed per hour too (UTC, as the day is): the broadcast and the sound started, and the page in view after
 // 1 and 5 minutes (25 Nov 2026, the maintainer's decision). A sum and nothing with it, as the day's. An hour's sum
@@ -468,7 +475,7 @@ export default {
         .bind(b.endpoint, b.cir ? 1 : 0, today()).run();
       return reply({ ok: true }, 200, LIVE);
     }
-    const uses = path === "/e" && from === LIVE;  // the live page may only add to the sums of uses
+    const uses = path === "/e" && (from === LIVE || from === IZBORI);  // the live page and izbornipodaci.rs may only add to the sums of uses
     if (from !== origin && !uses) return reply({ error: "origin" }, 403, origin);
     const single = path === "/z" || path === "/c" || path === "/e";
     const limiter = single ? env.VLIMIT : env.LIMIT;
@@ -480,7 +487,8 @@ export default {
     try { body = JSON.parse((await request.text()).slice(0, 8000)); } catch (e) { return reply({ error: "json" }, 400, origin); }
     body = body || {};
     if (path === "/e") {
-      if (!EVENTS.has(body.e) || (uses && !body.e.startsWith("mikrofon."))) return reply({ error: "event" }, 400, origin);
+      if (!EVENTS.has(body.e) || (from === LIVE && !body.e.startsWith("mikrofon.")) || (from === IZBORI && !body.e.startsWith("izbori."))
+          || (!uses && body.e.startsWith("izbori."))) return reply({ error: "event" }, 400, origin);
       const sums = [env.DB.prepare("INSERT INTO events (day, what, n) VALUES (?, ?, 1) ON CONFLICT (day, what) DO UPDATE SET n = n + 1")
         .bind(today(), body.e)];
       if (body.e.startsWith("kviz.") && typeof body.k === "string" && body.k.length <= 80) {
