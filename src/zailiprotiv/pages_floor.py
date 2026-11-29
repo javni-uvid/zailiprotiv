@@ -35,6 +35,9 @@ _BRACKET = re.compile(r"\s*\([^()]*\)")
 _REASON = re.compile(r"^\s*(?:Зато|Због|Јер)\b|\bзато што\b|\bзбог\b", re.I)
 
 
+SPELT = "ime je u beleškama zapisano „{}“"  # a misspelt name joined to its MP (debates.misspelt), the notes' spelling
+
+
 def around(measure: dict, to: str | None) -> dict:
     """What the notes hold right around a measure, word for word, for the reader to see what it was about without
     anyone saying so for them:
@@ -302,6 +305,8 @@ def count(*, debates: dict, people: dict, convs: list, items_by_conv: dict, phot
                 "photo": (photo_of or {}).get(key, "") if key else ""}
 
     # The law debated under an agenda item of a sitting, where the notes tell.
+    real = {w for k in list(loose) + list(extra) for w in k.split()}  # every word of every MP's name
+
     law_at = {(it["final"]["sitting"], str(it["debate"]["item"])): it for its in items_by_conv.values() for it in its
               if it.get("final") and it.get("debate") and it["debate"].get("item")}
     by_conv, by_mp, by_law = [], defaultdict(list), defaultdict(list)
@@ -314,6 +319,21 @@ def count(*, debates: dict, people: dict, convs: list, items_by_conv: dict, phot
         invoked: Counter = Counter()  # the Rules' articles invoked (poslovnik.cited), one count a speech an article
         # everybody who spoke or heckled in the convocation, for a measure to someone not at that sitting
         everyone_c = {}
+        # The convocation's MPs and the days of its roll calls each was on, for a name misspelt in the notes
+        # (debates.misspelt): an MP on that day is one on a roll call on or before it (or on any, before the
+        # convocation's first roll call) and on one on or after it (or on any, after its last); a new convocation's new
+        # members are all members.
+        span = CONVOCATIONS.get(c, {})
+        on_calls = {k: [d.isoformat() for d in ds if span.get("from", "") <= d.isoformat() < span.get("to", "9999")]
+                    for k, ds in (seated or {}).items() if k in loose or k in extra}
+        on_calls = {k: v for k, v in on_calls.items() if v} if seated is not None else {k: [] for k in loose}
+        on_calls.update({k: [] for k in extra if k not in on_calls})
+        first_call = min((v[0] for v in on_calls.values() if v), default="")
+        last_call = max((v[-1] for v in on_calls.values() if v), default="")
+
+        def roster(day: str) -> set[str]:
+            return {k for k, ds in on_calls.items() if not ds or not day or (
+                (ds[0] <= day or day < first_call) and (ds[-1] >= day or day > last_call))}
         for notes in debates.get(c, {}).values():
             for n, sur in present([x for x in notes["speeches"].values()]).items():
                 everyone_c.setdefault(n, sur)
@@ -349,10 +369,19 @@ def count(*, debates: dict, people: dict, convs: list, items_by_conv: dict, phot
             for m in measures(speeches):
                 to = to_whom(m, surnames, everyone_c)
                 ctx = None if to else by_context(m, surnames)
+                said, why = to or (ctx[0] if ctx else None), ctx[1] if ctx else ""
+                # A name the notes misspell ("Ана Брбанић"): the measure goes to the MP it plainly is, the notes'
+                # words stay as written, and the row says how the notes write the name.
+                mp_key = (debates_.misspelt(said, roster(meta(m["chair"])["date"]), surnames, real)
+                          if said and not who(said)["slug"] else None)
+                if mp_key:
+                    spelt = SPELT.format(latin(said).title() if said.isupper() else latin(said))
+                    why = f"{why}; {spelt}" if ctx else spelt
+                    to, ctx = (mp_key, None) if to else (None, (mp_key, why))
                 found.append({"type": "mera", **m, **meta(m["chair"]), "to": who(to) if to else None, "to_raw": to,
                               "likely": who(ctx[0]) if ctx else None, "likely_raw": ctx[0] if ctx else None,
-                              "why": ctx[1] if ctx else "",
-                              "around": {**(ar := around(m, to or (ctx[0] if ctx else None))),
+                              "why": why,
+                              "around": {**(ar := around(m, said)),
                                          "last_who": who(ar["last_who"]) if ar["last_who"] else None,
                                          "asides": [(who(n)["name"], t) for n, t in ar["asides"]]},
                               "before_who": who(m["before"]["speaker"]) if m["before"] else None})

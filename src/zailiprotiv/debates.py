@@ -94,6 +94,48 @@ def loose(key: str) -> str:
     return " ".join(sorted(key.replace("-", " ").split()))
 
 
+def one_edit(a: str, b: str) -> bool:
+    """Whether two different words are one small slip of the hand apart: one letter changed, dropped or added, or two
+    letters exchanged ("Брнабић" typed "Брбанић", 29 Nov 2026: н and б change places across a letter)."""
+    if a == b:
+        return False
+    if len(a) == len(b):
+        d = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(d) == 1 or (len(d) == 2 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]])
+    short, long_ = sorted((a, b), key=len)
+    return len(long_) - len(short) == 1 and any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
+
+
+MISSPELT_SHORTEST = 5  # a surname shorter than this is not mended: one letter makes another name of it too easily
+
+
+def misspelt(name: str, roster, others=(), real=frozenset()) -> str | None:
+    """The MP a name the notes write in brackets stands for, when it matches nobody and is plainly a slip ("(Ана Брбанић:
+    …)" for Ana Brnabić, 29 Nov 2026; the maintainer: "Ako ima greška tog tipa u kucanju a stvarno je veoma očigledna
+    greška, nema rizika od spajanja"). The same rule for everyone: a first name and a surname, the first name exactly an
+    MP's, the surname one slip (`one_edit`) from that MP's, of exactly one MP of `roster` (the loose keys of the
+    convocation's MPs on that day), and of nobody else who spoke or called out at the sitting (`others`, names as the
+    notes write them: a minister, a guest). Not when the surname as written is itself a real one (`real`: every word of
+    every MP's name) or is short. Returns the MP's loose key, or None: a wrong join would put a measure to a person."""
+    words = [mps.base_key(w) for w in name.split()]
+    if len(words) != 2 or len(words[1]) < MISSPELT_SHORTEST or words[1] in real or loose(mps.key(name)) in roster:
+        return None
+    first, surname = words
+
+    def fits(key: str) -> bool:
+        ws = key.split()
+        if len(ws) != 2 or first not in ws or ws.count(first) != 1:
+            return False
+        other = ws[1] if ws[0] == first else ws[0]
+        return one_edit(surname, other)
+    found = {k for k in roster if fits(k)}
+    for n in others:
+        k = loose(mps.key(n))
+        if k != loose(mps.key(name)) and k not in found and fits(k):
+            return None  # it fits someone else at the sitting too
+    return next(iter(found)) if len(found) == 1 else None
+
+
 def resolve(name: str, known: dict[str, str]) -> str | None:
     """The roll calls' key for a name the notes write, typos included ("РАДОМИР ЛАЗОВЋ", "МИЛЕКО ЈОВАНОВ"): the same
     words, or the closest name letter by letter if it is very close and has as many words."""

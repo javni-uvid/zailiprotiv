@@ -89,7 +89,7 @@
             {% if ar.last %}<span class="measure-pre"><span class="meta">Pre mere, {{ ar.last_who.name }}:</span> „{% for t, hit in ar.last %}{% if hit %}<b>{{ t|latin }}</b>{% else %}{{ t|latin }}{% endif %}{% endfor %}“</span>{% endif %}
             {% for n, t in ar.asides %}<span class="measure-pre"><span class="meta">Dobacuje, {{ n }}:</span> „{{ t|latin }}“</span>{% endfor %}
             <span class="measure-said"><span class="meta">Predsedavajući:</span> „{% if ar.lead %}{{ ar.lead|latin }} {% endif %}<b>{{ (e.sentence or e.chair.text)|latin|truncate(260, killwords=False, end=" …") }}</b>{% if ar.after %} {{ ar.after|latin }}{% endif %}“</span>
-            <span class="meta">Izriče: {{ "predsednik Skupštine" if role.startswith("predsedn") else ("predsedavajuća" if role.endswith("a") else "predsedavajući") }} · {{ e.date|day }}{% if e.likely %} · ime nije izgovoreno uz meru; {{ e.why }}{% elif not e.to %} · predsedavajući ne navodi ime{% if e.before_who %}; izrečena posle govora: {{ e.before_who.name }}{% endif %}{% endif %}</span>
+            <span class="meta">Izriče: {{ "predsednik Skupštine" if role.startswith("predsedn") else ("predsedavajuća" if role.endswith("a") else "predsedavajući") }} · {{ e.date|day }}{% if e.likely %} · ime nije izgovoreno uz meru; {{ e.why }}{% elif not e.to %} · predsedavajući ne navodi ime{% if e.before_who %}; izrečena posle govora: {{ e.before_who.name }}{% endif %}{% elif e.why %} · {{ e.why }}{% endif %}</span>
           </span>
         </summary>
         <div class="measure-more" data-pagefind-ignore>

@@ -257,6 +257,25 @@ as the change. The principles and the rules of work are in AGENTS.md.
   on the live page with the maintainer. Existing texts over the rule (29 Nov 2026): bill summaries 1,817 of 2,055
   (5,746 sentences), debate summaries 103 of 103 (731 sentences, 1 paragraph), MP overviews 179 of 299 (328
   sentences), day summaries 5 of 5 (4 sentences, 5 paragraphs), the sitting's 1 of 1 (2 sentences, 1 paragraph).
+- **A name the notes misspell in brackets, joined to its MP when the slip is plain** (29 Nov 2026, the maintainer: "Ako ima
+  greška tog tipa u kucanju a stvarno je veoma očigledna greška, nema rizika od spajanja"; `debates.misspelt`). On the
+  Fifteenth's first sitting the notes write "(Ана Брбанић: …)" twice, and a warning put to her by context stood with no MP
+  beside one with her portrait. The order of the words was not the cause (a name's key sorts its words, so "Ана Брнабић"
+  and "Брнабић Ана" are one); the spelling was: н and б change places across a letter, which is not an adjacent
+  transposition. The speeches' headings were already mended (`mend`); a name in brackets was not. Now a name that
+  matches nobody is the MP it plainly is when: it is a first name and a surname; the first name is exactly an MP's; the
+  surname is one slip from that MP's (one letter changed, dropped or added, or two letters exchanged, `one_edit`) and
+  five letters or more; that is exactly one MP of the convocation on that day (on a roll call on or before it and on one
+  on or after it, or any before its first and after its last; a new convocation's new members are all members); it fits
+  nobody else who spoke or called out at the sitting; and the surname as written is no word of any MP's name (Vojislav
+  Mihajlović of the Thirteenth stays unjoined: Mihajlović is a real surname). Used where a measure is put to someone
+  (`pages_floor.count`), so the sitting's measures, "Varnice", the MP's page and a law's floor block agree; the notes'
+  words and the asides stay as written (principle 6), and the row's reason says "ime je u beleškama zapisano „Ana
+  Brbanić“". Over every convocation's notes it joins one measure (that one: Ana Brnabić's measures in the Fifteenth 1
+  named and 1 likely to 1 and 2; the Fifteenth's speakers on "Varnice" 76 to 75, the row "Ana Brbanić" gone) and, of the
+  heckles in brackets matching no MP, 10 names, all read and right (Šutanova, Živkovi, Filipoviću, Kozmo, Jovanovića,
+  Dragičević, Zečvić, Parandilovć, Erković, Brbanić); 24 stay unjoined (ministers, a chair, first names misspelt, a
+  surname two letters off, three words).
 
 ## The data runs
 
