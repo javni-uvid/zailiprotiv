@@ -29,6 +29,7 @@ def test_the_card_says_each_number_once_with_its_source():
     assert "3 govora u jednom danu" in text
     assert 'href="b.html">Bjelić Ana</a> (2)' in text and "Gost (1)" in text
     assert "grupe Druga" in text and "Svoja" not in text  # the own group is not the most alike
+    assert "#slaganje" not in text  # the table "Sa kim glasa isto" is gone (29 Nov 2026); the fact links nowhere
     assert "<i>lovci</i>" in text and ".." not in text
 
 

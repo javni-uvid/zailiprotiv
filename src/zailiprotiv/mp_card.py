@@ -118,8 +118,8 @@ def facts(*, slug: str, by_conv: list[dict], floor: list[dict], exchanges: list[
         if others:
             a = others[0]
             add(f"{round(100 * a['share'])}%", f"glasova isto kao većina grupe {escape(a['group'])}: od drugih grupa, "
-                f"najsličnije ({escape(c['name'])} saziv). {_a('#slaganje', 'Sve grupe')}",
-                f"glasova kao grupa {a['group']}", "#slaganje", "najsličnija od drugih grupa")
+                f"najsličnije ({escape(c['name'])} saziv).",
+                f"glasova kao grupa {a['group']}", "", "najsličnija od drugih grupa")
             break
     if words:
         out.append({"n": "", "text": Markup("Reči koje u raspravama koristi više od drugih poslanika: "
