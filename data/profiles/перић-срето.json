@@ -6,7 +6,7 @@
  "sittings": 6,
  "points": [
   {
-   "tekst": "Traži da se brišu pojedini članovi predloga zakona, uz obrazloženje da su nejasni, da više ograničavaju prava ili da ne rešavaju problem.",
+   "tekst": "Тражи да се бришу поједини чланови предлога закона, уз образложење да су нејасни, да више ограничавају права или да не решавају проблем.",
    "govora": 4,
    "sazivi": [
     "11"
@@ -18,7 +18,7 @@
    }
   },
   {
-   "tekst": "Zamera što se u javnoj upravi i lokalnim samoupravama zapošljava prema partijskoj pripadnosti, a traži da se zapošljava javnim konkursom.",
+   "tekst": "Замера што се у јавној управи и локалним самоуправама запошљава према партијској припадности, а тражи да се запошљава јавним конкурсом.",
    "govora": 2,
    "sazivi": [
     "11"
@@ -30,7 +30,7 @@
    }
   },
   {
-   "tekst": "Zamera što predloženi zakoni donose nove troškove koje će plaćati građani Srbije.",
+   "tekst": "Замера што предложени закони доносе нове трошкове које ће плаћати грађани Србије.",
    "govora": 2,
    "sazivi": [
     "11"
@@ -42,7 +42,7 @@
    }
   },
   {
-   "tekst": "Navodi da je za veće učešće žena u politici i vlasti, ali da je važniji kvalitet kandidata nego sam broj žena na listama.",
+   "tekst": "Наводи да је за веће учешће жена у политици и власти, али да је важнији квалитет кандидата него сам број жена на листама.",
    "govora": 2,
    "sazivi": [
     "11"

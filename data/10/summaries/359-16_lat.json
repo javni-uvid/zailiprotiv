@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "258a7de16e87f75bae2c048ceb8b2fbbd02a2193ef1c82288241934bf4e82bfd",
  "summary": {
-  "ukratko": "Zakon uređuje uslove i način na koje Privredno društvo za proizvodnju i preradu čelika Železara Smederevo d.o.o. stiče pravo svojine na zemljištu, objektima i vodovima, kao i uslove upotrebe troske nastale u proizvodnji. Prema predlagaču, cilj je rešavanje neuređenog statusa objekata i zemljišta tog društva.",
+  "ukratko": "Закон уређује услове и начин на које Привредно друштво за производњу и прераду челика Железара Смедерево д.о.о. стиче право својине на земљишту, објектима и водовима, као и услове употребе троске настале у производњи. Према предлагачу, циљ је решавање неуређеног статуса објеката и земљишта тог друштва.",
   "razlozi": [
-   "Vlada je 2014. godine pokrenula privatizaciju društva, a postupak je 2015. godine proglašen neuspešnim.",
-   "Predlagač navodi da je rešavanje višedecenijskog problema statusa objekata i zemljišta bitan preduslov za oporavak društva i uspešniju privatizaciju.",
-   "Predlagač navodi da zakon omogućava državnim organima lakše i brže donošenje odluka o neuređenim nepokretnostima društva i smanjuje birokratski uticaj na poslovanje skraćivanjem rokova.",
-   "Predlagač navodi da zakon stupa na snagu narednog dana od objavljivanja zbog prioritetnih potreba privatizacije i oporavka društva."
+   "Влада је 2014. године покренула приватизацију друштва, а поступак је 2015. године проглашен неуспешним.",
+   "Предлагач наводи да је решавање вишедеценијског проблема статуса објеката и земљишта битан предуслов за опоравак друштва и успешнију приватизацију.",
+   "Предлагач наводи да закон омогућава државним органима лакше и брже доношење одлука о неуређеним непокретностима друштва и смањује бирократски утицај на пословање скраћивањем рокова.",
+   "Предлагач наводи да закон ступа на снагу наредног дана од објављивања због приоритетних потреба приватизације и опоравка друштва."
   ],
   "promene": [
-   "Društvu se priznaje pravo svojine na katastarskim parcelama u svojini Republike Srbije na kojima je upisano kao imalac prava korišćenja ili korisnik, uz utvrđivanje eventualne naknade.",
-   "Javnim preduzećima čiji je osnivač Republika Srbija prestaju upisana prava na parcelama na kojima se nalaze isključivo objekti društva.",
-   "Nadležna jedinica lokalne samouprave dostavlja popis parcela čija je planskim dokumentima promenjena namena u građevinsko zemljište, a upis promene vrste zemljišta ima deklarativan karakter.",
-   "Uvodi se nalaz i zaključak komisije o podobnosti objekta ili voda za upotrebu kao isprava za upis prava svojine; nadzor nad primenom vrši ministarstvo nadležno za privredu.",
-   "Troska nastala u proizvodnji može se koristiti kao građevinski materijal ako ispunjava uslove propisane standardima, a na tu trosku ne primenjuje se zakon kojim se uređuje upravljanje otpadom."
+   "Друштву се признаје право својине на катастарским парцелама у својини Републике Србије на којима је уписано као ималац права коришћења или корисник, уз утврђивање евентуалне накнаде.",
+   "Јавним предузећима чији је оснивач Република Србија престају уписана права на парцелама на којима се налазе искључиво објекти друштва.",
+   "Надлежна јединица локалне самоуправе доставља попис парцела чија је планским документима промењена намена у грађевинско земљиште, а упис промене врсте земљишта има декларативан карактер.",
+   "Уводи се налаз и закључак комисије о подобности објекта или вода за употребу као исправа за упис права својине; надзор над применом врши министарство надлежно за привреду.",
+   "Троска настала у производњи може се користити као грађевински материјал ако испуњава услове прописане стандардима, а на ту троску не примењује се закон којим се уређује управљање отпадом."
   ],
-  "sredstva": "Predlagač navodi da za sprovođenje ovog zakona nije potrebno obezbediti sredstva u budžetu Republike Srbije."
+  "sredstva": "Предлагач наводи да за спровођење овог закона није потребно обезбедити средства у буџету Републике Србије."
  },
  "usage": {},
  "law": "Zakon o sticanju prava svojine na zemljištu, objektima i vodovima Privrednog društva za proizvodnju i preradu čelika Železara Smederevo d.o.o. Smederevo",

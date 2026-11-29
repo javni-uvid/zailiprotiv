@@ -2,17 +2,17 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "c4760b539227530c8deb390fb02f994d9925bd7c3747982898f389ba6ed4e3d5",
  "summary": {
-  "ukratko": "Zakon potvrđuje Ugovor između Republike Srbije i Republike Turske o uzajamnoj pravnoj pomoći u krivičnim stvarima. Predlagač navodi da se time uređuje pravna pomoć između dve države u krivičnim stvarima.",
+  "ukratko": "Закон потврђује Уговор између Републике Србије и Републике Турске о узајамној правној помоћи у кривичним стварима. Предлагач наводи да се тиме уређује правна помоћ између две државе у кривичним стварима.",
   "razlozi": [
-   "Pravna pomoć u krivičnim stvarima između Srbije i Turske se do sada regulisala Konvencijom o sudskoj pravnoj pomoći u krivičnim stvarima iz 1973. godine, koju je zaključila SFRJ.",
-   "Novim bilateralnim ugovorom stvoriće se uslovi za obimniju, raznovrsniju i efikasniju saradnju nadležnih organa dve države.",
-   "Saradnja se, prema navodima predlagača, odnosi na suzbijanje kriminala, posebno njegovih najtežih vidova, kao što je organizovani kriminal."
+   "Правна помоћ у кривичним стварима између Србије и Турске се до сада регулисала Конвенцијом о судској правној помоћи у кривичним стварима из 1973. године, коју је закључила СФРЈ.",
+   "Новим билатералним уговором створиће се услови за обимнију, разноврснију и ефикаснију сарадњу надлежних органа две државе.",
+   "Сарадња се, према наводима предлагача, односи на сузбијање криминала, посебно његових најтежих видова, као што је организовани криминал."
   ],
   "promene": [
-   "Zakonom se potvrđuje Ugovor između Republike Srbije i Republike Turske o uzajamnoj pravnoj pomoći u krivičnim stvarima.",
-   "Ugovor predstavlja novi bilateralni pravni okvir za pravnu pomoć u krivičnim stvarima između dve države."
+   "Законом се потврђује Уговор између Републике Србије и Републике Турске о узајамној правној помоћи у кривичним стварима.",
+   "Уговор представља нови билатерални правни оквир за правну помоћ у кривичним стварима између две државе."
   ],
-  "sredstva": "Predlagač navodi da za primenu ovog zakona nije potrebno obezbediti dodatna finansijska sredstva iz budžeta Republike Srbije."
+  "sredstva": "Предлагач наводи да за примену овог закона није потребно обезбедити додатна финансијска средства из буџета Републике Србије."
  },
  "usage": {},
  "law": "Zakon o potvrđivanju Ugovora između Republike Srbije i Republike Turske o uzajamnoj pravnoj pomoći u krivičnim stvarima",

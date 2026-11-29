@@ -2,20 +2,20 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "5eea7d0064a97ac5aa2f2290bc9e17755c630fcf1621337c2b85331c370aa888",
  "summary": {
-  "ukratko": "Predlog zakona uređuje sistem sporta u Republici Srbiji. Predlagač navodi da je novi zakon potreban zbog unapređenja stanja u sportu, nakon četiri godine primene važećeg Zakona o sportu iz 2011. godine.",
+  "ukratko": "Предлог закона уређује систем спорта у Републици Србији. Предлагач наводи да је нови закон потребан због унапређења стања у спорту, након четири године примене важећег Закона о спорту из 2011. године.",
   "razlozi": [
-   "Analiza primene važećeg zakona u protekle četiri godine pokazala je da je potrebno doneti novi zakon radi daljeg unapređenja sporta.",
-   "Potreba za usklađivanjem sa evropskim standardima, pravilima međunarodnih sportskih saveza i novodonetim nacionalnim propisima.",
-   "Nepreciznost i neprimenljivost pojedinih rešenja, neregulisana pitanja i nesprovođenje zakona u ključnim segmentima od strane učesnika u sistemu sporta.",
-   "Potreba da se građanima, posebno deci, mladima, ženama i osobama sa invaliditetom, omogući stalno bavljenje sportom, uz podršku vrhunskim sportistima."
+   "Анализа примене важећег закона у протекле четири године показала је да је потребно донети нови закон ради даљег унапређења спорта.",
+   "Потреба за усклађивањем са европским стандардима, правилима међународних спортских савеза и новодонетим националним прописима.",
+   "Непрецизност и неприменљивост појединих решења, нерегулисана питања и неспровођење закона у кључним сегментима од стране учесника у систему спорта.",
+   "Потреба да се грађанима, посебно деци, младима, женама и особама са инвалидитетом, омогући стално бављење спортом, уз подршку врхунским спортистима."
   ],
   "promene": [
-   "Zadržava se znatan broj odredbi važećeg zakona koje su se potvrdile u primeni.",
-   "Postojeća podzakonska akta primenjuju se do donošenja akata na osnovu novog zakona; u najvećem broju slučajeva biće potrebne samo izmene i dopune.",
-   "Predviđa se donošenje novih pravilnika, među kojima je pravilnik o prepoznavanju zlostavljanja, zloupotrebe, diskriminacije i nasilja nad decom u sportu.",
-   "Predviđaju se novi pravilnici o radu policijskih i vojnih sportskih udruženja, o sadržaju knjige članova sportskog udruženja i o uslovima za obavljanje sportske delatnosti preduzetnika."
+   "Задржава се знатан број одредби важећег закона које су се потврдиле у примени.",
+   "Постојећа подзаконска акта примењују се до доношења аката на основу новог закона; у највећем броју случајева биће потребне само измене и допуне.",
+   "Предвиђа се доношење нових правилника, међу којима је правилник о препознавању злостављања, злоупотребе, дискриминације и насиља над децом у спорту.",
+   "Предвиђају се нови правилници о раду полицијских и војних спортских удружења, о садржају књиге чланова спортског удружења и о условима за обављање спортске делатности предузетника."
   ],
-  "sredstva": "Predlagač navodi da su za primenu zakona u 2015. godini već obezbeđena sredstva od 3.573.330.000 dinara u okviru Ministarstva omladine i sporta, da dodatna sredstva iz budžeta za 2015. godinu nisu potrebna i da će se primena zakona sprovoditi u granicama budžetskih limita."
+  "sredstva": "Предлагач наводи да су за примену закона у 2015. години већ обезбеђена средства од 3.573.330.000 динара у оквиру Министарства омладине и спорта, да додатна средства из буџета за 2015. годину нису потребна и да ће се примена закона спроводити у границама буџетских лимита."
  },
  "usage": {},
  "law": "Zakon o sportu",

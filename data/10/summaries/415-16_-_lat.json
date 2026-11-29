@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "f3f65c36bf4f1bcd486e6b31fca56554b2faaa139554c7305c66744ded760ab3",
  "summary": {
-  "ukratko": "Zakon uređuje sistem plata zaposlenih u javnom sektoru kao okvirni zakon. Prema obrazloženju, obuhvata državne organe, organe autonomne pokrajine i jedinica lokalne samouprave, javne službe, javne agencije i organizacije obaveznog socijalnog osiguranja.",
+  "ukratko": "Закон уређује систем плата запослених у јавном сектору као оквирни закон. Према образложењу, обухвата државне органе, органе аутономне покрајине и јединица локалне самоуправе, јавне службе, јавне агенције и организације обавезног социјалног осигурања.",
   "razlozi": [
-   "Plate u javnom sektoru uređene su velikim brojem zakona, podzakonskih akata i opštih akata poslodavca, što, prema predlagaču, dovodi do neujednačenosti u pravima zaposlenih.",
-   "Predlagač navodi da u sistemu postoji preko 10 različitih osnovica za obračun zarada, a odnos između najniže i najviše je 1:19.",
-   "Predlagač navodi da su nedostaci dosadašnjeg sistema neupravljivost, nemogućnost efektivne kontrole, netransparentnost i nepravičnost.",
-   "Predlagač navodi da je donošenje zakona neophodno radi efikasnog sprovođenja reforme javne uprave i uspostavljanja jedinstvenog sistema plata za sve zaposlene u javnom sektoru."
+   "Плате у јавном сектору уређене су великим бројем закона, подзаконских аката и општих аката послодавца, што, према предлагачу, доводи до неуједначености у правима запослених.",
+   "Предлагач наводи да у систему постоји преко 10 различитих основица за обрачун зарада, а однос између најниже и највише је 1:19.",
+   "Предлагач наводи да су недостаци досадашњег система неуправљивост, немогућност ефективне контроле, нетранспарентност и неправичност.",
+   "Предлагач наводи да је доношење закона неопходно ради ефикасног спровођења реформе јавне управе и успостављања јединственог система плата за све запослене у јавном сектору."
   ],
   "promene": [
-   "Za ceo javni sektor utvrđuje se jedinstvena osnovica za obračun plata, koju zakonom o budžetu utvrđuje za svaku budžetsku godinu, uz prethodno mišljenje Socijalno-ekonomskog saveta Republike Srbije.",
-   "Plata se sastoji od osnovne plate i uvećane plate; osnovna plata se određuje množenjem osnovice i koeficijenta.",
-   "Dosadašnji nazivi „plata” i „zarada” zamenjuju se jedinstvenim nazivom „plata”.",
-   "Plata za tekući mesec isplaćuje se najkasnije do kraja narednog meseca, a pravo na platu počinje danom stupanja na rad, ako zakonom nije drugačije određeno.",
-   "Zakon se ne primenjuje na zaposlene u javnim preduzećima, privrednim društvima, Narodnoj banci Srbije i javnim medijskim servisima. Platne grupe, platni razredi, korektivni koeficijent, posebna uvećanja i pravila napredovanja uređuju se posebnim zakonima."
+   "За цео јавни сектор утврђује се јединствена основица за обрачун плата, коју законом о буџету утврђује за сваку буџетску годину, уз претходно мишљење Социјално-економског савета Републике Србије.",
+   "Плата се састоји од основне плате и увећане плате; основна плата се одређује множењем основице и коефицијента.",
+   "Досадашњи називи „плата” и „зарада” замењују се јединственим називом „плата”.",
+   "Плата за текући месец исплаћује се најкасније до краја наредног месеца, а право на плату почиње даном ступања на рад, ако законом није другачије одређено.",
+   "Закон се не примењује на запослене у јавним предузећима, привредним друштвима, Народној банци Србије и јавним медијским сервисима. Платне групе, платни разреди, корективни коефицијент, посебна увећања и правила напредовања уређују се посебним законима."
   ],
-  "sredstva": "Predlagač navodi da donošenje zakona neće povećati troškove plata zaposlenih u javnom sektoru u 2016. godini, ali je za plate pet novozaposlenih u Ministarstvu državne uprave i lokalne samouprave potrebno obezbediti dodatna sredstva u budžetu Republike za 2016. godinu."
+  "sredstva": "Предлагач наводи да доношење закона неће повећати трошкове плата запослених у јавном сектору у 2016. години, али је за плате пет новозапослених у Министарству државне управе и локалне самоуправе потребно обезбедити додатна средства у буџету Републике за 2016. годину."
  },
  "usage": {},
  "law": "Zakon o sistemu plata zaposlenih u javnom sektoru",

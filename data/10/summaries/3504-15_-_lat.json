@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "479cbbd3088d56ed464782edf1bc7e13121de623542981b726eff43c779d357c",
  "summary": {
-  "ukratko": "Zakon uređuje osnivanje zadruga, sticanje i prestanak statusa zadrugara, upravljanje, imovinu, poslovanje, fondove, raspodelu dobiti, zadružne saveze, registraciju i reviziju zadruga. Prema predlagaču, zadruga je pravno lice sui generis koje posluje na zadružnim načelima.",
+  "ukratko": "Закон уређује оснивање задруга, стицање и престанак статуса задругара, управљање, имовину, пословање, фондове, расподелу добити, задружне савезе, регистрацију и ревизију задруга. Према предлагачу, задруга је правно лице суи генерис које послује на задружним начелима.",
   "razlozi": [
-   "Predlagač navodi da zadrugarstvo u Srbiji dugo nije dobijalo odgovarajući značaj, a zakoni koji ga uređuju nisu menjani niti usklađivani s drugim propisima i potrebama prakse.",
-   "Predlagač navodi da je adekvatno pravno uređenje prvi korak u oživljavanju zadrugarstva, radi pravne sigurnosti i predvidljivosti poslovanja.",
-   "Predlagač navodi da je jedno od najvažnijih pitanja koje treba rešiti nerešen status društvene svojine u zadrugama.",
-   "Predlagač navodi da je pri pripremi zakona korišćeno iskustvo zemalja Evropske unije i preporuke Međunarodnog zadružnog saveza, te da je usvojen koncept jednog zakona opšteg karaktera za sve vrste zadruga."
+   "Предлагач наводи да задругарство у Србији дуго није добијало одговарајући значај, а закони који га уређују нису мењани нити усклађивани с другим прописима и потребама праксе.",
+   "Предлагач наводи да је адекватно правно уређење први корак у оживљавању задругарства, ради правне сигурности и предвидљивости пословања.",
+   "Предлагач наводи да је једно од најважнијих питања које треба решити нерешен статус друштвене својине у задругама.",
+   "Предлагач наводи да је при припреми закона коришћено искуство земаља Европске уније и препоруке Међународног задружног савеза, те да је усвојен концепт једног закона општег карактера за све врсте задруга."
   ],
   "promene": [
-   "Uvodi jedinstven zakon koji se odnosi na sve vrste zadruga, uključujući zemljoradničke i socijalne zadruge.",
-   "Određuje da zadruga ne može biti organizovana kao privredno društvo, niti se pripojiti, spojiti ili promeniti oblik u privredno društvo ili drugo pravno lice koje nije zadruga.",
-   "Utvrđuje zadružne vrednosti i međunarodne zadružne principe kojima se zadruga rukovodi u upravljanju i poslovanju.",
-   "Propisuje da pravo na korišćenje reči „zadruga” u poslovnom imenu imaju samo subjekti registrovani i poslovanje po ovom zakonu.",
-   "Omogućava zadruzi da bude osnivač ili član drugog pravnog lica i da obrazuje ogranke bez statusa pravnog lica."
+   "Уводи јединствен закон који се односи на све врсте задруга, укључујући земљорадничке и социјалне задруге.",
+   "Одређује да задруга не може бити организована као привредно друштво, нити се припојити, спојити или променити облик у привредно друштво или друго правно лице које није задруга.",
+   "Утврђује задружне вредности и међународне задружне принципе којима се задруга руководи у управљању и пословању.",
+   "Прописује да право на коришћење речи „задруга” у пословном имену имају само субјекти регистровани и пословање по овом закону.",
+   "Омогућава задрузи да буде оснивач или члан другог правног лица и да образује огранке без статуса правног лица."
   ],
-  "sredstva": "Predlagač navodi da za sprovođenje ovog zakona nije potrebno obezbediti sredstva u budžetu Republike Srbije."
+  "sredstva": "Предлагач наводи да за спровођење овог закона није потребно обезбедити средства у буџету Републике Србије."
  },
  "usage": {},
  "law": "Zakon o zadrugama",

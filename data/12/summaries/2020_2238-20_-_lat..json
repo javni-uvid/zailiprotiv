@@ -2,18 +2,18 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "4cd6e3fe000b12930a7c5366e70185220c4f12fc1038a6d75aca1222a3a032dc",
  "summary": {
-  "ukratko": "Predlagač navodi da zakon potvrđuje Izmenu Međunarodne konvencije o Harmonizovanom sistemu naziva i šифarskih oznaka robe, kojom se menja član 8. Konvencije o postupku za razmatranje predloga za izmenu Konvencije.",
+  "ukratko": "Предлагач наводи да закон потврђује Измену Међународне конвенције о Хармонизованом систему назива и шифарских ознака робе, којом се мења члан 8. Конвенције о поступку за разматрање предлога за измену Конвенције.",
   "razlozi": [
-   "Ustavni osnov je član 99. stav 1. tačka 4. Ustava Republike Srbije, prema kome Narodna skupština potvrđuje međunarodne ugovore kada je zakonom predviđena obaveza njihovog potvrđivanja.",
-   "Republika Srbija je strana ugovornica HS Konvencije i obavezala se da će nomenklatura carinske tarife i statistička nomenklatura biti usklađene sa Harmonizovanim sistemom.",
-   "Depozitar Konvencije (Svetska carinska organizacija) dopisom od 5. februara 2020. godine obavestio je strane ugovornice da je prihvaćena Preporuka Saveta za izmenu člana 8. Konvencije, a prigovora na Preporuku u roku od šest meseci nije bilo.",
-   "Cilj izmene je olakšavanje postupka ponovnog razmatranja pitanja i ograničavanje broja prigovora strana ugovornica na najviše dva, kako bi se izbeglo odugovlačenje donošenja odluka o jednoobraznoj praksi svrstavanja robe."
+   "Уставни основ је члан 99. став 1. тачка 4. Устава Републике Србије, према коме Народна скупштина потврђује међународне уговоре када је законом предвиђена обавеза њиховог потврђивања.",
+   "Република Србија је страна уговорница HS Конвенције и обавезала се да ће номенклатура царинске тарифе и статистичка номенклатура бити усклађене са Хармонизованим системом.",
+   "Депозитар Конвенције (Светска царинска организација) дописом од 5. фебруара 2020. године обавестио је стране уговорнице да је прихваћена Препорука Савета за измену члана 8. Конвенције, а приговора на Препоруку у року од шест месеци није било.",
+   "Циљ измене је олакшавање поступка поновног разматрања питања и ограничавање броја приговора страна уговорница на највише два, како би се избегло одуговлачење доношења одлука о једнообразној пракси сврставања робе."
   ],
   "promene": [
-   "Potvrđuje se Izmena Međunarodne konvencije o Harmonizovanom sistemu naziva i šifarskih oznaka robe, kojom se menja član 8. Konvencije.",
-   "Ograničava se broj predloga (rezervacija) za ponovno razmatranje na dva, i to za komentar, odluke o svrstavanju, druga mišljenja za tumačenje Harmonizovanog sistema i preporuke za jednoobraznost u tumačenju i primeni Harmonizovanog sistema."
+   "Потврђује се Измена Међународне конвенције о Хармонизованом систему назива и шифарских ознака робе, којом се мења члан 8. Конвенције.",
+   "Ограничава се број предлога (резервација) за поновно разматрање на два, и то за коментар, одлуке о сврставању, друга мишљења за тумачење Хармонизованог система и препоруке за једнообразност у тумачењу и примени Хармонизованог система."
   ],
-  "sredstva": "Predlagač navodi da izvršavanjem Izmene Konvencije ne nastaju nove finansijske obaveze za Republiku Srbiju i da za njeno izvršavanje nisu potrebna sredstva iz budžeta Republike Srbije."
+  "sredstva": "Предлагач наводи да извршавањем Измене Конвенције не настају нове финансијске обавезе за Републику Србију и да за њено извршавање нису потребна средства из буџета Републике Србије."
  },
  "usage": {},
  "law": "Zakon o potvrđivanju Izmene Međunarodne konvencije o Harmonizovanom sistemu naziva i šifarskih oznaka robe",

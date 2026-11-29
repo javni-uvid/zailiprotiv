@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "2865f8e36661489d4ab20b70e75ca2e806cb172ec73f53f5547fc0c46237cec7",
  "summary": {
-  "ukratko": "Predlagač navodi da se ovim zakonom menjaju i dopunjuju odredbe Zakona o turizmu, u delu pojmova, nadležnosti turističkih organizacija, nadzora nad primenom zakona, stručnih ispita i usklađivanja sa propisima Evropske unije. Cilj je, prema predlagaču, smanjenje sive ekonomije i veća zaštita korisnika turističkih usluga.",
+  "ukratko": "Предлагач наводи да се овим законом мењају и допуњују одредбе Закона о туризму, у делу појмова, надлежности туристичких организација, надзора над применом закона, стручних испита и усклађивања са прописима Европске уније. Циљ је, према предлагачу, смањење сиве економије и већа заштита корисника туристичких услуга.",
   "razlozi": [
-   "Smanjenje sive ekonomije u svim delatnostima koje zakon uređuje, što predlagač navodi kao prioritetan zadatak.",
-   "Usklađivanje sa Direktivom o organizovanim putovanjima i Direktivom o uslugama, kao i sa Zakonom o zaštiti potrošača.",
-   "Veća zaštita korisnika turističkih usluga kroz preciznije odredbe.",
-   "Stvaranje pravnog okvira za upravljanje razvojem turizma i veću efikasnost subjekata u ovoj oblasti."
+   "Смањење сиве економије у свим делатностима које закон уређује, што предлагач наводи као приоритетан задатак.",
+   "Усклађивање са Директивом о организованим путовањима и Директивом о услугама, као и са Законом о заштити потрошача.",
+   "Већа заштита корисника туристичких услуга кроз прецизније одредбе.",
+   "Стварање правног оквира за управљање развојем туризма и већу ефикасност субјеката у овој области."
   ],
   "promene": [
-   "Deo nadzora nad primenom zakona poverava se lokalnoj samoupravi, odnosno ovlašćenim inspekcijskim organima lokalne samouprave.",
-   "Uvodi se mogućnost da inspektor izda prekršajni nalog, a za određene prekršaje propisuju se novčane kazne u fiksnom iznosu.",
-   "Preciziraju se i uvode pojmovi, među ostalima: turistička delatnost, turističko putovanje, predstavnik na turističkoj destinaciji, destinacijska menadžment organizacija, turistički klaster i seosko turističko domaćinstvo.",
-   "Strategija razvoja turizma sadrži akcioni plan, a donosi se na najmanje pet godina; upravljanje turističkim prostorom može se poveriti i destinacijskoj menadžment organizaciji.",
-   "Ponovo se uvodi obaveza da kandidati za stručni ispit za turističke vodiče i pratioce snose sve troškove polaganja teorijskog i praktičnog dela ispita."
+   "Део надзора над применом закона поверава се локалној самоуправи, односно овлашћеним инспекцијским органима локалне самоуправе.",
+   "Уводи се могућност да инспектор изда прекршајни налог, а за одређене прекршаје прописују се новчане казне у фиксном износу.",
+   "Прецизирају се и уводе појмови, међу осталима: туристичка делатност, туристичко путовање, представник на туристичкој дестинацији, дестинацијска менаџмент организација, туристички кластер и сеоско туристичко домаћинство.",
+   "Стратегија развоја туризма садржи акциони план, а доноси се на најмање пет година; управљање туристичким простором може се поверити и дестинацијској менаџмент организацији.",
+   "Поново се уводи обавеза да кандидати за стручни испит за туристичке водиче и пратиоце сносе све трошкове полагања теоријског и практичног дела испита."
   ],
-  "sredstva": "Predlagač navodi da su za naknadu članovima komisije za ispite za turističke vodiče i pratioce potrebna sredstva iz budžeta Republike Srbije, da će iznos koji kandidati uplate znatno premašiti stvarne troškove iz budžeta, te da će pozitivni efekti na budžet daleko premašiti troškove primene zakona."
+  "sredstva": "Предлагач наводи да су за накнаду члановима комисије за испите за туристичке водиче и пратиоце потребна средства из буџета Републике Србије, да ће износ који кандидати уплате знатно премашити стварне трошкове из буџета, те да ће позитивни ефекти на буџет далеко премашити трошкове примене закона."
  },
  "usage": {},
  "law": "Zakon o izmenama i dopunama Zakona o turizmu",

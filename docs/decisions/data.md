@@ -297,6 +297,16 @@ as the change. The principles and the rules of work are in AGENTS.md.
   are not letter slips but wrong words ("Бcertain", "терország", "правобранthemu"): left, their right form a guess.
   Besides, a bad conversion of "nj" ("објединјује" → "обједињује", 9), one word broken in two ("неприм ерених"), a
   doubled letter ("Стступање") and a missing space. Fingerprints are untouched, so nothing is written again.
+- **The model's texts in Latin script, made Cyrillic, and the garbled words mended from their sources** (29 Nov 2026,
+  under the maintainer's "Popravi te greške"). `tools/latinica.py` over every convocation's bill and debate summaries
+  and MP overviews: a text written mostly in Latin, word by word by the site's converter, and in a Cyrillic text a run
+  of Latin words that are all Serbian ones ("Zamera што…", "Visoki savet sudstva"); 1,644 texts in 392 files. Latin on
+  purpose stays: acronyms the Cyrillic texts write in Latin (EURIBOR, ODIHR, FATF), a single capital (Roman numerals,
+  marks), names (a run with a word unknown in Cyrillic: UniCredit Bank Srbija a.d. Beograd, Banca Intesa, Air Serbia),
+  the converter's own exceptions, and the notes' words in debates and overviews. Ten words that were no slip but a
+  wrong word are put as their bill or the notes have it (након уступања, плурализам, правобраниоцу, успоставио,
+  наменским, тероризма, вреднован, приступ, риболовних, наврши …; "Бcertain" before an MP's name dropped), and two
+  slips of grammar ("нови пропис", "података"). Fingerprints untouched.
 
 ## The data runs
 

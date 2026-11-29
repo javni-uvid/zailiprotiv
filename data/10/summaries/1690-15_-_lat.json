@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "97683fcad4ca03457bbb66e1b99ab2213baac237a3fa0add30bdd2527712143c",
  "summary": {
-  "ukratko": "Zakon potvrđuje Sporazum između država članica Severnoatlantskog ugovora i ostalih država učesnica u Partnerstvu za mir o statusu njihovih snaga, sa Dodatnim protokolom i Narednim dodatnim protokolom. Према предлагачу, sporazum uređuje privilegije, angažovanje i imunitet pripadnika snaga jedne države na teritoriji druge države članice sporazuma.",
+  "ukratko": "Закон потврђује Споразум између држава чланица Северноатлантског уговора и осталих држава учесница у Партнерству за мир о статусу њихових снага, са Додатним протоколом и Наредним додатним протоколом. Према предлагачу, споразум уређује привилегије, ангажовање и имунитет припадника снага једне државе на територији друге државе чланице споразума.",
   "razlozi": [
-   "Ustavni osnov je član 99. stav 1. tačka 4. Ustava Republike Srbije, prema kojem Narodna skupština potvrđuje međunarodne ugovore kada je zakonom predviđena obaveza njihovog potvrđivanja.",
-   "Predlagač navodi da je saradnja Republike Srbije sa NATO pod okriljem Programa „Partnerstvo za mir” sve intenzivnija i sadržajnija.",
-   "Predlagač navodi da Republika Srbija još ne primenjuje ovaj sporazum, zbog čega se Ministarstvo odbrane i Vojska Srbije suočavaju sa poteškoćama, posebno pri angažovanju u Konceptu operativnih sposobnosti.",
-   "Predlagač navodi da se hitan postupak traži radi efikasnijeg sprovođenja procedure za učešće na međunarodnim vežbama i ispunjenja međunarodnih obaveza Republike Srbije prema Konceptu operativnih sposobnosti."
+   "Уставни основ је члан 99. став 1. тачка 4. Устава Републике Србије, према којем Народна скупштина потврђује међународне уговоре када је законом предвиђена обавеза њиховог потврђивања.",
+   "Предлагач наводи да је сарадња Републике Србије са НАТО под окриљем Програма „Партнерство за мир” све интензивнија и садржајнија.",
+   "Предлагач наводи да Република Србија још не примењује овај споразум, због чега се Министарство одбране и Војска Србије суочавају са потешкоћама, посебно при ангажовању у Концепту оперативних способности.",
+   "Предлагач наводи да се хитан поступак тражи ради ефикаснијег спровођења процедуре за учешће на међународним вежбама и испуњења међународних обавеза Републике Србије према Концепту оперативних способности."
   ],
   "promene": [
-   "Član 1. potvrđuje sporazum potpisan u Vašingtonu 27. januara 2014. godine, sa Dodatnim protokolom i Narednim dodatnim protokolom.",
-   "Član 2. sadrži tekst sporazuma i protokola na engleskom jeziku i u prevodu na srpski jezik.",
-   "Član 3. sadrži tekst Sporazuma između strana Severnoatlantskog ugovora o statusu njihovih snaga, sačinjenog u Vašingtonu 4. aprila 1949. godine, na koji se poziva član I sporazuma.",
-   "Član 4. sadrži tekst Protokola o statusu međunarodnih vojnih štabova, sačinjenog u Parizu 28. avgusta 1952. godine, na koji se poziva Naredni dodatni protokol.",
-   "Član 5. sadrži rezerve Republike Srbije na član VII Sporazuma o statusu snaga NATO, koje se odnose na neprihvatanje jurisdikcije sudova Države pošiljaoca i na predaju pripadnika snaga uz uslov da se smrtna kazna neće izreći; član 6. uređuje stupanje zakona na snagu."
+   "Члан 1. потврђује споразум потписан у Вашингтону 27. јануара 2014. године, са Додатним протоколом и Наредним додатним протоколом.",
+   "Члан 2. садржи текст споразума и протокола на енглеском језику и у преводу на српски језик.",
+   "Члан 3. садржи текст Споразума између страна Северноатлантског уговора о статусу њихових снага, сачињеног у Вашингтону 4. априла 1949. године, на који се позива члан I споразума.",
+   "Члан 4. садржи текст Протокола о статусу међународних војних штабова, сачињеног у Паризу 28. августа 1952. године, на који се позива Наредни додатни протокол.",
+   "Члан 5. садржи резерве Републике Србије на члан VII Споразума о статусу снага НАТО, које се односе на неприхватање јурисдикције судова Државе пошиљаоца и на предају припадника снага уз услов да се смртна казна неће изрећи; члан 6. уређује ступање закона на снагу."
   ],
-  "sredstva": "Predlagač navodi da u slučaju početka primene zakona u 2015. godini nisu potrebna finansijska sredstva, dok će sredstva za naredne godine zavisiti od stepena i načina realizacije i biti planirana u okviru limita utvrđenih na razdelu Ministarstva odbrane."
+  "sredstva": "Предлагач наводи да у случају почетка примене закона у 2015. години нису потребна финансијска средства, док ће средства за наредне године зависити од степена и начина реализације и бити планирана у оквиру лимита утврђених на разделу Министарства одбране."
  },
  "usage": {},
  "law": "Zakon o potvrđivanju Sporazuma između država članica Severnoatlantskog ugovora i ostalih država učesnica u Partnerstvu za mir o statusu njihovih snaga, sa Dodatnim protokolom Sporazuma između država članica Severnoatlantskog ugovora i ostalih država učesnica u Partnerstvu za mir o statusu njihovih snaga i Narednim dodatnim protokolom Sporazuma između država članica Severnoatlantskog ugovora i ostalih država učesnica u Partnerstvu za mir o statusu njihovih snaga",

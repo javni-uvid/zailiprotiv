@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "fa05b857f180eef48cd35cff60d33e398cd6b98b8df2517f4ae9df934e97053d",
  "summary": {
-  "ukratko": "Zakon uređuje posao faktoringa, odnosno prodaju ili prenos nedospelih novčanih potraživanja nastalih iz ugovora o prodaji robe ili pružanju usluga, kao i uslove za obavljanje faktoringa i nadzor nad njim. Prema obrazloženju predlagača, zakon se donosi zato što do sada nije postojao celovit pravni okvir za ovu delatnost.",
+  "ukratko": "Закон уређује посао факторинга, односно продају или пренос недоспелих новчаних потраживања насталих из уговора о продаји робе или пружању услуга, као и услове за обављање факторинга и надзор над њим. Према образложењу предлагача, закон се доноси зато што до сада није постојао целовит правни оквир за ову делатност.",
   "razlozi": [
-   "Predlagač navodi veću potrebu za finansiranjem obrtnih sredstava, zaštitom od kreditnog rizika i naplatom potraživanja, prvenstveno za mala i srednja preduzeća.",
-   "Predlagač navodi da nejasna postojeća regulativa predstavlja osnovnu prepreku bržem razvoju faktoringa, naročito međunarodnog faktoringa u dvofaktorskom sistemu.",
-   "Predlagač navodi rast tražnje za faktoringom u poslednje tri godine, usled ekonomske krize i pogoršane likvidnosti u realnom sektoru.",
-   "Predlagač očekuje da zakon poveća procenat naplate potraživanja, pravnu sigurnost ugovornih strana i konkurentnost privrednih subjekata."
+   "Предлагач наводи већу потребу за финансирањем обртних средстава, заштитом од кредитног ризика и наплатом потраживања, првенствено за мала и средња предузећа.",
+   "Предлагач наводи да нејасна постојећа регулатива представља основну препреку бржем развоју факторинга, нарочито међународног факторинга у двофакторском систему.",
+   "Предлагач наводи раст тражње за факторингом у последње три године, услед економске кризе и погоршане ликвидности у реалном сектору.",
+   "Предлагач очекује да закон повећа проценат наплате потраживања, правну сигурност уговорних страна и конкурентност привредних субјеката."
   ],
   "promene": [
-   "Uvodi uslove za obavljanje poslova faktoringa, uključujući minimalni osnovni novčani kapital faktoring društva i odobrenje Ministarstva nadležnog za finansije i privredu.",
-   "Uvodi Registar faktoringa, centralnu elektronsku bazu podataka o izdatim i oduzetim odobrenjima, koji vodi Agencija za privredne registre.",
-   "Uređuje vrste faktoringa: domaći i međunarodni (u jednofaktorskom i dvofaktorskom sistemu), kao i faktoring sa regresom i bez regresa.",
-   "Uređuje obrnuti faktoring, pravila ustupanja potraživanja, obaveštavanje dužnika i naplatu potraživanja koju faktor vrši u svoje ime.",
-   "Uređuje nadzor nad obavljanjem faktoringa i kaznene odredbe, a privredna društva koja već obavljaju faktoring dužna su da usklade poslovanje u roku od šest meseci od stupanja zakona na snagu."
+   "Уводи услове за обављање послова факторинга, укључујући минимални основни новчани капитал факторинг друштва и одобрење Министарства надлежног за финансије и привреду.",
+   "Уводи Регистар факторинга, централну електронску базу података о издатим и одузетим одобрењима, који води Агенција за привредне регистре.",
+   "Уређује врсте факторинга: домаћи и међународни (у једнофакторском и двофакторском систему), као и факторинг са регресом и без регреса.",
+   "Уређује обрнути факторинг, правила уступања потраживања, обавештавање дужника и наплату потраживања коју фактор врши у своје име.",
+   "Уређује надзор над обављањем факторинга и казнене одредбе, а привредна друштва која већ обављају факторинг дужна су да ускладе пословање у року од шест месеци од ступања закона на снагу."
   ],
-  "sredstva": "Predlagač navodi da za sprovođenje zakona u budžetu za 2013. godinu nisu potrebna dodatna sredstva, dok će se za izmenu softverskog programa FMIS, nakon stupanja na snagu člana 2. stav 2. (1. maja 2014. godine), sredstva obezbediti u budžetu, pri čemu tačan iznos zavisi od parametara koji još nisu poznati i biće planiran u pripremi budžeta za 2014. godinu."
+  "sredstva": "Предлагач наводи да за спровођење закона у буџету за 2013. годину нису потребна додатна средства, док ће се за измену софтверског програма FMIS, након ступања на снагу члана 2. став 2. (1. маја 2014. године), средства обезбедити у буџету, при чему тачан износ зависи од параметара који још нису познати и биће планиран у припреми буџета за 2014. годину."
  },
  "usage": {},
  "law": "Zakon o faktoringu",

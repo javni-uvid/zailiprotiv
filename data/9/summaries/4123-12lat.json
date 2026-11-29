@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "9e473ad2fc06e5f3b669a9b92278fa04078547dcd436c5d335ef8d2b686b906d",
  "summary": {
-  "ukratko": "Zakon potvrđuje Sporazum između Vlade Republike Srbije i Vlade Ruske Federacije o osnivanju Srpsko-ruskog humanitarnog centra u Nišu. Prema образложењу, Sporazum уређује делатност и правни статус Центра.",
+  "ukratko": "Закон потврђује Споразум између Владе Републике Србије и Владе Руске Федерације о оснивању Српско-руског хуманитарног центра у Нишу. Према образложењу, Споразум уређује делатност и правни статус Центра.",
   "razlozi": [
-   "Članom 4. stav 3. Sporazuma o saradnji u oblasti humanitarnog reagovanja predviđeno je da Strane na teritoriji Srbije stvore humanitarni centar, čija se delatnost i pravni status uređuju posebnim sporazumom.",
-   "Sporazum o osnivanju Centra i Sporazum o utvrđivanju Statuta Centra potpisani su u Nišu 25. aprila 2012. godine.",
-   "Predlagač navodi da potvrđivanje Sporazuma, što zahteva sam Sporazum, omogućava srpskoj strani ispunjenje uslova za njegovu punu primenu i dalji rad na formiranju Centra.",
-   "Predlaže se donošenje zakona po hitnom postupku, jer se Sporazum u većem delu privremeno primenjuje od dana potpisivanja, radi brzog uspostavljanja organa upravljanja i registracije Centra."
+   "Чланом 4. став 3. Споразума о сарадњи у области хуманитарног реаговања предвиђено је да Стране на територији Србије створе хуманитарни центар, чија се делатност и правни статус уређују посебним споразумом.",
+   "Споразум о оснивању Центра и Споразум о утврђивању Статута Центра потписани су у Нишу 25. априла 2012. године.",
+   "Предлагач наводи да потврђивање Споразума, што захтева сам Споразум, омогућава српској страни испуњење услова за његову пуну примену и даљи рад на формирању Центра.",
+   "Предлаже се доношење закона по хитном поступку, јер се Споразум у већем делу привремено примењује од дана потписивања, ради брзог успостављања органа управљања и регистрације Центра."
   ],
   "promene": [
-   "Potvrđuje se Sporazum između Vlade Republike Srbije i Vlade Ruske Federacije o osnivanju Srpsko-ruskog humanitarnog centra.",
-   "Centar se osniva na početnim udelima strana, koje čine budžetska sredstva, pokretna i nepokretna imovina koju strane daju na korišćenje.",
-   "Centar se finansira iz budžetskih sredstava strana, grantova i donacija, kao i sredstava stečenih obavljanjem dozvoljenih oblika rada, uključujući pružanje usluga.",
-   "Sporazum uređuje pitanja radno-pravnog statusa osoblja, imuniteta Centra, učešća međunarodnih organizacija, privilegija i imuniteta, prestanka rada, sporova i izmena sporazuma.",
-   "Predviđena je registracija Centra kao međuvladine humanitarne neprofitne organizacije."
+   "Потврђује се Споразум између Владе Републике Србије и Владе Руске Федерације о оснивању Српско-руског хуманитарног центра.",
+   "Центар се оснива на почетним уделима страна, које чине буџетска средства, покретна и непокретна имовина коју стране дају на коришћење.",
+   "Центар се финансира из буџетских средстава страна, грантова и донација, као и средстава стечених обављањем дозвољених облика рада, укључујући пружање услуга.",
+   "Споразум уређује питања радно-правног статуса особља, имунитета Центра, учешћа међународних организација, привилегија и имунитета, престанка рада, спорова и измена споразума.",
+   "Предвиђена је регистрација Центра као међувладине хуманитарне непрофитне организације."
   ],
-  "sredstva": "Predlagač navodi da su za inicijalno formiranje Centra projektovana sredstva oko 31.420.000 dinara, da za 2012. godinu sredstva iz budžeta Republike Srbije neće biti potrebna, a da će se za 2013. godinu obezbediti u okviru limita planiranih za Ministarstvo unutrašnjih poslova."
+  "sredstva": "Предлагач наводи да су за иницијално формирање Центра пројектована средства око 31.420.000 динара, да за 2012. годину средства из буџета Републике Србије неће бити потребна, а да ће се за 2013. годину обезбедити у оквиру лимита планираних за Министарство унутрашњих послова."
  },
  "usage": {},
  "law": "Zakon o potvrđivanju Sporazuma između Vlade Republike Srbije i Vlade Ruske Federacije o osnivanju Srpsko-ruskog humanitarnog centra",

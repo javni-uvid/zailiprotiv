@@ -2,18 +2,18 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "d9dec2944889b05d8d054571606491792da266a21daf34f7534229aa5909a3e9",
  "summary": {
-  "ukratko": "Zakon potvrđuje Sporazum o međunarodnom kombinovanom transportu između Vlade Republike Srbije i Vlade Slovačke Republike, koji je potpisan 1. decembra 2014. godine u Bratislavi. Prema образложењу, sporazum уређује saradnju dve države u oblasti kombinovanog transporta.",
+  "ukratko": "Закон потврђује Споразум о међународном комбинованом транспорту између Владе Републике Србије и Владе Словачке Републике, који је потписан 1. децембра 2014. године у Братислави. Према образложењу, споразум уређује сарадњу две државе у области комбинованог транспорта.",
   "razlozi": [
-   "Obe države, u skladu sa preporukama Evropske komisije, nastoje da unaprede robnu razmenu korišćenjem ekološki prihvatljivog vida transporta.",
-   "Sporazum doprinosi produbljivanju saradnje Republike Srbije i Slovačke Republike u oblasti transporta, posebno kombinovanog.",
-   "Sporazum doprinosi podizanju nivoa infrastrukture za kombinovani transport, železničkih linija i terminala.",
-   "Obe države ulažu zajedničke napore da stimulišu kombinovani transport."
+   "Обе државе, у складу са препорукама Европске комисије, настоје да унапреде робну размену коришћењем еколошки прихватљивог вида транспорта.",
+   "Споразум доприноси продубљивању сарадње Републике Србије и Словачке Републике у области транспорта, посебно комбинованог.",
+   "Споразум доприноси подизању нивоа инфраструктуре за комбиновани транспорт, железничких линија и терминала.",
+   "Обе државе улажу заједничке напоре да стимулишу комбиновани транспорт."
   ],
   "promene": [
-   "Drumska vozila sa pratnjom vozača pri kombinovanom transportu od/do terminala za kombinovani transport na teritoriji države bivaju oslobođena posedovanja dozvole za međunarodni drumski prevoz.",
-   "Ta vozila su, prema образложењу, oslobođena i naknade za puteve na toj razdaljini."
+   "Друмска возила са пратњом возача при комбинованом транспорту од/до терминала за комбиновани транспорт на територији државе бивају ослобођена поседовања дозволе за међународни друмски превоз.",
+   "Та возила су, према образложењу, ослобођена и накнаде за путеве на тој раздаљини."
   ],
-  "sredstva": "Prema образложењу, izvršavanjem sporazuma ne stvaraju se finansijske obaveze za Republiku Srbiju, a za sprovođenje zakona nije potrebno izdvajanje sredstava iz budžeta Republike Srbije."
+  "sredstva": "Према образложењу, извршавањем споразума не стварају се финансијске обавезе за Републику Србију, а за спровођење закона није потребно издвајање средстава из буџета Републике Србије."
  },
  "usage": {},
  "law": "Zakon o potvrđivanju Sporazuma o međunarodnim kombinovanom transportu između Vlade Republike Srbije i Vlade Slovačke Republike",

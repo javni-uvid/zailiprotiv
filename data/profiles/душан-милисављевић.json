@@ -6,7 +6,7 @@
  "sittings": 10,
  "points": [
   {
-   "tekst": "Navodi da je zdravstvo u Srbiji u lošem stanju i traži da se novac ne skida iz zdravstva, nego da se u njega ulaže.",
+   "tekst": "Наводи да је здравство у Србији у лошем стању и тражи да се новац не скида из здравства, него да се у њега улаже.",
    "govora": 3,
    "sazivi": [
     "10"
@@ -18,7 +18,7 @@
    }
   },
   {
-   "tekst": "Navodi da onkološki pacijenti predugo čekaju na zračnu terapiju i da liste čekanja rastu, i traži nabavku aparata za zračnu terapiju.",
+   "tekst": "Наводи да онколошки пацијенти предуго чекају на зрачну терапију и да листе чекања расту, и тражи набавку апарата за зрачну терапију.",
    "govora": 4,
    "sazivi": [
     "9",
@@ -31,7 +31,7 @@
    }
   },
   {
-   "tekst": "Navodi da mladi lekari čekaju posao na birou i traži da se utvrdi koliko lekara državi treba i da se prema tome odredi upis na medicinske fakultete.",
+   "tekst": "Наводи да млади лекари чекају посао на бироу и тражи да се утврди колико лекара држави треба и да се према томе одреди упис на медицинске факултете.",
    "govora": 3,
    "sazivi": [
     "9",
@@ -44,7 +44,7 @@
    }
   },
   {
-   "tekst": "Traži da svi građani Srbije dobiju zdravstvenu knjižicu besplatno, poštom na kućnu adresu, i navodi da je 400 dinara veliko opterećenje za građane.",
+   "tekst": "Тражи да сви грађани Србије добију здравствену књижицу бесплатно, поштом на кућну адресу, и наводи да је 400 динара велико оптерећење за грађане.",
    "govora": 3,
    "sazivi": [
     "10"
@@ -56,7 +56,7 @@
    }
   },
   {
-   "tekst": "Traži da radnici koji boluju od raka ne mogu biti otpušteni i da za vreme bolovanja imaju 100% naknade.",
+   "tekst": "Тражи да радници који болују од рака не могу бити отпуштени и да за време боловања имају 100% накнаде.",
    "govora": 3,
    "sazivi": [
     "11"

@@ -6,7 +6,7 @@
  "sittings": 11,
  "points": [
   {
-   "tekst": "Navodi da su Vlada Srbije i državno rukovodstvo dobro i mudro reagovali na pandemiju Kovida-19 i da su mere države bile prave.",
+   "tekst": "Наводи да су Влада Србије и државно руководство добро и мудро реаговали на пандемију Ковида-19 и да су мере државе биле праве.",
    "govora": 3,
    "sazivi": [
     "11",
@@ -19,7 +19,7 @@
    }
   },
   {
-   "tekst": "Navodi da zakoni iz oblasti obrazovanja unapređuju obrazovni sistem, da će SPS glasati za njih i hvali rad Ministarstva prosvete.",
+   "tekst": "Наводи да закони из области образовања унапређују образовни систем, да ће СПС гласати за њих и хвали рад Министарства просвете.",
    "govora": 2,
    "sazivi": [
     "12"
@@ -31,7 +31,7 @@
    }
   },
   {
-   "tekst": "Navodi da pojedini koji kritikuju postupanje države u vezi sa Kovidom-19 ne razumeju dovoljno značaj bolesti.",
+   "tekst": "Наводи да поједини који критикују поступање државе у вези са Ковидом-19 не разумеју довољно значај болести.",
    "govora": 2,
    "sazivi": [
     "11",
@@ -44,7 +44,7 @@
    }
   },
   {
-   "tekst": "Navodi svetske podatke o broju zaraženih i preminulih od Kovida-19 kako bi pokazao razmere pandemije.",
+   "tekst": "Наводи светске податке о броју заражених и преминулих од Ковида-19 како би показао размере пандемије.",
    "govora": 2,
    "sazivi": [
     "12"

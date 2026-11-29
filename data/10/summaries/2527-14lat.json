@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "26941a3c1963fc7eeb4a20bd0a1addd9144d33b01f21efc1d2c448c8988cf138",
  "summary": {
-  "ukratko": "Zakonom se potvrđuje Sporazum između Vlade Republike Srbije i Vlade Republike Azerbejdžan o saradnji u oblasti veterinarstva. Према предлагачу, сporazum uređuje pitanja od značaja za saradnju u oblasti veterinarstva između dve zemlje.",
+  "ukratko": "Законом се потврђује Споразум између Владе Републике Србије и Владе Републике Азербејџан о сарадњи у области ветеринарства. Према предлагачу, споразум уређује питања од значаја за сарадњу у области ветеринарства између две земље.",
   "razlozi": [
-   "Sporazum je potpisan 2013. godine, a predlog zakona je bio u skupštinskoj proceduri od 19. jula 2013. godine, ali je povučen zbog formiranja nove Vlade i raspuštanja Narodne skupštine, pa se postupak obnavlja.",
-   "Azerbejdžanska strana je sporazum ratifikovala 19. aprila 2013. godine.",
-   "Cilj je doprinos razvoju ukupnih ekonomskih odnosa dve zemlje, pravni okvir za saradnju u oblasti veterine i stvaranje uslova za saradnju veterinarskih organa i razvoj naučnih i tehnoloških veza.",
-   "Cilj je i povećanje obima razmene poljoprivredno-prehrambenih proizvoda i stvaranje uslova za povećanje izvoza."
+   "Споразум је потписан 2013. године, а предлог закона је био у скупштинској процедури од 19. јула 2013. године, али је повучен због формирања нове Владе и распуштања Народне скупштине, па се поступак обнавља.",
+   "Азербејџанска страна је споразум ратификовала 19. априла 2013. године.",
+   "Циљ је допринос развоју укупних економских односа две земље, правни оквир за сарадњу у области ветерине и стварање услова за сарадњу ветеринарских органа и развој научних и технолошких веза.",
+   "Циљ је и повећање обима размене пољопривредно-прехрамбених производа и стварање услова за повећање извоза."
   ],
   "promene": [
-   "Uređuje promet životinja i proizvoda životinjskog porekla između dve zemlje.",
-   "Uređuje razmenu obrazaca (sertifikata) za uvoz i provoz proizvoda životinjskog porekla i razmenu izveštaja o pojavi, stanju i kretanju zaraznih bolesti životinja.",
-   "Uređuje mere za sprečavanje, suzbijanje i iskorenjivanje zaraznih bolesti životinja, načine saradnje i međusobno obaveštavanje kada pošiljka ne ispunjava veterinarsko-sanitarne uslove iz uverenja.",
-   "Uređuje uslove za ograničenje ili zabranu uvoza i provoza pošiljaka životinja, rešavanje spornih pitanja i nadležne organe za sprovođenje sporazuma.",
-   "Uređuje primenu, važenje i postupak izmene i dopune sporazuma."
+   "Уређује промет животиња и производа животињског порекла између две земље.",
+   "Уређује размену образаца (сертификата) за увоз и провоз производа животињског порекла и размену извештаја о појави, стању и кретању заразних болести животиња.",
+   "Уређује мере за спречавање, сузбијање и искорењивање заразних болести животиња, начине сарадње и међусобно обавештавање када пошиљка не испуњава ветеринарско-санитарне услове из уверења.",
+   "Уређује услове за ограничење или забрану увоза и провоза пошиљака животиња, решавање спорних питања и надлежне органе за спровођење споразума.",
+   "Уређује примену, важење и поступак измене и допуне споразума."
   ],
-  "sredstva": "Predlagač navodi da se sporazumom ne stvaraju finansijske obaveze za Republiku Srbiju, a da su sredstva za njegovu realizaciju obezbeđena u okviru Ministarstva poljoprivrede i životne sredine prema Zakonu o budžetu za 2014. godinu (glava 24.2 – Uprava za veterinu, ekonomska klasifikacija 422) u iznosu od 11.373.000,00 dinara, dok će se u narednim godinama obezbeđivati u okviru limita utvrđenog fiskalnom strategijom."
+  "sredstva": "Предлагач наводи да се споразумом не стварају финансијске обавезе за Републику Србију, а да су средства за његову реализацију обезбеђена у оквиру Министарства пољопривреде и животне средине према Закону о буџету за 2014. годину (глава 24.2 – Управа за ветерину, економска класификација 422) у износу од 11.373.000,00 динара, док ће се у наредним годинама обезбеђивати у оквиру лимита утврђеног фискалном стратегијом."
  },
  "usage": {},
  "law": "Zakon o potvrđivanju Sporazuma između Vlade Republike Srbije i Vlade Republike Azerbejdžan o saradnji u oblasti veterinarstva",

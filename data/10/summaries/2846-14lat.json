@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "07915e0d38dafc428cca1b068077d4136116540b543865d18496cd250becaf3a",
  "summary": {
-  "ukratko": "Predlog zakona o izmenama i dopunama Zakona o investicionim fondovima, prema predlagaču, dodatno precizira uslove osnivanja, poslovanja i izveštavanja društava za upravljanje, način i ograničenja ulaganja imovine investicionih fondova, politiku upravljanja rizicima i usluge kastodi banaka. Cilj je zaštita investitora, olakšavanje uslova poslovanja i usklađivanje sa Direktivom 2009/65/ES.",
+  "ukratko": "Предлог закона о изменама и допунама Закона о инвестиционим фондовима, према предлагачу, додатно прецизира услове оснивања, пословања и извештавања друштава за управљање, начин и ограничења улагања имовине инвестиционих фондова, политику управљања ризицима и услуге кастоди банака. Циљ је заштита инвеститора, олакшавање услова пословања и усклађивање са Директивом 2009/65/ES.",
   "razlozi": [
-   "Drugi talas finansijske krize, prema predlagaču, pogoršao je položaj društava za upravljanje i smanjio imovinu fondova.",
-   "Broj društava za upravljanje smanjen je sa 15 (2008. godina) na 4 (2013. godina), a promet na Beogradskoj berzi tokom prošle godine dostigao je jednu trećinu prometa iz 2008. godine.",
-   "Pojedini zakoni koji uređuju tržište kapitala međusobno su neusklađeni, pa je potrebno uskladiti pojmove sa Zakonom o tržištu kapitala.",
-   "Predlagač navodi potrebu daljeg usklađivanja sa Direktivom 2009/65/ES, u okviru procesa pridruživanja Evropskoj uniji."
+   "Други талас финансијске кризе, према предлагачу, погоршао је положај друштава за управљање и смањио имовину фондова.",
+   "Број друштава за управљање смањен је са 15 (2008. година) на 4 (2013. година), а промет на Београдској берзи током прошле године достигао је једну трећину промета из 2008. године.",
+   "Поједини закони који уређују тржиште капитала међусобно су неусклађени, па је потребно ускладити појмове са Законом о тржишту капитала.",
+   "Предлагач наводи потребу даљег усклађивања са Директивом 2009/65/ES, у оквиру процеса придруживања Европској унији."
   ],
   "promene": [
-   "Novčani deo osnovnog kapitala pri osnivanju društva za upravljanje i adekvatnost kapitala smanjuju se sa 200.000 na 125.000 evra, u dinarskoj protivvrednosti po srednjem kursu Narodne banke Srbije.",
-   "Kvartalno izveštavanje društava za upravljanje Komisiji za hartije od vrednosti zamenjuje se polugodišnjim izveštavanjem, uz zadržavanje godišnjeg.",
-   "Uvodi se lista revizora koje sastavlja Komisija, a koji mogu vršiti reviziju društava za upravljanje i investicionih fondova.",
-   "Granica ukupnog zaduživanja društva za upravljanje u ime fonda smanjuje se sa 20% na 10% vrednosti imovine fonda, a imovina fonda ne sme se koristiti za davanje ili garantovanje zajmova trećim licima.",
-   "Period neobavljanja delatnosti za oduzimanje dozvole za rad skraćuje se sa više od dve godine na 12 meseci, a troškovi spajanja fondova ne mogu pasti na teret članova fonda."
+   "Новчани део основног капитала при оснивању друштва за управљање и адекватност капитала смањују се са 200.000 на 125.000 евра, у динарској противвредности по средњем курсу Народне банке Србије.",
+   "Квартално извештавање друштава за управљање Комисији за хартије од вредности замењује се полугодишњим извештавањем, уз задржавање годишњег.",
+   "Уводи се листа ревизора које саставља Комисија, а који могу вршити ревизију друштава за управљање и инвестиционих фондова.",
+   "Граница укупног задуживања друштва за управљање у име фонда смањује се са 20% на 10% вредности имовине фонда, а имовина фонда не сме се користити за давање или гарантовање зајмова трећим лицима.",
+   "Период необављања делатности за одузимање дозволе за рад скраћује се са више од две године на 12 месеци, а трошкови спајања фондова не могу пасти на терет чланова фонда."
   ],
-  "sredstva": "Predlagač navodi da za sprovođenje ovog zakona nije potrebno obezbediti sredstva u budžetu Republike Srbije."
+  "sredstva": "Предлагач наводи да за спровођење овог закона није потребно обезбедити средства у буџету Републике Србије."
  },
  "usage": {},
  "law": "Zakon o izmenama i dopunama Zakona o investicionim fondovima",

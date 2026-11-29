@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "3c282f4eb742568c3d7850cabd786cd7aaaae594af05b86ad884ab2271406640",
  "summary": {
-  "ukratko": "Zakon potvrđuje Aneks br. 2 Sporazuma o ekonomskoj i tehničkoj saradnji u oblasti infrastrukture između Vlade Republike Srbije i Vlade Narodne Republike Kine, potpisan u Pekingu 26. avgusta 2013. godine. Prema obrazloženju predlagača, Aneksom se menjaju članovi 3, 5. i 6. Sporazuma.",
+  "ukratko": "Закон потврђује Анекс бр. 2 Споразума о економској и техничкој сарадњи у области инфраструктуре између Владе Републике Србије и Владе Народне Републике Кине, потписан у Пекингу 26. августа 2013. године. Према образложењу предлагача, Анексом се мењају чланови 3, 5. и 6. Споразума.",
   "razlozi": [
-   "Sporazum je potpisan 2009. godine, a na njegovu osnovu se sprovode tri kreditna aranžmana preko kineske Export-Import banke.",
-   "Aneks br. 1 je stupio na snagu 26. avgusta 2013. godine, a predlagač navodi potrebu za dodatnim izmenama Sporazuma sa stanovišta nadležnosti i realizacije projekata.",
-   "Na predlog kineske strane, umesto izmena Aneksa br. 1 usaglašen je Aneks br. 2.",
-   "Predlagač navodi da se po hitnom postupku predlaže zbog prioriteta Vlade za 2013. godinu i zato što stupanje na snagu Aneksa br. 2 prethodi zaključivanju ugovora za deonicu Obrenovac-Ljig autoputa E-763 i drugu fazu paket projekta „Termoelektrana Kostolac-B projekti”."
+   "Споразум је потписан 2009. године, а на његову основу се спроводе три кредитна аранжмана преко кинеске Export-Import банке.",
+   "Анекс бр. 1 је ступио на снагу 26. августа 2013. године, а предлагач наводи потребу за додатним изменама Споразума са становишта надлежности и реализације пројеката.",
+   "На предлог кинеске стране, уместо измена Анекса бр. 1 усаглашен је Анекс бр. 2.",
+   "Предлагач наводи да се по хитном поступку предлаже због приоритета Владе за 2013. годину и зато што ступање на снагу Анекса бр. 2 претходи закључивању уговора за деоницу Обреновац-Љиг аутопута E-763 и другу фазу пакет пројекта „Термоелектрана Костолац-B пројекти”."
   ],
   "promene": [
-   "Brišu se odredbe člana 3. o nadležnosti Ministarstva finansija i Grada Beograda za izgradnju mosta Zemun-Borča sa pripadajućim saobraćajnicama.",
-   "Umesto Ministarstva ekonomije i regionalnog razvoja, za praćenje i sprovođenje Sporazuma određuje se ministarstvo nadležno za poslove ekonomskih odnosa sa inostranstvom.",
-   "U član 5. dodaju se tri nova stava sa posebnim pravilima za izbor inostranog izvođača radova i domaćih podizvođača i isporučilaca dobara i usluga.",
-   "Predviđa se izuzeće od obaveze raspisivanja javnog nadmetanja za investicione radove i isporuku roba i usluga za projekte na teritoriji Republike Srbije u okviru Sporazuma.",
-   "Prema izmenama člana 6., svi projekti saobraćajne infrastrukture realizuju se pod istim uslovima, bez plaćanja carine i PDV."
+   "Бришу се одредбе члана 3. о надлежности Министарства финансија и Града Београда за изградњу моста Земун-Борча са припадајућим саобраћајницама.",
+   "Уместо Министарства економије и регионалног развоја, за праћење и спровођење Споразума одређује се министарство надлежно за послове економских односа са иностранством.",
+   "У члан 5. додају се три нова става са посебним правилима за избор иностраног извођача радова и домаћих подизвођача и испоручилаца добара и услуга.",
+   "Предвиђа се изузеће од обавезе расписивања јавног надметања за инвестиционе радове и испоруку роба и услуга за пројекте на територији Републике Србије у оквиру Споразума.",
+   "Према изменама члана 6., сви пројекти саобраћајне инфраструктуре реализују се под истим условима, без плаћања царине и ПДВ."
   ],
-  "sredstva": "Predlagač navodi da izvršavanjem Aneksa br. 2 ne nastaju finansijske obaveze za Republiku Srbiju, pa za njegovo sprovođenje nisu potrebna dodatna sredstva u budžetu."
+  "sredstva": "Предлагач наводи да извршавањем Анекса бр. 2 не настају финансијске обавезе за Републику Србију, па за његово спровођење нису потребна додатна средства у буџету."
  },
  "usage": {},
  "law": "Zakon o potvrđivanju Aneksa br. 2. Sporazuma o ekonomskoj i tehničkoj saradnji u oblasti infrastrukture između Vlade Republike Srbije i Vlade Narodne Republike Kine",

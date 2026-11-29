@@ -6,7 +6,7 @@
  "sittings": 5,
  "points": [
   {
-   "tekst": "Navodi da Srbija mora da reprogramira dugove jer ih neće moći servisirati ni ove ni narednih godina.",
+   "tekst": "Наводи да Србија мора да репрограмира дугове јер их неће моћи сервисирати ни ове ни наредних година.",
    "govora": 2,
    "sazivi": [
     "9"
@@ -18,7 +18,7 @@
    }
   },
   {
-   "tekst": "Zamera što je ukinut Fond za zaštitu životne sredine i što je zaštita životne sredine u državnom sistemu postavljena na drugačiji način.",
+   "tekst": "Замера што је укинут Фонд за заштиту животне средине и што је заштита животне средине у државном систему постављена на другачији начин.",
    "govora": 3,
    "sazivi": [
     "9"
@@ -30,7 +30,7 @@
    }
   },
   {
-   "tekst": "Traži da odgovara onaj ko je činio korupciju, a ne da se posledice solidarno pokrivaju iz sredstava zdravstvenog sistema.",
+   "tekst": "Тражи да одговара онај ко је чинио корупцију, а не да се последице солидарно покривају из средстава здравственог система.",
    "govora": 2,
    "sazivi": [
     "9"
@@ -42,7 +42,7 @@
    }
   },
   {
-   "tekst": "Traži da se sredstva iz Trezora koriste po jasno utvrđenim i poznatim kriterijumima.",
+   "tekst": "Тражи да се средства из Трезора користе по јасно утврђеним и познатим критеријумима.",
    "govora": 2,
    "sazivi": [
     "9"

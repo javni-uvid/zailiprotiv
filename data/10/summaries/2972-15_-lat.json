@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "d9076dee4315b50a116c81bb93c8225527ad8d094eb60217d8963fa55b6f163d",
  "summary": {
-  "ukratko": "Predlagač navodi da se ovim zakonom menja Zakon o sudskim taksama, u delu koji se odnosi na način plaćanja i naplate sudskih taksi, povraćaj preplaćenih taksi i prodaju taksenih maraka.",
+  "ukratko": "Предлагач наводи да се овим законом мења Закон о судским таксама, у делу који се односи на начин плаћања и наплате судских такси, повраћај преплаћених такси и продају таксених марака.",
   "razlozi": [
-   "Predlagač navodi da su u izvršnom postupku sudovi i izvršitelji paralelno ili mešovito nadležni, te da se predlaže da izvršenje sprovode isključivo izvršitelji, a sud samo u pojedinim slučajevima.",
-   "Predlagač navodi da se između podnošenja predloga za izvršenje i odluke suda praktično ne preduzimaju sudske radnje koje bi opravdale plaćanje takse za sudsku odluku, pa se ta taksa ukida.",
-   "Predlagač navodi da postojeći način prinudne naplate taksi od fizičkih lica nije efikasan.",
-   "Predlagač navodi da je postupak povraćaja sudske takse spor i relativno dug, a da je uloga suda u njemu samo savetodavna."
+   "Предлагач наводи да су у извршном поступку судови и извршитељи паралелно или мешовито надлежни, те да се предлаже да извршење спроводе искључиво извршитељи, а суд само у појединим случајевима.",
+   "Предлагач наводи да се између подношења предлога за извршење и одлуке суда практично не предузимају судске радње које би оправдале плаћање таксе за судску одлуку, па се та такса укида.",
+   "Предлагач наводи да постојећи начин принудне наплате такси од физичких лица није ефикасан.",
+   "Предлагач наводи да је поступак повраћаја судске таксе спор и релативно дуг, а да је улога суда у њему само саветодавна."
   ],
   "promene": [
-   "Taksa do 5.000 dinara plaća se, po pravilu, u sudskim taksenim markama, a taksa preko 5.000 dinara plaća se u gotovom novcu (dosad je granica bila 1.000 dinara); apoeni taksenih maraka su 10, 20, 50, 100, 200, 500, 1000, 2000 i 5000 dinara.",
-   "Stranka u vanparničnom postupku oslobođena je plaćanja takse za radnje koje je sud poverio javnom beležniku, a plaća javnom beležniku naknadu troškova i nagradu.",
-   "Ako fizičko lice ne plati taksu u roku, sud donosi rešenje kojim ga obavezuje da plati taksu i kaznenu taksu od 50% u roku od pet dana; izvršenje sprovodi izvršitelj, koji za sebe zadržava 10% naplaćenog iznosa.",
-   "O zahtevu za povraćaj takse odlučuje sud koji je rešavao u prvom stepenu, a briše se član 45. koji je propisivao odlučivanje Poreske uprave.",
-   "Ovlašćenje za prodaju taksenih maraka daje Vlada na predlog ministra pravde (dosad ministar finansija), a ministar pravde donosi propis o izgledu, izradi, distribuciji i raspolaganju markama; menja se i tarifni broj 1 u delu koji se odnosi na takse za akte u izvršnom postupku."
+   "Такса до 5.000 динара плаћа се, по правилу, у судским таксеним маркама, а такса преко 5.000 динара плаћа се у готовом новцу (досад је граница била 1.000 динара); апоени таксених марака су 10, 20, 50, 100, 200, 500, 1000, 2000 и 5000 динара.",
+   "Странка у ванпарничном поступку ослобођена је плаћања таксе за радње које је суд поверио јавном бележнику, а плаћа јавном бележнику накнаду трошкова и награду.",
+   "Ако физичко лице не плати таксу у року, суд доноси решење којим га обавезује да плати таксу и казнену таксу од 50% у року од пет дана; извршење спроводи извршитељ, који за себе задржава 10% наплаћеног износа.",
+   "О захтеву за повраћај таксе одлучује суд који је решавао у првом степену, а брише се члан 45. који је прописивао одлучивање Пореске управе.",
+   "Овлашћење за продају таксених марака даје Влада на предлог министра правде (досад министар финансија), а министар правде доноси пропис о изгледу, изради, дистрибуцији и располагању маркама; мења се и тарифни број 1 у делу који се односи на таксе за акте у извршном поступку."
   ],
-  "sredstva": "Predlagač navodi da će se budžetska sredstva potrebna za primenu zakona planirati u okviru limita koje za svakog budžetskog korisnika utvrđuje Ministarstvo finansija pri donošenju godišnjeg zakona o budžetu Republike Srbije."
+  "sredstva": "Предлагач наводи да ће се буџетска средства потребна за примену закона планирати у оквиру лимита које за сваког буџетског корисника утврђује Министарство финансија при доношењу годишњег закона о буџету Републике Србије."
  },
  "usage": {},
  "law": "Zakon o izmenama i dopunama Zakona o sudskim taksama",

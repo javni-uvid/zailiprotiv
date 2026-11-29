@@ -6,7 +6,7 @@
  "sittings": 13,
  "points": [
   {
-   "tekst": "Navodi da je prethodna vlast ostavila lošu situaciju u državi i privredi.",
+   "tekst": "Наводи да је претходна власт оставила лошу ситуацију у држави и привреди.",
    "govora": 3,
    "sazivi": [
     "9",
@@ -20,7 +20,7 @@
    }
   },
   {
-   "tekst": "Podržava Predlog zakona o otklanjanju posledica poplava i navodi da mu je cilj brža normalizacija života u poplavljenim područjima.",
+   "tekst": "Подржава Предлог закона о отклањању последица поплава и наводи да му је циљ бржа нормализација живота у поплављеним подручјима.",
    "govora": 2,
    "sazivi": [
     "10"
@@ -32,7 +32,7 @@
    }
   },
   {
-   "tekst": "Zamera što je privatizacija u prethodnom periodu loše sprovedena.",
+   "tekst": "Замера што је приватизација у претходном периоду лоше спроведена.",
    "govora": 2,
    "sazivi": [
     "10"
@@ -44,7 +44,7 @@
    }
   },
   {
-   "tekst": "Podržava predložene zakone Vlade i navodi da vode ka napretku Srbije.",
+   "tekst": "Подржава предложене законе Владе и наводи да воде ка напретку Србије.",
    "govora": 3,
    "sazivi": [
     "9",
@@ -58,7 +58,7 @@
    }
   },
   {
-   "tekst": "Brani Telekom Srbija i navodi da su pokušaji da se ona oslabi, od strane SBB-a i Junajted medija grupe, bili neuspešni.",
+   "tekst": "Брани Телеком Србија и наводи да су покушаји да се она ослаби, од стране SBB-а и Јунајтед медија групе, били неуспешни.",
    "govora": 2,
    "sazivi": [
     "12"

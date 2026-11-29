@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "0b042dbe56ca7c9ba7f7e48bf2952fc179cd63c7924f77bf32eca71512239458",
  "summary": {
-  "ukratko": "Predlagač navodi da se zakonom menja Zakon o zaštiti korisnika finansijskih usluga, radi usklađivanja s novim Zakonom o platnim uslugama, unapređenja prava korisnika finansijskih usluga i rešavanja praktičnih problema u primeni. Predlagač predlaže da se zakon donese po hitnom postupku, iz istih razloga kao Zakon o platnim uslugama.",
+  "ukratko": "Предлагач наводи да се законом мења Закон о заштити корисника финансијских услуга, ради усклађивања с новим Законом о платним услугама, унапређења права корисника финансијских услуга и решавања практичних проблема у примени. Предлагач предлаже да се закон донесе по хитном поступку, из истих разлога као Закон о платним услугама.",
   "razlozi": [
-   "Usklađivanje sa novim Zakonom o platnim uslugama, kojim se uređuju prava i obaveze pružalaca i korisnika platnih usluga.",
-   "Unapređenje načina ostvarivanja prava i interesa korisnika finansijskih usluga i dodatna zaštita tih korisnika.",
-   "Rešavanje praktičnih problema i nedoumica koji su se pojavljivali u primeni Zakona.",
-   "Prema podacima Narodne banke Srbije, u 2013. godini korisnici su toj banci uputili 1.510 obaveštenja s prigovorima na rad finansijskih institucija, a zakazano je 105 postupaka posredovanja."
+   "Усклађивање са новим Законом о платним услугама, којим се уређују права и обавезе пружалаца и корисника платних услуга.",
+   "Унапређење начина остваривања права и интереса корисника финансијских услуга и додатна заштита тих корисника.",
+   "Решавање практичних проблема и недоумица који су се појављивали у примени Закона.",
+   "Према подацима Народне банке Србије, у 2013. години корисници су тој банци упутили 1.510 обавештења с приговорима на рад финансијских институција, а заказано је 105 поступака посредовања."
   ],
   "promene": [
-   "Iz definicije bankarske usluge brišu se poslovi koji su predmet Zakona o platnim uslugama, a zadržava se izdavanje i korišćenje kreditne kartice.",
-   "Uvodi se pravo korisnika na prigovor davaocu finansijskih usluga, uz rok od 15 dana za odgovor i mogućnost podnošenja pritužbe Narodnoj banci Srbije.",
-   "Davalac finansijskih usluga dužan je da na dnevnom nivou objavljuje obaveštenje o vrednosti promenljivih elemenata ugovora u poslovnim prostorijama i na internet stranici.",
-   "Plan otplate kredita i pregled obaveznih elemenata kredita više nisu sastavni delovi ugovora, a banka dostavlja kopiju ugovora licu koje je dalo sredstvo obezbeđenja.",
-   "Narodna banka Srbije propisuje strane valute u kojima se korisniku kredit, lizing ili kreditna kartica mogu ponuditi i odobriti na njegov zahtev."
+   "Из дефиниције банкарске услуге бришу се послови који су предмет Закона о платним услугама, а задржава се издавање и коришћење кредитне картице.",
+   "Уводи се право корисника на приговор даваоцу финансијских услуга, уз рок од 15 дана за одговор и могућност подношења притужбе Народној банци Србије.",
+   "Давалац финансијских услуга дужан је да на дневном нивоу објављује обавештење о вредности променљивих елемената уговора у пословним просторијама и на интернет страници.",
+   "План отплате кредита и преглед обавезних елемената кредита више нису саставни делови уговора, а банка доставља копију уговора лицу које је дало средство обезбеђења.",
+   "Народна банка Србије прописује стране валуте у којима се кориснику кредит, лизинг или кредитна картица могу понудити и одобрити на његов захтев."
   ],
-  "sredstva": "Predlagač navodi da u budžetu Republike Srbije nije potrebno obezbediti dodatna finansijska sredstva za sprovođenje ovog zakona."
+  "sredstva": "Предлагач наводи да у буџету Републике Србије није потребно обезбедити додатна финансијска средства за спровођење овог закона."
  },
  "usage": {},
  "law": "Zakon o izmenama i dopunama Zakona o zaštiti korisnika finansijskih usluga",

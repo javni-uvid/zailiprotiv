@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "e3ed2973c60463c07b257055379d290d9ea2140bb169eae98520f7d29d67dbb2",
  "summary": {
-  "ukratko": "Zakon uređuje uslove, visinu i postupak isplate jednokratne finansijske podrške i jednokratne novčane naknade, kao i vođenje Privremenog registra lica kojima se isplaćuje naknada. Podrška i naknada isplaćuju se radi ublažavanja posledica energetske krize i rasta troškova života pojedinim kategorijama stanovništva. Predlagač navodi da zakon uspostavlja posebni, privremeni okvir za interventnu podršku.",
+  "ukratko": "Закон уређује услове, висину и поступак исплате једнократне финансијске подршке и једнократне новчане накнаде, као и вођење Привременог регистра лица којима се исплаћује накнада. Подршка и накнада исплаћују се ради ублажавања последица енергетске кризе и раста трошкова живота појединим категоријама становништва. Предлагач наводи да закон успоставља посебни, привремени оквир за интервентну подршку.",
   "razlozi": [
-   "Poremećaji na globalnom i domaćem tržištu energenata i sirovina doveli su do inflatornih pritisaka i rasta cena osnovnih životnih namirnica, proizvoda i usluga.",
-   "Rast troškova života najteže pogađa socijalno osetljive kategorije sa fiksnim i niskim primanjima, a umanjio je kupovnu moć svih punoletnih građana.",
-   "Redovni mehanizmi usklađivanja primanja nisu projektovani da trenutno reaguju na iznenadne ekonomske šokove, pa se predlaže poseban zakon.",
-   "Reč je o licima koja nemaju status nosioca prava po Zakonu o pravu na besplatne akcije i novčanu naknadu u postupku privatizacije. Ta lica nisu bila obuhvaćena nijednim posebnim vidom novčanih davanja, pa im zakon obezbeđuje naknadu."
+   "Поремећаји на глобалном и домаћем тржишту енергената и сировина довели су до инфлаторних притисака и раста цена основних животних намирница, производа и услуга.",
+   "Раст трошкова живота најтеже погађа социјално осетљиве категорије са фиксним и ниским примањима, а умањио је куповну моћ свих пунолетних грађана.",
+   "Редовни механизми усклађивања примања нису пројектовани да тренутно реагују на изненадне економске шокове, па се предлаже посебан закон.",
+   "Реч је о лицима која немају статус носиоца права по Закону о праву на бесплатне акције и новчану накнаду у поступку приватизације. Та лица нису била обухваћена ниједним посебним видом новчаних давања, па им закон обезбеђује накнаду."
   ],
   "promene": [
-   "Uvodi jednokratnu finansijsku podršku za korisnike prava iz penzijskog i invalidskog osiguranja, korisnike novčane socijalne pomoći, korisnike dečijeg dodatka, korisnike boračkog dodatka i borce. Za korisnike penzija iznos zavisi od visine penzije, a za ostale je fiksan.",
-   "Uvodi jednokratnu novčanu naknadu za punoletne državljane Republike Srbije sa prebivalištem u Srbiji koji nemaju status nosioca prava po pomenutom zakonu i koji se prijave.",
-   "Korisnicima penzijskog i invalidskog osiguranja, korisnicima novčane socijalne pomoći i licima u zavodu za izvršenje krivičnih sankcija naknada se isplaćuje bez podnošenja prijave.",
-   "Podršku isplaćuje Republički fond za penzijsko i invalidsko osiguranje. On je isplaćuje korisnicima prava iz penzijskog i invalidskog osiguranja, a ostalim kategorijama Ministarstvo za rad, zapošljavanje, boračka i socijalna pitanja.",
-   "Ministarstvo finansija sačinjava i vodi Privremeni registar lica kojima se isplaćuje naknada, a podaci se brišu po isteku godinu dana od stupanja zakona na snagu. Naknada se isplaćuje iz budžeta Republike Srbije preko Uprave za trezor, a za nosioce prava iz sredstava Akcionarskog fonda."
+   "Уводи једнократну финансијску подршку за кориснике права из пензијског и инвалидског осигурања, кориснике новчане социјалне помоћи, кориснике дечијег додатка, кориснике борачког додатка и борце. За кориснике пензија износ зависи од висине пензије, а за остале је фиксан.",
+   "Уводи једнократну новчану накнаду за пунолетне држављане Републике Србије са пребивалиштем у Србији који немају статус носиоца права по поменутом закону и који се пријаве.",
+   "Корисницима пензијског и инвалидског осигурања, корисницима новчане социјалне помоћи и лицима у заводу за извршење кривичних санкција накнада се исплаћује без подношења пријаве.",
+   "Подршку исплаћује Републички фонд за пензијско и инвалидско осигурање. Он је исплаћује корисницима права из пензијског и инвалидског осигурања, а осталим категоријама Министарство за рад, запошљавање, борачка и социјална питања.",
+   "Министарство финансија сачињава и води Привремени регистар лица којима се исплаћује накнада, а подаци се бришу по истеку годину дана од ступања закона на снагу. Накнада се исплаћује из буџета Републике Србије преко Управе за трезор, а за носиоце права из средстава Акционарског фонда."
   ],
-  "sredstva": "Predlagač navodi da su sredstva za sprovođenje zakona obezbeđena u budžetu Republike Srbije, bez navođenja ukupnog iznosa."
+  "sredstva": "Предлагач наводи да су средства за спровођење закона обезбеђена у буџету Републике Србије, без навођења укупног износа."
  },
  "usage": {},
  "law": "Zakon o ublažavanju posledica energetske krize i rasta troškova života pojedinim kategorijama stanovništva kroz jednokratnu finansijsku podršku i jednokratnu novčanu naknadu",

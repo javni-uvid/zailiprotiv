@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "f5760c9264d0c4ba020444db4302fad1f1465ba691bd26c392e92c7d6751e5c1",
  "summary": {
-  "ukratko": "Zakonom se potvrđuje Sporazum између Владе Републике Србије и Савета министара Републике Албаније о ветеринарској сарадњи. Према предлагачу, Споразум уређује питања сарадње у области ветеринарства.",
+  "ukratko": "Законом се потврђује Споразум између Владе Републике Србије и Савета министара Републике Албаније о ветеринарској сарадњи. Према предлагачу, Споразум уређује питања сарадње у области ветеринарства.",
   "razlozi": [
-   "Ustavni osnov je član 99. stav 1. tačka 4. Ustava Republike Srbije, prema kojem Narodna skupština potvrđuje međunarodne ugovore kada je zakonom predviđena obaveza njihovog potvrđivanja.",
-   "Vlada je Zaključkom od 26. aprila 2012. godine utvrdila osnovu za zaključivanje Sporazuma, a ministri dve zemlje su Sporazum potpisali u Beogradu 27. aprila 2012. godine.",
-   "Potpisnice žele da doprinesu razvoju ukupnih ekonomskih odnosa dve zemlje i da saradnja u oblasti veterine dobije pravni okvir, što stvara mogućnosti i za ostale segmente saradnje u poljoprivredi.",
-   "Predlagač navodi da se stvaraju uslovi za saradnju veterinarskih organa, naučnih i tehnoloških veza, poslovnih veza predstavnika poljoprivredno-prehrambene industrije, povećanje razmene poljoprivredno-prehrambenih proizvoda i izvoza."
+   "Уставни основ је члан 99. став 1. тачка 4. Устава Републике Србије, према којем Народна скупштина потврђује међународне уговоре када је законом предвиђена обавеза њиховог потврђивања.",
+   "Влада је Закључком од 26. априла 2012. године утврдила основу за закључивање Споразума, а министри две земље су Споразум потписали у Београду 27. априла 2012. године.",
+   "Потписнице желе да допринесу развоју укупних економских односа две земље и да сарадња у области ветерине добије правни оквир, што ствара могућности и за остале сегменте сарадње у пољопривреди.",
+   "Предлагач наводи да се стварају услови за сарадњу ветеринарских органа, научних и технолошких веза, пословних веза представника пољопривредно-прехрамбене индустрије, повећање размене пољопривредно-прехрамбених производа и извоза."
   ],
   "promene": [
-   "Sporazum uređuje uvoz i provoz životinja i proizvoda životinjskog porekla, razmenu obrazaca i Međunarodnih veterinarskih potvrda (sertifikata) i uzajamno obaveštavanje o njihovim izmenama i dopunama.",
-   "Uređuje uzajamno obaveštavanje o veterinarsko-sanitarnim uslovima za uvoz i provoz pošiljaka i o pošiljkama koje ne zadovoljavaju uslove iz pratećeg uverenja.",
-   "Predviđa razmenu izveštaja o pojavi, stanju i kretanju zaraznih bolesti životinja, kao i razmenu propisa i stručnih publikacija iz oblasti veterinarstva.",
-   "Predviđa saradnju naučnih i stručnih institucija, laboratorija, uzajamnu pomoć u nabavci sredstava za suzbijanje bolesti i lečenje životinja i razmenu veterinarskih stručnjaka.",
-   "Utvrđuje uslove za ograničenje ili zabranu uvoza i provoza pošiljaka životinja, način rešavanja spornih pitanja i nadležne organe za sprovođenje Sporazuma."
+   "Споразум уређује увоз и провоз животиња и производа животињског порекла, размену образаца и Међународних ветеринарских потврда (сертификата) и узајамно обавештавање о њиховим изменама и допунама.",
+   "Уређује узајамно обавештавање о ветеринарско-санитарним условима за увоз и провоз пошиљака и о пошиљкама које не задовољавају услове из пратећег уверења.",
+   "Предвиђа размену извештаја о појави, стању и кретању заразних болести животиња, као и размену прописа и стручних публикација из области ветеринарства.",
+   "Предвиђа сарадњу научних и стручних институција, лабораторија, узајамну помоћ у набавци средстава за сузбијање болести и лечење животиња и размену ветеринарских стручњака.",
+   "Утврђује услове за ограничење или забрану увоза и провоза пошиљака животиња, начин решавања спорних питања и надлежне органе за спровођење Споразума."
   ],
-  "sredstva": "Predlagač navodi da izvršavanjem Sporazuma ne nastaju finansijske obaveze za Republiku Srbiju, a sredstva za 2014. godinu, u iznosu od 11.373.000 dinara, obezbeđena su u okviru Ministarstva poljoprivrede i zaštite životne sredine (glava 24.2 – Uprava za veterinu, ekonomska klasifikacija 422), dok će se u narednim godinama obezbeđivati u okviru limita utvrđenog fiskalnom strategijom."
+  "sredstva": "Предлагач наводи да извршавањем Споразума не настају финансијске обавезе за Републику Србију, а средства за 2014. годину, у износу од 11.373.000 динара, обезбеђена су у оквиру Министарства пољопривреде и заштите животне средине (глава 24.2 – Управа за ветерину, економска класификација 422), док ће се у наредним годинама обезбеђивати у оквиру лимита утврђеног фискалном стратегијом."
  },
  "usage": {},
  "law": "Zakon o potvrđivanju Sporazuma između Vlade Republike Srbije i Saveta ministara Republike Albanije o veterinarskoj saradnji",

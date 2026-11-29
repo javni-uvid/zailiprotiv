@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "d62555b08208579e6c86eed694e44594a29ecc23a4dea86c5d0d6cc17a1aefc3",
  "summary": {
-  "ukratko": "Zakon uređuje delokrug, položaj i organizaciju pravobranilaštva koje obavlja poslove pravne zaštite imovinskih prava i interesa Republike Srbije, autonomne pokrajine i jedinice lokalne samouprave. Predlagač navodi da je donošenje novog zakona u ovoj oblasti potrebno.",
+  "ukratko": "Закон уређује делокруг, положај и организацију правобранилаштва које обавља послове правне заштите имовинских права и интереса Републике Србије, аутономне покрајине и јединице локалне самоуправе. Предлагач наводи да је доношење новог закона у овој области потребно.",
   "razlozi": [
-   "Predlagač navodi da važeći Zakon o javnom pravobranilaštvu („Službeni glasnik RS”, broj 43/91) sadrži 16 članova i ne određuje pojam pravobranilaštva, njegova načela, nadležnost ni način ostvarivanja nadležnosti.",
-   "Predlagač navodi da su nakon donošenja tog zakona nastale promene u ustavnom uređenju, organizaciji državne vlasti, finansiranju javnih potreba i imovinskopravnim odnosima.",
-   "Predlagač navodi da nije jasno da li pravobranilaštvo može da uskrati informacije o predmetima zastupanja, u vezi sa Zakonom o slobodnom pristupu informacijama od javnog značaja.",
-   "Cilj zakona, prema predlagaču, je stvaranje uslova za najkvalitetniju zaštitu imovinskih prava i interesa Republike Srbije, autonomnih pokrajina i jedinica lokalne samouprave."
+   "Предлагач наводи да важећи Закон о јавном правобранилаштву („Службени гласник РС”, број 43/91) садржи 16 чланова и не одређује појам правобранилаштва, његова начела, надлежност ни начин остваривања надлежности.",
+   "Предлагач наводи да су након доношења тог закона настале промене у уставном уређењу, организацији државне власти, финансирању јавних потреба и имовинскоправним односима.",
+   "Предлагач наводи да није јасно да ли правобранилаштво може да ускрати информације о предметима заступања, у вези са Законом о слободном приступу информацијама од јавног значаја.",
+   "Циљ закона, према предлагачу, је стварање услова за најквалитетнију заштиту имовинских права и интереса Републике Србије, аутономних покрајина и јединица локалне самоуправе."
   ],
   "promene": [
-   "Osniva se Državno pravobranilaštvo za zaštitu imovinskih prava i interesa Republike Srbije; poslove za autonomnu pokrajinu i jedinicu lokalne samouprave obavljaju njihova pravobranilaštva, čije se uređenje utvrđuje odlukom tih organa.",
-   "Državno pravobranilaštvo zastupa državne organe, posebne organizacije i javne ustanove čije se finansiranje obezbeđuje iz budžeta Republike Srbije, a na osnovu posebnog punomoćja i druga pravna lica čiji je osnivač Republika Srbija.",
-   "Uvodi se nova nadležnost: zastupanje Republike Srbije pred Evropskim sudom za ljudska prava, koje prema važećim propisima obavlja Ministarstvo pravde; ove poslove obavlja zamenik državnog pravobranioca.",
-   "Državni pravobranilac rukovodi radom Državnog pravobranilaštva i odgovoran je Vladi i Ministarstvu pravde; može izdavati obavezna uputstva i isključivo je nadležan za pokretanje postupka za ocenu ustavnosti i zakonitosti.",
-   "Uređuju se obaveza dostavljanja spisa i podataka Državnom pravobranilaštvu, troškovi zastupanja kao javni prihod Republike Srbije, sporazumno rešavanje spornog odnosa, zaštita poverljivih podataka i nadzor ministarstva nadležnog za pravosuđe."
+   "Оснива се Државно правобранилаштво за заштиту имовинских права и интереса Републике Србије; послове за аутономну покрајину и јединицу локалне самоуправе обављају њихова правобранилаштва, чије се уређење утврђује одлуком тих органа.",
+   "Државно правобранилаштво заступа државне органе, посебне организације и јавне установе чије се финансирање обезбеђује из буџета Републике Србије, а на основу посебног пуномоћја и друга правна лица чији је оснивач Република Србија.",
+   "Уводи се нова надлежност: заступање Републике Србије пред Европским судом за људска права, које према важећим прописима обавља Министарство правде; ове послове обавља заменик државног правобраниоца.",
+   "Државни правобранилац руководи радом Државног правобранилаштва и одговоран је Влади и Министарству правде; може издавати обавезна упутства и искључиво је надлежан за покретање поступка за оцену уставности и законитости.",
+   "Уређују се обавеза достављања списа и података Државном правобранилаштву, трошкови заступања као јавни приход Републике Србије, споразумно решавање спорног односа, заштита поверљивих података и надзор министарства надлежног за правосуђе."
   ],
-  "sredstva": "Predlagač navodi da za sprovođenje zakona nije potrebno obezbediti dodatna sredstva u budžetu Republike Srbije."
+  "sredstva": "Предлагач наводи да за спровођење закона није потребно обезбедити додатна средства у буџету Републике Србије."
  },
  "usage": {},
  "law": "Zakon o pravobranilaštvu",

@@ -2,20 +2,20 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "3d2000894a8d8635ce3b8a1d38c9fb015a1abb51af7bd210c8ec133fa93fff0b",
  "summary": {
-  "ukratko": "Zakon potvrđuje Sporazum o saradnji u oblasti odbrane između Vlade Republike Srbije i Vlade Republike Gabon, potpisan u Beogradu 20. maja 2024. godine. Према предлагачу, Sporazum uspostavlja opšte principe i procedure saradnje u oblasti odbrane između dve vlade, zasnovane na ravnopravnosti, reciprocitetu i zajedničkim interesima.",
+  "ukratko": "Закон потврђује Споразум о сарадњи у области одбране између Владе Републике Србије и Владе Републике Габон, потписан у Београду 20. маја 2024. године. Према предлагачу, Споразум успоставља опште принципе и процедуре сарадње у области одбране између две владе, засноване на равноправности, реципроцитету и заједничким интересима.",
   "razlozi": [
-   "Ustavni osnov je član 99. stav 1. tačka 4. Ustava Republike Srbije. To je član prema kome Narodna skupština potvrđuje međunarodne ugovore kad je zakonom predviđena obaveza njihovog potvrđivanja.",
-   "Vlada je zaključkom od 16. maja 2024. godine prihvatila usaglašeni tekst Sporazuma i ovlastila ministra odbrane za njegovo potpisivanje.",
-   "Predlagač navodi da je svrha Sporazuma uspostavljanje pravnog okvira za saradnju u oblasti odbrane između ugovornih strana ili njihovih nadležnih organa.",
-   "Predlagač navodi da Sporazum doprinosi razvoju bilateralnih odnosa dve države."
+   "Уставни основ је члан 99. став 1. тачка 4. Устава Републике Србије. То је члан према коме Народна скупштина потврђује међународне уговоре кад је законом предвиђена обавеза њиховог потврђивања.",
+   "Влада је закључком од 16. маја 2024. године прихватила усаглашени текст Споразума и овластила министра одбране за његово потписивање.",
+   "Предлагач наводи да је сврха Споразума успостављање правног оквира за сарадњу у области одбране између уговорних страна или њихових надлежних органа.",
+   "Предлагач наводи да Споразум доприноси развоју билатералних односа две државе."
   ],
   "promene": [
-   "Uvodi pravni okvir za saradnju u oblasti odbrambene i bezbednosne politike, vojno-ekonomske saradnje, naučno-tehničke saradnje, vojnog obrazovanja i obuke. Okvir je i za saradnju u oblasti vojne medicine i veterine, kao i drugih oblasti od zajedničkog interesa.",
-   "Saradnja se sprovodi kroz zvanične posete, radne sastanke, razmenu iskustava i konsultacije, programe obuke i obrazovanja. Sprovodi se i kroz učešće na vežbama, konferencijama, simpozijumima i seminarima, kao i na druge dogovorene načine.",
-   "Sporazum sadrži odredbe o razmeni podataka, troškovima, zdravstvenoj zaštiti i izmenama i dopunama.",
-   "Sporazum uređuje način rešavanja sporova, prestanak važenja, stupanje na snagu i trajanje."
+   "Уводи правни оквир за сарадњу у области одбрамбене и безбедносне политике, војно-економске сарадње, научно-техничке сарадње, војног образовања и обуке. Оквир је и за сарадњу у области војне медицине и ветерине, као и других области од заједничког интереса.",
+   "Сарадња се спроводи кроз званичне посете, радне састанке, размену искустава и консултације, програме обуке и образовања. Спроводи се и кроз учешће на вежбама, конференцијама, симпозијумима и семинарима, као и на друге договорене начине.",
+   "Споразум садржи одредбе о размени података, трошковима, здравственој заштити и изменама и допунама.",
+   "Споразум уређује начин решавања спорова, престанак важења, ступање на снагу и трајање."
   ],
-  "sredstva": "Predlagač navodi da za 2024. godinu nisu potrebna finansijska sredstva, a da će se sredstva za naredne godine planirati u okviru limita. To su limiti koje Ministarstvo finansija utvrdi za razdeo Ministarstva odbrane. Predlagač navodi i da su to sredstva koja zavise od stepena i načina realizacije."
+  "sredstva": "Предлагач наводи да за 2024. годину нису потребна финансијска средства, а да ће се средства за наредне године планирати у оквиру лимита. То су лимити које Министарство финансија утврди за раздео Министарства одбране. Предлагач наводи и да су то средства која зависе од степена и начина реализације."
  },
  "usage": {},
  "law": "Zakon o potvrđivanju Sporazuma o saradnji u oblasti odbrane između Vlade Republike Srbije i Vlade Republike Gabon",

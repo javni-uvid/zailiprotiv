@@ -2,21 +2,21 @@
  "model": "claude-haiku-5-5",
  "fingerprint": "0fc409fb4a0ae26d699b8a52841cdcb3d73ff8ee1d9250aa99429b632b114f75",
  "summary": {
-  "ukratko": "Predlagač navodi da se izmenama i dopunom Zakona o rokovima izmirenja novčanih obaveza u komercijalnim transakcijama primena tog zakona proširuje i na plaćanja između subjekata javnog sektora, uz određivanje organa koji vrše nadzor nad njegovom primenom.",
+  "ukratko": "Предлагач наводи да се изменама и допуном Закона о роковима измирења новчаних обавеза у комерцијалним трансакцијама примена тог закона проширује и на плаћања између субјеката јавног сектора, уз одређивање органа који врше надзор над његовом применом.",
   "razlozi": [
-   "Iz dosadašnje primene zakona uočena je potreba da se rokovi izmirenja novčanih obaveza urede i između subjekata javnog sektora.",
-   "Preporuka MMF-a iz trogodišnjeg stend baj aranžmana sa Vladom Republike Srbije obuhvata uređenje rokova izmirenja novčanih obaveza između subjekata javnog sektora.",
-   "Nadležni trezori, prema navodima, nemaju kadrovske i materijalne resurse za prikupljanje dokumentacije i vođenje prekršajnih postupaka, pa se predlaže da nadzor nad subjektima javnog sektora vrši Odeljenje za budžetsku inspekciju Ministarstva finansija.",
-   "Poreska uprava je, prema navodima, kadrovski i tehnički osposobljena za neposredni inspekcijski nadzor i pokretanje prekršajnog postupka, pa se predlaže da ona vrši nadzor između privrednih subjekata."
+   "Из досадашње примене закона уочена је потреба да се рокови измирења новчаних обавеза уреде и између субјеката јавног сектора.",
+   "Препорука ММФ-а из трогодишњег стенд бај аранжмана са Владом Републике Србије обухвата уређење рокова измирења новчаних обавеза између субјеката јавног сектора.",
+   "Надлежни трезори, према наводима, немају кадровске и материјалне ресурсе за прикупљање документације и вођење прекршајних поступака, па се предлаже да надзор над субјектима јавног сектора врши Одељење за буџетску инспекцију Министарства финансија.",
+   "Пореска управа је, према наводима, кадровски и технички оспособљена за непосредни инспекцијски надзор и покретање прекршајног поступка, па се предлаже да она врши надзор између привредних субјеката."
   ],
   "promene": [
-   "Predmet uređivanja zakona proširuje se na rokove izmirenja novčanih obaveza između subjekata javnog sektora (čl. 1).",
-   "Ugovorom između subjekata javnog sektora ne može se predvideti rok za izmirenje novčanih obaveza duži od 60 dana (čl. 3).",
-   "Nadzor nad primenom zakona u transakcijama sa subjektima javnog sektora kao dužnicima i između subjekata javnog sektora vrši Odeljenje za budžetsku inspekciju; trezori prikupljaju podatke i dostavljaju izveštaje o neizmirenim obavezama (čl. 4).",
-   "Nadzor nad primenom zakona između privrednih subjekata vrši Poreska uprava (čl. 5).",
-   "Odredbe zakona primenjuju se na ugovore između subjekata javnog sektora zaključene od 1. januara 2016. godine (čl. 7)."
+   "Предмет уређивања закона проширује се на рокове измирења новчаних обавеза између субјеката јавног сектора (чл. 1).",
+   "Уговором између субјеката јавног сектора не може се предвидети рок за измирење новчаних обавеза дужи од 60 дана (чл. 3).",
+   "Надзор над применом закона у трансакцијама са субјектима јавног сектора као дужницима и између субјеката јавног сектора врши Одељење за буџетску инспекцију; трезори прикупљају податке и достављају извештаје о неизмиреним обавезама (чл. 4).",
+   "Надзор над применом закона између привредних субјеката врши Пореска управа (чл. 5).",
+   "Одредбе закона примењују се на уговоре између субјеката јавног сектора закључене од 1. јануара 2016. године (чл. 7)."
   ],
-  "sredstva": "Predlagač navodi da za sprovođenje ovog zakona nije potrebno obezbediti sredstva u budžetu Republike Srbije za 2015. godinu."
+  "sredstva": "Предлагач наводи да за спровођење овог закона није потребно обезбедити средства у буџету Републике Србије за 2015. годину."
  },
  "usage": {},
  "law": "Zakon o izmenama i dopuni Zakona o rokovima izmirenja novčanih obaveza u komercijalnim transakcijama",
