@@ -713,9 +713,6 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
             (top, n), total = c.most_common(1)[0], sum(c.values())
             if total >= 3 and n > total / 2 and g != "Bez poslaničke grupe" and g.lower() != "samostalni":
                 line[(key, g)] = top
-    groups_in: dict[str, list] = defaultdict(list)
-    for (key, g) in line:
-        groups_in[key].append(g)
     # Under a quote, the link leads to the very speech among our notes' pages, not to the Assembly's file to download.
     spot = notes_site.Finder(root, settings.get("notes_url", ""), set(src.notes_sent), stores=debates)
     for its in items_by_conv.values():
@@ -1049,17 +1046,8 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
         for c in sorted({r["it"]["conv"] for r in record}, key=int, reverse=True):
             rs = [r for r in record if r["it"]["conv"] == c]
             groups = list(dict.fromkeys(r["group"] for r in rs if r["group"]))
-            # How often the MP voted as most of each group did, in the votes where both voted.
-            same, both = Counter(), Counter()
-            for r in rs:
-                if r["vote"] in ("za", "protiv", "uzdrzan"):
-                    for g in groups_in[r["it"]["law"]["final_vote"]]:
-                        both[g] += 1
-                        same[g] += line[(r["it"]["law"]["final_vote"], g)] == r["vote"]
-            agree = sorted(({"group": g, "same": same[g], "both": n, "share": same[g] / n, "own": g in groups}
-                            for g, n in both.items() if n >= 10), key=lambda a: (-a["share"], -a["both"], a["group"]))
             pr = presence.get((mp.key, c))
-            by_conv.append({"conv": c, "name": ORDINAL_NAME.get(c, c), "groups": groups, "n": len(rs), "agree": agree,
+            by_conv.append({"conv": c, "name": ORDINAL_NAME.get(c, c), "groups": groups, "n": len(rs),
                             "present": pr if pr and pr[1] >= 20 else None, "median": median_presence.get(c),
                             "tally": Counter(r["vote"] for r in rs), "record": rs})
         def view(rs):

@@ -112,15 +112,6 @@ def facts(*, slug: str, by_conv: list[dict], floor: list[dict], exchanges: list[
         add(_n(harsh), f"{_plural(harsh, 'teška reč sa našeg spiska, izgovorena', 'teške reči sa našeg spiska, izgovorene', 'teških reči sa našeg spiska, izgovorenih')} u sali. "
             f"{_a('#reci', 'U kojim rečenicama')}", _plural(harsh, "teška reč", "teške reči", "teških reči"), "#reci",
             "sa našeg spiska")
-    # The group, other than the MP's own, voting most alike, in the newest convocation with the count.
-    for c in by_conv:
-        others = [a for a in c.get("agree", []) if not a["own"]]
-        if others:
-            a = others[0]
-            add(f"{round(100 * a['share'])}%", f"glasova isto kao većina grupe {escape(a['group'])}: od drugih grupa, "
-                f"najsličnije ({escape(c['name'])} saziv).",
-                f"glasova kao grupa {a['group']}", "", "najsličnija od drugih grupa")
-            break
     if words:
         out.append({"n": "", "text": Markup("Reči koje u raspravama koristi više od drugih poslanika: "
                                             + ", ".join(f"<i>{escape(w)}</i>" for w in words[:6]) + "."),

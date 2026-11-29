@@ -28,8 +28,8 @@ def test_the_card_says_each_number_once_with_its_source():
     assert "9.000 reči u najdužem govoru" in text and 'href="s.html#g1"' in text
     assert "3 govora u jednom danu" in text
     assert 'href="b.html">Bjelić Ana</a> (2)' in text and "Gost (1)" in text
-    assert "grupe Druga" in text and "Svoja" not in text  # the own group is not the most alike
-    assert "#slaganje" not in text  # the table "Sa kim glasa isto" is gone (29 Nov 2026); the fact links nowhere
+    # agreement with other groups is not on the card (29 Nov 2026): only votes unlike the own group's majority
+    assert "Druga" not in text and "najsličn" not in text and "#slaganje" not in text
     assert "<i>lovci</i>" in text and ".." not in text
 
 
