@@ -275,7 +275,8 @@ as the change. The principles and the rules of work are in AGENTS.md.
   named and 1 likely to 1 and 2; the Fifteenth's speakers on "Varnice" 76 to 75, the row "Ana Brbanić" gone) and, of the
   heckles in brackets matching no MP, 10 names, all read and right (Šutanova, Živkovi, Filipoviću, Kozmo, Jovanovića,
   Dragičević, Zečvić, Parandilovć, Erković, Brbanić); 24 stay unjoined (ministers, a chair, first names misspelt, a
-  surname two letters off, three words).
+  surname two letters off, three words). The row's words and the method page's three sentences on it approved by the
+  maintainer (29 Nov 2026: "2 može oba").
 
 ## The data runs
 
