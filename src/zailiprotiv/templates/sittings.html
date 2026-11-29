@@ -25,7 +25,7 @@
   <summary><span class="sc-dn">Dani sednice <span class="count">{{ days|length }}</span></span><span class="sc-mini" aria-hidden="true">{% for d in days|reverse %}<i style="height:{{ [d.width, 12]|max }}%"></i>{% endfor %}</span></summary>
   {{ days_list(days) }}
 </details>{{ opens_on_target() }}{% endmacro %}
-{% macro pills(s) %}{% if s.n %}<span class="pill">{{ s.n }} {{ "zakon" if s.n == 1 else "zakona" }}</span>{% if s.against %}<span class="pill p">{{ s.against }} protiv</span>{% endif %}{% elif s.others %}<span class="pill o">{{ s.others }} {{ plural(s.others, "ostalo glasanje", "ostala glasanja", "ostalih glasanja") }}</span>{% endif %}{% endmacro %}
+{% macro pills(s) %}{% if s.n %}<span class="pill">{{ s.n }} {{ "zakon" if s.n == 1 else "zakona" }}</span>{% if s.against %}<span class="pill p">{{ s.against }} protiv</span>{% endif %}{% elif s.others %}<span class="pill o" title="Glasanja koja nisu o zakonu: izbori, imenovanja, odluke.">{{ s.others }} {{ plural(s.others, "ostalo glasanje", "ostala glasanja", "ostalih glasanja") }}<span class="sr"> (Glasanja koja nisu o zakonu: izbori, imenovanja, odluke.)</span></span>{% endif %}{% endmacro %}
 {% block main %}
 <h1>Skupština</h1>
 {% from "macros.html" import live_bar, mic_soon with context %}{{ live_bar() }}{{ mic_soon() }}
@@ -37,9 +37,9 @@
 <section class="st-card{{ ' has-days' if L.days }}"{% if L.conv not in shown and (own or not newer15) %} id="saziv-{{ L.conv }}"{% endif %}>
  <div class="sc-main">
   <p class="sz-k">{{ L.conv_name }} saziv · {{ L.short }}</p>
-  <ul class="sc-chips">{% if now_on and live_page %}<li class="on"><a href="{{ live_page }}" data-cir-href="{{ live_page }}cir/">● Uživo</a></li>{% endif %}{% if L.days|length > 1 %}<li><b>{{ L.days|length }}</b> dana</li>{% endif %}{% if L.people %}<li><b>{{ L.people }}</b> govornika</li>{% endif %}{% if L.time %}<li><b>{{ L.time }}</b> za govornicom</li>{% endif %}{% if L.n %}<li><b>{{ L.n }}</b> {{ "zakon" if L.n == 1 else "zakona" }}</li><li class="z"><b>{{ L.za }}</b> za</li><li class="p"><b>{{ L.against }}</b> protiv</li>{% elif L.others %}<li><b>{{ L.others }}</b> {{ plural(L.others, "ostalo glasanje", "ostala glasanja", "ostalih glasanja") }}</li>{% endif %}</ul>
+  <ul class="sc-chips">{% if now_on and live_page %}<li class="on"><a href="{{ live_page }}" data-cir-href="{{ live_page }}cir/">● Uživo</a></li>{% endif %}{% if L.days|length > 1 %}<li><b>{{ L.days|length }}</b> dana</li>{% endif %}{% if L.people %}<li><b>{{ L.people }}</b> govornika</li>{% endif %}{% if L.time %}<li title="Vreme dok je ime govornika u potpisu prenosa, zbir za celu sednicu."><b>{{ L.time }}</b> za govornicom<span class="sr"> (Vreme dok je ime govornika u potpisu prenosa, zbir za celu sednicu.)</span></li>{% endif %}{% if L.n %}<li><b>{{ L.n }}</b> {{ "zakon" if L.n == 1 else "zakona" }}</li><li class="z"><b>{{ L.za }}</b> za</li><li class="p"><b>{{ L.against }}</b> protiv</li>{% elif L.others %}<li title="Glasanja koja nisu o zakonu: izbori, imenovanja, odluke."><b>{{ L.others }}</b> {{ plural(L.others, "ostalo glasanje", "ostala glasanja", "ostalih glasanja") }}<span class="sr"> (Glasanja koja nisu o zakonu: izbori, imenovanja, odluke.)</span></li>{% endif %}</ul>
   {% if L.split %}{{ by_list(L.split, " big") }}{% endif %}
-  {% if L.top %}<ul class="sc-faces">{% for f in L.top %}<li>{% if f.slug %}<a href="poslanik/{{ f.slug }}.html">{% endif %}{{ face(f, true) }}<b>{{ f.name }}</b><span>{{ f.time }}</span>{% if f.slug %}</a>{% endif %}</li>{% endfor %}</ul>{% endif %}
+  {% if L.top %}<ul class="sc-faces">{% for f in L.top %}<li>{% if f.slug %}<a href="poslanik/{{ f.slug }}.html">{% endif %}{{ face(f, true) }}<b>{{ f.name }}</b><span title="Vreme dok je ime govornika u potpisu prenosa.">{{ f.time }}<span class="sr"> (Vreme dok je ime govornika u potpisu prenosa.)</span></span>{% if f.slug %}</a>{% endif %}</li>{% endfor %}</ul>{% endif %}
   {% if S %}<h2 class="sz-h">{{ S.naslov }}</h2><p class="sz-p">{{ S.kratko }}</p>
   {% if S.ukratko %}<details class="sz-f"><summary>Ukratko</summary><p class="sz-p">{{ S.ukratko }}</p></details>{% endif %}
   {{ marked() }}
