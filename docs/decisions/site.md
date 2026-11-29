@@ -547,6 +547,12 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   words for a screen reader, nothing more on the page: "Vreme dok je ime govornika u potpisu prenosa, zbir za celu
   sednicu.", "Vreme dok je ime govornika u potpisu prenosa.", "Glasanja koja nisu o zakonu: izbori, imenovanja,
   odluke." (Cyrillic by the converter). "… govornika" and "… dana" are left as they are.
+- **The row of faces fits a phone; the keys of vote words in plain numbers** (29 Nov 2026, the maintainer: "1 moze po
+  preporuci", and of "uglavnom isto: od 75%": "ovo mi je svakako nejasno"). Under 640 px the faces of a sitting's card
+  (home, Sednice) are a list: a face with its name and time beside it, two columns where a name fits (the columns in
+  rem, so one at larger text), names breaking only between words, the fifth face left out; nothing scrolls sideways.
+  The keys of "Sa kim glasa isto" and of the areas' words (method page, an MP's page and votes page) say "od svakih
+  100" with both ends of each step, as the code computes them (`leaning`; the agreement table's thresholds).
 
 ## Design rules
 
