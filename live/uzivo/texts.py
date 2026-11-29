@@ -254,7 +254,7 @@ TEXT = {
            "oko pet sekundi ranije. Spisak poslednjeg dana sednice ostaje dok sledeće zasedanje ne počne.",
     "play_day": "Pusti snimak dana",
     "listen_day": "Slušaj samo zvuk",
-    "listen_note": "Zvuk radi i kad je ekran zaključan.",
+    "listen_note": "Slušaj samo zvuk: radi i sa zaključanim ekranom.",  # the maintainer's words (29 Nov 2026): "Zvuk" alone could be the video's
     "part": "Deo",
     "yt_note": "Klik učitava plejer sa Jutjuba (Gugl). Dok ne kliknete, sa Jutjuba se ništa ne učitava.",
     "yt_live_note": "Prenos sa Jutjuba (Gugl) učitava se tek na klik, bez kolačića.",

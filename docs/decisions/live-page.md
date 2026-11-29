@@ -582,3 +582,5 @@ until the next ▶. To measure after a sitting week against 20 Nov: the share in
   zakljucanim ekranom\""). The player's note is now `listen_note` alone ("Zvuk radi i kad je ekran zaključan."), also where a
   shared speech starts by itself. Where the recording comes from and that it loads only on a click (principle 5: the page
   says so) moved into "Kako ovo radi" as `archive_how`, beside the same sentence about YouTube; "O projektu" says it as before.
+  The same day the line became his own words, "Slušaj samo zvuk: radi i sa zaključanim ekranom." ("Hoću baš moj tekst jer se
+  to može odnositi i na video"): "Zvuk radi…" could be read as the video's sound.
