@@ -324,6 +324,8 @@ as the change. The principles and the rules of work are in AGENTS.md.
 - **The Eleventh's bill summaries split** (29 Nov 2026): 432 summaries, 921 sentences, by the same rules and checks.
 - **The Tenth's bill summaries split** (29 Nov 2026): 348 summaries, 1,207 sentences, by the same rules and checks.
   A split may not drop an "али" or "или" that carries a contrast or an alternative.
+- **The Ninth's bill summaries split** (29 Nov 2026): 196 summaries, 687 sentences, by the same rules and checks. Every
+  convocation's bill summaries now keep to 25 words a sentence.
 
 ## The data runs
 
