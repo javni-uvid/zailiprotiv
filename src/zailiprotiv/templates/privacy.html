@@ -17,28 +17,33 @@
   <li>pismo koje si izabrao (latinica ili ćirilica), kad si se prijavio i kad si potvrdio.</li>
 </ul>
 <p>Ne čuvamo ime, IP adresu ni bilo šta o tome da li si mejl otvorio. U mejlu nema linkova koji prate tebe. Linkovi ka govorima u delu „Ono što pratiš“ broje se samo kao zbir (vidi <a href="#pracenje">Praćenje poslanika, oblasti i zakona</a>).</p>
-<p>Jedine slike u mejlu su portreti poslanika. Učitavaju se sa našeg sajta kad mejl otvoriš, ako tvoj program za poštu prikazuje slike. Adresa svake slike je ista za sve čitaoce i u njoj nema ničega tvog. Zato po njoj ne možemo znati ko je mejl otvorio. Server sajta (Cloudflare) pri tome vidi zahtev kao pri svakoj poseti sajtu, a mi o tome ne čuvamo ništa.</p>
+<p>Jedine slike u mejlu su portreti poslanika. Učitavaju se sa našeg sajta kad mejl otvoriš, ako tvoj program za poštu prikazuje slike.</p>
+<p>Adresa svake slike je ista za sve čitaoce i u njoj nema ničega tvog. Zato po njoj ne možemo znati ko je mejl otvorio. Server sajta (Cloudflare) pri tome vidi zahtev kao pri svakoj poseti sajtu, a mi o tome ne čuvamo ništa.</p>
 <p><b>Osnov</b> je tvoj pristanak: prijava važi tek kad klikneš na dugme u mejlu za potvrdu. <b>Koliko dugo:</b> dok si prijavljen. Odjavljuješ se linkom iz svakog mejla i dugmetom na strani koju on otvori. Adresa se tada odmah briše iz naše baze. Nepotvrđena prijava se briše posle 48 sati.</p>
 <p>Rezervne kopije baze kod Cloudflare-a čuvaju se do 30 dana, a u njima je adresa i dalje šifrovana. Adresu ne dajemo nikome osim Cloudflare-u, koji šalje mejl. Ne koristimo je ni za šta drugo. Praćenje je posebna prijava, opisana niže.</p>
 <p><b>Ko je obrađuje za nas:</b> Cloudflare, Inc. (baza brojača i slanje mejla, sa adrese sazetak@mikrofon.zailiprotiv.rs). Cloudflare je u SAD i radi po svojim uslovima obrade podataka i standardnim ugovornim klauzulama.</p>
-<p><b>Šta Cloudflare čuva kad prenosi mejl:</b> da bi mejl stigao, servis Cloudflare-u predaje tvoju adresu i ceo mejl, nešifrovane. Po njegovoj dokumentaciji, podaci o svakom poslatom mejlu <a href="https://developers.cloudflare.com/email-service/observability/metrics-analytics/">čuvaju se 31 dan</a>, među njima adresa primaoca i tema. Ceo poslat mejl čuva se oko sedam dana, ako je za domen uključen <a href="https://developers.cloudflare.com/email-service/configuration/domains/#email-preview">pregled poslatih mejlova</a> (<code>Email preview</code>). Kod nas je taj pregled isključen od 25. novembra 2026.</p>
+<p><b>Šta Cloudflare čuva kad prenosi mejl:</b> da bi mejl stigao, servis Cloudflare-u predaje tvoju adresu i ceo mejl, nešifrovane.</p>
+<p>Po njegovoj dokumentaciji, podaci o svakom poslatom mejlu <a href="https://developers.cloudflare.com/email-service/observability/metrics-analytics/">čuvaju se 31 dan</a>, među njima adresa primaoca i tema. Ceo poslat mejl čuva se oko sedam dana, ako je za domen uključen <a href="https://developers.cloudflare.com/email-service/configuration/domains/#email-preview">pregled poslatih mejlova</a> (<code>Email preview</code>). Kod nas je taj pregled isključen od 25. novembra 2026.</p>
 <p>Sve ovo važi i za mejl za potvrdu. Odjava kod nas te zapise kod Cloudflare-a ne briše. Adresu koja ne postoji, ili sa koje stigne prijava za neželjenu poštu, Cloudflare zadržava na svom <a href="https://developers.cloudflare.com/email-service/concepts/suppressions/">spisku odbijenih</a>, bez roka.</p>
 
 <h2 id="pracenje">Praćenje poslanika, oblasti i zakona mejlom</h2>
 <p>Praćenje biraš na strani poslanika (mejl kad govori u sali), oblasti (mejl o zakonima iz nje) ili zakona i predloga (mejl o njemu). Tada čuvamo:</p>
 <ul>
-  <li>tvoju e-adresu i <b>koga ili šta pratiš</b>, oboje <b>šifrovano</b> čim stigne. Brojač na Cloudflare-u može da ih zapiše u bazu, ali ne i da ih iz nje pročita. Pročitati ih može samo servis koji šalje mejl, ključem koji postoji samo na računaru rukovaoca. Čita ih samo da bi poslao mejl. Poslanik, oblast i zakon čuvaju se u istom obliku i iste dužine. Zato se po bazi ne vidi ni koliko čega pratiš;</li>
+  <li>tvoju e-adresu i <b>koga ili šta pratiš</b>, oboje <b>šifrovano</b> čim stigne. Brojač na Cloudflare-u može da ih zapiše u bazu, ali ne i da ih iz nje pročita. Pročitati ih može samo servis koji šalje mejl, ključem koji postoji samo na računaru rukovaoca. Čita ih samo da bi poslao mejl;</li>
   <li>otisak adrese (heš sa tajnom), da bismo prepoznali istu adresu; po njemu se ne vidi šta pratiš;</li>
   <li>pismo koje si izabrao, kad si se prijavio i kad si potvrdio, i dokle su ti govori i zakoni već javljeni.</li>
 </ul>
-<p>Šta pratiš može da govori o tvom <b>političkom mišljenju</b>. Zato to čuvamo samo uz tvoj izričit pristanak (član 17. Zakona o zaštiti podataka o ličnosti). Pristanak daješ dugmetom u mejlu za potvrdu, posebno za svakog poslanika, svaku oblast i svaki zakon. Služi samo tom mejlu. Koliko ljudi prati nekog poslanika, oblast ili zakon ne brojimo i ne objavljujemo.</p>
+<p>Poslanik, oblast i zakon čuvaju se u istom obliku i iste dužine. Zato se po bazi ne vidi ni koliko čega pratiš.</p>
+<p>Šta pratiš može da govori o tvom <b>političkom mišljenju</b>. Zato to čuvamo samo uz tvoj izričit pristanak (član 17. Zakona o zaštiti podataka o ličnosti).</p>
+<p>Pristanak daješ dugmetom u mejlu za potvrdu, posebno za svakog poslanika, svaku oblast i svaki zakon. Služi samo tom mejlu. Koliko ljudi prati nekog poslanika, oblast ili zakon ne brojimo i ne objavljujemo.</p>
 <p><b>Koliko dugo:</b> dok pratiš. U svakom mejlu možeš da prestaneš da pratiš jednog poslanika, oblast ili zakon, ili sve. Tu možeš i da se odjaviš sa sažetka dana. Red se tada odmah briše iz naše baze. Prekid ne menja ono što je do tada poslato.</p>
 <p>Nepotvrđeno praćenje se briše posle 48 sati. Rezervne kopije baze kod Cloudflare-a čuvaju se do 30 dana, i u njima je sve i dalje šifrovano. Imaš i pravo da svoje podatke dobiješ u obliku koji možeš da preneseš.</p>
 <p><b>Mejl prenosi Cloudflare</b> i pri tome vidi adresu i ceo mejl, u njemu i ime poslanika, oblasti ili zakona. Šta zadržava piše u odeljku <a href="#mejl">Sažetak dana na mejl</a>: važi i ovde, pa i za mejl za potvrdu, u kom piše koga pratiš. U temi mejla nikad nema imena.</p>
 <p>U tom mejlu nema slika. Link ka govoru je isti za sve čitaoce. Brojimo samo koliko je puta dnevno otvoren neki govor iz mejla, a ne koji je govor i ko ga je otvorio. Linkovi ka zakonima i predlozima vode na obične strane sajta, iste za sve, i ne brojimo ih posebno.</p>
 
 <h2 id="obavestenja">Obaveštenja o sednici</h2>
-<p>Stižu kad prenos sednice počne, kad se nastavi posle pauze duže od 20 minuta i kad je sažetak dana spreman. Uključuješ ih na stranici „Ko sada govori“. Brojač tada čuva samo adresu koju je tvoj pregledač dao za obaveštenja, dok ih ne isključiš. Obaveštenje šalje servis tvog pregledača (Gugl, Epl ili Mozila) i u njemu nema sadržaja. Više u <a href="kako-racunamo.html#posetioci">Kako računamo</a>.</p>
+<p>Stižu kad prenos sednice počne, kad se nastavi posle pauze duže od 20 minuta i kad je sažetak dana spreman.</p>
+<p>Uključuješ ih na stranici „Ko sada govori“. Brojač tada čuva samo adresu koju je tvoj pregledač dao za obaveštenja, dok ih ne isključiš. Obaveštenje šalje servis tvog pregledača (Gugl, Epl ili Mozila) i u njemu nema sadržaja. Više u <a href="kako-racunamo.html#posetioci">Kako računamo</a>.</p>
 <p>Ako skloniš karticu „Sažetak dana na mejl“, to pamti samo tvoj pregledač; nama se ništa ne šalje.</p>
 <p>Ako u podnožju stranice izabereš svetlu ili tamnu temu, to pamti samo tvoj pregledač; nama se ništa ne šalje.</p>
 
