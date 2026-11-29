@@ -80,7 +80,7 @@ th, td { text-align: left; padding: .5rem .5rem; border-bottom: 1px solid var(--
 th { font-size: var(--t-1); color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 .vote-cell { width: 220px; }
-.scroll { overflow-x: auto; }
+.scroll { overflow-x: auto; max-width: 100%; min-width: 0; }  /* a box that scrolls never widens its parent */
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .6rem 1.2rem; margin: 1rem 0; }
 .facts dt { font-size: var(--t-1); color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
 .facts dd { margin: 0; font-weight: 600; }
@@ -198,7 +198,7 @@ main section > ul, main section > p, .debate ul, main details > p { max-width: 4
 .rows { list-style: none; margin: 0; padding: 0; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.5rem; padding: 1.05rem 0; border-bottom: 1px solid var(--line); }
 .row-n { font-family: var(--serif); font-size: var(--t-7); font-weight: 600; color: var(--muted); opacity: .7; width: 2.2rem; }
-.row-main { flex: 999 1 280px; min-width: 0; }
+.row-main { flex: 999 1 280px; min-width: 0; overflow-wrap: break-word; }
 .row-title { font-family: var(--serif); font-size: var(--t-5); font-weight: 600; line-height: 1.25; text-decoration: none; }
 @media (hover: hover) { .row-title:hover { text-decoration: underline; } }
 .row-meta { margin: .15rem 0 0; font-size: var(--t-1); color: var(--muted); }
@@ -546,7 +546,7 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 /* An MP's card: a few facts, each with its number first, before the lists. */
 .mp-card { margin: 1.4rem 0 1.6rem; padding: 1rem 1.2rem .6rem; border: 1px solid var(--line); border-left: 4px solid var(--fg); }
 .mp-card h2 { margin: 0 0 .6rem; font-size: var(--t-4); }
-.mp-facts { list-style: none; margin: 0 0 .6rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .5rem 1.4rem; }
+.mp-facts { list-style: none; margin: 0 0 .6rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .5rem 1.4rem; }
 .mp-facts li { line-height: 1.4; padding: .35rem 0; border-top: 1px solid var(--line); }
 .mp-facts b { font-family: var(--serif); font-size: var(--t-6); margin-right: .15rem; font-variant-numeric: lining-nums tabular-nums; }
 .mp-facts a { white-space: nowrap; }
@@ -567,7 +567,7 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 .q-next { position: relative; padding-top: .9rem; }
 
 /* Who stands out: short boards with faces, on "Poslanici" and "Varnice". */
-.faces-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 1.6rem 2.6rem; margin: 1.4rem 0 .6rem; }
+.faces-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: 1.6rem 2.6rem; margin: 1.4rem 0 .6rem; }
 .faces-col h2 { font-size: var(--t-4); margin: 0 0 .5rem; padding-bottom: .45rem; border-bottom: 2px solid var(--fg); }
 .faces { list-style: none; margin: 0; padding: 0; }
 .faces li { display: flex; align-items: center; gap: .7rem; padding: .4rem 0; border-bottom: 1px solid var(--line); }
@@ -664,7 +664,7 @@ html:not(.q-wait) .quiz:not(.q-live) .q-item { padding-bottom: 2rem; margin-bott
 .home-hooks { border-bottom: 0; padding-bottom: 1.2rem; }
 .home-quiz { margin: .6rem 0 1.6rem; }
 .subtabs { scroll-margin-top: 1rem; }
-.faces-row { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.6rem 2rem; }
+.faces-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.6rem 2rem; }
 .floor.measures details > summary { text-decoration: none; font-weight: 400; }
 .likely { font-size: var(--t-1); font-weight: 600; padding: .05rem .4rem; border: 1px solid var(--muted); color: var(--muted); white-space: nowrap; }
 
@@ -1042,7 +1042,7 @@ table.ballot { width: 100%; border-collapse: collapse; border-top: 2px solid var
    days and turns; the line while they speak; the way on (macros.html) */
 .mp-brief { margin: 1.2rem 0 1.6rem; }
 .mp-brief h2 { margin: 0 0 .6rem; font-size: var(--t-2); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-family: inherit; }
-.mp-brief .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .6rem; }
+.mp-brief .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .6rem; }
 .mp-brief .tiles li { margin: 0; }
 .mp-brief .tiles li > * { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: .7rem .8rem .65rem; border: 1px solid var(--line); border-radius: 10px; color: var(--fg); text-decoration: none; background: var(--bg); }
 @media (hover: hover) { .mp-brief .tiles a:hover { border-color: var(--fg); } }
@@ -1084,7 +1084,8 @@ table.ballot { width: 100%; border-collapse: collapse; border-top: 2px solid var
 .ips-codes { list-style: none; margin: 1rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.2rem; }
 .ips-codes li { scroll-margin-top: 6rem; } .ips-codes li:target .ips-qr { outline: 3px solid var(--fg); outline-offset: 3px; } .ips-codes figure { margin: 0; } .ips-qr { display: block; width: 100%; max-width: 15rem; height: auto; background: #fff; border-radius: 6px; }
 .ips-codes figcaption { display: flex; justify-content: space-between; gap: .6rem; margin-top: .4rem; font-size: var(--t-3); }
-.support-order { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.2rem; margin: .8rem 0; } .support-order dt { color: var(--muted); } .support-order dd { margin: 0; } .acct { font-size: var(--t-4); font-variant-numeric: tabular-nums; letter-spacing: .02em; user-select: all; }
+.support-order { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.2rem; margin: .8rem 0; } .support-order dt { color: var(--muted); } .support-order dd { margin: 0; } .acct { font-size: var(--t-4); font-variant-numeric: tabular-nums; letter-spacing: .02em; user-select: all; overflow-wrap: normal; }
+@media (max-width: 340px) { .acct { letter-spacing: 0; } }  /* the account number, whole, on a 320 px screen with Android's Roboto */
 
 /* The groups' colours in the newest convocation's bars (site.GROUP_COLOURS; the same hues as the live page), the
    "prethodni saziv" mark on what is the earlier convocation's, and a place kept for the new one's. */
@@ -1105,7 +1106,7 @@ em.prev { font-style: normal; font-family: system-ui, -apple-system, "Segoe UI",
 .np-table td:first-child { min-width: 9.5rem; } .np-table .hc-dot { margin-right: .45rem; }
 @media (max-width: 640px) { .np-table th:nth-child(5), .np-table td:nth-child(5), .np-table th:nth-child(3), .np-table td:nth-child(3) { display: none; } .np-table td:first-child { min-width: 0; } .np-table { font-size: var(--t-2); } .np-table th, .np-table td { padding: .45rem .3rem; } }
 em.prev.now { color: var(--fg); border-color: var(--fg); }
-.np-tiles { list-style: none; margin: .4rem 0 .8rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .5rem; }
+.np-tiles { list-style: none; margin: .4rem 0 .8rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); gap: .5rem; }
 .np-tiles li { margin: 0; } .np-tiles li > div { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 10px; }
 .np-tiles b { font-family: var(--serif); font-size: var(--t-6); line-height: 1.1; } .np-tiles span { font-size: var(--t-2); line-height: 1.3; margin-top: .2rem; }
 .np-lead { margin: .3rem 0; }
@@ -1238,7 +1239,7 @@ h2.home-k { margin: 0; font-family: inherit; line-height: 1.3; }  /* a block's h
 /* Bigger text does not widen the page (28 Nov 2026, docs/decisions/telefon.md rule 83): at the browser's text at 2x
    every page but the home page grew to 400-530 px on a 390 px phone. A word in a heading, paragraph or fact longer than its
    column breaks rather than push the page wide; grids of cards take min(100%, ...) so a column in rem never asks for more than the screen. */
-h1, h2, h3, p, dd, .fn-day h3 > :first-child { overflow-wrap: break-word; } .fn-day h3 > :first-child { min-width: 0; }
+h1, h2, h3, h4, p, dd, .fn-day h3 > :first-child, a[href^="mailto:"] { overflow-wrap: break-word; } .rt h4 > span { min-width: 0; } .fn-day h3 > :first-child { min-width: 0; }
 /* What is kept on one line at the usual size may wrap once the reader's text is large: a query in em follows the
    browser's text size (19em is 304 px at the usual 16 px, so no phone matches it then; at 1.3x it is 399 px). */
 @media (max-width: 19em) { .fn-day h3 { flex-wrap: wrap; } .subtabs.law-kinds { flex-wrap: wrap; border-radius: 1.5rem; } .subtabs.law-kinds a { flex: 1 1 auto; } .facts-grid dd .how, .fn-day h3 span, .subtabs.law-kinds a { white-space: normal; text-align: center; } }
@@ -1534,3 +1535,15 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
 .tema button { min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg); font: inherit; cursor: pointer; }
 .tema button[aria-pressed="true"] { border-color: var(--fg); font-weight: 700; }
 .tema[hidden] { display: none; }  /* without the script the page simply follows the device */
+/* At the reader's larger text (a query in em follows it; at the usual 16 px no phone matches), last in the sheet so it
+   stands over the rules above (29 Nov 2026, the phone pass over every kind of page): one column of tiles and facts,
+   what is kept on one line wraps, a row's parts go under each other; `!important`, as phone rules with doubled classes
+   (`.np-tiles.np-tiles`) stand above a plain one, and this block exists only to give way to the reader's text. */
+@media (max-width: 19em) {
+  .tiles, .np-tiles, ul.phone-list.tiles, .mp-facts, .support-order { grid-template-columns: minmax(0, 1fr) !important; }
+  .sc-df, .np-tiles li > div, .faces li, .row-vote, .rc-top { flex-wrap: wrap !important; }
+  .nowrap, .rc-count, .row-score, .faces li, .faces b, .np-tiles span { white-space: normal !important; }
+  .faces .face-who, .np-tiles span, .mp-facts li { min-width: 0; overflow-wrap: anywhere; }
+  .subtabs.three-up { grid-template-columns: minmax(0, 1fr) !important; }
+  main :is(a, b, span, strong, small) { overflow-wrap: anywhere; } .rc-sec, .dr-c, .kv-law { min-width: 0; }
+}
