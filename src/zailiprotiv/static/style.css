@@ -1536,6 +1536,14 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
 .tema button { min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg); font: inherit; cursor: pointer; }
 .tema button[aria-pressed="true"] { border-color: var(--fg); font-weight: 700; }
 .tema[hidden] { display: none; }  /* without the script the page simply follows the device */
+/* The groups' tables on a phone (29 Nov 2026, the maintainer: "napravi nacrte pa ih sam implementiraj"; tabele/A):
+   narrowed to what is compared down the columns (the group, za, protiv, how often it votes as its majority), so they fit
+   without scrolling sideways and the header stays in view; the group's size and presence are on its own page. */
+@media (max-width: 640px) {
+  .groups.party tr > :nth-child(2), .groups.party tr > :nth-child(6) { display: none; }
+  .scroll:has(> .groups.party) { overflow-x: visible; }
+  .groups.party thead th { position: sticky; top: 0; z-index: 1; background: var(--bg); }
+}
 /* At the reader's larger text (a query in em follows it; at the usual 16 px no phone matches), last in the sheet so it
    stands over the rules above (29 Nov 2026, the phone pass over every kind of page): one column of tiles and facts,
    what is kept on one line wraps, a row's parts go under each other; `!important`, as phone rules with doubled classes
@@ -1558,3 +1566,5 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
   .law-floor .lead-nums b { font-size: var(--t-h1); }
   .yv-btns button { font-size: var(--t-4); }
 }
+/* At the reader's larger text the narrowed groups' table may be wider again: it scrolls in its box, its header with it. */
+@media (max-width: 19em) { .scroll:has(> .groups.party) { overflow-x: auto !important; } .groups.party thead th { position: static !important; } }
