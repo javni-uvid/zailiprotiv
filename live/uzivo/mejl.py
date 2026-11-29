@@ -38,8 +38,8 @@ MONTHS_OF = ["januara", "februara", "marta", "aprila", "maja", "juna", "jula", "
 
 # The live page's colours (live.css, light): ink, the muted grey, lines, "za" blue, the stop red of a measure.
 # A list's colour, as on the live page (page.LIST_COLOURS): the two big lists their own, every other list teal.
-LISTS = {"Aleksandar Vučić - Srbija pobeđuje": "#3730a3", "Studentska lista": "#e11d48"}
-OTHER_LIST = "#0f9d8a"
+LISTS = {"Aleksandar Vučić - Srbija pobeđuje": "#804cfd", "Studentska lista": "#c80543"}  # page.LADDER: by seats (29 Nov 2026)
+OTHER_LIST = "#0f9e8f"
 OUTSIDE = "#4b5563"  # the band of MPs in no group
 INK, MUTED, LINE, SOFT, ZA, PROTIV, STOP, PAPER, BACK = ("#111111", "#5b616b", "#e3e5e8", "#f6f7f9", "#1f5fa8",
                                                         "#c2410c", "#dc2626", "#ffffff", "#eef0f3")

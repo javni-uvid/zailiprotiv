@@ -582,7 +582,16 @@ show otherwise, unlike the six principles above). A change to a page is checked 
     lightness for colour-blind readers. They follow the same rules as everything else: the same for every group
     (principle 1), no judgement in the words beside them, and never the only way a fact is told. Widened on 28 Nov 2026 (the
     maintainer: "Širi ih generalno, nema potrebe da generalno toliko se bojimo boja"): the lists' colours are on
-    "Sednice" too, and the site need not be so afraid of colour; the same rules hold wherever they go.
+    "Sednice" too, and the site need not be so afraid of colour; the same rules hold wherever they go. Since 29 Nov 2026 (the
+    maintainer: "Može B za boju", "Može prva") the lists' colours are a ladder of lightness by seats: the list with most
+    seats in the newest convocation darkest, the next lighter, the rest ("ostali") lightest, each in its own hue (light
+    #c80543 Studentska lista, #804cfd Aleksandar Vučić - Srbija pobeđuje, #0f9e8f the rest; dark #fd1d5a, #a491fe,
+    #1bdbbc). Each holds 3:1 as a bar on the dark card and on the page (the first list's old indigo had 1.87:1 there), and
+    they stay apart for protanopia, deuteranopia and tritanopia (at least 23.9 ΔE2000, simulated; the old ones fell to
+    12.8). No list's colour is text. The order the colours were chosen for is `page.LADDER`; the build warns when the
+    seats no longer follow it (`site.ladder_holds`), and the colours are then chosen again by the same rule. The same
+    colours on the live page, its share pictures (`page.HEX`) and the mail (`mejl.LISTS`). Proposal and measures:
+    `zailiprotiv-dirigent\slicni-sajtovioje\`.
 12. **The phone's rules** (28 Nov 2026, the conductor, on the phone research of that day). A change to a page is
     checked against `docs/decisions/telefon.md` (twelve principles and the rules behind them, each with its source
     and how it is checked) and measured on the published pages with `tools/telefon_emulacija.py`; a large change is

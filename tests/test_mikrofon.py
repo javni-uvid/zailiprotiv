@@ -245,7 +245,7 @@ def test_the_day_pages_draw_their_turns_with_the_live_pages_cards_and_styles():
     assert live.count("/* kartice { */") == live.count("/* } kartice */") >= 5  # every part opened is closed
     css = gv.card_css()
     for rule in (".turns li[id]", ".tf-w", ".tf {", ".share-turn", ".steps li", ".dl-bar", ".st-v", ".rk-l", ".chip > summary",
-                 ".c-sl", "--c-sl: #e11d48", "--c-sl: #ef3a5d"):
+                 ".c-sl", "--c-sl: #c80543", "--c-sl: #fd1d5a"):
         assert rule in css, rule
     f = _real_days()[-1]
     day = json.loads(f.read_text(encoding="utf-8"))

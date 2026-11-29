@@ -1305,7 +1305,14 @@ def headline(turns: list[dict], *, cyr: bool, when: str = "") -> str:
 # za and protiv", kept to this page). Hues apart from those two, checked for colour-blind readers; a list not named
 # here keeps a shade of grey, and the key beside the bar always names each.
 LIST_COLOURS = {"Aleksandar Vučić - Srbija pobeđuje": "c-av", "Studentska lista": "c-sl"}
-HEX = {"c-av": "#3730a3", "c-sl": "#e11d48", "c-mn": "#0f9d8a", "l1": "#5c5c5c", "l2": "#9a9a9a", "l3": "#c4c4c4",
+# The lists' colours are a ladder of lightness by seats (29 Nov 2026, the maintainer: "Može B za boju", "Može prva"): the
+# list with most seats in the newest convocation darkest, the next lighter, every other list ("ostali") lightest, each in
+# its own hue (indigo, rose, teal), all at least 3:1 on the dark card and on the page, and apart for colour-blind readers
+# (zailiprotiv-dirigent/slicni-sajtovi/boje). LADDER is the order the colours were chosen for, most seats first (the
+# Fifteenth: 140 and 102); the site's build checks it against the seats (site.ladder_holds), and the colours are chosen
+# again when the order changes, never moved by hand to favour a list.
+LADDER = ("Studentska lista", "Aleksandar Vučić - Srbija pobeđuje")
+HEX = {"c-av": "#804cfd", "c-sl": "#c80543", "c-mn": "#0f9e8f", "l1": "#5c5c5c", "l2": "#9a9a9a", "l3": "#c4c4c4",
        "lx": "#d8d8d8"}  # the same colours for the picture (picture.py), which has no stylesheet
 
 

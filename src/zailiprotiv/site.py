@@ -334,6 +334,21 @@ def qid(text: str) -> str:
 # A group's colour in the newest convocation's bars (19 Nov 2026, the maintainer's decision, as on the live page: an
 # exception to "colour only for za and protiv", in hues apart from those two; the key always names each group). The
 # MPs of no group share the third; a group not named here stays a shade of grey.
+def ladder_holds(groups: list[dict]) -> bool:
+    """Whether the lists' colours still follow the rule they were chosen by (29 Nov 2026): a ladder of lightness by seats
+    in the newest convocation, the list with most seats darkest (live page.LADDER). A list's seats are its members now.
+    When the order of the lists with a colour of their own changes, the build says so: the colours are then chosen
+    again by the same rule, never kept on a list that no longer holds that place."""
+    from zailiprotiv import pages_mikrofon
+    live, _ = pages_mikrofon._uzivo()
+    named = [g["name"] for g in sorted(groups, key=lambda g: (-g["n"], g["name"])) if g["name"] in live.LIST_COLOURS]
+    holds = tuple(named) == tuple(x for x in live.LADDER if x in named)
+    if not holds:
+        print(f"warning: the lists' seats are now in the order {named}, their colours were chosen for {list(live.LADDER)}: "
+              "choose them again by the same rule (page.LADDER)")
+    return holds
+
+
 GROUP_COLOURS = {"Aleksandar Vučić - Srbija pobeđuje": "g-av", "Studentska lista": "g-sl"}
 ORDINAL_NAME = {"8": "Osmi", "9": "Deveti", "10": "Deseti", "11": "Jedanaesti", "12": "Dvanaesti", "13": "Trinaesti", "14": "Četrnaesti", "15": "Petnaesti"}
 
@@ -860,6 +875,7 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
                             "speakers": sum(1 for r in sec["rows"] if r["slug"] in floor_now),
                             "cls": GROUP_COLOURS.get(sec["name"], "g-mn" if sec.get("none") else "")})
         _whole = sum(g["sec"] for g in _groups) or 1
+        ladder_holds(_groups)  # the lists' colours follow their seats (29 Nov 2026)
         for g in _groups:
             g["share"] = round(100 * g["sec"] / _whole)
         _sit = [s for s in pages_mikrofon.sittings(root, members_conv) if s["agenda"]]  # the latest first
