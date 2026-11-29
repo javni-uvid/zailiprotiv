@@ -536,6 +536,12 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   buttons started the same clock. Now nothing moves by itself: the result stays, the focus is on "Sledeći zakon" (or
   "Vidi rezultat"), and that button or a law's number in the strip moves on. The counts of the steps (`kviz.*`) are as
   before. The live page's own moving parts wait for the work on it with the maintainer.
+- **"Kako računamo" written short** (29 Nov 2026, the maintainer: "Pravi skraćivanje u našem klaudu ovde", written by hand
+  in the session, no model run). The page held 34 paragraphs over 8 lines and 78 sentences over 25 words at 390 px; now
+  1 and 10 (the word list of "teške reči", its own line now, and a few enumerations the counter takes for one sentence).
+  The same rule as for the model's texts (`duzina`): a sentence up to 25 words, a paragraph up to 5 sentences, lists
+  where a sentence enumerated. Nothing added or dropped; every anchor, link and number as it was. A paragraph that
+  repeated its own opening ("Reči kao što su …" twice) is mended.
 
 ## Design rules
 
