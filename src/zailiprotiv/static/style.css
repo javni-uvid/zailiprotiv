@@ -1600,4 +1600,4 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
 /* A key of words and their ranges on the method page: two short columns that fit a phone (29 Nov 2026). */
 table.kljuc { border-collapse: collapse; margin: .2rem 0 1rem; }
 table.kljuc th, table.kljuc td { text-align: left; padding: .3rem 1rem .3rem 0; border-bottom: 1px solid var(--line, #ddd); font-weight: normal; vertical-align: top; }
-table.kljuc th { font-weight: 600; }
+table.kljuc th { font-weight: 600; text-transform: none; letter-spacing: normal; font-size: inherit; color: inherit; }
