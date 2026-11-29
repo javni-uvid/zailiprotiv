@@ -587,6 +587,12 @@ same commit as the change. The principles and the rules of work are in AGENTS.md
   its menu entry; the method page no section on it nor its key. The computation stays (`site.py`, `agree`): the card's
   fact "najsličnija od drugih grupa" uses it, on the MP's page and the live page's sheet; it now links nowhere, and
   the card's section on the method page says how it is counted. Whether that fact goes too is the maintainer's to say.
+- **The MP card says only agreement with the MP's own group** (29 Nov 2026, the maintainer: "Može se skloniti / Bitno mi
+  je samo koliko glasa isto kao svoja grupa"). The fact "N% glasova isto kao većina grupe X: od drugih grupa,
+  najsličnije" is gone from the card and from the live page's speaker sheet, and so is its computation (`agree`) and
+  its line on the method page. What stays is the card's existing fact on votes unlike the own group's majority
+  ("N glasova drugačijih od većine svoje grupe, od M glasova za, protiv ili uzdržan"), the same rule for every MP; no
+  new sentence.
 
 ## Design rules
 
