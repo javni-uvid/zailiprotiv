@@ -271,8 +271,7 @@ TEXT = {
     "by_short_prepis": "po rečima predsedavajućeg",
     "cc_note": "Automatski prepis: kasni i može da greši, nije citat.",
     "mini_x": "Vrati snimak na njegovo mesto",
-    "archive_from": "Snimak od %1 (Videonet, arhiva Skupštine).",  # where a shared speech starts by itself
-    "archive_note": "Snimak od %1 (Videonet, arhiva Skupštine) učitava se tek na klik.",
+    "archive_how": "Snimak iz arhive Skupštine (Videonet) učitava se tek na klik.",  # in the fold; under the player only the sound's line (29 Nov 2026)
     "counted": "Bez kolačića; posete se samo broje (Cloudflare Web Analytics, bez praćenja pojedinaca)",
     "uses_counter": "Brojač sajta",  # in the footer a link to what is counted (the method page)
     "uses_counted": "zbraja po danu koliko je puta stranica otvorena, koliko dugo je gledana i šta je "
