@@ -235,3 +235,12 @@ below the tables.
   one line wraps (`.nowrap`, the Rules' counts, "za · protiv"), and inline text in the content may break a long word.
   At the usual size the pages are the same pixel for pixel (images that had not decoded aside); the account number on
   Podrži loses its letter spacing under 340 px so it stays whole.
+- **What the tool counts as a target or as cut text** (29 Nov 2026): it counted the links inside closed folds (Chromium
+  still gives them a size) and the headings kept for screen readers (1 px, clipped) as small targets and as text cut
+  by WCAG's spacing; read again without them and with WCAG 2.5.8's spacing (an undersized target passes when a 24 px
+  circle on its centre meets no other), no kind of page fails 2.5.8 and none cuts visible text. The tool now leaves
+  both out and reports `fail_258` beside the plain count of targets under 24 and 44 px.
+- **Tall tables keep no header in view on a phone** (29 Nov 2026): every one taller than a screen but the roll call is
+  also wider than it, so it scrolls sideways in its box, and a header cannot stick to the screen inside a box that
+  scrolls (the roll call passes rule 55 by its filters). A header in view needs such tables narrowed or turned into
+  blocks on a phone, as the law's table of groups is: a change of look, the maintainer's.

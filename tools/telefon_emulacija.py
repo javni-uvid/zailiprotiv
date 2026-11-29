@@ -87,6 +87,9 @@ MEASURE = r"""() => {
   const vw = document.documentElement.clientWidth, vh = innerHeight;
   const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+  // text for screen readers only (1 px, clipped), by itself or inside such a box
+  const hidden = e => { for (let p = e; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p), r = p.getBoundingClientRect();
+    if ((r.width <= 1 && r.height <= 1) || s.clipPath === 'inset(50%)' || s.clip === 'rect(0px, 0px, 0px, 0px)') return true; } return false; };
   const name = e => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim()
     ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
   const inScroller = e => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement)
@@ -101,7 +104,7 @@ MEASURE = r"""() => {
   const clipped = all.filter(e => { const s = getComputedStyle(e);
     return (s.overflowX === 'hidden' || s.overflowX === 'clip' || s.textOverflow === 'ellipsis')
       && e.scrollWidth > e.clientWidth + 2 && (e.innerText || '').trim().length > 1 && e.children.length < 4
-      && !e.matches('.sr, .sr *, .visually-hidden'); }).map(e => name(e) + ' «' + e.innerText.trim().slice(0, 20) + '»');
+      && !e.matches('.sr, .sr *, .visually-hidden') && !hidden(e); }).map(e => name(e) + ' «' + e.innerText.trim().slice(0, 20) + '»');
   const by = {}; let chars = 0;
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (w.nextNode()) { const p = w.currentNode.parentElement, n = w.currentNode.textContent.trim().length;
@@ -110,8 +113,15 @@ MEASURE = r"""() => {
   const under = lim => chars ? Math.round(100 * Object.entries(by).filter(([f]) => +f < lim).reduce((a, [, n]) => a + n, 0) / chars) : null;
   const inline = e => e.tagName === 'A' && getComputedStyle(e).display === 'inline' && e.closest('p, li')
     && e.closest('p, li').textContent.length > e.textContent.length + 20;
-  const taps = [...document.querySelectorAll('a[href], button, input, select, summary, [role=button]')].filter(vis).filter(e => !inline(e));
+  // what can be pressed: not inside a closed fold (Chromium still gives it a size), not text for screen readers only
+  const taps = [...document.querySelectorAll('a[href], button, input, select, summary, [role=button]')].filter(vis)
+    .filter(e => !inline(e) && !hidden(e) && !(e.closest('details:not([open])') && !e.matches('details:not([open]) > summary')));
   const small = n => taps.filter(e => { const r = e.getBoundingClientRect(); return r.height < n || r.width < n; });
+  // WCAG 2.5.8: an undersized target passes when a 24 px circle on its centre meets no other target (nor such circle)
+  const boxes = taps.map(e => { const r = e.getBoundingClientRect(); return {e, x: r.left + r.width / 2, y: r.top + r.height / 2, r}; });
+  const fails258 = boxes.filter(a => (a.r.width < 24 || a.r.height < 24) && boxes.some(b => b !== a && (
+    Math.hypot(Math.max(b.r.left - a.x, 0, a.x - b.r.right), Math.max(b.r.top - a.y, 0, a.y - b.r.bottom)) < 12
+    || ((b.r.width < 24 || b.r.height < 24) && Math.hypot(a.x - b.x, a.y - b.y) < 24)))).map(a => a.e);
   const moving = all.filter(e => { const s = getComputedStyle(e); return (s.animationName !== 'none' && parseFloat(s.animationDuration) > 0)
     || s.transitionDuration.split(',').some(d => parseFloat(d) > 0); }).map(name);
   const main = document.querySelector('main') || document.body;
@@ -139,6 +149,7 @@ MEASURE = r"""() => {
     sizes: Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 8), under16: under(16), under14: under(14),
     screens: +(document.documentElement.scrollHeight / vh).toFixed(1), targets: taps.length,
     under24: small(24).length, under44: small(44).length, under24_by: count(small(24).map(name)),
+    fail_258: fails258.length, fail_258_by: count(fails258.map(name)),
     moving: count(moving), headings: heads.slice(0, 20),
     paragraphs: paras.length, over8_lines: paras.filter(p => p.lines > 8).length, over10_lines: paras.filter(p => p.lines > 10).length,
     sentences: sentences.length, over25_words: sentences.filter(n => n > 25).length, longest_sentence: Math.max(0, ...sentences),
