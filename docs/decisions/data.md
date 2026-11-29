@@ -322,6 +322,8 @@ as the change. The principles and the rules of work are in AGENTS.md.
 - **The Twelfth's bill summaries split** (29 Nov 2026): 240 summaries, 924 sentences, by the same rules and checks.
   A split may not make a claim firmer: a hedge ("очекивано") goes with every part it covered.
 - **The Eleventh's bill summaries split** (29 Nov 2026): 432 summaries, 921 sentences, by the same rules and checks.
+- **The Tenth's bill summaries split** (29 Nov 2026): 348 summaries, 1,207 sentences, by the same rules and checks.
+  A split may not drop an "али" or "или" that carries a contrast or an alternative.
 
 ## The data runs
 
