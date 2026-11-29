@@ -39,12 +39,12 @@
 <section>
   <h2>Poslaničke grupe</h2>
   <div class="scroll">
-  <div class="scroll"><table class="groups">
+  <table class="groups party">
     <thead><tr><th>Grupa</th><th class="num">Najviše članova</th><th class="num">Za</th><th class="num">Protiv</th><th class="num">Glasa kao većina grupe</th></tr></thead>
     <tbody>
     {% for g in n.groups %}<tr><td><a href="grupa/{{ g.slug }}.html">{{ g.name }}</a></td><td class="num">{{ g.members }}</td><td class="num v-text-za">{{ g.lines.za or "" }}</td><td class="num v-text-protiv">{{ g.lines.protiv or "" }}</td><td class="num">{{ (100 * g.cohesion)|round|int }}%</td></tr>{% endfor %}
     </tbody>
-  </table></div>
+  </table>
   </div>
   <p class="label">Za i protiv: konačna glasanja o zakonima na kojima je većina grupe tako glasala. {{ how("grupa") }}</p>
 </section>

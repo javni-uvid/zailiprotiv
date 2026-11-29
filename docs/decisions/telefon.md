@@ -249,3 +249,8 @@ below the tables.
   notes; the vote's fine print; the quiz's note; the day summary's label) go from 14 to 18 px, grey as before; lines of
   names, dates and lists stay at 14. The law page had seven sizes; it keeps 14, 18, 24 and the title's, the debate's
   lead number taking the title's size and the vote's buttons the text's. Pages grow by 0 to 470 px (Varnice most).
+- **The wide tall tables, one kind at a time** (29 Nov 2026, the maintainer: "napravi nacrte pa ih sam implementiraj";
+  drafts and notes in the conductor's `prakse-telefon/tabele/`). The groups' table (Grupe, U brojkama, a convocation)
+  is narrowed on a phone to what is compared down its columns (the group, za, protiv, how often it votes as its
+  majority), fits the screen and keeps its header in view; a group's size and presence are on its page, which its
+  name links to. At the reader's larger text it scrolls in its box again.
