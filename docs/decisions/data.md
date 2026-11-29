@@ -277,6 +277,14 @@ as the change. The principles and the rules of work are in AGENTS.md.
   Dragičević, Zečvić, Parandilovć, Erković, Brbanić); 24 stay unjoined (ministers, a chair, first names misspelt, a
   surname two letters off, three words). The row's words and the method page's three sentences on it approved by the
   maintainer (29 Nov 2026: "2 može oba").
+- **The Fourteenth's bill summaries split by hand to 25 words a sentence** (29 Nov 2026, the maintainer: "2 da", of
+  doing it in the session with no paid run, the Fourteenth only). Each sentence over the rule is cut into two or three:
+  the same words, a word's form changed to fit, the subject or verb repeated, a short joiner ("То је", "То важи");
+  every number, name, title, gazette reference and quote as it was; a claim of the proposer's keeps "Предлагач наводи"
+  or "према образложењу" in each sentence that carries it. A check refuses a split that drops a word of the old (but
+  joining words), changes a number or a quote, or leaves a sentence over 25 words; each split was read besides. The
+  fingerprints are unchanged, so nothing is written again; a summary written again later loses the split. In batches by
+  file: the first, 206 files, 632 sentences (the files 011-1054 to 213-25 in name order).
 
 ## The data runs
 
