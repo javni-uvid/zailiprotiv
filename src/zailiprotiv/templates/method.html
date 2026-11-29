@@ -3,86 +3,252 @@
 {% block title %}Kako računamo: izvori i pravila — Za ili Protiv{% endblock %}
 {% block description %}Kako sajt dolazi do svakog broja i pregleda: izvori, pravila i ograničenja.{% endblock %}
 {% block main %}
+{# The site's own explanations, written short (29 Nov 2026, the maintainer: "Pravi skraćivanje u našem klaudu ovde"): a
+   sentence up to 25 words, a paragraph up to 5 sentences and some 8 lines on a phone; nothing added or dropped. #}
 <h1>Kako računamo</h1>
 <p class="gist">Svaki broj na sajtu izračunat je istim pravilom za svakog poslanika i svaku poslaničku grupu, iz dokumenata Narodne skupštine. Ovde je, za svaki, kako.</p>
 
 <section id="glasanje">
 <h2>Konačno glasanje o zakonu</h2>
-<p>Za svaki zakon uzimamo poimenično glasanje {{ term('dan-za-glasanje', '„u celini"') }} sa dana kad je zakon usvojen, iz PDF-a koji Skupština objavljuje uz sednicu. Glasanje vezujemo za zakon po nazivu akta u tom PDF-u. Kad se nazivi ne poklapaju potpuno (slovna greška, reč viška), uzimamo glasanje tog dana koje se poklapa u 90% reči; retke slučajeve povezujemo ručno, uz zapisan razlog.</p>
-<p>Za glasanja iz 2024. i prve polovine 2025, kao i za stare sazive, Skupština je objavljivala samo prisutne poslanike, pa odsutni tu nisu prikazani.</p>
+<p>Za svaki zakon uzimamo poimenično glasanje {{ term('dan-za-glasanje', '„u celini"') }} sa dana kad je usvojen. Ono je u PDF-u koji Skupština objavljuje uz sednicu. Glasanje vezujemo za zakon po nazivu akta u tom PDF-u.</p>
+<p>Kad se nazivi ne poklapaju potpuno (slovna greška, reč viška), uzimamo glasanje tog dana koje se poklapa u 90% reči. Retke slučajeve povezujemo ručno, uz zapisan razlog.</p>
+<p>Za glasanja iz 2024. i prve polovine 2025, kao i za stare sazive, Skupština je objavljivala samo prisutne poslanike. Zato odsutni tu nisu prikazani.</p>
 </section>
 
 <section id="protiv">
 <h2>Udeo glasova protiv i „najviše glasova protiv"</h2>
-<p>Udeo je broj glasova protiv podeljen zbirom glasova za i protiv. Uzdržani i oni koji nisu glasali se ne računaju. Zakoni sa najvećim udelom su na vrhu; kod istog udela prednost ima zakon sa više glasova protiv, pa noviji. Ovo meri samo podeljenost glasanja, ne da li je zakon dobar ili loš.</p>
+<p>Udeo je broj glasova protiv podeljen zbirom glasova za i protiv. Uzdržani i oni koji nisu glasali se ne računaju.</p>
+<p>Zakoni sa najvećim udelom su na vrhu. Kod istog udela prednost ima zakon sa više glasova protiv, pa noviji. Ovo meri samo podeljenost glasanja, ne da li je zakon dobar ili loš.</p>
 </section>
 
 <section id="grupe">
 <h2>Kako je glasala poslanička grupa</h2>
-<p>Grupe navodimo onako kako ih Skupština piše u listingu glasanja. „Većina grupe" je glas (za, protiv ili uzdržan) koji je izabralo više od polovine njenih poslanika koji su glasali, kad su glasala bar tri.</p>
+<p>Grupe navodimo onako kako ih Skupština piše u listingu glasanja. „Većina grupe" je glas (za, protiv ili uzdržan) koji je izabralo više od polovine njenih poslanika koji su glasali. Računa se kad su glasala bar tri.</p>
 </section>
 
 <section id="grupa">
 <h2>Strana poslaničke grupe</h2>
-<p>Grupa je naziv koji Skupština piše uz poslanika u listingu glasanja; kad se naziv promeni (Skupština je menjala i način pisanja), stari i novi naziv vodimo kao istu grupu ako je najmanje dve trećine poslanika pod starim nazivom sledeći put upisano pod novim i čine bar polovinu te grupe; prikazujemo najnoviji naziv, a ranije navodimo na strani grupe. Isto pravilo za svaku grupu. „Većina grupe“ na jednom glasanju je glas (za, protiv ili uzdržan) koji je dalo više od polovine njenih članova koji su glasali, kad ih je troje ili više. Stranu imaju grupe sa većinom na pet konačnih glasanja ili više u sazivu. „Glasa kao većina grupe“ je udeo svih glasova članova (za, protiv, uzdržan) koji su isti kao većina, sabrano kroz sva ta glasanja. Prisustvo je udeo članova koji nisu upisani kao odsutni, samo na glasanjima na kojima Skupština navodi odsutne. Broj članova je najveći broj poslanika pod tim nazivom na jednom glasanju; spisak članova su svi koji su u sazivu bili pod tim nazivom.</p>
-<p>Poslanik čije je ime u listinzima pisano na dva načina (srednje slovo, promena prezimena, slovna greška) vodi se kao jedna osoba samo kad smo to ručno potvrdili; spisak je u podacima projekta (<code>data/mp_aliases.json</code>), sa razlogom za svaki slučaj.</p>
+<p>Grupa je naziv koji Skupština piše uz poslanika u listingu glasanja. Naziv se ponekad menja, a Skupština je menjala i način pisanja.</p>
+<p>Stari i novi naziv vodimo kao istu grupu kad su ispunjena dva uslova. Najmanje dve trećine poslanika pod starim nazivom sledeći put su upisani pod novim. I oni čine bar polovinu te grupe.</p>
+<p>Prikazujemo najnoviji naziv, a ranije navodimo na strani grupe. Isto pravilo važi za svaku grupu.</p>
+<ul>
+  <li>„Većina grupe“ na jednom glasanju je glas (za, protiv ili uzdržan) koji je dalo više od polovine njenih članova koji su glasali. Računa se kad ih je troje ili više.</li>
+  <li>Stranu imaju grupe sa većinom na pet konačnih glasanja ili više u sazivu.</li>
+  <li>„Glasa kao većina grupe“ je udeo svih glasova članova (za, protiv, uzdržan) koji su isti kao većina, sabrano kroz sva ta glasanja.</li>
+  <li>Prisustvo je udeo članova koji nisu upisani kao odsutni. Računa se samo na glasanjima na kojima Skupština navodi odsutne.</li>
+  <li>Broj članova je najveći broj poslanika pod tim nazivom na jednom glasanju. Spisak članova su svi koji su u sazivu bili pod tim nazivom.</li>
+</ul>
+<p>Ime poslanika ponekad je u listinzima pisano na dva načina: srednje slovo, promena prezimena, slovna greška. Vodi se kao jedna osoba samo kad smo to ručno potvrdili. Spisak je u podacima projekta (<code>data/mp_aliases.json</code>), sa razlogom za svaki slučaj.</p>
 </section>
 <section id="izdvojena">
 <h2>Izdvojena glasanja</h2>
-<p>Ne bira ih urednik. U svakom sazivu to su zakoni koje javnost zna pod drugim imenom (po jedan za svako ime; imena su ručno uneta iz medija, sa primerom) i četiri zakona sa najvećim udelom glasova protiv, bez međunarodnih ugovora. Na strani poslanika prikazuje se najviše šest najnovijih na kojima je bio na spisku.</p>
+<p>Ne bira ih urednik. U svakom sazivu to su:</p>
+<ul>
+  <li>zakoni koje javnost zna pod drugim imenom, po jedan za svako ime (imena su ručno uneta iz medija, sa primerom);</li>
+  <li>četiri zakona sa najvećim udelom glasova protiv, bez međunarodnih ugovora.</li>
+</ul>
+<p>Na strani poslanika prikazuje se najviše šest najnovijih na kojima je bio na spisku.</p>
 </section>
 <section id="poslovnik">
 <h2>Pozivanje na Poslovnik</h2>
-<p>Na stranici „Varnice u sali: svi sazivi“ brojimo na koje se članove Poslovnika Narodne skupštine poslanici pozivaju. Član se računa kad je naveden na početku govora kojim poslanik ukazuje na povredu Poslovnika („Povreda Poslovnika, član 103“, „reklamiram član 107“), ili bilo gde u govoru, kad uz broj člana stoji reč „Poslovnik“. Član naveden uz Ustav ili zakon se ne računa. Jedan govor broji se jednom po članu, isto pravilo za svakoga. Tekst člana je iz prečišćenog teksta Poslovnika sa sajta Skupštine; čuvamo svaku verziju od 20. novembra 2026, a ranije verzije ne znamo, pa član u starijim sazivima može da je glasio drugačije. U stenografskim beleškama takav broj člana vodi na tekst člana.</p>
-<p id="pojmovi">Reči kao što su <p id="pojmovi">Reči kao što su kvorum, replika, opomena, oduzimanje reči, udaljenje sa sednice, hitni postupak, načelni pretres, pretres u pojedinostima, amandman i Dan za glasanje objašnjavamo po Poslovniku, na strani <a href="poslovnik-clanovi.html#pojmovi">„Poslovnik Narodne skupštine“</a>: naše kratko prepričavanje člana, napisano ručno i provereno prema njegovom tekstu, a uz njega ceo tekst člana. Ne dodajemo ocenu da li se pravilo poštuje. Prepričavanje važi za verziju Poslovnika po kojoj je napisano: kad se neki od njegovih članova izmeni, strana prikazuje samo tekst člana dok ga ne napišemo ponovo. Gde sajt broji nešto po svom pravilu (na primer „razmenu replika“), uz pojam piše i to pravilo. Isto važi za korake sednice na strani uživo (otvaranje sednice i kvorum, pauza, prelazak na tačku dnevnog reda, pretres, glasanje): naziv koraka vodi na ono što o njemu kaže Poslovnik. Ne kažemo da li je sednica tekla po Poslovniku; na povredu Poslovnika ukazuju poslanici.</p>
+<p>Na stranici „Varnice u sali: svi sazivi“ brojimo na koje se članove Poslovnika Narodne skupštine poslanici pozivaju. Član se računa u dva slučaja:</p>
+<ul>
+  <li>naveden je na početku govora kojim poslanik ukazuje na povredu Poslovnika („Povreda Poslovnika, član 103“, „reklamiram član 107“);</li>
+  <li>naveden je bilo gde u govoru, a uz broj člana stoji reč „Poslovnik“.</li>
+</ul>
+<p>Član naveden uz Ustav ili zakon se ne računa. Jedan govor broji se jednom po članu, isto pravilo za svakoga.</p>
+<p>Tekst člana je iz prečišćenog teksta Poslovnika sa sajta Skupštine. Čuvamo svaku verziju od 20. novembra 2026. Ranije verzije ne znamo, pa član u starijim sazivima može da je glasio drugačije. U stenografskim beleškama takav broj člana vodi na tekst člana.</p>
+<p id="pojmovi">Neke reči objašnjavamo po Poslovniku, na strani <a href="poslovnik-clanovi.html#pojmovi">„Poslovnik Narodne skupštine“</a>. To su kvorum, replika, opomena, oduzimanje reči, udaljenje sa sednice, hitni postupak, načelni pretres, pretres u pojedinostima, amandman i Dan za glasanje.</p>
+<p>Uz svaku je naše kratko prepričavanje člana, napisano ručno i provereno prema njegovom tekstu, i ceo tekst člana. Ne dodajemo ocenu da li se pravilo poštuje.</p>
+<p>Prepričavanje važi za verziju Poslovnika po kojoj je napisano. Kad se neki od njegovih članova izmeni, strana prikazuje samo tekst člana dok ga ne napišemo ponovo. Gde sajt broji nešto po svom pravilu (na primer „razmenu replika“), uz pojam piše i to pravilo.</p>
+<p>Isto važi za korake sednice na strani uživo: otvaranje sednice i kvorum, pauza, prelazak na tačku dnevnog reda, pretres, glasanje. Naziv koraka vodi na ono što o njemu kaže Poslovnik. Ne kažemo da li je sednica tekla po Poslovniku; na povredu Poslovnika ukazuju poslanici.</p>
 </section>
 <section id="govornici">
 <h2>Ko koliko govori</h2>
-<p>Vreme govora merimo sa snimka prenosa Skupštine, isto za svakog govornika: govor traje od prvog do poslednjeg kadra u kome se ime govornika vidi u potpisu ispod njega, a uzastopni govori istog govornika u razmaku do dva minuta su jedan govor. Ime čitamo automatski i poredimo sa spiskom poslanika; govor pročitan u samo jednom kadru ne računamo. Predsedavajući nema potpis, pa nije uračunat, kao ni pauze. Dan se čita posle sednice sa celog snimka ili iz zapisa stranice „Ko sada govori“; mesto govora u snimku iz arhive Skupštine nalazimo tako što u nekoliko kadrova fajla pročitamo potpis i uporedimo ga sa vremenima govora. Lista je donji red potpisa ili poslanička lista sa spiska poslanika Skupštine. Automatsko čitanje može da pogreši.</p>
-<p id="deljenje">Dugme „podeli“ uz završen govor daje link na trenutak kad je govor počeo, isto za svakog govornika. Ko ga otvori dobija stranu tog dana, a prenos sa YouTube-a ili snimak iz arhive Skupštine učitava se i kreće sam, od tog govora, ako pregledač to dozvoli; inače na klik. Kad se dan ponovo pročita sa snimka, link vodi na govor koji počinje najbliže tom trenutku. Dok je dan na stranici „Ko sada govori“, u pregledu linka piše ime govornika i vreme, onako kako zapis glasi kad se pregled napravi; mreža na kojoj je podeljen može da zadrži ime i kad ga mi kasnije ispravimo.</p>
-<p>Kad prenos ne prikazuje potpis (od popodneva 19. novembra 2026. režija ga je prestala da prikazuje), ko je kad govorio uzimamo iz stenografskih beleški Skupštine, poravnatih sa zvukom snimka: snimak dana automatski zapišemo reč po reč (Whisper), pa svaki govor iz beleški nađemo u tom zapisu po nizovima od četiri reči koji se javljaju po jednom i u beleškama i u zapisu, istim redom. Govor traje od svoje prve do poslednje reči; govor za koji nađemo manje od dva takva niza nema mesto i ne računa se. Ime govornika je ono iz beleški, ne iz automatskog zapisa, a od zapisa ništa ne citiramo. Takav dan piše „Izvor: stenografske beleške, poravnate sa zvukom snimka“.</p>
-<p>Kad govornik prvim rečima prijavi povredu Poslovnika ili odmah navede član, uz njegov govor piše „Povreda Poslovnika“ i članovi koje je sam naveo, sa vezom na član; ako ih tada ne navede, uzimamo član koji navede kasnije u istom govoru, osim broja koji je predsedavajući upravo pre toga pomenuo. Pravilo je isto za svakoga i automatsko, pa može da pogreši ili da propusti povredu.</p>
-<p>Dok beleške dana nisu objavljene, dan čitamo iz snimka: zvuk delimo na delove gde se glas menja, a deo dobija ime po potpisu u prenosu, gde ga nije bilo po rečima predsedavajućeg kad daje reč (iz automatskog zapisa zvuka), a gde nema ni njih po glasu, upoređenom sa glasom govornika iz govora čije ime znamo. Ime iz potpisa ili iz reči ne stoji gde glas kaže drugačije. Isto pravilo za svakoga. Proverili smo ga na 17, 18. i 19. novembru prema stenografskim beleškama, sa glasovima samo iz ranijih dana (pod pravim imenom 85, 95 i 91 odsto vremena govornika, pod tuđim ukupno tri minuta od sedamnaest sati, ostalo bez imena); pragovi su birani na ta tri dana, pa na novim danima može biti slabije. Deo bez jasnog znaka ostaje neimenovan, pa je takav dan nepotpun: vreme onih koji su govorili prvi put može da nedostaje. Predsedavajući se ne broji, ni kad ga prepoznamo po glasu. Kad beleške budu objavljene, dan pišemo ponovo iz njih. Takav dan piše „Izvor: potpis u prenosu, a gde ga nije bilo, reč predsedavajućeg kad daje reč i glas govornika“.</p>
+<p>Vreme govora merimo sa snimka prenosa Skupštine, isto za svakog govornika. Govor traje od prvog do poslednjeg kadra u kome se ime govornika vidi u potpisu ispod njega. Uzastopni govori istog govornika u razmaku do dva minuta su jedan govor.</p>
+<p>Ime čitamo automatski i poredimo sa spiskom poslanika. Govor pročitan u samo jednom kadru ne računamo. Predsedavajući nema potpis, pa nije uračunat, kao ni pauze.</p>
+<p>Dan se čita posle sednice, sa celog snimka ili iz zapisa stranice „Ko sada govori“. Mesto govora u snimku iz arhive Skupštine nalazimo ovako: u nekoliko kadrova fajla pročitamo potpis i uporedimo ga sa vremenima govora.</p>
+<p>Lista je donji red potpisa ili poslanička lista sa spiska poslanika Skupštine. Automatsko čitanje može da pogreši.</p>
+<p id="deljenje">Dugme „podeli“ uz završen govor daje link na trenutak kad je govor počeo, isto za svakog govornika. Ko ga otvori dobija stranu tog dana. Prenos sa YouTube-a ili snimak iz arhive Skupštine tada se učitava i kreće sam, od tog govora, ako pregledač to dozvoli; inače na klik.</p>
+<p>Kad se dan ponovo pročita sa snimka, link vodi na govor koji počinje najbliže tom trenutku. Dok je dan na stranici „Ko sada govori“, pregled linka nosi ime govornika i vreme, kakvi su bili kad je pregled napravljen. Mreža na kojoj je link podeljen može da zadrži ime i kad ga mi kasnije ispravimo.</p>
+<p>Od popodneva 19. novembra 2026. režija prenosa prestala je da prikazuje potpis. Kad potpisa nema, ko je kad govorio uzimamo iz stenografskih beleški Skupštine, poravnatih sa zvukom snimka.</p>
+<p>Snimak dana automatski zapišemo reč po reč (Whisper). Svaki govor iz beleški zatim nađemo u tom zapisu, po nizovima od četiri reči. To su nizovi koji se javljaju po jednom i u beleškama i u zapisu, istim redom.</p>
+<p>Govor traje od svoje prve do poslednje reči. Govor za koji nađemo manje od dva takva niza nema mesto i ne računa se. Ime govornika je ono iz beleški, ne iz automatskog zapisa, a od zapisa ništa ne citiramo.</p>
+<p>Takav dan piše „Izvor: stenografske beleške, poravnate sa zvukom snimka“.</p>
+<p>Govornik ponekad prvim rečima prijavi povredu Poslovnika ili odmah navede član. Tada uz njegov govor piše „Povreda Poslovnika“ i članovi koje je sam naveo, sa vezom na član. Ako ih tada ne navede, uzimamo član koji navede kasnije u istom govoru. Ne uzimamo broj koji je predsedavajući upravo pre toga pomenuo.</p>
+<p>Pravilo je isto za svakoga i automatsko, pa može da pogreši ili da propusti povredu.</p>
+<p>Dok beleške dana nisu objavljene, dan čitamo iz snimka. Zvuk delimo na delove gde se glas menja. Svaki deo dobija ime po prvom znaku koji postoji:</p>
+<ul>
+  <li>po potpisu u prenosu;</li>
+  <li>gde potpisa nema, po rečima predsedavajućeg kad daje reč (iz automatskog zapisa zvuka);</li>
+  <li>gde nema ni njih, po glasu, upoređenom sa glasom govornika iz govora čije ime znamo.</li>
+</ul>
+<p>Ime iz potpisa ili iz reči ne stoji gde glas kaže drugačije. Isto pravilo važi za svakoga.</p>
+<p>Pravilo smo proverili na 17, 18. i 19. novembru, prema stenografskim beleškama, sa glasovima samo iz ranijih dana. Pod pravim imenom bilo je 85, 95 i 91 odsto vremena govornika. Pod tuđim imenom bila su ukupno tri minuta od sedamnaest sati, a ostalo je ostalo bez imena.</p>
+<p>Pragovi su birani na ta tri dana, pa na novim danima može biti slabije. Deo bez jasnog znaka ostaje neimenovan, pa je takav dan nepotpun: vreme onih koji su govorili prvi put može da nedostaje.</p>
+<p>Predsedavajući se ne broji, ni kad ga prepoznamo po glasu. Kad beleške budu objavljene, dan pišemo ponovo iz njih. Takav dan piše „Izvor: potpis u prenosu, a gde ga nije bilo, reč predsedavajućeg kad daje reč i glas govornika“.</p>
 </section>
 <section id="glasaj">
 <h2>Glasaj i ti</h2>
-<p>Zakoni su izdvojena glasanja tekućeg saziva, dopunjena do deset zakonima sa najvećim udelom glasova protiv, samo oni koji imaju sažetak. Opis je sažetak predlagačevog obrazloženja i, gde postoji pregled rasprave, njegova prva tačka sa svake strane (za: prva tačka podrške ili predlagača; protiv: prva zamerka), skraćena na 300 znakova. Oba teksta piše AI model, kao i na strani zakona. Rezultat počinje time koliko puta je tvoj glas isti kao glas većine u sali (više glasova za nego protiv znači da je većina za; uzdržan glas se nikad ne poklapa) i tvojim „najusamljenijim“ glasom: za ili protiv koji je u sali dao najmanji broj poslanika. Ispod se tvoj glas poredi sa glasom većine svake grupe, samo na zakonima o kojima ste oboje glasali za, protiv ili uzdržano; odsustvo se ne računa. Prikazuju se grupe koje su glasale o najmanje polovini zakona o kojima si ti glasao (najmanje tri), da nijedna ne bude na vrhu zbog jednog glasa. Na slici za deljenje nema ni grupe ni poslanika ni naziva zakona pored glasova: samo šta bi prošlo da se ti pitaš, kako su glasali posetioci sajta, i tvoj glas, sa tim koliko puta glasaš kao većina posetilaca (među zakonima o kojima je glasalo pet ili više posetilaca). Dok nijedan zakon nema pet glasova posetilaca, na slici je umesto njih glasanje u sali. Poređenje se računa u pregledaču.</p>
+<p>Zakoni su izdvojena glasanja tekućeg saziva, dopunjena do deset zakonima sa najvećim udelom glasova protiv. Uzimaju se samo oni koji imaju sažetak.</p>
+<p>Opis je sažetak predlagačevog obrazloženja. Gde postoji pregled rasprave, dodaje se njegova prva tačka sa svake strane, skraćena na 300 znakova. Za „za“ je to prva tačka podrške ili predlagača, a za „protiv“ prva zamerka. Oba teksta piše AI model, kao i na strani zakona.</p>
+<p>Rezultat počinje time koliko puta je tvoj glas isti kao glas većine u sali. Više glasova za nego protiv znači da je većina za; uzdržan glas se nikad ne poklapa.</p>
+<p>Zatim dolazi tvoj „najusamljeniji“ glas: za ili protiv koji je u sali dao najmanji broj poslanika.</p>
+<p>Ispod se tvoj glas poredi sa glasom većine svake grupe. Gledaju se samo zakoni o kojima ste oboje glasali za, protiv ili uzdržano; odsustvo se ne računa. Prikazuju se grupe koje su glasale o najmanje polovini zakona o kojima si ti glasao (najmanje tri). Tako nijedna ne bude na vrhu zbog jednog glasa.</p>
+<p>Na slici za deljenje nema ni grupe ni poslanika ni naziva zakona pored glasova. Na njoj je samo šta bi prošlo da se ti pitaš, kako su glasali posetioci sajta, i tvoj glas.</p>
+<p>Uz to stoji koliko puta glasaš kao većina posetilaca, među zakonima o kojima je glasalo pet ili više posetilaca. Dok nijedan zakon nema pet glasova posetilaca, na slici je umesto njih glasanje u sali. Poređenje se računa u pregledaču.</p>
 <h2 id="sazetak-dana">Sažetak dana</h2>
-<p>Posle svakog dana sednice, na stranici {% if live_page %}<a href="{{ live_page }}">Ko sada govori</a>{% else %}Ko sada govori{% endif %} i u mejlu za one koji su se prijavili, stoji sažetak dana: šta je odlučeno, koje je mere izrekao predsedavajući i kome, i o čemu je ko govorio. Tekst piše AI model (Claude Opus, posle sednice, iz prepisa celog dana; ako to ne uspe, Claude Haiku iz sažetaka delova) iz automatskog prepisa prenosa (Whisper), koji greši u imenima, brojevima i rečima; zato model ne citira, ne ocenjuje i ne dodaje ništa što nije rečeno, a sažetak sa imenom koje nije među govornicima ili brojem kog nema u prepisu ne prolazi. Merodavne su stenografske beleške Skupštine kad budu objavljene.</p>
-<p>Na pauzi sednice duže od desetak minuta, dok niko ne govori, na istoj stranici stoji i kratak pasus o delu sednice do pauze. Piše ga Claude Haiku iz istog prepisa i nije citat; pored njega program broji mere predsedavajućeg i navodi sat nastavka kako ga je predsedavajući najavio. O čemu je ko govorio tu ne piše. Nestaje čim neko progovori.</p>
-<p>Uz svaki govor od bar pola minuta, kad se završi, na istoj stranici stoji tema govora: o čemu je bio, ne šta je govornik tvrdio. Piše je Claude Haiku iz automatskog prepisa samo tog govora, bez imena i brojeva. Rečenica iz koje se tema vidi mora doslovno da stoji u tom prepisu, a isti model temu još jednom proverava uz govor; ako ne prođe ni iz drugog pokušaja, govor ostaje bez nje. Može da pogreši, nije citat, i važi isto pravilo za svakog.</p>
-<p>Imena i poslaničke grupe ne piše model: svako ime je onako kako ga piše spisak poslanika saziva, a uz poslanika stoji njegova poslanička grupa ili, ako nije ni u jednoj, stranka na čiji je predlog izabran. Mera predsedavajućeg se računa samo kad je predsedavajući izriče; kome je izrečena piše samo kad je to rečeno (ime u rečenici, sažetak tog dela sednice, predsedavajući kasnije), a za oduzimanje reči zbog prekoračenog vremena to je poslanik koji je imao reč. Inače piše da ime nije izgovoreno. Vreme za govornicom je naše merenje sa prenosa (<a href="#govornici">Ko koliko govori</a>). U mejlu su poslanici poređani po poslaničkim grupama, grupe po broju mandata, a unutar grupe po tome koliko su dugo govorili; poslanici van grupa su na kraju, sa strankom koja ih je predložila.</p>
-<p>„Dan po satu“ na vrhu mejla slaže program: stavke sažetka po vremenu, mere predsedavajućeg i odluke sa glasovima. Stavku sažetka koja govori o meri ili stoji u minutu odluke izostavlja, da ista stvar ne piše dvaput. Blok „Rečeno u sali“ postoji samo kad ga urednik doda: rečenice bira i proverava urednik, iz snimka, i uz svaku stoji link na to mesto u snimku; servis sam nikad ne navodi rečenice iz automatskog prepisa. Portreti poslanika su sa sajta Narodne skupštine i učitavaju se sa našeg sajta, sa iste adrese za sve čitaoce.</p>
-<p>Mejl prvo stiže uredniku, a svima tek na njegov klik, najkasnije do podneva sledećeg dana; mejl sa rečju napisanom u dva pisma ne ide svima. <a href="privatnost.html#mejl">Kako čuvamo adrese</a>.</p>
+<p>Posle svakog dana sednice stoji sažetak dana: na stranici {% if live_page %}<a href="{{ live_page }}">Ko sada govori</a>{% else %}Ko sada govori{% endif %} i u mejlu za one koji su se prijavili. U njemu je šta je odlučeno, koje je mere izrekao predsedavajući i kome, i o čemu je ko govorio.</p>
+<p>Tekst piše AI model. Posle sednice to je Claude Opus, iz prepisa celog dana; ako to ne uspe, Claude Haiku iz sažetaka delova.</p>
+<p>Izvor je automatski prepis prenosa (Whisper), koji greši u imenima, brojevima i rečima. Zato model ne citira, ne ocenjuje i ne dodaje ništa što nije rečeno. Sažetak sa imenom koje nije među govornicima ili brojem kog nema u prepisu ne prolazi.</p>
+<p>Merodavne su stenografske beleške Skupštine kad budu objavljene.</p>
+<p>Na pauzi sednice duže od desetak minuta, dok niko ne govori, na istoj stranici stoji i kratak pasus o delu sednice do pauze. Piše ga Claude Haiku iz istog prepisa i nije citat.</p>
+<p>Pored pasusa program broji mere predsedavajućeg i navodi sat nastavka, kako ga je predsedavajući najavio. O čemu je ko govorio tu ne piše. Pasus nestaje čim neko progovori.</p>
+<p>Uz svaki govor od bar pola minuta, kad se završi, na istoj stranici stoji tema govora: o čemu je bio, ne šta je govornik tvrdio. Piše je Claude Haiku iz automatskog prepisa samo tog govora, bez imena i brojeva.</p>
+<p>Rečenica iz koje se tema vidi mora doslovno da stoji u tom prepisu. Isti model temu još jednom proverava uz govor. Ako ne prođe ni iz drugog pokušaja, govor ostaje bez nje. Tema može da pogreši, nije citat, i važi isto pravilo za svakog.</p>
+<p>Imena i poslaničke grupe ne piše model. Svako ime je onako kako ga piše spisak poslanika saziva. Uz poslanika stoji njegova poslanička grupa ili, ako nije ni u jednoj, stranka na čiji je predlog izabran.</p>
+<p>Mera predsedavajućeg se računa samo kad je predsedavajući izriče. Kome je izrečena piše samo kad je to rečeno: ime u rečenici, sažetak tog dela sednice ili predsedavajući kasnije. Za oduzimanje reči zbog prekoračenog vremena to je poslanik koji je imao reč. Inače piše da ime nije izgovoreno.</p>
+<p>Vreme za govornicom je naše merenje sa prenosa (<a href="#govornici">Ko koliko govori</a>).</p>
+<p>U mejlu su poslanici poređani po poslaničkim grupama, a grupe po broju mandata. Unutar grupe redosled je po tome koliko su dugo govorili. Poslanici van grupa su na kraju, sa strankom koja ih je predložila.</p>
+<p>„Dan po satu“ na vrhu mejla slaže program: stavke sažetka po vremenu, mere predsedavajućeg i odluke sa glasovima. Stavku sažetka koja govori o meri ili stoji u minutu odluke izostavlja, da ista stvar ne piše dvaput.</p>
+<p>Blok „Rečeno u sali“ postoji samo kad ga urednik doda. Rečenice bira i proverava urednik, iz snimka, i uz svaku stoji link na to mesto u snimku. Servis sam nikad ne navodi rečenice iz automatskog prepisa.</p>
+<p>Portreti poslanika su sa sajta Narodne skupštine. Učitavaju se sa našeg sajta, sa iste adrese za sve čitaoce.</p>
+<p>Mejl prvo stiže uredniku, a svima tek na njegov klik, najkasnije do podneva sledećeg dana. Mejl sa rečju napisanom u dva pisma ne ide svima. <a href="privatnost.html#mejl">Kako čuvamo adrese</a>.</p>
 <h2 id="pracenje">Praćenje poslanika mejlom</h2>
-<p>Mejl javlja govore sadašnjeg poslanika u sali, po istom pravilu za svakog. Govor ulazi samo kad je ime pročitano sa natpisa na prenosu; ime nađeno samo po glasu ili po rečima predsedavajućeg ne ulazi, pa mejl može da propusti govor. Predsedavanje nije govor. „Oko N min“ je naše merenje sa prenosa. Reči mejla slaže program; u njemu nema ničega što je napisao model. Stiže u 9 ujutru posle dana sednice, najviše jednom dnevno; dok se proba, tek na klik urednika. Merodavne su stenografske beleške Skupštine. <a href="privatnost.html#pracenje">Šta čuvamo</a>.</p>
+<p>Mejl javlja govore sadašnjeg poslanika u sali, po istom pravilu za svakog. Govor ulazi samo kad je ime pročitano sa natpisa na prenosu. Ime nađeno samo po glasu ili po rečima predsedavajućeg ne ulazi, pa mejl može da propusti govor. Predsedavanje nije govor.</p>
+<p>„Oko N min“ je naše merenje sa prenosa. Reči mejla slaže program; u njemu nema ničega što je napisao model. Merodavne su stenografske beleške Skupštine.</p>
+<p>Mejl stiže u 9 ujutru posle dana sednice, najviše jednom dnevno. Dok se proba, stiže tek na klik urednika. <a href="privatnost.html#pracenje">Šta čuvamo</a>.</p>
 <h2 id="pracenje-oblasti">Praćenje oblasti mejlom</h2>
-<p>Mejl javlja tri stvari o zakonima jedne oblasti, po istom pravilu za svaku: predlog je ušao u proceduru (sa spiska „Zakoni u proceduri“, koji čitamo svakog sata), predlog je na dnevnom redu zakazane sednice (iz objave sednice; to ne znači da je rasprava tog dana počela) i zakon je usvojen (iz poimeničnog glasanja u celini). Oblast je tačka člana 97. Ustava na koju se predlagač poziva u ustavnom osnovu predloga; ne biramo je mi. Zakon bez te tačke, najčešće potvrđivanje međunarodnog ugovora, ne javlja se; zakon sa više oblasti javlja se pratiocima svake. U mejlu su naslov predloga kako ga piše Skupština, za usvojen zakon kratko ime koje sajt koristi na svim spiskovima (napisao ga je model, pregledao urednik; zvaničan naslov je na strani zakona), predlagač kako ga navodi Skupština, dan i ishod glasanja; nema druge reči modela ni ocene zakona. Stiže u 9 ujutru posle dana kad ima novog, najviše jednom dnevno, u istom mejlu kao praćenje poslanika; dok se proba, tek na klik urednika. <a href="privatnost.html#pracenje">Šta čuvamo</a>.</p>
+<p>Mejl javlja tri stvari o zakonima jedne oblasti, po istom pravilu za svaku:</p>
+<ul>
+  <li>predlog je ušao u proceduru (sa spiska „Zakoni u proceduri“, koji čitamo svakog sata);</li>
+  <li>predlog je na dnevnom redu zakazane sednice (iz objave sednice; to ne znači da je rasprava tog dana počela);</li>
+  <li>zakon je usvojen (iz poimeničnog glasanja u celini).</li>
+</ul>
+<p>Oblast je tačka člana 97. Ustava na koju se predlagač poziva u ustavnom osnovu predloga; ne biramo je mi. Zakon bez te tačke, najčešće potvrđivanje međunarodnog ugovora, ne javlja se. Zakon sa više oblasti javlja se pratiocima svake.</p>
+<p>U mejlu je naslov predloga kako ga piše Skupština, predlagač kako ga ona navodi, dan i ishod glasanja. Za usvojen zakon tu je i kratko ime koje sajt koristi na svim spiskovima. Njega je napisao model, a pregledao urednik; zvaničan naslov je na strani zakona. Nema druge reči modela ni ocene zakona.</p>
+<p>Mejl stiže u 9 ujutru posle dana kad ima novog, najviše jednom dnevno, u istom mejlu kao praćenje poslanika. Dok se proba, stiže tek na klik urednika. <a href="privatnost.html#pracenje">Šta čuvamo</a>.</p>
 <h2 id="pracenje-zakona">Praćenje zakona mejlom</h2>
-<p>Na strani predloga u proceduri mejl javlja kad predlog dođe na dnevni red zakazane sednice, kad bude usvojen (iz poimeničnog glasanja u celini), kad više nije na spisku „Zakoni u proceduri“ (Skupština ne navodi razlog, pa ga ne navodimo ni mi) i kad je objavljen u „Službenom glasniku“ (sa spiska donetih zakona). Usvojen predlog se dalje prati kao zakon. Na strani zakona mejl javlja kad uđe u proceduru predlog čiji naslov tačno imenuje taj zakon, i dalje taj predlog istim redom. Isto pravilo za svaki zakon, i za one bez oblasti. Ne javljamo dane rasprave, amandmane ni dan stupanja na snagu. Stiže u 9 ujutru posle dana kad ima novog, najviše jednom dnevno, u istom mejlu kao ostala praćenja. <a href="privatnost.html#pracenje">Šta čuvamo</a>.</p>
+<p>Na strani predloga u proceduri mejl javlja kad predlog:</p>
+<ul>
+  <li>dođe na dnevni red zakazane sednice;</li>
+  <li>bude usvojen (iz poimeničnog glasanja u celini);</li>
+  <li>više nije na spisku „Zakoni u proceduri“ (Skupština ne navodi razlog, pa ga ne navodimo ni mi);</li>
+  <li>bude objavljen u „Službenom glasniku“ (sa spiska donetih zakona).</li>
+</ul>
+<p>Usvojen predlog se dalje prati kao zakon. Na strani zakona mejl javlja kad uđe u proceduru predlog čiji naslov tačno imenuje taj zakon. Taj predlog se zatim prati istim redom.</p>
+<p>Isto pravilo važi za svaki zakon, i za one bez oblasti. Ne javljamo dane rasprave, amandmane ni dan stupanja na snagu. Mejl stiže u 9 ujutru posle dana kad ima novog, najviše jednom dnevno, zajedno sa ostalim praćenjima. <a href="privatnost.html#pracenje">Šta čuvamo</a>.</p>
 <h2 id="posetioci">Glasovi posetilaca</h2>
-<p>Na strani svakog zakona sa konačnim glasanjem i u „Glasaj i ti“ možeš da glasaš za, protiv ili uzdržano, i da obeležiš citate iz rasprave koji su te ubedili. Nema naloga ni imena. Da bi se jedan uređaj brojao jednom, pregledač sam napravi nasumičnu oznaku i čuva je kod sebe (u lokalnom skladištu, zajedno sa tvojim glasovima; to nije kolačić i ne šalje se nikom drugom). Uz glas se šalje ta oznaka, a naš brojač čuva: zakon, glas, otisak oznake (heš sa tajnim ključem, iz kog se oznaka ne može vratiti), dan glasanja i dnevni otisak mreže sa koje je glas stigao. Adresu ne čuvamo; otisak mreže se pravi od dela adrese i ključa koji se menja svakog dana, pa se po njemu ne može pratiti niko iz dana u dan. Služi samo da primetimo kad sa jednog mesta stigne neobično mnogo glasova za isti zakon. Novi glas sa istog uređaja zamenjuje stari. Ko obriše podatke pregledača dobija novu oznaku i može da glasa ponovo.</p>
-<p>„Moj listić“ na strani „Glasaj i ti“ skuplja sve tvoje glasove: zakone, predloge o kojima Skupština još nije glasala i kviz. Listić se čuva samo u tvom pregledaču i tu se i poredi sa glasovima poslaničkih grupa; nama se ne šalje. Grupa se prikazuje ako je glasala o najmanje polovini tvojih zakona (najmanje tri); njen glas je glas većine njenih poslanika. Zakon koji je na listiću izdvojen bira se pravilom, bez AI modela: koliko je podelio salu (udeo glasova protiv), koliko je mera predsedavajućeg i razmena replika bilo u raspravi o njemu, koliko amandmana, i da li je tvoj glas drugačiji nego u Skupštini. Na slici za deljenje nema naziva zakona pored glasova.</p>
-<p>Brojač broji i koliko puta je neko počeo kviz, stigao do njegove polovine, glasao o svim zakonima u njemu i stigao do rezultata (ukupno i za svaki kviz), i koliko puta je otvorio, podelio, kopirao ili sačuvao sliku kviza ili listića, i koliko puta je neko pustio prenos ili samo zvuk uživo na stranici „Ko sada govori“, koliko puta je neko pretražio sajt ili ukucao nešto u polje za pretragu, koliko puta nije ništa našao, a koliko puta je otvorio rezultat ili predlog (ne i šta je traženo), koliko puta je pušten snimak na stranici dana, koliko puta je neko sa sajta otišao na „Ko sada govori“ (posebno iz menija, sa pruge na početnoj strani, iz najave sednice, iz trake dok sednica traje i sa stranice poslanika), i koliko puta je na toj stranici ponuđeno, pritisnuto, odbijeno ili nije uspelo uključivanje obaveštenja. To je samo zbir po danu (za prenos i zvuk uživo i po satu): bez oznake uređaja, bez otiska mreže, bez ičega o tome ko je to uradio ili šta je izabrao. Služi da vidimo da li se slike za deljenje i prenos koriste.</p>
-<p>Isto tako, samo kao zbir, brojač broji po danu i na stranici {% if live_page %}<a href="{{ live_page }}">Ko sada govori</a>{% else %}Ko sada govori{% endif %}: koliko puta je otvorena, koliko puta je bila na ekranu duže od 1, 5, 15 i 30 minuta (dok je u pozadini, vreme se ne računa) i koliko puta je pušten snimak iz arhive, otvoren dnevni red, okrenut red o govorniku, podeljen trenutak ili dan, otvoren dan u karticama, otvoren dnevni red sledeće sednice ili praćen put do sajta, i koliko puta je stranica dodata na početni ekran telefona ili otvorena sa njega i uključena ili isključena obaveštenja, i koliko je puta otvoren govor iz mejla praćenja. Svako najviše jednom po otvaranju stranice. Četiri zbira (pušten prenos, pušten samo zvuk uživo, stranica na ekranu duže od 1 i od 5 minuta) vode se i po satu, opet bez ičega o tome ko je to bio; zbir sata manji od tri ne objavljujemo. Služi da vidimo koliko se stranica gleda i šta od nje ljudi koriste.</p>
-<p>Ko na stranici Ko sada govori uključi obaveštenja, dobija jedno kad prenos sednice počne, po jedno kad se sednica nastavi posle svake pauze duže od 20 minuta, i jedno kad je sažetak dana spreman. Šalje ga njegov pregledač preko svog servisa za obaveštenja (Gugl, Epl ili Mozila), bez ikakvog sadržaja: reči obaveštenja piše sama stranica na uređaju. Brojač čuva samo adresu koju je pregledač dao za ta obaveštenja, dok ih posetilac ne isključi; ne čuva ni ime, ni e-poštu, ni oznaku uređaja.</p>
-<p>Na strani „Podrži sajt“ broji se, opet samo kao zbir po danu: koliko puta je otvorena, odakle se na nju došlo sa sajta (meni, podnožje, početna) ili sa stranice Ko sada govori, koliko puta se došlo do kodova za uplatu, koliko puta je sačuvana slika koda, kopiran račun ili otvoren PayPal. Ne zna se ko je to uradio, ni da li je uplatio: brojač ne čuva oznaku uređaja, adresu ni vreme, a link ka toj strani u mejlu je isti za sve i ne broji se.</p>
-<p>Na telefonu se, isto samo kao zbir po danu, broji koliko puta je u donjem meniju dodirnuto Zakoni, Poslanici, Uživo ili Glasaj, koliko puta je otvoreno „Još“ i koliko puta je u njemu izabran neki red. Služi da vidimo da li se meni koristi i šta se u njemu traži.</p>
-<p>Zbir posetilaca i broj obeležavanja citata vide se tek posle glasanja, da tuđi glasovi ne utiču na tvoj. Nema provere „da li si robot“, pa zbir može da se naduva; povremeno ga proveravamo i glasove koji očigledno stižu sa jednog mesta brišemo, a o tome pišemo ovde kad se desi. To nije istraživanje javnog mnjenja: glasaju samo oni koji dođu na sajt, i isti čovek može da glasa sa više uređaja.</p>
-<p>Kviz i listić porede tvoje glasove sa većinom svake poslaničke grupe, ne sa pojedinačnim poslanicima; kad je više grupa izjednačeno na vrhu, navode se sve (do tri). „Kao većina posetilaca“ je broj zakona na kojima je tvoj glas isti kao najčešći glas posetilaca, među zakonima o kojima je glasalo pet ili više posetilaca.</p>
+<p>Na strani svakog zakona sa konačnim glasanjem i u „Glasaj i ti“ možeš da glasaš za, protiv ili uzdržano. Možeš i da obeležiš citate iz rasprave koji su te ubedili. Nema naloga ni imena.</p>
+<p>Da bi se jedan uređaj brojao jednom, pregledač sam napravi nasumičnu oznaku i čuva je kod sebe. Ona je u lokalnom skladištu, zajedno sa tvojim glasovima; to nije kolačić i ne šalje se nikom drugom.</p>
+<p>Uz glas se šalje ta oznaka. Naš brojač čuva:</p>
+<ul>
+  <li>zakon i glas;</li>
+  <li>otisak oznake: heš sa tajnim ključem, iz kog se oznaka ne može vratiti;</li>
+  <li>dan glasanja;</li>
+  <li>dnevni otisak mreže sa koje je glas stigao.</li>
+</ul>
+<p>Adresu ne čuvamo. Otisak mreže se pravi od dela adrese i ključa koji se menja svakog dana. Zato se po njemu ne može pratiti niko iz dana u dan. Služi samo da primetimo kad sa jednog mesta stigne neobično mnogo glasova za isti zakon.</p>
+<p>Novi glas sa istog uređaja zamenjuje stari. Ko obriše podatke pregledača dobija novu oznaku i može da glasa ponovo.</p>
+<p>„Moj listić“ na strani „Glasaj i ti“ skuplja sve tvoje glasove: zakone, predloge o kojima Skupština još nije glasala i kviz. Listić se čuva samo u tvom pregledaču i tu se i poredi sa glasovima poslaničkih grupa; nama se ne šalje.</p>
+<p>Grupa se prikazuje ako je glasala o najmanje polovini tvojih zakona (najmanje tri). Njen glas je glas većine njenih poslanika.</p>
+<p>Zakon koji je na listiću izdvojen bira se pravilom, bez AI modela. Pravilo gleda koliko je zakon podelio salu (udeo glasova protiv) i koliko je u raspravi o njemu bilo mera predsedavajućeg i razmena replika. Gleda i koliko je bilo amandmana, i da li je tvoj glas drugačiji nego u Skupštini. Na slici za deljenje nema naziva zakona pored glasova.</p>
+<p>Brojač broji i ove stvari, samo kao zbir po danu:</p>
+<ul>
+  <li>koliko puta je neko počeo kviz, stigao do njegove polovine, glasao o svim zakonima u njemu i stigao do rezultata (ukupno i za svaki kviz);</li>
+  <li>koliko puta je otvorio, podelio, kopirao ili sačuvao sliku kviza ili listića;</li>
+  <li>koliko puta je neko pustio prenos ili samo zvuk uživo na stranici „Ko sada govori“;</li>
+  <li>koliko puta je neko pretražio sajt ili ukucao nešto u polje za pretragu;</li>
+  <li>koliko puta nije ništa našao, a koliko puta je otvorio rezultat ili predlog (ne i šta je traženo);</li>
+  <li>koliko puta je pušten snimak na stranici dana;</li>
+  <li>koliko puta je neko sa sajta otišao na „Ko sada govori“, posebno po mestu odakle je otišao. To su meni, pruga na početnoj strani, najava sednice, traka dok sednica traje i stranica poslanika;</li>
+  <li>koliko puta je na toj stranici ponuđeno, pritisnuto, odbijeno ili nije uspelo uključivanje obaveštenja.</li>
+</ul>
+<p>Za prenos i zvuk uživo zbir se vodi i po satu. Nema oznake uređaja, otiska mreže ni ičega o tome ko je to uradio ili šta je izabrao. Služi da vidimo da li se slike za deljenje i prenos koriste.</p>
+<p>Isto tako, samo kao zbir po danu, brojač broji i na stranici {% if live_page %}<a href="{{ live_page }}">Ko sada govori</a>{% else %}Ko sada govori{% endif %}:</p>
+<ul>
+  <li>koliko puta je otvorena;</li>
+  <li>koliko puta je bila na ekranu duže od 1, 5, 15 i 30 minuta (dok je u pozadini, vreme se ne računa);</li>
+  <li>koliko puta je pušten snimak iz arhive, otvoren dnevni red ili okrenut red o govorniku;</li>
+  <li>koliko puta je podeljen trenutak ili dan, otvoren dan u karticama, otvoren dnevni red sledeće sednice ili praćen put do sajta;</li>
+  <li>koliko puta je stranica dodata na početni ekran telefona ili otvorena sa njega, i uključena ili isključena obaveštenja;</li>
+  <li>koliko je puta otvoren govor iz mejla praćenja.</li>
+</ul>
+<p>Svako se broji najviše jednom po otvaranju stranice. Četiri zbira vode se i po satu, opet bez ičega o tome ko je to bio. To su pušten prenos, pušten samo zvuk uživo, i stranica na ekranu duže od 1 i od 5 minuta. Zbir sata manji od tri ne objavljujemo. Služi da vidimo koliko se stranica gleda i šta od nje ljudi koriste.</p>
+<p>Ko na stranici Ko sada govori uključi obaveštenja, dobija jedno kad prenos sednice počne. Dobija i po jedno kad se sednica nastavi posle svake pauze duže od 20 minuta, i jedno kad je sažetak dana spreman.</p>
+<p>Obaveštenje šalje njegov pregledač preko svog servisa za obaveštenja (Gugl, Epl ili Mozila), bez ikakvog sadržaja. Reči obaveštenja piše sama stranica na uređaju. Brojač čuva samo adresu koju je pregledač dao za ta obaveštenja, dok ih posetilac ne isključi. Ne čuva ni ime, ni e-poštu, ni oznaku uređaja.</p>
+<p>Na strani „Podrži sajt“ broji se, opet samo kao zbir po danu:</p>
+<ul>
+  <li>koliko puta je otvorena;</li>
+  <li>odakle se na nju došlo: sa sajta (meni, podnožje, početna) ili sa stranice Ko sada govori;</li>
+  <li>koliko puta se došlo do kodova za uplatu;</li>
+  <li>koliko puta je sačuvana slika koda, kopiran račun ili otvoren PayPal.</li>
+</ul>
+<p>Ne zna se ko je to uradio, ni da li je uplatio. Brojač ne čuva oznaku uređaja, adresu ni vreme. Link ka toj strani u mejlu je isti za sve i ne broji se.</p>
+<p>Na telefonu se, isto samo kao zbir po danu, broji koliko puta je u donjem meniju dodirnuto Zakoni, Poslanici, Uživo ili Glasaj. Broji se i koliko puta je otvoreno „Još“ i koliko puta je u njemu izabran neki red. Služi da vidimo da li se meni koristi i šta se u njemu traži.</p>
+<p>Zbir posetilaca i broj obeležavanja citata vide se tek posle glasanja, da tuđi glasovi ne utiču na tvoj. Nema provere „da li si robot“, pa zbir može da se naduva.</p>
+<p>Zbir povremeno proveravamo, a glasove koji očigledno stižu sa jednog mesta brišemo; o tome pišemo ovde kad se desi. To nije istraživanje javnog mnjenja: glasaju samo oni koji dođu na sajt, i isti čovek može da glasa sa više uređaja.</p>
+<p>Kviz i listić porede tvoje glasove sa većinom svake poslaničke grupe, ne sa pojedinačnim poslanicima. Kad je više grupa izjednačeno na vrhu, navode se sve (do tri).</p>
+<p>„Kao većina posetilaca“ je broj zakona na kojima je tvoj glas isti kao najčešći glas posetilaca. Gledaju se samo zakoni o kojima je glasalo pet ili više posetilaca.</p>
 </section>
 <section id="brojke">
 <h2>Skupština u brojkama</h2>
-<p>{{ term("hitni-postupak", "Hitan postupak") }}: zakoni čiji predlog sadrži obrazloženje hitnosti, kao udeo zakona čiji predlog imamo. Dani od predloga do usvajanja: medijana razlike između datuma podnošenja predloga i datuma usvajanja. Bez glasa protiv: zakoni na čijem konačnom glasanju niko nije glasao protiv. Stubići ispod svakog broja pokazuju isti broj u svakom sazivu, visinom srazmernom broju, od nule. Nema rang-liste poslanika, jer se takve liste lako nameste i ne govore o kvalitetu rada.</p>
+<ul>
+  <li>{{ term("hitni-postupak", "Hitan postupak") }}: zakoni čiji predlog sadrži obrazloženje hitnosti, kao udeo zakona čiji predlog imamo.</li>
+  <li>Dani od predloga do usvajanja: medijana razlike između datuma podnošenja predloga i datuma usvajanja.</li>
+  <li>Bez glasa protiv: zakoni na čijem konačnom glasanju niko nije glasao protiv.</li>
+</ul>
+<p>Stubići ispod svakog broja pokazuju isti broj u svakom sazivu, visinom srazmernom broju, od nule. Nema rang-liste poslanika, jer se takve liste lako nameste i ne govore o kvalitetu rada.</p>
 </section>
 <section id="procedura">
 <h2>Predlozi u proceduri i sazvane sednice</h2>
-<p>Spisak je strana „Zakoni u proceduri“ na sajtu Skupštine, čitana više puta dnevno: naslov, datum podnošenja i predlagač su kako ih Skupština navodi. „Čeka N dana“ je broj dana od podnošenja do danas. Predlagače delimo na Vladu, poslanike (i poslaničke grupe) i ostale, po rečima kojima ih Skupština navodi. Skupština ne čuva istoriju spiska, pa pamtimo kada smo predlog prvi i poslednji put videli; kad nestane sa spiska a nije među usvojenim zakonima, kažemo samo da više nije na spisku. Sazvane sednice su one čija strana na sajtu Skupštine ima dnevni red, a još nema rezultate glasanja; predlog je „na dnevnom redu“ kad se njegov naziv poklapa sa tačkom dnevnog reda.</p>
+<p>Spisak je strana „Zakoni u proceduri“ na sajtu Skupštine, čitana više puta dnevno. Naslov, datum podnošenja i predlagač su kako ih Skupština navodi. „Čeka N dana“ je broj dana od podnošenja do danas.</p>
+<p>Predlagače delimo na Vladu, poslanike (i poslaničke grupe) i ostale, po rečima kojima ih Skupština navodi.</p>
+<p>Skupština ne čuva istoriju spiska, pa pamtimo kada smo predlog prvi i poslednji put videli. Kad nestane sa spiska, a nije među usvojenim zakonima, kažemo samo da više nije na spisku.</p>
+<p>Sazvane sednice su one čija strana na sajtu Skupštine ima dnevni red, a još nema rezultate glasanja. Predlog je „na dnevnom redu“ kad se njegov naziv poklapa sa tačkom dnevnog reda.</p>
 </section>
 <section id="replike">
 <h2>Varnice u sali: replike i opomene</h2>
-<p>Iz stenografskih beleški {% if notes_all %}svih sednica od 2012. čije je beleške Skupština objavila{% else %}koje smo pročitali (sednice zakona sa najviše glasova protiv){% endif %}, pravilom, bez AI modela. Ime govornika iznad svakog govora u beleškama kuca stenograf, pa se isto ime javlja u više oblika („Aleksadra Jerkov“, „Mileko Jovanov“); takav oblik pripisujemo poslaniku samo kad nije ni na jednom listingu glasanja tog saziva, u beleškama je redak, i tačno jedno ime sa listinga (ili često u beleškama, kao kod ministara) mu je veoma slično. Gde su dva imena jednako slična, ostaje kako je zapisano. Izgovorene reči se ne diraju. Na rang listama („ko najviše govori“ i ostale) su samo narodni poslanici, u sazivima u kojima su bili na listinzima glasanja; govori ministara i gostiju su u beleškama i u spisku govornika, ali se ne rangiraju. <b>Mera predsedavajućeg</b> je mesto gde predsedavajući izriče opomenu, oduzimanje reči ili udaljenje sa sednice („izričem vam opomenu“, „imate drugu opomenu“, „moram da vam izreknem opomenu“, „oduzimam vam reč“); prikazujemo njegove reči i govor pre njih, doslovno. Ne računa se kad o meri samo govori: preti njome ili je uslovljava („ako nastavite …“), odbija je, navodi član Poslovnika ili pominje meru izrečenu ranije. Svaka izrečena mera je posebna i kad ih je u jednom obraćanju više (spisak imena je mera za svakog), a ista mera ponovljena u tom obraćanju nije nova. Ime uz meru upisujemo kad ga predsedavajući izgovori u rečenici kojom izriče meru ili u onoj pre nje („gospodine …“, „poslaniku …“, „Bošku Obradoviću izričem opomenu“), a prezime na toj sednici nosi tačno jedan od onih koji su govorili ili dobacivali (ili od više njih onaj koji je govorio neposredno pre); ime koje se u toj rečenici samo pominje ne računa se. Odlučuje padež: mera ide onome koga predsedavajući oslovljava u dativu ili vokativu („poslaniku Novakoviću“, „gospodine Živkoviću“); ime u nominativu u istoj rečenici je sledeći govornik kome daje reč („po Poslovniku, narodni poslanik Milenko Jovanov, a narodnom poslaniku Novakoviću izričem opomenu“). Kad ime uz meru ne izgovori, upisujemo ga kao „po kontekstu“, sa razlogom, samo kad beleške pokazuju kome se obraća: oslovljava ga po imenu neposredno pre mere; samo on dobacuje dok predsedavajući govori, ili dobacuje neposredno pre mere ili odmah posle nje; reč mu se oduzima odmah posle njegovog govora; mera je izrečena na početku obraćanja odmah posle njegovog govora, pre nego što je reč data drugom; ili govori neposredno pre i odmah posle tog obraćanja. To je vrlo verovatno, ne sigurno, i broji se odvojeno; kad je u tim rečima imenovan neko drugi, ne upisujemo nikoga. Mere nalazi pravilo, bez AI modela; sama pravila su 23. novembra 2026. proverena čitanjem svih nađenih mera u beleškama, uz pomoć AI modela. <b>Razmena replika</b> je kad dvoje govornika četiri ili više puta zaredom govore naizmenično istog dana, a nijedan govor nije duži od 400 reči; prikazane su i reči predsedavajućeg između njih. Uz svaku meru i razmenu stoji tačka dnevnog reda o kojoj se tada raspravljalo, kad je to jedna do tri tačke; u zajedničkom pretresu o više tačaka stoji samo njihov broj, a događaj se ne pripisuje nijednom zakonu. U tabeli po sednicama, „ukazivanje na Poslovnik“ je govor poslanika koji u prvih 300 znakova pominje povredu Poslovnika ili njegov član, a „pauze i prekidi“ mesta gde predsedavajući određuje pauzu ili prekida sednicu. Pravilo ne zna o čemu je razmena niti da li je lična: prikazuje ko je sa kim govorio i šta je rečeno, a čitalac sudi sam. Mera koju predsedavajući izrekne drugim rečima, ili razmena prekinuta trećim govornikom, ostaje neprimećena.</p>
-<p><b>Ko najviše:</b> za svaki saziv brojimo, u pročitanim beleškama, govore i izgovorene reči svakog govornika, razmene replika u kojima je učestvovao, ukazivanja na Poslovnik i mere predsedavajućeg u kojima je oslovljen prezimenom. <b>Teške reči</b> su reči sa ovog spiska, u bilo kom padežu i obliku: {{ harsh_list }}, i oblici glagola „jebati“; „stoko“ samo u vokativu, a „lopovluk“, „lopovski“ i „neljudski“ se ne broje. Reči koje imaju i običnu upotrebu (đubre, svinja, kriminalac, fašista, tajkun) nisu na spisku, jer bi se brojao i govor o otpadu, stočarstvu, kriminalu i istoriji. Brojimo da je reč izgovorena, ne kome je upućena; govornik je mogao da citira drugoga ili da reč odbija, pa je uz svaki broj svaka rečenica.</p>
+<p>Iz stenografskih beleški {% if notes_all %}svih sednica od 2012. čije je beleške Skupština objavila{% else %}koje smo pročitali (sednice zakona sa najviše glasova protiv){% endif %}, pravilom, bez AI modela.</p>
+<p>Ime govornika iznad svakog govora u beleškama kuca stenograf, pa se isto ime javlja u više oblika („Aleksadra Jerkov“, „Mileko Jovanov“). Takav oblik pripisujemo poslaniku samo kad su ispunjena tri uslova:</p>
+<ul>
+  <li>oblik nije ni na jednom listingu glasanja tog saziva;</li>
+  <li>u beleškama je redak;</li>
+  <li>tačno jedno ime sa listinga (ili često u beleškama, kao kod ministara) mu je veoma slično.</li>
+</ul>
+<p>Gde su dva imena jednako slična, ostaje kako je zapisano. Izgovorene reči se ne diraju.</p>
+<p>Na rang listama („ko najviše govori“ i ostale) su samo narodni poslanici, u sazivima u kojima su bili na listinzima glasanja. Govori ministara i gostiju su u beleškama i u spisku govornika, ali se ne rangiraju.</p>
+<p><b>Mera predsedavajućeg</b> je mesto gde predsedavajući izriče opomenu, oduzimanje reči ili udaljenje sa sednice. Na primer: „izričem vam opomenu“, „imate drugu opomenu“, „moram da vam izreknem opomenu“, „oduzimam vam reč“. Prikazujemo njegove reči i govor pre njih, doslovno.</p>
+<p>Ne računa se kad o meri samo govori: preti njome ili je uslovljava („ako nastavite …“), odbija je, navodi član Poslovnika ili pominje meru izrečenu ranije.</p>
+<p>Svaka izrečena mera je posebna i kad ih je u jednom obraćanju više; spisak imena je mera za svakog. Ista mera ponovljena u tom obraćanju nije nova.</p>
+<p>Ime uz meru upisujemo kad ga predsedavajući izgovori u rečenici kojom izriče meru ili u onoj pre nje. Na primer: „gospodine …“, „poslaniku …“, „Bošku Obradoviću izričem opomenu“.</p>
+<p>Prezime na toj sednici mora da nosi tačno jedan od onih koji su govorili ili dobacivali. Ako ga nosi više njih, uzimamo onog koji je govorio neposredno pre. Ime koje se u toj rečenici samo pominje ne računa se.</p>
+<p>Odlučuje padež. Mera ide onome koga predsedavajući oslovljava u dativu ili vokativu („poslaniku Novakoviću“, „gospodine Živkoviću“). Ime u nominativu u istoj rečenici je sledeći govornik kome daje reč: „po Poslovniku, narodni poslanik Milenko Jovanov, a narodnom poslaniku Novakoviću izričem opomenu“.</p>
+<p>Kad predsedavajući ime uz meru ne izgovori, upisujemo ga kao „po kontekstu“, sa razlogom. To radimo samo kad beleške pokazuju kome se obraća, u jednom od ovih slučajeva:</p>
+<ul>
+  <li>oslovljava ga po imenu neposredno pre mere;</li>
+  <li>samo on dobacuje dok predsedavajući govori, ili dobacuje neposredno pre mere ili odmah posle nje;</li>
+  <li>reč mu se oduzima odmah posle njegovog govora;</li>
+  <li>mera je izrečena na početku obraćanja odmah posle njegovog govora, pre nego što je reč data drugom;</li>
+  <li>govori neposredno pre i odmah posle tog obraćanja.</li>
+</ul>
+<p>To je vrlo verovatno, ne sigurno, i broji se odvojeno. Kad je u tim rečima imenovan neko drugi, ne upisujemo nikoga.</p>
+<p>Mere nalazi pravilo, bez AI modela. Sama pravila su 23. novembra 2026. proverena čitanjem svih nađenih mera u beleškama, uz pomoć AI modela.</p>
+<p><b>Razmena replika</b> je kad dvoje govornika četiri ili više puta zaredom govore naizmenično istog dana, a nijedan govor nije duži od 400 reči. Prikazane su i reči predsedavajućeg između njih.</p>
+<p>Uz svaku meru i razmenu stoji tačka dnevnog reda o kojoj se tada raspravljalo, kad je to jedna do tri tačke. U zajedničkom pretresu o više tačaka stoji samo njihov broj, a događaj se ne pripisuje nijednom zakonu.</p>
+<p>U tabeli po sednicama, „ukazivanje na Poslovnik“ je govor poslanika koji u prvih 300 znakova pominje povredu Poslovnika ili njegov član. „Pauze i prekidi“ su mesta gde predsedavajući određuje pauzu ili prekida sednicu.</p>
+<p>Pravilo ne zna o čemu je razmena niti da li je lična. Prikazuje ko je sa kim govorio i šta je rečeno, a čitalac sudi sam. Mera koju predsedavajući izrekne drugim rečima, ili razmena prekinuta trećim govornikom, ostaje neprimećena.</p>
+<p><b>Ko najviše:</b> za svaki saziv brojimo, u pročitanim beleškama, sledeće stvari za svakog govornika:</p>
+<ul>
+  <li>govore i izgovorene reči;</li>
+  <li>razmene replika u kojima je učestvovao;</li>
+  <li>ukazivanja na Poslovnik;</li>
+  <li>mere predsedavajućeg u kojima je oslovljen prezimenom.</li>
+</ul>
+<p><b>Teške reči</b> su reči sa spiska ispod, u bilo kom padežu i obliku, i oblici glagola „jebati“. „Stoko“ se broji samo u vokativu, a „lopovluk“, „lopovski“ i „neljudski“ se ne broje.</p>
+<p class="meta">{{ harsh_list }}</p>
+<p>Reči koje imaju i običnu upotrebu (đubre, svinja, kriminalac, fašista, tajkun) nisu na spisku. Inače bi se brojao i govor o otpadu, stočarstvu, kriminalu i istoriji.</p>
+<p>Brojimo da je reč izgovorena, ne kome je upućena. Govornik je mogao da citira drugoga ili da reč odbija, pa je uz svaki broj svaka rečenica.</p>
 </section>
 <section id="drugacije">
 <h2>Drugačije od većine svoje grupe</h2>
@@ -91,29 +257,61 @@
 
 <section id="slaganje">
 <h2>Sa kim glasa isto</h2>
-<p>Za svaku grupu: u koliko konačnih glasanja je poslanik glasao isto kao većina te grupe, od glasanja u kojima su glasali i on i ta grupa. Prikazujemo samo grupe sa bar 10 takvih glasanja. Kada opozicija ne glasa, broj zajedničkih glasanja je mali, pa je i procenat manje pouzdan.</p>
+<p>Za svaku grupu brojimo u koliko konačnih glasanja je poslanik glasao isto kao većina te grupe. Broj je od glasanja u kojima su glasali i on i ta grupa. Prikazujemo samo grupe sa bar 10 takvih glasanja.</p>
+<p>Kada opozicija ne glasa, broj zajedničkih glasanja je mali, pa je i procenat manje pouzdan.</p>
 </section>
 
 <section id="aktivnost">
 <h2>Aktivnost poslanika</h2>
-<p>Prisustvo je broj konačnih glasanja o zakonima na kojima poslanik nije zapisan kao „nije prisutan", od svih takvih glasanja na kojima je na spisku. Računamo ga samo za glasanja na kojima Skupština navodi i odsutne (od jeseni 2025), i samo kad ih je bar 20. Poredimo ga sa medijanom svih poslanika istog saziva. Rang lista svih poslanika i grupa po prisustvu je na strani <a href="prisustvo.html">Prisustvo</a>; poslanici sa istim udelom dele mesto. Odsustvo može imati opravdan razlog (bolest, službeni put), koji listing ne navodi, a poslanici ponekad namerno napuštaju salu pre glasanja, u znak protesta; i to se u listingu vidi kao „nije prisutan".</p>
+<p>Prisustvo je broj konačnih glasanja o zakonima na kojima poslanik nije zapisan kao „nije prisutan", od svih takvih glasanja na kojima je na spisku.</p>
+<p>Računamo ga samo kad ih je bar 20, i samo za glasanja na kojima Skupština navodi i odsutne (od jeseni 2025). Poredimo ga sa medijanom svih poslanika istog saziva.</p>
+<p>Rang lista svih poslanika i grupa po prisustvu je na strani <a href="prisustvo.html">Prisustvo</a>; poslanici sa istim udelom dele mesto.</p>
+<p>Odsustvo može imati opravdan razlog (bolest, službeni put), koji listing ne navodi. Poslanici ponekad i namerno napuštaju salu pre glasanja, u znak protesta. I to se u listingu vidi kao „nije prisutan".</p>
 <p>Broj govora je broj obraćanja poslanika (bez predsedavajućeg) u stenografskim beleškama {% if notes_all %}svih sednica od 2012. čije je beleške Skupština objavila.{% else %}sednica koje smo pročitali, a to su sednice o zakonima sa najviše glasova protiv. Nije broj svih njegovih govora u Skupštini.{% endif %}</p>
 </section>
 
 <section id="ukratko">
 <h2>Ukratko: kartica poslanika</h2>
-<p>Na vrhu strane poslanika je nekoliko brojeva, svaki u jednoj rečenici, izračunatih istim pravilom za svakog poslanika. Prisustvo i glasovi drugačiji od većine grupe su kao u odeljcima <a href="#aktivnost">Aktivnost</a> i <a href="#drugacije">Drugačije od većine svoje grupe</a>. Uz glasove drugačije od grupe stoji i kod koliko poslanika takvog glasa nema nijednog: brojimo sve poslanike od 2012. sa deset ili više glasova za, protiv ili uzdržan na glasanjima na kojima njihova grupa ima većinu. Sati govora su broj reči u stenogramima podeljen sa 130 reči u minuti, uobičajenim tempom govora; to je procena, ne izmereno vreme. Najduži govor je obraćanje sa najviše reči. Dan sa najviše govora je dan u stenografskim beleškama sa najviše njegovih obraćanja. Sagovornici u replikama su poslanici sa kojima ima najviše razmena replika (tri najčešća). Najsličnija grupa je, od grupa kojima ne pripada, ona čija je većina najčešće glasala isto kao on (<a href="#slaganje">Sa kim glasa isto</a>), u najnovijem sazivu za koji postoji. Broj koji podaci ne mogu da potvrde se izostavlja, ne prikazuje se kao nula.</p>
+<p>Na vrhu strane poslanika je nekoliko brojeva, svaki u jednoj rečenici, izračunatih istim pravilom za svakog poslanika.</p>
+<ul>
+  <li>Prisustvo i glasovi drugačiji od većine grupe su kao u odeljcima <a href="#aktivnost">Aktivnost</a> i <a href="#drugacije">Drugačije od većine svoje grupe</a>.</li>
+  <li>Uz glasove drugačije od grupe stoji i kod koliko poslanika takvog glasa nema nijednog. Brojimo sve poslanike od 2012. sa deset ili više glasova za, protiv ili uzdržan na glasanjima na kojima njihova grupa ima većinu.</li>
+  <li>Sati govora su broj reči u stenogramima podeljen sa 130 reči u minuti, uobičajenim tempom govora. To je procena, ne izmereno vreme.</li>
+  <li>Najduži govor je obraćanje sa najviše reči.</li>
+  <li>Dan sa najviše govora je dan u stenografskim beleškama sa najviše njegovih obraćanja.</li>
+  <li>Sagovornici u replikama su poslanici sa kojima ima najviše razmena replika (tri najčešća).</li>
+  <li>Najsličnija grupa je, od grupa kojima ne pripada, ona čija je većina najčešće glasala isto kao on (<a href="#slaganje">Sa kim glasa isto</a>). Gleda se najnoviji saziv za koji to postoji.</li>
+</ul>
+<p>Broj koji podaci ne mogu da potvrde se izostavlja, ne prikazuje se kao nula.</p>
 </section>
 
 <section id="reci">
 <h2>Reči koje poslanik koristi više od drugih</h2>
-<p>Bez AI modela: brojimo reči od pet i više slova u govorima poslanika iz pročitanih beleški, bez čestih reči (veznici, „zakon", „poslanik", obraćanja), i oblike iste reči spajamo po prvih sedam slova. Za svaku reč poredimo koliko je poslanik koristi u odnosu na sve ostale govornike (log-odds), i prikazujemo 12 reči koje najviše odskaču, a koje je koristio u bar pet govora. Prikazan je najčešći oblik reči. Imena se mogu naći među rečima kad ih poslanik često pominje.</p>
+<p>Bez AI modela: brojimo reči od pet i više slova u govorima poslanika iz pročitanih beleški. Česte reči (veznici, „zakon", „poslanik", obraćanja) ne brojimo. Oblike iste reči spajamo po prvih sedam slova.</p>
+<p>Za svaku reč poredimo koliko je poslanik koristi u odnosu na sve ostale govornike (log-odds). Prikazujemo 12 reči koje najviše odskaču, a koje je koristio u bar pet govora. Prikazan je najčešći oblik reči. Imena se mogu naći među rečima kad ih poslanik često pominje.</p>
 </section>
 
 <section id="oblasti">
 <h2>Glasanje po oblasti, rečima</h2>
-<p>Za svaku oblast sa bar pet zakona brojimo glasove poslanika za i protiv i opisujemo ih rečima, kao TheyWorkForYou: „dosledno za" kad je udeo glasova za 95% i više, „uglavnom za" od 75%, „češće za" od 60%, „mešovito" između 40% i 60%, i isto prema protiv. Uzdržani i odsutni se ne računaju; kad glasova za i protiv ima manje od pet, reči nema. Potvrđivanje međunarodnih ugovora ne ulazi u reči: Skupština tu prihvata ili odbija ugovor koji je Vlada već zaključila, pa je to, kao kod TheyWorkForYou, „informativno" glasanje; ugovori su i dalje prebrojani u tabeli. „Njegova grupa" je isto, ali za glas većine njegove grupe u tim glasanjima.</p>
-<p>U tabeli „Sa kim glasa isto" reči znače: skoro uvek isto (95% i više), uglavnom isto (75%), mešovito, uglavnom drugačije (25% i manje), skoro uvek drugačije (5% i manje).</p>
+<p>Za svaku oblast sa bar pet zakona brojimo glasove poslanika za i protiv i opisujemo ih rečima, kao TheyWorkForYou:</p>
+<ul>
+  <li>„dosledno za“ kad je udeo glasova za 95% i više;</li>
+  <li>„uglavnom za“ od 75%;</li>
+  <li>„češće za“ od 60%;</li>
+  <li>„mešovito“ između 40% i 60%;</li>
+  <li>i isto prema protiv.</li>
+</ul>
+<p>Uzdržani i odsutni se ne računaju. Kad glasova za i protiv ima manje od pet, reči nema.</p>
+<p>Potvrđivanje međunarodnih ugovora ne ulazi u reči. Skupština tu prihvata ili odbija ugovor koji je Vlada već zaključila, pa je to, kao kod TheyWorkForYou, „informativno" glasanje. Ugovori su i dalje prebrojani u tabeli.</p>
+<p>„Njegova grupa" je isto, ali za glas većine njegove grupe u tim glasanjima.</p>
+<p>U tabeli „Sa kim glasa isto" reči znače:</p>
+<ul>
+  <li>skoro uvek isto: 95% i više;</li>
+  <li>uglavnom isto: od 75%;</li>
+  <li>mešovito;</li>
+  <li>uglavnom drugačije: 25% i manje;</li>
+  <li>skoro uvek drugačije: 5% i manje.</li>
+</ul>
 </section>
 
 <section id="vrste">
@@ -123,17 +321,21 @@
 
 <section id="sazetak">
 <h2>Šta zakon menja (sažetak)</h2>
-<p>AI model sažima samo obrazloženje predloga zakona: razloge, analizu efekata i potrebna sredstva. To je ocena predlagača, ne naša. Model ne dodaje brojke kojih u obrazloženju nema, ne imenuje osobe i preuzima izraze predlagača pod navodnicima. Uz svaki sažetak je link ka predlogu.</p>
+<p>AI model sažima samo obrazloženje predloga zakona: razloge, analizu efekata i potrebna sredstva. To je ocena predlagača, ne naša.</p>
+<p>Model ne dodaje brojke kojih u obrazloženju nema, ne imenuje osobe i preuzima izraze predlagača pod navodnicima. Uz svaki sažetak je link ka predlogu.</p>
 </section>
 
 <section id="rasprava">
 <h2>Pregled rasprave i citati</h2>
-<p>Za zakone sa najviše glasova protiv AI model čita stenografske beleške i piše šta su rekli predlagač i Vlada, oni koji su podržali zakon i oni protiv. Svaki navod je pripisan govorniku i njegovoj grupi. Citati su provereni reč po reč u beleškama; najviše jedan po grupi. Beleške su privremene, neredigovane i neautorizovane.</p>
+<p>Za zakone sa najviše glasova protiv AI model čita stenografske beleške. Piše šta su rekli predlagač i Vlada, oni koji su podržali zakon i oni protiv. Svaki navod je pripisan govorniku i njegovoj grupi.</p>
+<p>Citati su provereni reč po reč u beleškama; najviše jedan po grupi. Beleške su privremene, neredigovane i neautorizovane.</p>
 </section>
 
 <section id="iznosi">
 <h2>Šta poslanik najčešće iznosi u raspravama</h2>
-<p>AI model čita najduže govore poslanika sa svake sednice čije beleške imamo (do oko 18.000 reči, duži govori do 700. reči) i navodi 3 do 5 stvari koje ponavlja u bar dva govora, svaku sa doslovnim citatom proverenim u beleškama. Ne cenzurišemo šta je poslanik rekao: javne ličnosti su navedene imenom, obični građani samo ulogom. Opisujemo sadržaj, ne ton ni ličnost, i ne ocenjujemo da li su tvrdnje tačne. Računaju se samo govori dok je govornik bio poslanik, ne kao ministar. Pregled ima poslanik sa bar 10 dužih govora.</p>
+<p>AI model čita najduže govore poslanika sa svake sednice čije beleške imamo, do oko 18.000 reči; duže govore do 700. reči. Navodi 3 do 5 stvari koje poslanik ponavlja u bar dva govora, svaku sa doslovnim citatom proverenim u beleškama.</p>
+<p>Ne cenzurišemo šta je poslanik rekao: javne ličnosti su navedene imenom, obični građani samo ulogom. Opisujemo sadržaj, ne ton ni ličnost, i ne ocenjujemo da li su tvrdnje tačne.</p>
+<p>Računaju se samo govori dok je govornik bio poslanik, ne kao ministar. Pregled ima poslanik sa bar 10 dužih govora.</p>
 </section>
 
 <section id="drugi">
