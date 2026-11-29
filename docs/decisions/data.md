@@ -326,6 +326,10 @@ as the change. The principles and the rules of work are in AGENTS.md.
   A split may not drop an "али" or "или" that carries a contrast or an alternative.
 - **The Ninth's bill summaries split** (29 Nov 2026): 196 summaries, 687 sentences, by the same rules and checks. Every
   convocation's bill summaries now keep to 25 words a sentence.
+- **Names in Latin that #400 had cut in two, put back** (29 Nov 2026): "End User Certificate" (×2), "ex situ",
+  "Amsterdam Trade Bank Netherlands", "Deutsche bank AG London". Found by rule: every word #399–#401 made Cyrillic
+  beside a Latin word that stayed Latin, whose Cyrillic form is found nowhere in the texts but where it made it; the
+  rule gives these and two Serbian words rightly converted (скраћеницом, цевовода). "ex situ" a split's reader found.
 
 ## The data runs
 
