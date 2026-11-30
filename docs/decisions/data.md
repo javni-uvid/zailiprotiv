@@ -109,6 +109,17 @@ as the change. The principles and the rules of work are in AGENTS.md.
 - **peek waits a second between pages** (30 Nov 2026, the conductor, from the committees' analysis, which asked 66 pages
   of the Assembly through it): it read the addresses one after another with no pause, against "ask the Assembly little".
   It now sleeps a second before every page but the first.
+- **Only the Assembly's plenary sittings are sittings** (30 Nov 2026, the conductor, found in the committees' analysis).
+  A listed link was a sitting when its words had "седниц" or "заседањ"; the listings' margins carry news, so a committee's
+  sitting ("Прва седница Одбора за уставна питања…", 54125, and 54128, 54131 the same day) came into the Fifteenth's
+  index, and a delegation's news ("…учествовали на заседању Поткомитета…", 54092) into every convocation's from the
+  Ninth to the Fourteenth. `skupstina.plenary` now refuses a title naming another body or about one (одбор, комисиј,
+  поткомитет, делегациј, консултациј, слушањ, колегијум; in either script), for the listings and the archives alike; no
+  real sitting in `data/` has such a word, and a test keeps it so. "Сазвано" is not refused: an extraordinary session's
+  title may say it. The entries are out of every index and the Fifteenth's four empty notes (54092, 54095, 54110,
+  54125, written by **transcripts** `--all` from the index) are gone. They had shown as four rows with no name and 0 days
+  in "Po sednicama" of `replike`; a record with no speeches is no row there now (`pages_floor.count`). Committees
+  themselves are not read yet (the maintainer, 30 Nov 2026: "nene nemoj jos nista menjati za odbore").
 
 ## Laws
 
