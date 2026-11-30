@@ -37,16 +37,18 @@ jobs:
           python-version: "3.12"
       - name: Read the sittings
         env:
-          IN_CONV: ${{ inputs.convocation || '15' }}
+          IN_CONVOCATION: ${{ inputs.convocation || '15' }}
           IN_COUNT: ${{ inputs.count && '--count' || '' }}
         run: |
-          case "${IN_CONV}" in 14|15) ;; *) echo "::error::odbori: no listing for convocation ${IN_CONV}"; exit 1 ;; esac
+          case "${IN_CONVOCATION}" in 14|15) ;; *) echo "::error::odbori: no listing for convocation ${IN_CONVOCATION}"; exit 1 ;; esac
           pip install uv==0.13.9 && uv sync --frozen
-          uv run zailiprotiv --convocation "${IN_CONV}" odbori ${IN_COUNT}
-          echo "IN_CONV=${IN_CONV}" >> "$GITHUB_ENV"
+          uv run zailiprotiv --convocation "${IN_CONVOCATION}" odbori ${IN_COUNT}
       - name: Commit
         if: ${{ !inputs.count }}
+        env:
+          IN_CONVOCATION: ${{ inputs.convocation || '15' }}
         run: |
-          git add "data/${IN_CONV}/odbori.json"
+          case "${IN_CONVOCATION}" in 14|15) ;; *) exit 1 ;; esac
+          git add "data/${IN_CONVOCATION}/odbori.json"
           git diff --cached --quiet && exit 0
-          sh tools/predaj.sh "The committees' sittings as the Assembly lists them (convocation ${IN_CONV})"
+          sh tools/predaj.sh "The committees' sittings as the Assembly lists them (convocation ${IN_CONVOCATION})"
