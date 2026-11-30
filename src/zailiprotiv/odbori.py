@@ -43,7 +43,11 @@ KINDS = (("saziv_odbori", "poziv"), ("izvestaj_odbori", "izvestaj"), ("zapisnik_
 _ENDS = (",", ";", ".", ":", ")", " koji", " koju", " koje", " kojim", " podnet", " u načelu", " u pojedinostima",
          " na koji", " na koje")
 # The same, for finding a title's end in running text: a full stop after a number ("za 2026. godinu") is no end.
-_STOP = re.compile(r"[,;:)]|(?<!\d)\.|\s(?:koj[aiueo]m?|podnet|u načelu|u pojedinostima|na koj[ie])\b")
+# Nor is one after an abbreviation ("Izmene i dopune br. 2", "tzv.", "čl."), or before a number.
+_STOP = re.compile(r"[,;:)]|(?<!\d)(?<!\bbr)(?<!\btzv)(?<!\bčl)(?<!\bst)\.(?!\s*\d)"
+                   r"|\s(?:koj[aiueo]m?|podnet|u načelu|u pojedinostima|na koj[ie])\b")
+# Dashes and quotation marks the Assembly writes in more than one way, made one for comparing (each one character).
+_SAME = str.maketrans({"–": "-", "—": "-", "„": '"', "“": '"', "”": '"', "«": '"', "»": '"'})
 
 
 def is_sitting(title: str) -> bool:
@@ -113,16 +117,21 @@ def named(text: str) -> list[str]:
     return out
 
 
-def join_bills(text: str, bills: dict[str, str]) -> list[dict]:
-    """Our bills the text (the sitting's "named", joined by "; ") names word for word: {bill_file: its title, "Predlog zakona o …"} → [{"bill", "matched"}].
-    The title after "Predlog" must stand in the text after "Predlog", "Predloga", "Predlogu" … and end where a title
-    ends there (_ENDS, or the text's end). At one place the longest title wins; a title two of our bills share joins
-    neither."""
+def join_bills(text: str, bills: dict, day: str = "") -> list[dict]:
+    """Our bills the text (the sitting's "named", joined by "; ") names word for word: {bill_file: its title, "Predlog
+    zakona o …", or {"title", "submitted", "passed"}} → [{"bill", "matched"}]. The title after "Predlog" must stand in the
+    text after "Predlog", "Predloga", "Predlogu" … (dashes and quotation marks compared as one) and end where a title
+    ends there (_ENDS, or the text's end). At one place the longest title wins. A title several of our bills share joins
+    the one that was in procedure on the sitting's day (submitted by then, not yet passed), when that is one; else
+    none."""
     t = latin(text)
-    low = t.lower()
+    low = t.lower().translate(_SAME)
     by_title: dict[str, list[str]] = {}
-    for bill, title in bills.items():
-        by_title.setdefault(" ".join(title.split()).lower(), []).append(bill)
+    about: dict[str, dict] = {}
+    for bill, row in bills.items():
+        row = row if isinstance(row, dict) else {"title": row}
+        about[bill] = row
+        by_title.setdefault(" ".join(row.get("title", "").split()).lower().translate(_SAME), []).append(bill)
     hits = []
     for title, which in by_title.items():
         if not title.startswith("predlog "):
@@ -138,12 +147,15 @@ def join_bills(text: str, bills: dict[str, str]) -> list[dict]:
         if any(s <= start < e for s, e in taken):
             continue
         taken.append((start, end))
+        if len(which) > 1 and day:
+            which = [b for b in which if (about[b].get("submitted") or "9999") <= day
+                     and (about[b].get("passed") or "9999") >= day]
         if len(which) == 1:
             out.append({"bill": which[0], "matched": t[start:end]})
     return out
 
 
-def read(html: str, url: str, bills: dict[str, str] | None = None) -> dict:
+def read(html: str, url: str, bills: dict | None = None) -> dict:
     """What is kept of one sitting's page (see the module's words)."""
     block = html[html.find('<div class="block">'):] if '<div class="block">' in html else html
     end = block.find("<!-- /block -->")
@@ -170,13 +182,15 @@ def read(html: str, url: str, bills: dict[str, str] | None = None) -> dict:
             kind = next((k for folder, k in KINDS if f"/{folder}/" in urllib.parse.unquote(u)), "dokument")
             docs.append({"kind": kind, "name": _text(label), "url": u})
     found = named(_text(text_part))
-    return {"id": page_id(url), "url": url, "day": _day(_text(posted.group(1))) if posted else "", "title": title,
+    day = _day(_text(posted.group(1))) if posted else ""
+    return {"id": page_id(url), "url": url, "day": day, "title": title,
             "number": number(title), "bodies": bodies, "documents": docs, "recordings": recordings, "named": found,
-            "bills": join_bills("; ".join(found), bills or {})}
+            "bills": join_bills("; ".join(found), bills or {}, day)}
 
 
-def bills_of(data_dir) -> dict[str, str]:
-    """Our bills of a convocation, bill_file → title ("Predlog zakona o …"): the laws passed and those in procedure."""
+def bills_of(data_dir) -> dict[str, dict]:
+    """Our bills of a convocation, bill_file → {"title" ("Predlog zakona o …"), "submitted", "passed"}: the laws passed
+    and those in procedure."""
     import json
     from pathlib import Path
     out = {}
@@ -188,5 +202,6 @@ def bills_of(data_dir) -> dict[str, str]:
         for row in (json.loads(p.read_text(encoding="utf-8")).get(key) or {}).values():
             title = row.get("bill_title") or row.get("title") or ""
             if row.get("bill_file") and title.lower().startswith("predlog"):
-                out.setdefault(row["bill_file"], title)
+                out.setdefault(row["bill_file"], {"title": title, "submitted": row.get("submitted") or "",
+                                                  "passed": row.get("passed") or ""})
     return out

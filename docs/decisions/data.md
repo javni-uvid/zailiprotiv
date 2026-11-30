@@ -136,6 +136,13 @@ as the change. The principles and the rules of work are in AGENTS.md.
   brings nothing new, and the sittings of the last two weeks again (minutes and reports are attached later).
   **Not taken: who chaired, who came, who was absent**, nor the text (the maintainer, 30 Nov 2026: "nemoj raditi to sa
   prisustvom"). The Fifteenth first, the Fourteenth once by hand. No page reads the file.
+  **Measured on the Fourteenth, then mended** (30 Nov 2026, the first reading: 541 sittings, none failed). Its archive
+  also showed the Fifteenth's three newest: a convocation keeps only the sittings of its own dates. Of its 395 laws, 209
+  had a committee step by the word-for-word join; 35 titles are shared by two or more of our bills across the years
+  ("…Zakona o akcizama"), so such a title now joins the one bill in procedure on the sitting's day (submitted by then, not
+  passed before), and none when that is not one; dashes and quotation marks are compared as one; a title is no longer cut at
+  "br.", "tzv.", "čl." or a full stop before a number (12 sittings had one cut, read again by hand with `--again`). 252
+  laws join so, before that reading.
 - **The Assembly's calendar, press conferences first, as data** (30 Nov 2026, the maintainer, asked whether press
   conferences should go in beside the committees: "Obavezno, ovo nam je bitno i za glavna zasedanja parlamentarna koja sad
   obrađujemo"; `kalendar.py`, `zailiprotiv kalendar`, the **kalendar** workflow on weekday evenings). The calendar's page
