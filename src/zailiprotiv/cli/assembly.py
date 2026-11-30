@@ -639,3 +639,49 @@ def photos_cmd(args) -> int:
     index_file.write_text(json.dumps(index, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(f"portraits listed: {len(found)}, new: {new}, kept: {len(index)}")
     return 0
+
+
+def odbori_cmd(args) -> int:
+    """The committees' sittings of a convocation → data/<N>/odbori.json (odbori.py): the listing's pages until one
+    brings nothing new, each new sitting's page, and again those of the last --recent days (the Assembly attaches
+    minutes and reports later). Our bills are joined again to every sitting kept, from the bills' titles it names,
+    so a bill that comes later joins with no page asked. --count only reads the listing and says how many sittings
+    would be read."""
+    from zailiprotiv import odbori
+    conv = common.CONVOCATION
+    if conv not in odbori.LISTINGS:
+        print(f"odbori: no listing known for convocation {conv}")
+        return 1
+    path = common.DATA / "odbori.json"
+    kept = json.loads(json.dumps((jsonfile.load(path, {}) or {}).get("sittings") or {}))
+    found = odbori.listed(odbori.LISTINGS[conv], known=frozenset() if args.count else set(kept))
+    today = dt.date.today()
+    recent = {sid for sid, s in kept.items() if s.get("day") and (today - dt.date.fromisoformat(s["day"])).days <= args.recent}
+    todo = [(u, t) for u, t in found if odbori.page_id(u) not in kept] + \
+           [(s["url"], s["title"]) for sid, s in kept.items() if sid in recent]
+    print(f"odbori {conv}: listed {len(found)}, kept {len(kept)}, to read {len(todo)} "
+          f"({sum(1 for u, _ in found if odbori.page_id(u) not in kept)} new, {len(recent)} of the last {args.recent} days)")
+    if args.count:
+        return 0
+    bills_ = odbori.bills_of(common.DATA)
+    failed = 0
+    for url, _ in todo:
+        try:
+            kept[odbori.page_id(url)] = odbori.read(skupstina.fetch(url).decode("utf-8", "replace"), url, bills_)
+        except skupstina.FetchError as e:
+            failed += 1
+            print(f"odbori: not read {url}: {e}")
+    for s in kept.values():  # bills that came later join too
+        s["bills"] = odbori.join_bills("; ".join(s.get("named") or []), bills_)
+    before = jsonfile.load(path, {}) or {}
+    store = {"listing": odbori.LISTINGS[conv], "sittings": kept}
+    # "fetched" moves only with what was read, so a run that found nothing new commits nothing
+    if kept != before.get("sittings") or "fetched" not in before:
+        store["fetched"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+    else:
+        store["fetched"] = before["fetched"]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(jsonfile.dumps(store, "sittings"), encoding="utf-8", newline="\n")
+    joined = sum(1 for s in kept.values() if s["bills"])
+    print(f"odbori {conv}: {len(kept)} sittings kept, {joined} naming one of our bills, {failed} not read")
+    return 1 if failed and failed == len(todo) else 0

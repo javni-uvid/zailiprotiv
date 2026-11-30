@@ -1,0 +1,96 @@
+"""The committees' sittings (odbori.py), from the Assembly's pages as they were on 30 Nov 2026, cut to the parts read."""
+
+from pathlib import Path
+
+from zailiprotiv import odbori
+
+PAGES = Path(__file__).parent / "fixtures" / "pages"
+BASE = "https://www.parlament.gov.rs"
+
+
+def page(name: str) -> str:
+    return (PAGES / name).read_text(encoding="utf-8")
+
+
+def test_a_sitting_with_its_documents_and_recording():
+    url = BASE + "/45._седница_Одбора_за_уставна.53918.43.html"
+    bills = {"14_saziv_2444-26_lat.json": "Predlog zakona o Pravosudnoj akademiji",
+             "14_saziv_2594-26_lat..json": "Predlog zakona o izmeni i dopuni Zakona o javnom dugu",
+             "x.json": "Predlog zakona o javnom dugu"}  # a shorter title inside a longer one joins nothing
+    s = odbori.read(page("odbor-sednica.53918.43.html"), url, bills)
+    assert (s["id"], s["day"], s["number"]) == ("53918", "2026-08-25", "45.")
+    assert s["title"] == "45. седница Одбора за уставна питања и законодавство"
+    assert [b["name"] for b in s["bodies"]] == ["Одбор за уставна питања и законодавство"]
+    assert s["recordings"] == ["https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026082518.mp4"]
+    assert [d["kind"] for d in s["documents"]] == ["poziv", "izvestaj", "zapisnik"]
+    assert s["documents"][2]["url"].endswith("/zapisnik_odbori/14_saziv/ZAPISNIK 45. ODB USTAV.docx")
+    joined = {b["bill"]: b["matched"] for b in s["bills"]}
+    assert joined == {"14_saziv_2444-26_lat.json": "Predlog zakona o Pravosudnoj akademiji",
+                      "14_saziv_2594-26_lat..json": "Predloga zakona o izmeni i dopuni Zakona o javnom dugu"}
+    assert "Predlog zakona o izmenama i dopuni Zakona o budžetu Republike Srbije za 2026. godinu" in s["named"]
+    assert all(n.lower().startswith("predlog") and " zakona " in n for n in s["named"])
+
+
+def test_nothing_of_who_came_is_kept():
+    """The maintainer, 30 Nov 2026: "nemoj raditi to sa prisustvom". The page names who chaired and who came; none of it
+    is kept, nor is the text."""
+    html = page("odbor-sednica.54110.43.html")
+    assert "присуствовали" in html and "Југослав Ристић" in html
+    s = odbori.read(html, BASE + "/Прва_седница_Одбора_за_административно-буџетска.54110.43.html")
+    kept = repr(s)
+    assert "Ристић" not in kept and "Ristić" not in kept and "присуств" not in kept
+    assert set(s) == {"id", "url", "day", "title", "number", "bodies", "documents", "recordings", "named", "bills"}
+    assert (s["number"], s["day"]) == ("Прва", "2026-11-26")
+
+
+def test_several_sittings_on_one_page_without_a_recording():
+    s = odbori.read(page("odbor-sednica.53968.43.html"), BASE + "/15,_16._и_17._седница_Одбора_за_контролу.53968.43.html")
+    assert s["number"] == "15, 16. и 17." and s["recordings"] == []
+    assert [d["kind"] for d in s["documents"]] == ["poziv", "poziv", "poziv"]
+
+
+def test_the_listing_keeps_committee_sittings_and_stops_at_what_is_known():
+    listing = BASE + "/радна-тела.5209.html"
+    pages = {
+        listing: '<a href="/52._седница_Одбора_за_спољне.54017.43.html">52. седница Одбора за спољне послове</a>'
+                 '<a href="/Чланови_Одбора_састали.54016.43.html">Чланови Одбора за спољне послове састали се са амбасадором</a>'
+                 '<a href="/Јавно_слушање.54015.43.html">Јавно слушање Одбора за финансије</a>'
+                 '<a href="/Прва_седница_Народне.54098.43.html">Прва седница Народне скупштине</a>'
+                 '<a href="?offset=1">2</a>',
+        listing + "?offset=1": '<a href="/4._седница_Пододбора_за_спорт.53000.43.html">4. седница Пододбора за спорт</a>'
+                               '<a href="?offset=2">3</a>',
+        listing + "?offset=2": '<a href="/1._седница_Анкетног_одбора.52000.43.html">Прва седница Анкетног одбора</a>',
+    }
+    get = lambda u: pages[u].encode()
+    assert [odbori.page_id(u) for u, _ in odbori.listed(listing, get)] == ["54017", "53000", "52000"]
+    assert [odbori.page_id(u) for u, _ in odbori.listed(listing, get, known={"54017"})] == ["54017"]
+
+
+def test_named_bills_end_where_the_title_ends():
+    text = ("Odbor je razmotrio Predlog zakona o budžetu Republike Srbije za 2027. godinu, koji je podnela Vlada. "
+            "Na Predlog zakona podneto je 14 amandmana. Predloga zakona o slobodnim zonama, koji je podneo poslanik.")
+    assert odbori.named(text) == ["Predlog zakona o budžetu Republike Srbije za 2027. godinu",
+                                  "Predloga zakona o slobodnim zonama"]
+
+
+def test_two_bills_of_one_title_join_neither():
+    assert odbori.join_bills("Predlog zakona o potvrđivanju Sporazuma", {"a": "Predlog zakona o potvrđivanju Sporazuma",
+                                                                        "b": "Predlog zakona o potvrđivanju Sporazuma"}) == []
+
+
+def test_the_command_reads_only_what_is_new_and_commits_nothing_when_nothing_is(tmp_path, monkeypatch, capsys):
+    import json
+    from zailiprotiv import cli, skupstina
+    from zailiprotiv.cli import common
+    monkeypatch.setattr(common, "ROOT", tmp_path)
+    (tmp_path / "15").mkdir()
+    url = BASE + "/45._седница_Одбора_за_уставна.53918.43.html"
+    monkeypatch.setattr(odbori, "listed", lambda listing, known=frozenset(): [(url, "45. седница Одбора")])
+    asked = []
+    monkeypatch.setattr(skupstina, "fetch", lambda u: asked.append(u) or page("odbor-sednica.53918.43.html").encode())
+    assert cli.main(["--convocation", "15", "odbori", "--recent", "0"]) == 0
+    path = tmp_path / "15" / "odbori.json"
+    first = path.read_text(encoding="utf-8")
+    assert json.loads(first)["sittings"]["53918"]["day"] == "2026-08-25" and asked == [url]
+    assert cli.main(["--convocation", "15", "odbori", "--recent", "0"]) == 0
+    assert asked == [url] and path.read_text(encoding="utf-8") == first  # nothing asked, nothing changed

@@ -1,0 +1,52 @@
+# The committees' sittings of a convocation (odbori.py) → data/<N>/odbori.json, committed. Once a day in the evening for
+# the newest convocation (committees sit by day; minutes and reports come later, so the last two weeks are read again);
+# by hand for another one, or with "count" to learn how many pages a first reading would ask before asking them.
+# Nothing on the site reads the file yet.
+name: odbori
+
+on:
+  schedule:
+    - cron: "37 19 * * 1-5"  # 20:37 in Belgrade (winter), on weekdays
+  workflow_dispatch:
+    inputs:
+      convocation:
+        description: "Convocation (15, 14)"
+        default: "15"
+      count:
+        description: "Only read the listing and say how many sittings would be read"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: odbori
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.ref }}  # as it is when the run begins, not when it was asked for
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Read the sittings
+        env:
+          IN_CONV: ${{ inputs.convocation || '15' }}
+          IN_COUNT: ${{ inputs.count && '--count' || '' }}
+        run: |
+          case "${IN_CONV}" in 14|15) ;; *) echo "::error::odbori: no listing for convocation ${IN_CONV}"; exit 1 ;; esac
+          pip install uv==0.13.9 && uv sync --frozen
+          uv run zailiprotiv --convocation "${IN_CONV}" odbori ${IN_COUNT}
+          echo "IN_CONV=${IN_CONV}" >> "$GITHUB_ENV"
+      - name: Commit
+        if: ${{ !inputs.count }}
+        run: |
+          git add "data/${IN_CONV}/odbori.json"
+          git diff --cached --quiet && exit 0
+          sh tools/predaj.sh "The committees' sittings as the Assembly lists them (convocation ${IN_CONV})"
