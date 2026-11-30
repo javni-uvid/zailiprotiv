@@ -68,7 +68,10 @@ def _day(text: str, start: dt.date) -> str:
     if not month:
         return ""
     year = start.year + (1 if month < start.month else 0)
-    return f"{year}-{month:02d}-{int(m.group(1)):02d}"
+    try:
+        return dt.date(year, month, int(m.group(1))).isoformat()
+    except ValueError:  # a day the calendar has not
+        return ""
 
 
 def _hour(when: str) -> str:

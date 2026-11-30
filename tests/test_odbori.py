@@ -116,3 +116,10 @@ def test_dashes_and_quotes_compare_as_one_and_an_abbreviation_ends_no_title():
                                                      "Predloga zakona o potvrđivanju Sporazuma o imunitetima organizacije - INTERPOL"}]
     assert odbori.named("Razmotren je Predlog zakona o potvrđivanju Izmene i dopune br. 2 Sporazuma o zajmu, koji je "
                         "podnela Vlada.") == ["Predlog zakona o potvrđivanju Izmene i dopune br. 2 Sporazuma o zajmu"]
+
+
+def test_a_day_the_calendar_has_not_is_no_day():
+    """The page of sitting 51578 is dated "31. јун 2025." by the Assembly itself."""
+    assert odbori._day("Понедељак, 31. јун 2025.") == "" and odbori._day("Уторак, 30. јун 2025.") == "2025-06-30"
+    from zailiprotiv import kalendar
+    assert kalendar._day("понедељак, 31. јун", __import__("datetime").date(2025, 6, 1)) == ""

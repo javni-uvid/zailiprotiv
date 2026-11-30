@@ -641,6 +641,14 @@ def photos_cmd(args) -> int:
     return 0
 
 
+def _iso(day: str) -> bool:
+    """Whether a day is empty or one the calendar has."""
+    try:
+        return not day or bool(dt.date.fromisoformat(day))
+    except ValueError:
+        return False
+
+
 def odbori_cmd(args) -> int:
     """The committees' sittings of a convocation → data/<N>/odbori.json (odbori.py): the listing's pages until one
     brings nothing new, each new sitting's page, and again those of the last --recent days (the Assembly attaches
@@ -656,7 +664,10 @@ def odbori_cmd(args) -> int:
     kept = json.loads(json.dumps((jsonfile.load(path, {}) or {}).get("sittings") or {}))
     found = odbori.listed(odbori.LISTINGS[conv], known=frozenset() if args.count else set(kept))
     today = dt.date.today()
-    recent = {sid for sid, s in kept.items() if s.get("day") and (today - dt.date.fromisoformat(s["day"])).days <= args.recent}
+    # an impossible day kept before ("2025-06-31") is read again, and is no day after it
+    recent = {sid for sid, s in kept.items() if not _iso(s.get("day", ""))}
+    recent |= {sid for sid, s in kept.items() if s.get("day") and sid not in recent
+               and (today - dt.date.fromisoformat(s["day"])).days <= args.recent}
     recent |= {sid for sid in (args.again or "").replace(",", " ").split() if sid in kept}  # read again by hand
     todo = [(u, t) for u, t in found if odbori.page_id(u) not in kept] + \
            [(s["url"], s["title"]) for sid, s in kept.items() if sid in recent]
