@@ -120,6 +120,22 @@ as the change. The principles and the rules of work are in AGENTS.md.
   54125, written by **transcripts** `--all` from the index) are gone. They had shown as four rows with no name and 0 days
   in "Po sednicama" of `replike`; a record with no speeches is no row there now (`pages_floor.count`). Committees
   themselves are not read yet (the maintainer, 30 Nov 2026: "nene nemoj jos nista menjati za odbore").
+- **The committees' sittings, as data and nothing more yet** (30 Nov 2026, the maintainer: "idemo polako, napravi mi
+  skice za fazu 1 i uradi bilo koji posao koji nam postavlja temelj (informacije, belezenje itd) ali nista na
+  interfejsu"; `odbori.py`, `zailiprotiv odbori`, the **odbori** workflow on weekday evenings). Each sitting of a working
+  body has a Cyrillic page of a plenary sitting's shape; the current convocation's are listed on `.82.html`, an earlier
+  one's in its archive of activities (`?offset=N`). Kept in `data/<N>/odbori.json`, by the Assembly's id: the page, the
+  day, the title and the number as written ("59.", "Прва", "15, 16. и 17."), the bodies as "Одбори везани за ову
+  активност" names them (joined to `offices.json` by the body's name exactly, one rule for all), the recordings the page
+  itself plays (so a file is tied to its sitting by the Assembly, never guessed from the broadcaster's archive by day),
+  and the documents of "Повезана документа" with their kind by folder (`saziv_odbori` poziv, `izvestaj_odbori`
+  izvestaj, `zapisnik_odbori` zapisnik, else dokument). Of the press service's text only the titles of bills it names
+  ("named", from "Predlog(a) zakona o/za" to where a title ends), and our bills among them word for word ("bills", with
+  the string matched; a shorter title inside a longer one, or a title two of our bills share, joins nothing), joined
+  again at every run from "named", so a bill listed later joins with no page asked. The listing is read until a page
+  brings nothing new, and the sittings of the last two weeks again (minutes and reports are attached later).
+  **Not taken: who chaired, who came, who was absent**, nor the text (the maintainer, 30 Nov 2026: "nemoj raditi to sa
+  prisustvom"). The Fifteenth first, the Fourteenth once by hand. No page reads the file.
 
 ## Laws
 

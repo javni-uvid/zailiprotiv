@@ -12,7 +12,7 @@ from zailiprotiv.cli import common
 from zailiprotiv.cli.common import _pending, _shrunk, file_name  # noqa: F401 (the tests use them)
 from zailiprotiv.cli.assembly import (
     adopted, download, in_procedure, index, linked, members_cmd, memoranda, mp_years_cmd, notes_of_debate,
-    offices_cmd, photos_cmd, poslovnik_cmd, unread, votes,
+    odbori_cmd, offices_cmd, photos_cmd, poslovnik_cmd, unread, votes,
 )
 from zailiprotiv.cli.recordings import (
     arhiva_cmd, glas_dan_cmd, govor_cmd, prepis_cmd, tacnost_cmd, uzivo_pull, videos_cmd,
@@ -205,6 +205,10 @@ def main(argv: list[str] | None = None) -> int:
                                             "→ data/<N>/offices.json, and its news → data/vesti.json")
     p.add_argument("--unread", action="store_true", help="only say which bodies' members were not read; nothing is asked")
     p.set_defaults(run=offices_cmd)
+    p = commands.add_parser("odbori", help="the committees' sittings of a convocation → data/<N>/odbori.json")
+    p.add_argument("--recent", type=int, default=14, help="read again the sittings of the last N days")
+    p.add_argument("--count", action="store_true", help="only read the listing and say how many sittings would be read")
+    p.set_defaults(run=odbori_cmd)
     p = commands.add_parser("mp-years", help="MPs' years of birth from the Assembly's archive, and names that are two people")
     p.set_defaults(run=mp_years_cmd)
     p = commands.add_parser("status", help="what the data still lacks, per convocation")

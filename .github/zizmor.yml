@@ -6,6 +6,7 @@ rules:
       - fixtures.yml
       - mp-years.yml
       - notes.yml
+      - odbori.yml
       - osnova.yml
       - sample.yml
       - snimci.yml
