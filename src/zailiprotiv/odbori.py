@@ -91,7 +91,13 @@ def _day(text: str) -> str:
     word = m.group(2).lower()
     month = next((i for i, n in enumerate(months.CYR, 1) if word.startswith(n[:-1]) or word == n), 0) or \
         next((i for i, n in enumerate(months.NAMES, 1) if latin(word).startswith(n[:-1])), 0)
-    return f"{m.group(3)}-{month:02d}-{int(m.group(1)):02d}" if month else ""
+    if not month:
+        return ""
+    import datetime
+    try:  # a day the calendar has not ("31. јун 2025", the Assembly's own slip on 51578) is no day
+        return datetime.date(int(m.group(3)), month, int(m.group(1))).isoformat()
+    except ValueError:
+        return ""
 
 
 def _text(html: str) -> str:
