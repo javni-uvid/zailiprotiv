@@ -123,8 +123,13 @@ def test_dashes_and_quotes_compare_as_one_and_an_abbreviation_ends_no_title():
                         "podnela Vlada.") == ["Predlog zakona o potvrđivanju Izmene i dopune br. 2 Sporazuma o zajmu"]
 
 
-def test_a_day_the_calendar_has_not_is_no_day():
-    """The page of sitting 51578 is dated "31. јун 2025." by the Assembly itself."""
-    assert odbori._day("Понедељак, 31. јун 2025.") == "" and odbori._day("Уторак, 30. јун 2025.") == "2025-06-30"
+def test_a_month_by_its_whole_word_and_a_day_the_calendar_has_not_is_no_day():
+    """"јул" was read as "јун" by its first letters (30 Nov 2026): every July's sitting dated June, and 51578's
+    "31. јул 2025." no day at all."""
+    import datetime
     from zailiprotiv import kalendar
-    assert kalendar._day("понедељак, 31. јун", __import__("datetime").date(2025, 6, 1)) == ""
+    assert odbori._day("Четвртак, 31. јул 2025.") == "2025-07-31" and odbori._day("Уторак, 30. јун 2025.") == "2025-06-30"
+    assert odbori._day("Среда, 3. септембрa 2026.") == "2026-09-03"  # the Assembly's Latin "a" and the genitive
+    assert odbori._day("Понедељак, 31. јун 2025.") == ""
+    assert kalendar._day("среда, 1. јул", datetime.date(2026, 7, 1)) == "2026-07-01"
+    assert kalendar._day("понедељак, 31. јун", datetime.date(2025, 6, 1)) == ""
