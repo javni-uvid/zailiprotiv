@@ -42,9 +42,10 @@ KINDS = (("saziv_odbori", "poziv"), ("izvestaj_odbori", "izvestaj"), ("zapisnik_
 # Where a bill's title, as the text names it, ends.
 _ENDS = (",", ";", ".", ":", ")", " koji", " koju", " koje", " kojim", " podnet", " u načelu", " u pojedinostima",
          " na koji", " na koje")
-# The same, for finding a title's end in running text: a full stop after a number ("za 2026. godinu") is no end.
-# Nor is one after an abbreviation ("Izmene i dopune br. 2", "tzv.", "čl."), or before a number.
-_STOP = re.compile(r"[,;:)]|(?<!\d)(?<!\bbr)(?<!\btzv)(?<!\bčl)(?<!\bst)\.(?!\s*\d)"
+# Where a named title ends in running text: at "koji …", a semicolon, a colon or a full stop, not at a comma or a
+# bracket, which titles hold ("…za 2026. godinu, sa Predlogom …", "(Faza 1)"); the join finds a title inside what
+# is named. A full stop after a number ("za 2026. godinu") or an abbreviation ("br. 2", "tzv.", "čl.") is no end.
+_STOP = re.compile(r"[;:]|(?<!\d)(?<!\bbr)(?<!\btzv)(?<!\bčl)(?<!\bst)\.(?!\s*\d)"
                    r"|\s(?:koj[aiueo]m?|podnet|u načelu|u pojedinostima|na koj[ie])\b")
 # Dashes and quotation marks the Assembly writes in more than one way, made one for comparing (each one character).
 _SAME = str.maketrans({"–": "-", "—": "-", "„": '"', "“": '"', "”": '"', "«": '"', "»": '"'})
@@ -117,7 +118,7 @@ def named(text: str) -> list[str]:
     for m in re.finditer(r"\bPredlog\w{0,2}\s+zakona\b", t, re.I):
         rest = t[m.start():m.start() + 400]
         stop = _STOP.search(rest, len(m.group(0)))
-        name = rest[:stop.start() if stop else len(rest)].strip()
+        name = rest[:stop.start() if stop else len(rest)].strip().rstrip(",").strip()
         if re.match(r"Predlog\w{0,2}\s+zakona\s+(?:o|za)\s", name, re.I) and name not in out:
             out.append(name)
     return out

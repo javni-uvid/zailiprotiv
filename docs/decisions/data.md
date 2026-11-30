@@ -142,7 +142,10 @@ as the change. The principles and the rules of work are in AGENTS.md.
   ("…Zakona o akcizama"), so such a title now joins the one bill in procedure on the sitting's day (submitted by then, not
   passed before), and none when that is not one; dashes and quotation marks are compared as one; a title is no longer cut at
   "br.", "tzv.", "čl." or a full stop before a number (12 sittings had one cut, read again by hand with `--again`). 252
-  laws join so, before that reading.
+  laws join so, before that reading. Then 105 of the 138 laws still not joined proved titles with a comma or a bracket
+  ("…za 2026. godinu, sa Predlogom odluke …", "(Faza 1)"), which a named title had ended at: it now ends only at "koji …",
+  a semicolon, a colon or a full stop, and the join finds a title inside it; the 214 sittings that name a bill were read
+  again.
 - **The Assembly's calendar, press conferences first, as data** (30 Nov 2026, the maintainer, asked whether press
   conferences should go in beside the committees: "Obavezno, ovo nam je bitno i za glavna zasedanja parlamentarna koja sad
   obrađujemo"; `kalendar.py`, `zailiprotiv kalendar`, the **kalendar** workflow on weekday evenings). The calendar's page
