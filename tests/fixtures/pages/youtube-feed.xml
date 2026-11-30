@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCghngrfQwzJ4aaPZ-UgNIZQ"/>
+ <id>yt:channel:ghngrfQwzJ4aaPZ-UgNIZQ</id>
+ <yt:channelId>ghngrfQwzJ4aaPZ-UgNIZQ</yt:channelId>
+ <title>ParlamentSrbija</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UCghngrfQwzJ4aaPZ-UgNIZQ"/>
+ <author>
+  <name>ParlamentSrbija</name>
+  <uri>https://www.youtube.com/channel/UCghngrfQwzJ4aaPZ-UgNIZQ</uri>
+ </author>
+ <published>2011-06-03T13:05:20+00:00</published>
+ <entry>
+  <id>yt:video:-XYV0l_8rgw</id>
+  <yt:videoId>-XYV0l_8rgw</yt:videoId>
+  <yt:channelId>UCghngrfQwzJ4aaPZ-UgNIZQ</yt:channelId>
+  <title>Прва седница Одбора за уставна питања и законодавство 30.11.2026.</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=-XYV0l_8rgw"/>
+  <author>
+   <name>ParlamentSrbija</name>
+   <uri>https://www.youtube.com/channel/UCghngrfQwzJ4aaPZ-UgNIZQ</uri>
+  </author>
+  <published>2026-11-30T12:18:41+00:00</published>
+  <updated>2026-11-30T12:18:53+00:00</updated>
+  
+ </entry><entry>
+  <id>yt:video:D665kTDX2d4</id>
+  <yt:videoId>D665kTDX2d4</yt:videoId>
+  <yt:channelId>UCghngrfQwzJ4aaPZ-UgNIZQ</yt:channelId>
+  <title>конференција за новинаре Посланичке групе „Студентска листа“ 25.11.2026.</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=D665kTDX2d4"/>
+  <author>
+   <name>ParlamentSrbija</name>
+   <uri>https://www.youtube.com/channel/UCghngrfQwzJ4aaPZ-UgNIZQ</uri>
+  </author>
+  <published>2026-11-25T11:58:55+00:00</published>
+  <updated>2026-11-28T18:52:45+00:00</updated>
+  
+ </entry><entry>
+  <id>yt:video:5m5VIrAURKg</id>
+  <yt:videoId>5m5VIrAURKg</yt:videoId>
+  <yt:channelId>UCghngrfQwzJ4aaPZ-UgNIZQ</yt:channelId>
+  <title>конференција за новинаре народних посланика Миленка Јованова и Ане Брнабић 25.11.2026.</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=5m5VIrAURKg"/>
+  <author>
+   <name>ParlamentSrbija</name>
+   <uri>https://www.youtube.com/channel/UCghngrfQwzJ4aaPZ-UgNIZQ</uri>
+  </author>
+  <published>2026-11-25T11:00:32+00:00</published>
+  <updated>2026-11-28T21:52:31+00:00</updated>
+  
+ </entry></feed>

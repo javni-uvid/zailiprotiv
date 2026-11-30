@@ -685,3 +685,70 @@ def odbori_cmd(args) -> int:
     joined = sum(1 for s in kept.values() if s["bills"])
     print(f"odbori {conv}: {len(kept)} sittings kept, {joined} naming one of our bills, {failed} not read")
     return 1 if failed and failed == len(todo) else 0
+
+
+def kalendar_cmd(args) -> int:
+    """The Assembly's calendar for a span (kalendar.py) → data/<N>/kalendar.json, each event in the convocation of its
+    day: from --from to --to, a month an answer (by default from a week back to three weeks ahead). An event keeps the
+    day and hour it was first seen; a press conference its groups named word for word, its archive file and its YouTube
+    video where exactly one has its title. --count says how many answers the span would ask."""
+    from zailiprotiv import kalendar
+    today = dt.date.today()
+    start = dt.date.fromisoformat(args.start) if args.start else today - dt.timedelta(days=7)
+    end = dt.date.fromisoformat(args.end) if args.end else today + dt.timedelta(days=21)
+    spans, s = [], start
+    while s <= end:
+        e = min(end, (s.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1))
+        spans.append((s, e))
+        s = e + dt.timedelta(days=1)
+    print(f"kalendar: {start} to {end}, {len(spans)} answers of the Assembly")
+    if args.count:
+        return 0
+    events = []
+    for s, e in spans:
+        events += kalendar.parse(skupstina.fetch(kalendar.url(s.isoformat(), e.isoformat())).decode("utf-8", "replace"),
+                                 s.isoformat())
+    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+    by_conv: dict[str, list[dict]] = {}
+    for ev in events:
+        conv = next((n for n, c in CONVOCATIONS.items() if ev["day"] and skupstina.within(ev["day"], c)), "")
+        if conv:
+            by_conv.setdefault(conv, []).append(ev)
+    try:
+        videos = kalendar.feed_videos(kalendar.fetch_generic(kalendar.YOUTUBE_FEED).decode("utf-8", "replace"))
+    except OSError as e:
+        videos = []
+        print(f"kalendar: the YouTube feed not read: {e}")
+    for conv, found in sorted(by_conv.items()):
+        files = []
+        if any(ev["kind"] == "konferencija" for ev in found):
+            try:
+                files = kalendar.archive_files(kalendar.fetch_generic(f"{kalendar.VIDEONET}nsrsArhiva{conv}K.htm")
+                                               .decode("utf-8", "replace"))
+            except OSError as e:
+                print(f"kalendar: the broadcaster's archive of {conv} not read: {e}")
+        members_ = (jsonfile.load(common.ROOT / conv / "members.json", {}) or {}).get("members") or []
+        groups = sorted({m.get("group", "") for m in members_ if m.get("group")})
+        path = common.ROOT / conv / "kalendar.json"
+        before = jsonfile.load(path, {}) or {}
+        kept = json.loads(json.dumps(before.get("events") or {}))
+        for ev in found:
+            k = kalendar.key(ev)
+            old = kept.get(k, {})
+            row = {**ev, "seen": old.get("seen") or now}
+            if ev["kind"] == "konferencija":
+                row["groups"] = kalendar.groups_named(ev["title"], groups)
+                tied = kalendar.tie(ev, files, videos)
+                for f in ("recording", "youtube"):  # a tie once made stays, the feed keeps only the last 15
+                    if tied.get(f) or old.get(f):
+                        row[f] = tied.get(f) or old[f]
+            kept[k] = row
+        store = {"source": kalendar.AJAX, "events": kept}
+        store["fetched"] = now if kept != before.get("events") or "fetched" not in before else before["fetched"]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(jsonfile.dumps(store, "events"), encoding="utf-8", newline="\n")
+        conf = [r for r in kept.values() if r["kind"] == "konferencija"]
+        print(f"kalendar {conv}: {len(kept)} events kept ({len(conf)} press conferences, "
+              f"{sum(1 for r in conf if r.get('recording'))} with their archive file, "
+              f"{sum(1 for r in conf if r.get('youtube'))} with a YouTube video)")
+    return 0

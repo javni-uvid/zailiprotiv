@@ -125,6 +125,7 @@ uv run zailiprotiv votes               # every roll call not read yet → votes/
 uv run zailiprotiv unread              # the roll calls listed and not read, if any
 uv run zailiprotiv offices --unread    # the committees and delegations whose members were not all read
 uv run zailiprotiv --convocation 14 odbori --count  # the committees' sittings: how many pages a reading would ask
+uv run zailiprotiv kalendar --count    # the Assembly's calendar (press conferences, committees): answers a span would ask
 uv run zailiprotiv bills               # each bill's memorandum → bills/ (scans by OCR: tesseract, srp)
 uv run zailiprotiv link                # each law's kind, area, roll calls and final vote
 uv run zailiprotiv transcripts         # the stenographic notes → transcripts/
