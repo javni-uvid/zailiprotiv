@@ -7,7 +7,13 @@
       "lat": "Šta institucije Srbije rade, iz dokumenata koje same objavljuju. Ista pravila za sve, svaka cifra sa izvorom, bez ocena.",
       "cyr": "Шта институције Србије раде, из докумената које саме објављују. Иста правила за све, свака цифра са извором, без оцена."
     },
-    "principles": {"lat": "Načela", "cyr": "Начела"}
+    "principles": {"lat": "Načela", "cyr": "Начела"},
+    "theme": {
+      "label": {"lat": "Tema", "cyr": "Тема"},
+      "light": {"lat": "Svetla", "cyr": "Светла"},
+      "dark": {"lat": "Tamna", "cyr": "Тамна"},
+      "device": {"lat": "Kao na uređaju", "cyr": "Као на уређају"}
+    }
   },
   "sites": [
     {

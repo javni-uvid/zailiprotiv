@@ -18,3 +18,12 @@
     <li><a href="{site.url}">{site.name}</a><span>{site.about}</span></li>
   </ul>
 </section>
+
+<!-- The reader's theme, after the footer block (29 Nov 2026, the maintainer: "Ujednači prekidače"; Za ili Protiv's
+     form): light, dark or as the device, kept in this browser only under "tema", sent nowhere. Hidden until tema.js
+     shows it: without the script the page follows the device. {family.theme.*} from sites.json. -->
+<p class="ju-tema" role="group" aria-label="{family.theme.label}" hidden>{family.theme.label}: <button type="button" data-tema="light">{family.theme.light}</button><button type="button" data-tema="dark">{family.theme.dark}</button><button type="button" data-tema="">{family.theme.device}</button></p>
+
+<!-- In <head>, before the stylesheets, so the chosen theme is there before the first paint (no flash). -->
+<script>try{var t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<!-- At the end of <body> (or deferred): tema.js, copied beside osnova.css. -->

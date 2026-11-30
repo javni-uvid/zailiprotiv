@@ -42,7 +42,7 @@
   overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
 .ju-bar-in::-webkit-scrollbar { display: none; }
 .ju-bar a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; color: var(--ju-muted); text-decoration: none; }
-.ju-bar a:hover { color: var(--ju-fg); text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .ju-bar a:hover { color: var(--ju-fg); text-decoration: underline; text-underline-offset: 3px; } }  /* a hover sticks after a tap (telefon.md 78) */
 .ju-bar .ju-name { font-family: var(--ju-serif); font-weight: 700; font-size: var(--ju-t-2); color: var(--ju-fg); margin-right: auto; padding-right: .6rem; }
 .ju-bar a[aria-current] { color: var(--ju-fg); font-weight: 600; }
 .ju-mark { width: 1.05em; height: 1.05em; flex: none; }
@@ -54,10 +54,17 @@
 /* The family's block in a site's footer: what the family promises, and its sites with a line on each. */
 .ju-foot { border-top: 1px solid var(--ju-line); margin-top: 2rem; padding: 1.4rem 0 .4rem; font: var(--ju-t-2)/1.5 var(--ju-sans); color: var(--ju-muted); }
 .ju-foot h2 { font: 700 var(--ju-t-4)/1.2 var(--ju-serif); color: var(--ju-fg); margin: 0 0 .3rem; }
-.ju-foot h2 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .45rem; }
+.ju-foot h2 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .45rem; min-height: 1.5rem; }  /* 24 px at least (WCAG 2.5.8; it was 22) */
 .ju-foot p { margin: 0 0 .8rem; max-width: 62ch; }
 .ju-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .ju-foot li { padding: .5rem 0; }
 .ju-foot li a { color: var(--ju-fg); font-weight: 600; text-underline-offset: 2px; }
 .ju-foot li span { display: block; }
 @media print { .ju-foot { display: none; } }
+
+/* The reader's theme, after the footer block: three buttons, the one chosen marked (aria-pressed). */
+.ju-tema { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 1rem 0 .4rem; color: var(--ju-muted); font: var(--ju-t-2)/1.5 var(--ju-sans); }
+.ju-tema button { min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--ju-line); border-radius: 999px; background: var(--ju-bg); color: var(--ju-fg); font: inherit; cursor: pointer; }
+.ju-tema button[aria-pressed="true"] { border-color: var(--ju-fg); font-weight: 700; }
+.ju-tema[hidden] { display: none; }  /* without the script the page simply follows the device */
+@media print { .ju-tema { display: none; } }
