@@ -27,7 +27,9 @@ def test_a_sitting_with_its_documents_and_recording():
     joined = {b["bill"]: b["matched"] for b in s["bills"]}
     assert joined == {"14_saziv_2444-26_lat.json": "Predlog zakona o Pravosudnoj akademiji",
                       "14_saziv_2594-26_lat..json": "Predloga zakona o izmeni i dopuni Zakona o javnom dugu"}
-    assert "Predlog zakona o izmenama i dopuni Zakona o budžetu Republike Srbije za 2026. godinu" in s["named"]
+    # a named title runs past a comma ("…za 2026. godinu, sa Predlogom odluke …"); the join finds a title inside it
+    assert any(n.startswith("Predlog zakona o izmenama i dopuni Zakona o budžetu Republike Srbije za 2026. godinu, sa ")
+               for n in s["named"])
     assert all(n.lower().startswith("predlog") and " zakona " in n for n in s["named"])
 
 
@@ -71,6 +73,9 @@ def test_named_bills_end_where_the_title_ends():
             "Na Predlog zakona podneto je 14 amandmana. Predloga zakona o slobodnim zonama, koji je podneo poslanik.")
     assert odbori.named(text) == ["Predlog zakona o budžetu Republike Srbije za 2027. godinu",
                                   "Predloga zakona o slobodnim zonama"]
+    budget = "Predlog zakona o budžetu Republike Srbije za 2026. godinu, sa Predlogom odluke o davanju saglasnosti"
+    assert odbori.named(budget + ", koji je podnela Vlada.") == [budget]
+    assert odbori.join_bills(budget, {"b.json": budget}) == [{"bill": "b.json", "matched": budget}]
 
 
 def test_two_bills_of_one_title_join_neither():
