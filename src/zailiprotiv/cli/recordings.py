@@ -133,8 +133,11 @@ def govor_cmd(args) -> int:
             # minutes of the 24th would have stood under no list, for the 17th).
             group = t.get("grupa", "") or ("" if t.get("uloga") or not m else translit.latin(m["group"]))
             return {"ime": t["ime"], "adresa": t["adresa"], "grupa": group, "uloga": t.get("uloga", "")}
-        words = translit.latin(speaker).title().split()
-        name = " ".join(words[-1:] + words[:-1])
+        if m and k != mps.key(speaker):  # mended: the list's spelling ("НЕШКОВИЋ АЛЕКСАНДАР", surname first), not the
+            name = " ".join(translit.latin(m["name"]).title().split())  # notes' (30 Nov 2026: "neskoivic-aleksandar")
+        else:
+            words = translit.latin(speaker).title().split()
+            name = " ".join(words[-1:] + words[:-1])
         return {"ime": name, "adresa": site_slug(name, 60) if m else "", "grupa": translit.latin(m["group"]) if m else "",
                 "uloga": translit.latin(m["group"]) if m else ""}
 

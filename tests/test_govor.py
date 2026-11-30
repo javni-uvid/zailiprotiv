@@ -286,6 +286,35 @@ def test_a_speaker_seen_first_on_a_day_without_groups_has_the_lists_group(tmp_pa
                                                                   ("Bakić Jovo", "", "Lista s potpisa")]
 
 
+def test_a_name_misspelt_in_the_notes_takes_the_lists_spelling_and_address(tmp_path, monkeypatch):
+    """30 Nov 2026: the notes of 19 Nov wrote "АЛЕКСАНДАР НЕШКОИВИЋ"; the speech was his, but stood under the address
+    "neskoivic-aleksandar", which no page has, as the name was mended only to find his group."""
+    import json
+    from types import SimpleNamespace
+    from zailiprotiv.cli import common, recordings
+    c = tmp_path / "15"
+    for d in ("snimak", "uzivo", "transcripts", "reci"):
+        (c / d).mkdir(parents=True)
+
+    def write(path, data):
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    url = "https://x/a.mp4"
+    text = "један два три четири пет шест седам осам девет десет"
+    write(c / "videos.json", {"days": {"2026-11-19": [{"part": 1, "url": url}]}})
+    write(c / "arhiva.json", {url: {"od": 1000, "trajanje": 100}})
+    write(c / "members.json", {"members": [{"name": "НЕШКОВИЋ АЛЕКСАНДАР", "group": "Студентска листа"}]})
+    write(c / "transcripts" / "1.json", {"days": [{"day": 3, "listed_date": "2026-11-19"}], "speeches": {
+        "1": {"day": 3, "speaker": "АЛЕКСАНДАР НЕШКОИВИЋ", "chair": False, "text": text}}})
+    (c / "reci" / "a.jsonl").write_text(json.dumps({"reci": [[i, i + 1, w] for i, w in enumerate(text.split())]}),
+                                        encoding="utf-8")
+    monkeypatch.setattr(common, "ROOT", tmp_path)
+    monkeypatch.setattr(common, "CONVOCATION", "15")
+    recordings.govor_cmd(SimpleNamespace(day="2026-11-19", heard=str(c / "reci"), note="", dry_run=False))
+    turns = json.loads((c / "snimak" / "2026-11-19.json").read_text(encoding="utf-8"))["govori"]
+    assert [(t["ime"], t["adresa"], t["grupa"]) for t in turns] == [("Nešković Aleksandar", "neskovic-aleksandar",
+                                                                    "Studentska lista")]
+
+
 def test_a_file_the_archive_cut_inside_has_a_clock_for_each_stretch():
     """24 Nov 2026: 12 minutes of the first file were published 70 minutes late, the break being cut out of it."""
     f = {"url": "u", "od": 5000, "delovi": [{"sek": 0, "od": 1000}, {"sek": 100, "od": 5000}]}
