@@ -12,6 +12,9 @@ on:
       convocation:
         description: "Convocation (15, 14)"
         default: "15"
+      again:
+        description: "The Assembly's ids of sittings to read again, space between"
+        default: ""
       count:
         description: "Only read the listing and say how many sittings would be read"
         type: boolean
@@ -39,10 +42,12 @@ jobs:
         env:
           IN_CONVOCATION: ${{ inputs.convocation || '15' }}
           IN_COUNT: ${{ inputs.count && '--count' || '' }}
+          IN_AGAIN: ${{ inputs.again }}
         run: |
+          case "${IN_AGAIN}" in *[!0-9\ ]*) echo "::error::odbori: ids are numbers"; exit 1 ;; esac
           case "${IN_CONVOCATION}" in 14|15) ;; *) echo "::error::odbori: no listing for convocation ${IN_CONVOCATION}"; exit 1 ;; esac
           pip install uv==0.13.9 && uv sync --frozen
-          uv run zailiprotiv --convocation "${IN_CONVOCATION}" odbori ${IN_COUNT}
+          uv run zailiprotiv --convocation "${IN_CONVOCATION}" odbori ${IN_COUNT} --again "${IN_AGAIN}"
       - name: Commit
         if: ${{ !inputs.count }}
         env:

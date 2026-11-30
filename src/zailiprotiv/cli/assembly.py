@@ -657,6 +657,7 @@ def odbori_cmd(args) -> int:
     found = odbori.listed(odbori.LISTINGS[conv], known=frozenset() if args.count else set(kept))
     today = dt.date.today()
     recent = {sid for sid, s in kept.items() if s.get("day") and (today - dt.date.fromisoformat(s["day"])).days <= args.recent}
+    recent |= {sid for sid in (args.again or "").replace(",", " ").split() if sid in kept}  # read again by hand
     todo = [(u, t) for u, t in found if odbori.page_id(u) not in kept] + \
            [(s["url"], s["title"]) for sid, s in kept.items() if sid in recent]
     print(f"odbori {conv}: listed {len(found)}, kept {len(kept)}, to read {len(todo)} "
@@ -671,8 +672,12 @@ def odbori_cmd(args) -> int:
         except skupstina.FetchError as e:
             failed += 1
             print(f"odbori: not read {url}: {e}")
+    # A listing may show another convocation's sittings beside its own (the Fourteenth's archive showed the
+    # Fifteenth's first): each convocation keeps the sittings of its own dates.
+    for sid in [sid for sid, s in kept.items() if s.get("day") and not skupstina.within(s["day"], CONVOCATIONS[conv])]:
+        del kept[sid]
     for s in kept.values():  # bills that came later join too
-        s["bills"] = odbori.join_bills("; ".join(s.get("named") or []), bills_)
+        s["bills"] = odbori.join_bills("; ".join(s.get("named") or []), bills_, s.get("day", ""))
     before = jsonfile.load(path, {}) or {}
     store = {"listing": odbori.LISTINGS[conv], "sittings": kept}
     # "fetched" moves only with what was read, so a run that found nothing new commits nothing

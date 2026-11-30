@@ -83,14 +83,36 @@ def test_the_command_reads_only_what_is_new_and_commits_nothing_when_nothing_is(
     from zailiprotiv import cli, skupstina
     from zailiprotiv.cli import common
     monkeypatch.setattr(common, "ROOT", tmp_path)
-    (tmp_path / "15").mkdir()
+    (tmp_path / "14").mkdir()
     url = BASE + "/45._седница_Одбора_за_уставна.53918.43.html"
     monkeypatch.setattr(odbori, "listed", lambda listing, known=frozenset(): [(url, "45. седница Одбора")])
     asked = []
     monkeypatch.setattr(skupstina, "fetch", lambda u: asked.append(u) or page("odbor-sednica.53918.43.html").encode())
-    assert cli.main(["--convocation", "15", "odbori", "--recent", "0"]) == 0
-    path = tmp_path / "15" / "odbori.json"
+    assert cli.main(["--convocation", "14", "odbori", "--recent", "0"]) == 0
+    path = tmp_path / "14" / "odbori.json"
     first = path.read_text(encoding="utf-8")
     assert json.loads(first)["sittings"]["53918"]["day"] == "2026-08-25" and asked == [url]
-    assert cli.main(["--convocation", "15", "odbori", "--recent", "0"]) == 0
+    assert cli.main(["--convocation", "14", "odbori", "--recent", "0"]) == 0
     assert asked == [url] and path.read_text(encoding="utf-8") == first  # nothing asked, nothing changed
+    # the Fifteenth's file keeps none of it: a sitting outside a convocation's dates is not its own
+    (tmp_path / "15").mkdir()
+    assert cli.main(["--convocation", "15", "odbori", "--recent", "0"]) == 0
+    assert json.loads((tmp_path / "15" / "odbori.json").read_text(encoding="utf-8"))["sittings"] == {}
+
+
+def test_a_title_several_bills_share_joins_the_one_in_procedure_that_day():
+    bills = {"2024.json": {"title": "Predlog zakona o izmenama Zakona o akcizama", "submitted": "2024-10-01", "passed": "2024-11-27"},
+             "2026.json": {"title": "Predlog zakona o izmenama Zakona o akcizama", "submitted": "2026-08-07", "passed": "2026-08-31"}}
+    text = "Predlog zakona o izmenama Zakona o akcizama"
+    assert odbori.join_bills(text, bills, "2026-08-25") == [{"bill": "2026.json", "matched": text}]
+    assert odbori.join_bills(text, bills, "2025-06-01") == []  # neither in procedure: none
+    assert odbori.join_bills(text, bills) == []  # no day: none
+
+
+def test_dashes_and_quotes_compare_as_one_and_an_abbreviation_ends_no_title():
+    title = "Predlog zakona o potvrđivanju Sporazuma o imunitetima organizacije – INTERPOL"
+    assert odbori.join_bills("Predloga zakona o potvrđivanju Sporazuma o imunitetima organizacije - INTERPOL",
+                             {"i.json": title}) == [{"bill": "i.json", "matched":
+                                                     "Predloga zakona o potvrđivanju Sporazuma o imunitetima organizacije - INTERPOL"}]
+    assert odbori.named("Razmotren je Predlog zakona o potvrđivanju Izmene i dopune br. 2 Sporazuma o zajmu, koji je "
+                        "podnela Vlada.") == ["Predlog zakona o potvrđivanju Izmene i dopune br. 2 Sporazuma o zajmu"]
