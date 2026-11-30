@@ -338,6 +338,8 @@ def count(*, debates: dict, people: dict, convs: list, items_by_conv: dict, phot
             for n, sur in present([x for x in notes["speeches"].values()]).items():
                 everyone_c.setdefault(n, sur)
         for url, notes in debates.get(c, {}).items():
+            if not notes.get("speeches"):  # a page with no notes yet (or none at all) is no row of "Po sednicama"
+                continue
             whole = debates_.whole_names(notes["speeches"].values())  # "ОБРАДОВИЋ" alone → the one Obradović of the sitting
             speeches = [{**notes["speeches"][k], "key": k, "text": spoken(notes["speeches"][k]["text"]),
                          "speaker": whole.get(notes["speeches"][k]["speaker"], notes["speeches"][k]["speaker"])}

@@ -52,3 +52,21 @@ def test_the_measure_goes_to_the_mp_and_says_how_the_notes_write_the_name():
     floor = pages_floor.count(debates={"15": {"s": notes}}, people=people, convs=[("15", None)], items_by_conv={}, seated=seated)
     [e] = [e for e in floor.by_conv[0]["events"] if e["type"] == "mera"]
     assert e["likely"]["slug"] == "brnabic-ana" and "zapisano „" not in e["why"]
+
+
+def test_a_sitting_without_notes_is_no_row_of_the_table():
+    """An empty record (a page with no notes) gave "Po sednicama" a row with no title and 0 days (30 Nov 2026)."""
+    from zailiprotiv import pages_floor
+    people = {"миленко јованов": SimpleNamespace(name="Jovanov Milenko", slug="jovanov-milenko")}
+    notes = {"agenda": {}, "amendments": [],
+             "days": [{"day": 1, "url": "", "title": "СТЕНОГРАФСКЕ БЕЛЕШКЕ - Прва седница", "date": "2026-11-25",
+                       "listed_date": "2026-11-25"}],
+             "speeches": {"00001": {"day": 1, "speaker": "МИЛЕНКО ЈОВАНОВ", "chair": False, "part": "other", "items": [],
+                                    "text": "Поштовани, ово је мој говор о дневном реду."},
+                          "00002": {"day": 1, "speaker": "ПРЕДСЕДНИК", "chair": True, "part": "other", "items": [],
+                                    "text": "Молим вас за мир. Ја морам поново да вам изрекнем опомену."}}}
+    empty = {"agenda": {}, "amendments": [], "days": [], "speeches": {}}
+    seated = {"миленко јованов": [__import__("datetime").date(2026, 11, 19)]}
+    floor = pages_floor.count(debates={"15": {"s": notes, "e": empty}}, people=people, convs=[("15", None)],
+                              items_by_conv={}, seated=seated)
+    assert [r["url"] for r in floor.by_conv[0]["table"]] == ["s"] and floor.by_conv[0]["sittings"] == 1

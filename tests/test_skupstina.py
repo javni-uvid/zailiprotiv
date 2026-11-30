@@ -11,6 +11,9 @@ LISTING = """<html><body>
 <a href="/Седмо_ванредно_заседање_Народне.53524.43.html">Седмо ванредно заседање Народне скупштине</a>
 <a href="/Трећа_седница_Првог_редовног.53241.43.html">Трећа седница Првог редовног заседања</a>
 <a href="/Брнабић_на_самиту.54089.43.html">Брнабић на самиту Европске политичке заједнице</a>
+<a href="/Прва_седница_Одбора_за_уставна.54125.43.html">Прва седница Одбора за уставна питања и законодавство</a>
+<a href="/Чланови_српске_делегације_учествовали.54092.43.html">Чланови српске делегације учествовали на заседању Поткомитета за спољне послове Парламентарне скупштине Савета Европе у Њујорку</a>
+<a href="/Одржане_консултације_уочи_конститутивне.54095.43.html">Одржане консултације уочи конститутивне седнице Народне скупштине</a>
 <a href="/Sedmo_vanredno.53525.941.html">Sedmo vanredno zasedanje</a>
 </body></html>"""
 
@@ -100,7 +103,9 @@ def test_archive_sittings_follow_pages_and_cyrillic_twin():
         listing: '<a href="/aktivnosti/x/prva-sednica.53525.941.html">Prva sednica Prvog redovnog zasedanja</a>'
                  '<a href="?offset=20">2</a>',
         listing + "?offset=20": '<a href="/aktivnosti/x/druga-sednica.53601.941.html">Druga sednica Drugog '
-                                'vanrednog zasedanja</a><a href="?offset=0">1</a><a href="/o-nama.12.941.html">O nama</a>',
+                                'vanrednog zasedanja</a><a href="?offset=0">1</a><a href="/o-nama.12.941.html">O nama</a>'
+                                '<a href="/clanovi.54093.941.html">Članovi srpske delegacije učestvovali na zasedanju '
+                                'Potkomiteta za spoljne poslove</a>',
     }
     found = skupstina.archive_sittings(listing, lambda u: pages.get(u, pages[listing]).encode())
     assert [s.url for s in found] == ["https://www.parlament.gov.rs/sednica.53524.43.html",
@@ -134,3 +139,26 @@ def test_the_index_command_keeps_the_sittings_and_names_a_later_convocations(tmp
     kept = json.loads(out.read_text(encoding="utf-8"))["sittings"]
     assert kept[sitting.url]["votes"] == [["1. Предлог", BASE + "/1.pdf"]] and kept[sitting.url]["starts"] == "2026-07-10"
     assert "::notice::A later convocation's sitting is listed: Прва седница у Петнаестом сазиву" in capsys.readouterr().out
+
+
+def test_only_plenary_sittings_are_sittings():
+    """A title naming another body, or news about one, is no plenary sitting (30 Nov 2026: a committee's sitting and a
+    delegation's news had come into the index from the listings' margins); every sitting kept in data/ is one."""
+    from pathlib import Path
+    for title in ("Прва седница Одбора за уставна питања и законодавство",
+                  "Заједничка седница Одбора за финансије и Одбора за привреду",
+                  "Седница Пододбора за спорт", "Прва седница Анкетног одбора", "Седница Комисије за етику",
+                  "Чланови српске делегације учествовали на заседању Поткомитета за спољне послове",
+                  "Članovi srpske delegacije učestvovali na zasedanju Potkomiteta za spoljne poslove",
+                  "Одржане консултације уочи конститутивне седнице Народне скупштине",
+                  "Седница Колегијума Народне скупштине", "Јавно слушање на седници"):
+        assert not skupstina.plenary(title), title
+    for title in ("Прва седница Народне скупштине Републике Србије у Петнаестом сазиву",
+                  "Десето ванредно заседање Народне скупштине Републике Србије у Четрнаестом сазиву",
+                  "Трећа посебна седница Народне скупштине", "Прво ванредно заседање сазвано на захтев посланика",
+                  "Peta sednica Drugog redovnog zasedanja Narodne skupštine Republike Srbije u Trinaestom sazivu"):
+        assert skupstina.plenary(title), title
+    data = Path(__file__).resolve().parents[1] / "data"
+    for path in data.glob("*/index.json"):
+        for url, s in json.loads(path.read_text(encoding="utf-8")).get("sittings", {}).items():
+            assert skupstina.plenary(s.get("title", "")), (path.parent.name, url)

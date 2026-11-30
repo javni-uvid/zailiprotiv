@@ -125,11 +125,22 @@ def is_vote_pdf(url: str) -> bool:
     return any(p.lower() in path.lower() for p in VOTES_PATHS) and path.lower().endswith(".pdf")
 
 
+# A title naming another body than the Assembly in plenary, or news about something else: a committee's sitting
+# ("Прва седница Одбора за уставна питања …"), a delegation at another assembly ("… учествовали на заседању Поткомитета
+# …"), consultations before a sitting. The listings carry such items in their margins (30 Nov 2026).
+_NOT_PLENARY = re.compile(r"odbor|komisij|potkomitet|delegacij|konsultacij|slušanj|kolegijum", re.I)
+
+
+def plenary(title: str) -> bool:
+    """Whether a listed title with "sitting" or "session" in it can be one of the Assembly's plenary sittings."""
+    return not _NOT_PLENARY.search(latin(title))
+
+
 def is_sitting(url: str, text: str) -> bool:
     """A link to a sitting's Cyrillic page. The listings also carry other news in their margins."""
     path = urllib.parse.unquote(urllib.parse.urlsplit(url).path)
     t = text.lower()
-    return path.endswith(".43.html") and ("седниц" in t or "заседањ" in t)
+    return path.endswith(".43.html") and ("седниц" in t or "заседањ" in t) and plenary(text)
 
 
 @dataclass
@@ -294,7 +305,7 @@ def archive_sittings(listing: str, get: Callable[[str], bytes] = fetch) -> list[
                 todo.append(url)
             m = re.search(r"\.(\d+)\.941\.html$", urllib.parse.unquote(url))
             low = latin(text).lower()
-            if m and ("sednic" in low or "zasedanj" in low):
+            if m and ("sednic" in low or "zasedanj" in low) and plenary(text):
                 cyr = f"{BASE}/sednica.{int(m.group(1)) - 1}.43.html"
                 if cyr not in seen:
                     seen.add(cyr)
