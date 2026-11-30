@@ -136,6 +136,19 @@ as the change. The principles and the rules of work are in AGENTS.md.
   brings nothing new, and the sittings of the last two weeks again (minutes and reports are attached later).
   **Not taken: who chaired, who came, who was absent**, nor the text (the maintainer, 30 Nov 2026: "nemoj raditi to sa
   prisustvom"). The Fifteenth first, the Fourteenth once by hand. No page reads the file.
+- **The Assembly's calendar, press conferences first, as data** (30 Nov 2026, the maintainer, asked whether press
+  conferences should go in beside the committees: "Obavezno, ovo nam je bitno i za glavna zasedanja parlamentarna koja sad
+  obrađujemo"; `kalendar.py`, `zailiprotiv kalendar`, the **kalendar** workflow on weekday evenings). The calendar's page
+  shows one day, but the script behind it (`/php/calendar/calendar_ajax.php?display=list&startDate=…&endDate=…`) gives any
+  span, past or to come, in one answer: a month an answer, so the whole Fourteenth is 34. Every event is kept by one rule,
+  by day and hour as written ("10.30", or "30 минута након завршетка Прве седнице …"), with its title and place as
+  written, its notice or convening document, the kind read from its title alone (konferencija, odbor, sala, slusanje,
+  ostalo) and the day and hour it was first seen (how far ahead the Assembly announces). A press conference names a group
+  only where one of the convocation's groups' names stands in its title word for word; an MP stands there in the genitive,
+  never the list's name, so none is named. Its recording is the broadcaster's archive file of the same title and day
+  (`nsrsArhiva<N>K.htm`), its YouTube video the channel's feed entry of the same title and day; one that two fit is tied to
+  neither, and a tie once made stays (the feed keeps only the last 15). The broadcaster and YouTube are asked as a browser
+  asks. Nothing is chosen by who holds a conference; no summary, no transcript, no model. No page reads the files.
 
 ## Laws
 

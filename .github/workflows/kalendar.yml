@@ -1,0 +1,57 @@
+# The Assembly's calendar of events (kalendar.py) → data/<N>/kalendar.json, committed: press conferences, committees'
+# sittings, plenary sittings and the rest, each with the day it was first seen. On weekday evenings for a week back and
+# three weeks ahead; by hand for another span (a month an answer), or with "count" to learn how many answers it asks.
+# Nothing on the site reads the files yet.
+name: kalendar
+
+on:
+  schedule:
+    - cron: "47 19 * * 1-5"  # 20:47 in Belgrade (winter), on weekdays
+  workflow_dispatch:
+    inputs:
+      from:
+        description: "First day, YYYY-MM-DD (a week back if empty)"
+        default: ""
+      to:
+        description: "Last day, YYYY-MM-DD (three weeks ahead if empty)"
+        default: ""
+      count:
+        description: "Only say how many answers the span would ask"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kalendar
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.ref }}  # as it is when the run begins, not when it was asked for
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Read the calendar
+        env:
+          IN_FROM: ${{ inputs.from }}
+          IN_TO: ${{ inputs.to }}
+          IN_COUNT: ${{ inputs.count && '--count' || '' }}
+        run: |
+          for d in "${IN_FROM}" "${IN_TO}"; do
+            case "$d" in ""|[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;; *) echo "::error::kalendar: not a day: $d"; exit 1 ;; esac
+          done
+          pip install uv==0.13.9 && uv sync --frozen
+          uv run zailiprotiv kalendar ${IN_FROM:+--from "$IN_FROM"} ${IN_TO:+--to "$IN_TO"} ${IN_COUNT}
+      - name: Commit
+        if: ${{ !inputs.count }}
+        run: |
+          git add data/*/kalendar.json
+          git diff --cached --quiet && exit 0
+          sh tools/predaj.sh "The Assembly's calendar of events"

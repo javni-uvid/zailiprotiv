@@ -4,6 +4,7 @@ rules:
   artipacked:
     ignore:
       - fixtures.yml
+      - kalendar.yml
       - mp-years.yml
       - notes.yml
       - odbori.yml

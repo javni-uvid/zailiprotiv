@@ -1,0 +1,65 @@
+"""The Assembly's calendar (kalendar.py), from its answer for 16 Nov – 20 Dec 2026 as given on 30 Nov 2026 (cut to some
+days), the broadcaster's archive of the Fifteenth's press conferences and the channel's feed of that day (cut)."""
+
+from pathlib import Path
+
+from zailiprotiv import kalendar
+
+PAGES = Path(__file__).parent / "fixtures" / "pages"
+
+
+def read(name: str) -> str:
+    return (PAGES / name).read_text(encoding="utf-8")
+
+
+def events():
+    return kalendar.parse(read("kalendar-2026-11-16.html"), "2026-11-16")
+
+
+def test_every_event_by_one_rule_in_its_order():
+    ev = events()
+    assert [e["day"] for e in ev] == sorted(e["day"] for e in ev)
+    first = ev[0]
+    assert (first["day"], first["hour"], first["kind"]) == ("2026-11-24", "10:00", "sala")
+    assert first["title"] == "наставак Прве седнице Народне скупштине Републике Србије у Петнаестом сазиву"
+    assert first["place"] == "Дом Народне скупштине, Трг Николе Пашића 13"
+    after = ev[1]  # an hour as words: kept as written, with no hour of ours
+    assert after["kind"] == "konferencija" and after["hour"] == ""
+    assert after["when"] == "30 минута након завршетка Прве седнице Народне скупштине Републике Србије"
+    assert after["document"].endswith("/15_saziv/Najava-KZN PG Studentska lista 2411.doc")
+    kinds = {e["kind"] for e in ev}
+    assert {"sala", "konferencija", "odbor", "ostalo"} <= kinds
+    committees = [e for e in ev if e["kind"] == "odbor" and e["day"] == "2026-12-02"]
+    assert len(committees) == 15 and committees[0]["hour"] == "09:30"  # convened two days ahead
+    visit = [e for e in ev if e["day"] == "2026-12-04"][0]  # no document: the title alone
+    assert visit["document"] == "" and visit["kind"] == "ostalo" and visit["hour"] == "12:30"
+
+
+def test_a_group_is_named_only_word_for_word_and_no_mp_at_all():
+    groups = ["Студентска листа", "Александар Вучић - Србија побеђује"]
+    by_title = {e["title"]: kalendar.groups_named(e["title"], groups) for e in events() if e["kind"] == "konferencija"}
+    assert by_title["конференција за новинаре Посланичке групе „Студентска листа“"] == ["Студентска листа"]
+    assert by_title["конференција за новинаре народних посланика Миленка Јованова и Ане Брнабић"] == []
+    assert by_title["конференција за новинаре народне посланице Ане Брнабић"] == []
+
+
+def test_a_conference_is_tied_to_its_file_and_video_by_its_title():
+    files = kalendar.archive_files(read("videonet-nsrsArhiva15K.htm"))
+    videos = kalendar.feed_videos(read("youtube-feed.xml"))
+    assert ("2026-11-25", "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026112512.mp4") in [(d, f) for d, _, f in files]
+    ties = {(e["day"], e["title"]): kalendar.tie(e, files, videos) for e in events() if e["kind"] == "konferencija"}
+    assert ties[("2026-11-25", "конференција за новинаре Посланичке групе „Студентска листа“")] == {
+        "recording": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026112512.mp4", "youtube": "D665kTDX2d4"}
+    assert ties[("2026-11-25", "конференција за новинаре народних посланика Миленка Јованова и Ане Брнабић")] == {
+        "recording": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026112511.mp4", "youtube": "5m5VIrAURKg"}
+    assert ties[("2026-11-30", "конференција за новинаре народне посланице Ане Брнабић")] == {}  # not in the archive yet
+
+
+def test_a_span_into_the_next_year():
+    page = '<li class="date">четвртак, 31. децембар</li><li class="date">петак, 1. јануар</li><li class="">10.00 - x</li>'
+    assert [e["day"] for e in kalendar.parse(page, "2026-12-20")] == ["2027-01-01"]
+
+
+def test_the_key_is_the_day_and_the_title():
+    e = events()[0]
+    assert kalendar.key(e).startswith("2026-11-24-") and kalendar.key(e) == kalendar.key(dict(e))
