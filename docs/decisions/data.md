@@ -159,6 +159,20 @@ as the change. The principles and the rules of work are in AGENTS.md.
   (`nsrsArhiva<N>K.htm`), its YouTube video the channel's feed entry of the same title and day; one that two fit is tied to
   neither, and a tie once made stays (the feed keeps only the last 15). The broadcaster and YouTube are asked as a browser
   asks. Nothing is chosen by who holds a conference; no summary, no transcript, no model. No page reads the files.
+- **Logging the broadcaster's channels and the calendar for two weeks** (30 Nov 2026, the conductor, under the
+  maintainer's word for groundwork: "uradi bilo koji posao koji nam postavlja temelj (informacije, belezenje itd) ali
+  nista na interfejsu"; `tools/kanali.py`, the **kanali** workflow). Before anything is built on what
+  `videonet.co.rs/nsrsSvi.htm` says is on each of its 24 channels, or on how far ahead the calendar announces: every ten
+  minutes on weekdays (08–21 h Belgrade) the page is read (as a browser asks) and, where a channel shows a title, its
+  stream asked for its list (200 or 404); the calendar for today and the next 14 days once a day (the project's
+  User-Agent). A line is written only on a change, to `kanali.csv` and `kalendar.csv` on the branch `belezenje`, never
+  main and never merged (its own commits, a few a day). It stops by itself after 14 Dec 2026 (`STOP` in the script and
+  the workflow; renewing is changing both). `tools/kanali.py sažetak` says, by one rule for every committee sitting and
+  press conference announced: how many days ahead it was listed, when a channel first showed it and how long after its
+  hour, whether its stream answered 404 meanwhile; the conferences a channel showed that the calendar never listed; the
+  events gone from the calendar. The workflow's token can write to every branch (GitHub gives no narrower one); it
+  pushes only `belezenje`. `zailiprotiv status` counts each convocation's committee sittings and laws with a committee
+  step.
 
 ## Laws
 

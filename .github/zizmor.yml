@@ -5,6 +5,7 @@ rules:
     ignore:
       - fixtures.yml
       - kalendar.yml
+      - kanali.yml
       - mp-years.yml
       - notes.yml
       - odbori.yml
