@@ -30,6 +30,8 @@ jobs:
           IN_RAW: ${{ inputs.raw }}
         run: |
           for u in ${IN_URLS}; do
+            [ -z "${asked:-}" ] || sleep 1  # a second between pages (AGENTS.md: ask the Assembly little)
+            asked=1
             echo "=== $u"
             curl -sS -L --max-time 60 -A "Mozilla/5.0 (zailiprotiv.rs peek)" "$u" -o page.html -w "%{http_code} %{size_download} bytes\n" || continue
             case "$(head -c 2 page.html)" in

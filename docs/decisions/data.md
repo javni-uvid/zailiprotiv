@@ -106,6 +106,9 @@ as the change. The principles and the rules of work are in AGENTS.md.
   **The alert:** a sitting newly listed, or a day or agenda that came or changed before a vote at it, opens an issue in the
   repository (`news_of`, `index --tell`, the first step of **votes**), which GitHub mails the maintainer; it says also when
   the day or the agenda could not be read. No secret and nothing on the site.
+- **peek waits a second between pages** (30 Nov 2026, the conductor, from the committees' analysis, which asked 66 pages
+  of the Assembly through it): it read the addresses one after another with no pause, against "ask the Assembly little".
+  It now sleeps a second before every page but the first.
 
 ## Laws
 
