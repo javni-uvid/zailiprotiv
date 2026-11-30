@@ -22,9 +22,8 @@ import urllib.parse
 from collections.abc import Callable
 from html import unescape
 
-from zailiprotiv import months
 from zailiprotiv.config import BASE
-from zailiprotiv.skupstina import fetch, links
+from zailiprotiv.skupstina import _month, fetch, links
 from zailiprotiv.translit import latin
 
 # Where each convocation's committee sittings are listed: the current one's page, or its archive of activities.
@@ -89,13 +88,13 @@ def _day(text: str) -> str:
     m = re.search(r"(\d{1,2})\.\s*([^\W\d]+)\s+(\d{4})", text)
     if not m:
         return ""
-    word = m.group(2).lower()
-    month = next((i for i, n in enumerate(months.CYR, 1) if word.startswith(n[:-1]) or word == n), 0) or \
-        next((i for i, n in enumerate(months.NAMES, 1) if latin(word).startswith(n[:-1])), 0)
+    # the month by its whole word, as written or after a day ("септембра"): "јул" is no "јун" (30 Nov 2026: a match
+    # by the first letters had read every July's sitting as June's, and 51578's "31. јул 2025." as no day)
+    month = _month(m.group(2))
     if not month:
         return ""
     import datetime
-    try:  # a day the calendar has not ("31. јун 2025", the Assembly's own slip on 51578) is no day
+    try:  # a day the calendar has not is no day
         return datetime.date(int(m.group(3)), month, int(m.group(1))).isoformat()
     except ValueError:
         return ""

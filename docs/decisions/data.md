@@ -159,6 +159,11 @@ as the change. The principles and the rules of work are in AGENTS.md.
   (`nsrsArhiva<N>K.htm`), its YouTube video the channel's feed entry of the same title and day; one that two fit is tied to
   neither, and a tie once made stays (the feed keeps only the last 15). The broadcaster and YouTube are asked as a browser
   asks. Nothing is chosen by who holds a conference; no summary, no transcript, no model. No page reads the files.
+- **A month by its whole word** (30 Nov 2026, found in the calendar's back-fill: 73 of the Fifteenth's events dated June
+  2027). Both readers matched a month by its first letters, and "јул" begins as "јун" does: every July's committee sitting
+  was dated June, and the calendar's July events June of the next year. They take `skupstina._month` now (the whole word,
+  as written or after a day). The 138 sittings of the Fourteenth dated June or with no day (51578's "31. јул 2025." had
+  become an impossible "31 June") were read again, and both convocations' calendars removed and read again whole.
 - **Logging the broadcaster's channels and the calendar for two weeks** (30 Nov 2026, the conductor, under the
   maintainer's word for groundwork: "uradi bilo koji posao koji nam postavlja temelj (informacije, belezenje itd) ali
   nista na interfejsu"; `tools/kanali.py`, the **kanali** workflow). Before anything is built on what

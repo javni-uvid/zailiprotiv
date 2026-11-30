@@ -24,7 +24,6 @@ import html as htmllib
 import re
 import urllib.request
 
-from zailiprotiv import months
 from zailiprotiv.config import BASE
 from zailiprotiv.translit import latin
 
@@ -63,8 +62,8 @@ def _day(text: str, start: dt.date) -> str:
     m = re.search(r"(\d{1,2})\.\s*([^\W\d]+)", text)
     if not m:
         return ""
-    word = m.group(2).lower()
-    month = next((i for i, n in enumerate(months.CYR, 1) if word == n or word.startswith(n[:-1])), 0)
+    from zailiprotiv.skupstina import _month
+    month = _month(m.group(2))  # by the whole word: "јул" is no "јун"
     if not month:
         return ""
     year = start.year + (1 if month < start.month else 0)
