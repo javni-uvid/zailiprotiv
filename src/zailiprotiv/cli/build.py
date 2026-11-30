@@ -39,7 +39,7 @@ def static_patch(args) -> int:
 def status(args) -> int:
     """What the data still lacks, per convocation: laws without a final vote, a memorandum, a summary or a debate
     summary; notes read; and the batches still running or refused. Read-only."""
-    from zailiprotiv import batch, profiles, site
+    from zailiprotiv import batch, jsonfile, profiles, site
     rows = []
     for conv in sorted((d.name for d in common.ROOT.iterdir() if (d / "laws.json").exists()), key=int, reverse=True):
         d = common.ROOT / conv
@@ -50,12 +50,15 @@ def status(args) -> int:
                  json.loads((d / "bills" / n).read_text(encoding="utf-8")).get("sections")}
         notes = have("transcripts")
         read = sum(1 for n in notes if json.loads((d / "transcripts" / n).read_text(encoding="utf-8")).get("speeches"))
+        sittings = ((jsonfile.load(d / "odbori.json", {}) or {}).get("sittings") or {}).values()  # committees (odbori.py)
+        in_committee = names & {b["bill"] for s in sittings for b in s.get("bills") or []}
         rows.append((conv, len(laws_), sum(1 for l in laws_ if not l.get("final_vote")), len(names - memos),
-                     len(memos - have("summaries")), len(notes), read, len(have("debates"))))
+                     len(memos - have("summaries")), len(notes), read, len(have("debates")), len(sittings),
+                     len(in_committee)))
     print(f"{'saziv':>5} {'zakona':>7} {'bez konačnog':>13} {'bez obrazl.':>11} {'bez sažetka':>11} "
-          f"{'beleške':>8} {'sa govorima':>11} {'rasprave':>9}")
+          f"{'beleške':>8} {'sa govorima':>11} {'rasprave':>9} {'odbori':>7} {'zakon u odboru':>14}")
     for r in rows:
-        print(f"{r[0]:>5} {r[1]:>7} {r[2]:>13} {r[3]:>11} {r[4]:>11} {r[5]:>8} {r[6]:>11} {r[7]:>9}")
+        print(f"{r[0]:>5} {r[1]:>7} {r[2]:>13} {r[3]:>11} {r[4]:>11} {r[5]:>8} {r[6]:>11} {r[7]:>9} {r[8]:>7} {r[9]:>14}")
     eligible = sum(1 for own in profiles.speeches(common.ROOT).values()
                    if len([s for s in own if len(s["text"].split()) >= profiles.LONG]) >= args.min)
     done = len([f for f in (common.ROOT / "profiles").glob("*.json")])

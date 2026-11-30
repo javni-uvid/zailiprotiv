@@ -1,0 +1,55 @@
+# Logging what the broadcaster's channels show and what the Assembly's calendar announces (tools/kanali.py), every ten
+# minutes on weekdays, onto the branch `belezenje` only (never main, never merged). It stops by itself after STOP
+# (14 Dec 2026), here and in tools/kanali.py: renewing it is changing both. A line is written only on a change.
+name: kanali
+
+on:
+  schedule:
+    - cron: "*/10 7-19 * * 1-5"  # 08:00–20:50 in Belgrade (winter), weekdays
+  workflow_dispatch:
+
+permissions:
+  contents: write  # to push the branch `belezenje`; the default token, no other secret
+
+concurrency:
+  group: kanali
+  cancel-in-progress: false
+
+env:
+  STOP: "2026-12-14"
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Past the stop day?
+        id: when
+        run: |
+          if [ "$(date -u +%F)" \> "${STOP}" ]; then echo "::notice::kanali: past ${STOP}, nothing logged"; echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        if: steps.when.outputs.go == 'yes'
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        if: steps.when.outputs.go == 'yes'
+        with:
+          ref: belezenje
+          path: b
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        if: steps.when.outputs.go == 'yes'
+        with:
+          python-version: "3.12"
+      - name: Log
+        if: steps.when.outputs.go == 'yes'
+        run: |
+          pip install uv==0.13.9 && uv sync --frozen
+          uv run python tools/kanali.py beleži b
+      - name: Send
+        if: steps.when.outputs.go == 'yes'
+        working-directory: b
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          sh ../tools/predaj.sh "What the channels showed and the calendar announced, $(date -u +%FT%H:%M)"
