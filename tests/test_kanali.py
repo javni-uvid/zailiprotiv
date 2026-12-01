@@ -43,3 +43,43 @@ def test_nothing_is_logged_after_the_stop_day(tmp_path):
     late = dt.datetime.fromisoformat(kanali.STOP + "T12:00:00+00:00") + dt.timedelta(days=1)
     assert kanali.log(tmp_path, late, get=lambda u: (_ for _ in ()).throw(AssertionError("asked"))) == 0
     assert not (tmp_path / "kanali.csv").exists()
+
+
+class Clock:
+    """A clock that moves only when slept on."""
+    def __init__(self, at):
+        self.now = at
+        self.slept = 0.0
+
+    def __call__(self):
+        return self.now
+
+    def sleep(self, s):
+        self.now += dt.timedelta(seconds=s)
+        self.slept += s
+
+
+def test_one_run_reads_every_five_minutes_while_open_and_hands_over_to_the_next():
+    utc = dt.timezone.utc
+    c = Clock(dt.datetime(2026, 12, 2, 6, 8, tzinfo=utc))  # a schedule's firing ten hours late, before the window
+    reads, sent = [], []
+    again = kanali.loop(Path("."), sent.append, clock=c, sleep=c.sleep, read=lambda now: reads.append(now) or (1 if len(reads) == 3 else 0))
+    assert again  # the window goes on past this run's share: the next run is started
+    assert reads[0] == dt.datetime(2026, 12, 2, 7, 0, tzinfo=utc)  # waited for 08:00 in Belgrade
+    assert all((b - a).total_seconds() == kanali.STEP for a, b in zip(reads, reads[1:]))
+    assert c.now - dt.datetime(2026, 12, 2, 6, 8, tzinfo=utc) <= dt.timedelta(seconds=kanali.LONGEST + kanali.STEP)
+    gaps = [(dt.datetime.fromisoformat(b[-16:] + "+00:00") - dt.datetime.fromisoformat(a[-16:] + "+00:00")).total_seconds()
+            for a, b in zip(sent, sent[1:])]
+    assert len(sent) > 2 and all(g <= kanali.SEND_EVERY for g in gaps)  # a quiet stretch still sent every half hour
+    assert sent[0].endswith("07:00") and sent[1].endswith("07:10")  # the first state, then the third reading's change at once
+
+
+def test_the_window_overnight_on_a_weekend_and_after_the_stop_day():
+    utc = dt.timezone.utc
+    assert kanali.opens(dt.datetime(2026, 12, 2, 12, 0, tzinfo=utc)) == dt.datetime(2026, 12, 2, 12, 0, tzinfo=utc)
+    assert kanali.opens(dt.datetime(2026, 12, 4, 20, 0, tzinfo=utc)) == dt.datetime(2026, 12, 7, 7, 0, tzinfo=utc)  # Friday → Monday
+    c = Clock(dt.datetime(2026, 12, 2, 19, 55, tzinfo=utc))  # closed, the next opening eleven hours away
+    assert kanali.loop(Path("."), lambda m: None, clock=c, sleep=c.sleep, read=lambda now: 0) is True
+    assert c.slept == kanali.LONGEST  # idle for its share, then the next run waits for the rest
+    late = Clock(dt.datetime.fromisoformat(kanali.STOP + "T20:00:00+00:00"))
+    assert kanali.loop(Path("."), lambda m: None, clock=late, sleep=late.sleep, read=lambda now: 0) is False and late.slept == 0

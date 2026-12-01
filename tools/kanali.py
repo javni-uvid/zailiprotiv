@@ -4,6 +4,7 @@ postavlja temelj (informacije, belezenje itd) ali nista na interfejsu"). Run by 
 minutes on weekdays, until 14 Dec 2026 (STOP below) unless renewed; it writes on the branch `belezenje` only.
 
     uv run python tools/kanali.py beleži <folder>     # one reading: lines appended only where something changed
+    uv run python tools/kanali.py petlja <folder>     # readings every five minutes, sent to the branch (the workflow)
     uv run python tools/kanali.py sažetak <folder>    # what a week of lines says
 
 The folder holds `kanali.csv` (time in UTC, channel, title the channel shows, the stream's answer: 200, 404 or empty
@@ -18,6 +19,7 @@ import csv
 import datetime as dt
 import html
 import json
+import os
 import re
 import sys
 import urllib.error
@@ -25,6 +27,14 @@ import urllib.request
 from pathlib import Path
 
 STOP = "2026-12-14"  # the last day it logs, unless renewed (here and in the workflow)
+# One run of the workflow reads every STEP seconds while the window is open on a weekday (1 Dec 2026: GitHub started the
+# ten-minute schedule once in a day, and that one ten hours late; its hourly ones ran two or three times a day). A run
+# lasts at most LONGEST (a job ends at six hours) and then starts the next one itself, overnight too, so one start keeps
+# it going until STOP. The branch gets the state at least every SEND_EVERY seconds, so that a quiet day is seen read.
+WINDOW = (dt.time(7, 0), dt.time(19, 50))  # UTC: 08:00–20:50 in Belgrade (winter)
+STEP = 300
+LONGEST = 5 * 3600 + 30 * 60
+SEND_EVERY = 1800
 SVI = "https://www.videonet.co.rs/nsrsSvi.htm"
 STREAM = "https://rrr.sz.xlcdn.com/?account=frametv&file={}&type=live&service=wowza&protocol=https&output=playlist.m3u8"
 AGENT = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
@@ -92,6 +102,7 @@ def log(folder: Path, now: dt.datetime | None = None, get=_get, calendar=None) -
         old[name] = [title, answer]
     _append(folder / "kanali.csv", ["vreme", "kanal", "naslov", "prenos"], lines)
     state["channels"] = old
+    state["read"] = t  # the last reading, changed or not
     written = len(lines)
     today = now.date().isoformat()
     if state.get("calendar_day") != today:  # once a day
@@ -106,6 +117,65 @@ def log(folder: Path, now: dt.datetime | None = None, get=_get, calendar=None) -
     state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(f"kanali: {written} lines")
     return written
+
+
+def opens(now: dt.datetime) -> dt.datetime | None:
+    """When the window is next open from `now` (`now` itself while it is open); None past STOP."""
+    day = now.date()
+    for _ in range(8):
+        if day.isoformat() > STOP:
+            return None
+        start = dt.datetime.combine(day, WINDOW[0], dt.timezone.utc)
+        end = dt.datetime.combine(day, WINDOW[1], dt.timezone.utc)
+        if day.weekday() < 5 and now < end:
+            return max(now, start)
+        day += dt.timedelta(days=1)
+    return None
+
+
+def loop(folder: Path, send, clock=None, sleep=None, read=None) -> bool:
+    """One run: wait for the window, read every STEP seconds while it is open, send what changed (and the state at least
+    every SEND_EVERY), for at most LONGEST. Returns whether a next run is needed (the window, or the next one, is still
+    ahead before STOP)."""
+    import time
+    clock = clock or (lambda: dt.datetime.now(dt.timezone.utc).replace(microsecond=0))
+    sleep = sleep or time.sleep
+    read = read or (lambda now: log(folder, now))
+    began = clock()
+    sent = began
+    while True:
+        now = clock()
+        at = opens(now)
+        if at is None:
+            return False
+        left = LONGEST - (now - began).total_seconds()
+        if at > now:  # closed: wait for it within this run's share, else hand over to the next run
+            if (at - now).total_seconds() >= left:
+                sleep(max(0, left))
+                return True
+            sleep((at - now).total_seconds())
+            continue
+        if left <= 0:
+            return True
+        if read(now) or (now - sent).total_seconds() >= SEND_EVERY:
+            send(f"What the channels showed and the calendar announced, {now.strftime('%Y-%m-%dT%H:%M')}")
+            sent = now
+        sleep(STEP)
+
+
+def _send(folder: Path):
+    """Commit what the reading changed and send it to the branch (tools/predaj.sh); a failed send is tried again
+    with the next one, as the commit stays."""
+    import subprocess
+    predaj = Path(__file__).resolve().parent / "predaj.sh"
+
+    def send(message: str) -> None:
+        subprocess.run(["git", "add", "-A"], cwd=folder, check=False)
+        staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=folder).returncode != 0
+        r = subprocess.run(["sh", str(predaj)] + ([message] if staged else []), cwd=folder)
+        if r.returncode:
+            print("::warning::kanali: not sent this time; the next send tries again", flush=True)
+    return send
 
 
 def _calendar(day: dt.date) -> list[dict]:
@@ -173,6 +243,12 @@ if __name__ == "__main__":
     what, where = sys.argv[1], Path(sys.argv[2])
     if what == "beleži":
         log(where)
+    elif what == "petlja":
+        again = loop(where, _send(where))
+        print(f"kanali: {'the next run is needed' if again else 'nothing more to log'}", flush=True)
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+                f.write(f"dalje={'da' if again else 'ne'}" + chr(10))
     elif what == "sažetak":
         print("\n".join(summary(where)))
     else:
