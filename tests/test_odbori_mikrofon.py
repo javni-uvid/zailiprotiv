@@ -247,3 +247,20 @@ def test_short_names_are_the_nominative_list():
     names = json.loads((Path(__file__).resolve().parents[1] / "data" / "odbori-kratko.json").read_text(encoding="utf-8"))["odbori"]
     assert len(names) == 20 and names["Одбор за културу и информисање"] == "Култура и информисање"
     assert names["Одбор за Косово и Метохију"] == "Косово и Метохија"
+
+
+def test_the_script_plays_only_streams_it_lists_whole():
+    """CodeQL js/xss-through-dom (2 Dec 2026): the name on the page only picks an address written in the script."""
+    import re
+    from pathlib import Path
+    js = (Path(__file__).resolve().parents[1] / "live" / "uzivo" / "static" / "odbori.js").read_text(encoding="utf-8")
+    names = re.findall(r'"(ns\w+)"', js[js.index("var NAMES"):js.index("HLS =")])
+    assert set(names) == set(odbori.STREAMS.values()) and all(odbori.STREAM_NAME.match(n) for n in names)
+    assert "streamOf(name)" in js and '+ name +' not in js
+
+
+def test_the_local_tool_strips_every_script():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import mikrofon_lokalno
+    html = '<p>a</p><SCRIPT>x()</SCRIPT ><script data-izbor>y()</script\n><Script src="z.js"></sCrIpT foo><p>b</p>'
+    assert mikrofon_lokalno.strip_scripts(html) == "<p>a</p><p>b</p>"
