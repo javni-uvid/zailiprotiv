@@ -178,6 +178,17 @@ as the change. The principles and the rules of work are in AGENTS.md.
   events gone from the calendar. The workflow's token can write to every branch (GitHub gives no narrower one); it
   pushes only `belezenje`. `zailiprotiv status` counts each convocation's committee sittings and laws with a committee
   step.
+- **The logging reads in one long run, not by GitHub's schedule** (1 Dec 2026, asked by the conductor before the 16
+  committee sittings of 2 Dec): on 1 Dec GitHub started the ten-minute schedule once, at 06:08 UTC, ten hours after the
+  slot it belonged to, and nothing in the window; this repository's hourly **health** and **votes** ran two or three
+  times a day, and **kalendar** and **odbori** (19:37 and 19:47 UTC) the next morning. So one run of **kanali** reads
+  every five minutes while the window is open (08:00–20:50 in Belgrade, weekdays), sends each change at once and the
+  state (`stanje.json`, with the last reading's time, `read`) at least every half hour, so that a quiet day is seen to
+  have been read; after five and a half hours (a job ends at six) it starts the next run itself (`gh workflow run`,
+  the token's `actions: write`, as **notes** and **prepis** start **pages**), overnight and over a weekend too, until
+  `STOP`. The schedule (every half hour) is left only to start the chain again should it break; a run that comes while
+  another reads waits (one at a time). `gh workflow disable kanali` stops it. Still one page of the broadcaster's (6 KB)
+  and, for each channel showing a title, its stream's list, a second apart: every five minutes instead of ten.
 
 ## Laws
 

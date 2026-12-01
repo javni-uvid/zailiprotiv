@@ -1,15 +1,19 @@
-# Logging what the broadcaster's channels show and what the Assembly's calendar announces (tools/kanali.py), every ten
+# Logging what the broadcaster's channels show and what the Assembly's calendar announces (tools/kanali.py), every five
 # minutes on weekdays, onto the branch `belezenje` only (never main, never merged). It stops by itself after STOP
 # (14 Dec 2026), here and in tools/kanali.py: renewing it is changing both. A line is written only on a change.
+# One run reads for up to five and a half hours and then starts the next itself (1 Dec 2026: GitHub's ten-minute
+# schedule ran once that day, ten hours late), so one start, by hand or by the schedule, keeps it going; the schedule
+# is only there to start it again should the chain break. `gh workflow disable kanali` stops it at once.
 name: kanali
 
 on:
   schedule:
-    - cron: "*/10 7-19 * * 1-5"  # 08:00–20:50 in Belgrade (winter), weekdays
+    - cron: "*/30 6-18 * * 1-5"  # any one is enough; one waits while another reads (the newest), so the chain stays one
   workflow_dispatch:
 
 permissions:
   contents: write  # to push the branch `belezenje`; the default token, no other secret
+  actions: write  # to start the next run (gh workflow run), as notes and prepis start pages
 
 concurrency:
   group: kanali
@@ -21,7 +25,7 @@ env:
 jobs:
   log:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 350  # the loop's LONGEST (330) and the setting up
     steps:
       - name: Past the stop day?
         id: when
@@ -41,15 +45,14 @@ jobs:
         if: steps.when.outputs.go == 'yes'
         with:
           python-version: "3.12"
-      - name: Log
+      - name: Log, every five minutes while the window is open, each change sent
+        id: loop
         if: steps.when.outputs.go == 'yes'
         run: |
           pip install uv==0.13.9 && uv sync --frozen
-          uv run python tools/kanali.py beleži b
-      - name: Send
-        if: steps.when.outputs.go == 'yes'
-        working-directory: b
-        run: |
-          git add -A
-          git diff --cached --quiet && exit 0
-          sh ../tools/predaj.sh "What the channels showed and the calendar announced, $(date -u +%FT%H:%M)"
+          uv run python tools/kanali.py petlja b
+      - name: Start the next run
+        if: steps.loop.outputs.dalje == 'da'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run kanali.yml --ref main
