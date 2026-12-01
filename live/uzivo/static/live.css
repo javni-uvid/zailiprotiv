@@ -537,3 +537,22 @@ main:has(#deo:not([data-stanje="nema_prenosa"])) > .ml, main:has(#deo:not([data-
 .dsk-top .x { font-size: var(--t-2); color: var(--muted); } .dsk-top .l { font-size: var(--t-2); margin: .35rem 0 0; } .dsk-top .dsk-l { margin-top: .5rem; }
 .dsk-more > summary { font-size: var(--t-2); padding: .45rem 0; cursor: pointer; color: var(--muted); } .dsk-more .dsk-l { border-top: 0; margin: 0; }
 .dsk-sala { margin: 1.2rem 0 0; }
+/* The day's list as the player's chooser (odbori.py `go`, odbori.js; 1 Dec 2026, the local test): a row's button, the line
+   above the player while something other than the hall plays, the player's offer on a day the hall is not on air. */
+.dsk-l summary:has(.dsk-go) { grid-template-columns: 2.9rem 1fr auto auto; align-items: center; }
+.dsk-go { font-size: var(--t-2); font-weight: 700; padding: .3rem .75rem; border-radius: 999px; background: var(--stop); color: #fff; text-decoration: none; white-space: nowrap; }
+.dsk-go.dsk-rec { background: transparent; color: var(--fg); border: 1.5px solid var(--line); }
+.dsk-top .dsk-go { display: inline-block; margin: .4rem 0 .1rem; }
+.dsk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: 0 0 .5rem; font-size: var(--t-2); }
+.dsk-bar[hidden] { display: none; } .dsk-bar p { margin: 0; flex: 1 1 14rem; }
+.dsk-now .k { display: block; font-size: var(--t-1); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; }
+.dsk-back, .dsk-next { font: inherit; font-weight: 700; padding: .4rem .9rem; border-radius: 999px; border: 1.5px solid var(--fg); background: var(--bg); color: var(--fg); cursor: pointer; text-decoration: none; }
+.play.dsk-offer { position: absolute; font-size: var(--t-3); inset: 0; width: 100%; height: 100%; border-radius: 0; display: grid; align-content: center; justify-items: center; gap: .5rem; padding: 5% 7%; text-align: center; text-decoration: none; background: radial-gradient(120% 130% at 60% 100%, #1b212c, #0c0e12); color: #f1f1ee; }
+.dsk-of-k { font-size: var(--t-1); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: #ff8a80; } .dsk-of-k::before { content: "\25CF  "; }
+.dsk-of-t { font-family: var(--serif); font-size: var(--t-4); line-height: 1.25; }
+.dsk-of-p { background: #fff; color: #111; border-radius: 999px; padding: .55rem 1.2rem; font-weight: 700; }
+.dsk-wait { color: #f1f1ee; font-weight: 700; padding: 1rem; text-align: center; }
+.dsk-cant { color: #f1f1ee; padding: 1rem; text-align: center; } .dsk-cant a { color: #9cc9ff; font-weight: 700; }
+/* On a day the hall is not on air, the player that offers what is on air or waits for a choice, or the one held for the
+   list's first press, stands on top, above the day's list (the same order, and before it in the page). */
+main:has(#deo) > .player:has(.dsk-offer, .dsk-wait), main:has(#deo) > .player.dsk-held { order: 2; }

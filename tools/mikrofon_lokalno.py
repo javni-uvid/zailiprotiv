@@ -6,7 +6,10 @@ state, odbori) at any day and hour, from what the repository already holds, and 
     http://127.0.0.1:8099/?dan=2026-12-02&sat=13.10          (/cir/?… in Cyrillic)
 
 It touches neither the live service nor its containers nor /data, and sends nothing to the counter: no script on the
-page, the mail's form pointing nowhere (`brojac.invalid`), no counting of visits. A light process: no Whisper, no
+page, the mail's form pointing nowhere (`brojac.invalid`), no counting of visits. With `skripta=1` (the bar's box) the
+page gets only the player's script and the day's list as its chooser (mikrofon.js's player, odbori.js), still no
+polling, counter or analytics: a press plays the hall's broadcast, a committee's stream (the broadcaster's, loaded by
+this browser only), or a recording, in the one player; hls.js is served from here (HLS_PATH). A light process: no Whisper, no
 pictures read. What it reads:
 
 - the hall: the days the live service kept (data/<N>/uzivo/<day>.json), drawn as the service draws them; within a day's
@@ -47,15 +50,16 @@ from zailiprotiv import dan_skupstine  # noqa: E402
 TZ = ZoneInfo("Europe/Belgrade")
 DATA = ROOT / "data"
 SITE = "https://zailiprotiv.rs/"
-NOWHERE = "https://brojac.invalid"  # the mail's form is drawn, and posts nowhere
+NOWHERE = "https://brojac.invalid"
+HLS_PATH = "/hls-1.7.4.light.min.js"  # as odbori.js asks for it  # the mail's form is drawn, and posts nowhere
 EXAMPLES = [  # (what it shows, the query)
     ("dan sale, sala uživo", "dan=2026-11-25&sat=11.10"),
-    ("dan sale, i konferencija uživo (primer)", "dan=2026-11-25&sat=11.10&uzivo=primer"),
-    ("15 sednica odbora, ništa uživo", "dan=2026-12-02&sat=13.10"),
-    ("15 sednica, jedna uživo (primer)", "dan=2026-12-02&sat=10.00&uzivo=primer"),
-    ("15 sednica, više uživo (primer)", "dan=2026-12-02&sat=13.10&uzivo=primer"),
+    ("sala uživo + konferencija uživo: gledaj nju, „Nazad na salu“ (primer)", "dan=2026-11-25&sat=11.10&uzivo=primer&skripta=1"),
+    ("samo odbori, jedan uživo, ponuđen u plejeru (primer)", "dan=2026-12-02&sat=10.00&uzivo=primer&skripta=1"),
+    ("četiri uživo, plejer čeka izbor (primer)", "dan=2026-12-02&sat=12.30&uzivo=primer&skripta=1"),
+    ("16 sednica, ništa uživo", "dan=2026-12-02&sat=13.10&skripta=1"),
     ("odbori pre početka", "dan=2026-12-02&sat=8.00"),
-    ("završene sednice", "dan=2026-11-30&sat=16.00"),
+    ("završene sednice, „Snimak“ u plejeru", "dan=2026-11-30&sat=16.00&skripta=1"),
     ("dan bez sednica (samo „ostalo“)", "dan=2026-12-01&sat=13.00"),
     ("prazan dan", "dan=2026-12-06&sat=12.00"),
     ("kanali sa grane belezenje", "dan=2026-12-02&sat=13.10&uzivo=kanali"),
@@ -165,10 +169,39 @@ def moment(q: dict) -> datetime:
         return now
 
 
-def bar(q: dict, at: datetime, mode: str, cyr: bool, said: str) -> str:
+def sample_streams(today: list[dict], live: set[str]) -> dict[str, str]:
+    """For the MADE-UP "uživo" only: a channel for each event on air, the committees on "Odbori 1", "Odbori 2", … by the
+    hour, a conference on the conferences' channel, so that the player can be tried. The channel may carry anything
+    else then, or nothing (the page then says the stream stopped)."""
+    out, n = {}, 0
+    for e in today:
+        if e["id"] in live:
+            if e.get("vrsta") == "odbor" and n < 12:
+                n += 1
+                out[e["id"]] = f"nsOdbor{n}"
+            else:
+                out[e["id"]] = "nsKonf" if e.get("vrsta") == "konferencija" else ""
+    return out
+
+
+SIMULATE = ('<button type="button" id="lok-nastavak" style="font:inherit">Simuliraj: sala nastavila posle pauze</button>'
+            '<script>document.getElementById("lok-nastavak").onclick = function () { var d = document.getElementById("deo"); '
+            'if (!d) return; var was = d.getAttribute("data-stanje"); d.setAttribute("data-stanje", "nema_prenosa"); '
+            'document.dispatchEvent(new Event("deo")); d.setAttribute("data-stanje", was === "nema_prenosa" ? "govori" : was); '
+            'document.dispatchEvent(new Event("deo")); };</script>')
+
+
+def player_script() -> str:
+    """The shared script's player alone (the first of its parts, mikrofon.js)."""
+    shared = live_page._shared("mikrofon.js")
+    first = shared[:shared.index("\n(function () {", shared.index("(function () {") + 1)]
+    return f"<script>{first}</script>"
+
+
+def bar(q: dict, at: datetime, mode: str, cyr: bool, said: str, script: bool = False) -> str:
     """The local test's own bar on top: which moment, the switch, the examples. Not part of the page."""
     keep = lambda **kw: urlencode({k: v for k, v in {"dan": at.date().isoformat(), "sat": at.strftime("%H.%M"),
-                                                     "uzivo": mode, **kw}.items() if v})
+                                                     "uzivo": mode, "skripta": "1" if script else "", **kw}.items() if v})
     ex = " · ".join(f'<a href="{"/cir/" if cyr else "/"}?{escape(qs)}">{escape(name)}</a>' for name, qs in EXAMPLES)
     sel = "".join(f'<option value="{v}"{" selected" if v == mode else ""}>{n}</option>'
                   for v, n in (("", "uživo: ne (samo zakazana / završena)"), ("kanali", "uživo: kanali (grana belezenje)"),
@@ -179,7 +212,8 @@ def bar(q: dict, at: datetime, mode: str, cyr: bool, said: str) -> str:
             f'<form style="display:flex;flex-wrap:wrap;gap:.4rem;align-items:center" action="{"/cir/" if cyr else "/"}">'
             f'<b>LOKALNO, nije živa strana</b> <input type="date" name="dan" value="{at.date().isoformat()}">'
             f'<input name="sat" size="5" value="{at.strftime("%H.%M")}"><select name="uzivo">{sel}</select>'
-            f'<button>Prikaži</button> <a style="color:#93c5fd" href="{"/" if cyr else "/cir/"}?{escape(keep())}">{"Latinica" if cyr else "Ćirilica"}</a></form>'
+            f'<label><input type="checkbox" name="skripta" value="1"{" checked" if script else ""}> skripta plejera</label>'
+            f'<button>Prikaži</button>{" " + SIMULATE if script else ""} <a style="color:#93c5fd" href="{"/" if cyr else "/cir/"}?{escape(keep())}">{"Latinica" if cyr else "Ćirilica"}</a></form>'
             f'{warn}<p style="margin:.3rem 0 0">{escape(said)}</p><p style="margin:.3rem 0 0;color:#cbd5e1">Primeri: {ex}</p></div>'
             ).replace('<a href', '<a style="color:#93c5fd" href')
 
@@ -190,22 +224,28 @@ def draw(world: World, path: str, query: str) -> str:
     at = moment(q)
     mode = (q.get("uzivo") or [""])[0]
     mode = mode if mode in ("kanali", "primer") else ""
+    script = (q.get("skripta") or [""])[0] == "1"
     snap, video = world.snapshot(at)
     day = at.date().isoformat()
     today = world.events.get(day, [])
     if mode == "kanali":
         live = odbori.from_channels(odbori.channel_rows(channels()), at, today)
     elif mode == "primer":
-        live = odbori.sample_live(today, day=day, now=at, tz=TZ)
+        live = sample_streams(today, odbori.sample_live(today, day=day, now=at, tz=TZ))
     else:
-        live = set()
-    what = {"dan": day, "sada": at.timestamp(), "danas": today, "dalje": odbori.next_day(world.events, day), "uzivo": live}
+        live = {}
+    what = {"dan": day, "sada": at.timestamp(), "danas": today, "dalje": odbori.next_day(world.events, day), "uzivo": live,
+            "video": video if snap["stanje"] != "nema_prenosa" and video != "lokalno" else ""}
     html = live_page.page(snap, cyr=cyr, site=SITE, tz=TZ, waiting=world.waiting, live=video, api=NOWHERE,
                           skupstina=what)
+    chooser = re.search(r"<script data-izbor>.*?</script>", html, flags=re.S)
     html = re.sub(r"<script\b.*?</script>", "", html, flags=re.S)  # nothing runs: no polling, no counter
+    if script and chooser:  # only the player and its chooser
+        html = html.replace("</body>", player_script() + chooser.group(0) + "</body>", 1)
     said = (f"Sala: {'uživo' if snap['stanje'] != 'nema_prenosa' else 'ne zaseda'} (stanje servisa: {snap['stanje']}, "
-            f"dan na strani: {snap.get('dan') or '–'}). Događaja danas u kalendaru: {len(today)}; uživo po prekidaču: {len(live)}.")
-    return html.replace('<a class="skip"', bar(q, at, mode, cyr, said) + '<a class="skip"', 1)
+            f"dan na strani: {snap.get('dan') or '–'}). Događaja danas u kalendaru: {len(today)}; uživo po prekidaču: {len(live)}"
+            + (f", od toga sa sigurnim kanalom: {sum(1 for v in live.values() if v)}" if live else "") + ".")
+    return html.replace('<a class="skip"', bar(q, at, mode, cyr, said, script) + '<a class="skip"', 1)
 
 
 def serve(world: World, port: int, host: str = "127.0.0.1") -> None:
@@ -217,6 +257,8 @@ def serve(world: World, port: int, host: str = "127.0.0.1") -> None:
             u = urlsplit(self.path)
             if u.path in ("/", "/cir/", "/cir"):
                 body, kind, code = draw(world, u.path, u.query).encode("utf-8"), "text/html; charset=utf-8", 200
+            elif u.path == HLS_PATH:
+                body, kind, code = (static / HLS_PATH[1:]).read_bytes(), "text/javascript; charset=utf-8", 200
             elif u.path == "/caslav.webp":
                 body, kind, code = (static / "caslav.webp").read_bytes(), "image/webp", 200
             elif u.path.startswith("/fonts/") and (fonts / u.path[7:]).name in {p.name for p in fonts.iterdir()}:

@@ -1552,10 +1552,14 @@ def _beacon(token: str) -> str:
             f'b.setAttribute("data-cf-beacon", \'{{"token": "{token}"}}\'); document.body.appendChild(b); }}</script>')
 
 
-def player(snap: dict, *, cyr: bool, live: str = "", tz: ZoneInfo | None = None, speech: int | None = None) -> str:
+def player(snap: dict, *, cyr: bool, live: str = "", tz: ZoneInfo | None = None, speech: int | None = None,
+           offer: str = "") -> str:
     """The player: while the broadcast is on, the YouTube video of it; between sittings, the last day's recording in
-    the broadcaster's archive, from its first turn. Only a button until clicked (AGENTS.md, principle 5)."""
+    the broadcaster's archive, from its first turn. Only a button until clicked (AGENTS.md, principle 5). `offer`: on a
+    day the hall is not on air, what the day's list offers in its place (odbori.screen; 1 Dec 2026, the local test)."""
     t = lambda k: escape(_t(k, cyr))
+    if offer:
+        return f'<section class="player">{_stage(offer, "", cyr)}</section>'
     if snap["stanje"] != "nema_prenosa" and live:
         # A facade (19 Nov 2026, the maintainer's decision, in place of YouTube's player on the page from the start):
         # our own picture of the moment (picture.py) with ▶; a press loads the player, playing, and is counted.
@@ -1601,6 +1605,24 @@ def player(snap: dict, *, cyr: bool, live: str = "", tz: ZoneInfo | None = None,
                     f'<details class="parts-more"><summary>{t("parts")} ({len(parts)})</summary><ul class="parts">{chips}</ul></details></section>')
     return (f'<section class="player">{_stage(button, onair, cyr)}'
             + (f'<p class="meta" data-nosnippet>{note}</p>' if note else "") + "</section>")
+
+
+def _offer(snap: dict, skupstina: dict | None, *, cyr: bool, tz: ZoneInfo) -> str:
+    if skupstina is None:
+        return ""
+    from . import odbori
+    return odbori.screen(snap, skupstina, cyr=cyr, tz=tz)
+
+
+def _held(skupstina: dict | None, cyr: bool) -> str:
+    """With the day's list and no player of the hall's (no recording of its last day): the one player, hidden until the
+    list's first press (odbori.js shows it), so that a recording or a stream still plays on the page."""
+    return f'<section class="player dsk-held" hidden>{_stage("", "", cyr)}</section>' if skupstina is not None else ""
+
+
+def _odbori_script(skupstina: dict | None) -> str:
+    """The day's list as the player's chooser (static/odbori.js), only with the list (the local test, 1 Dec 2026)."""
+    return f'<script data-izbor>{_own("odbori.js")}</script>' if skupstina is not None else ""
 
 
 def _stage(button: str, onair: str, cyr: bool) -> str:
@@ -1775,7 +1797,7 @@ def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiti
 <main id="sadrzaj">
 <p class="sr" id="ko" aria-live="polite"></p>
 <section class="hero"><h1>{t("h1")}</h1></section>
-{player(snap, cyr=cyr, live=live, tz=tz, speech=speech)}
+{player(snap, cyr=cyr, live=live, tz=tz, speech=speech, offer=_offer(snap, skupstina, cyr=cyr, tz=tz)) or _held(skupstina, cyr)}
 {rec_card(cyr=cyr, site=site)}
 {_shared_words(snap, cyr=cyr, live=bool(live) and snap["stanje"] != "nema_prenosa")}
 {pills}
@@ -1788,6 +1810,7 @@ def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiti
 <dialog class="og" id="og" aria-labelledby="og-h"><div class="og-in"><button type="button" class="og-x" aria-label="{t("og_close")}">×</button><div class="og-b"></div></div></dialog>
 <footer><nav class="foot-nav" aria-label="{"За или Против" if cyr else "Za ili Protiv"}">{"За или Против" if cyr else "Za ili Protiv"}: <a href="{escape(home)}">zailiprotiv.rs</a> · <a href="{escape(site + ("cir/" if cyr else "") + "poslovnik-clanovi#pojmovi")}">{t("rules_word")}</a> · <a href="https://www.instagram.com/zailiprotiv.rs/" rel="me">{"Инстаграм" if cyr else "Instagram"}</a></nav>{(". " + t("counted")) if analytics else ""}{uses}.{f' <span class="ver">{t("version")} {escape(version)}</span>' if version else ""}</footer>
 <script>{SCRIPT}</script>
+{_odbori_script(skupstina)}
 {_beacon(analytics)}
 </body>
 </html>

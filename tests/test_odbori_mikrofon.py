@@ -85,8 +85,8 @@ def test_on_air_by_the_channels_titles():
                                "2026-11-30T12:05:00+00:00,Odbori 4,Одбор за административно-буџетска и мандатно-имунитетска питања,404\n"
                                "2026-11-30T12:40:00+00:00,Odbori 3,,\n")
     evs = days()["2026-11-30"]
-    assert odbori.from_channels(rows, datetime(2026, 11, 30, 13, 10, tzinfo=TZ), evs) == {"2026-11-30-a"}  # the stream 404s
-    assert odbori.from_channels(rows, datetime(2026, 11, 30, 13, 50, tzinfo=TZ), evs) == set()  # the title went
+    assert odbori.from_channels(rows, datetime(2026, 11, 30, 13, 10, tzinfo=TZ), evs) == {"2026-11-30-a": "nsOdbor3"}  # the stream 404s
+    assert odbori.from_channels(rows, datetime(2026, 11, 30, 13, 50, tzinfo=TZ), evs) == {}  # the title went
 
 
 def _snap(live: bool):
@@ -101,7 +101,7 @@ def _snap(live: bool):
 def what(uzivo=()):
     d = days()
     return {"dan": "2026-11-30", "sada": datetime(2026, 11, 30, 13, 10, tzinfo=TZ).timestamp(), "danas": d["2026-11-30"],
-            "dalje": odbori.next_day(d, "2026-11-30"), "uzivo": set(uzivo)}
+            "dalje": odbori.next_day(d, "2026-11-30"), "uzivo": uzivo if isinstance(uzivo, dict) else set(uzivo)}
 
 
 def test_a_hall_day_keeps_its_first_screen_and_says_the_rest_in_one_line():
@@ -115,8 +115,8 @@ def test_a_hall_day_keeps_its_first_screen_and_says_the_rest_in_one_line():
 
 def test_a_day_without_the_hall_says_what_is_on_air_or_next_on_top():
     one = page(_snap(False), cyr=False, site="https://zailiprotiv.rs/", tz=TZ, skupstina=what({"2026-11-30-c"}))
-    top = one[one.index('<div class="dsk-top dsk-live">'):]
-    assert "Uživo sada" in top and "Odbor za administrativno-budžetska" in top[:top.index("</div>")]
+    # on air: the player on top waits for a choice (no sure channel here), no box of its own above the list
+    assert '<div class="dsk-top' not in one and 'class="dsk-wait"' in one and "1 odbor uživo" in one
     assert "ne pratimo" not in one
     two = page(_snap(False), cyr=False, site="https://zailiprotiv.rs/", tz=TZ, skupstina=what({"2026-11-30-c", "2026-11-30-a"}))
     assert "2 odbora uživo" in two
@@ -140,3 +140,48 @@ def test_an_open_row_carries_the_full_name_and_the_links_without_a_player():
 def test_no_part_without_the_calendar():
     html = page(_snap(False), cyr=False, site="https://zailiprotiv.rs/", tz=TZ)
     assert 'class="dsk' not in html and "Danas u Skupštini" not in html
+
+
+def test_a_channel_is_given_only_where_the_link_is_sure():
+    evs = days()["2026-11-30"]
+    two = odbori.channel_rows("vreme,kanal,naslov,prenos\n"  # two channels name one sitting: on air, no player
+                              "2026-11-30T11:55:00+00:00,Odbori 3,Седница Одбора за уставна питања и законодавство,200\n"
+                              "2026-11-30T11:56:00+00:00,Odbori 5,Одбор за уставна питања и законодавство,200\n"
+                              "2026-11-30T11:57:00+00:00,JavnaSlusanja1,Конференција за новинаре народне посланице Ане Брнабић,\n")
+    got = odbori.from_channels(two, datetime(2026, 11, 30, 13, 10, tzinfo=TZ), evs)
+    assert got == {"2026-11-30-a": "", "2026-11-30-b": ""}  # and a channel whose stream is not known gives none either
+    assert odbori.stream_url("nsOdbor13") == "" and odbori.stream_url("nsOdbor12").startswith("https://rrr.sz.xlcdn.com/")
+
+
+def test_the_list_chooses_what_the_one_player_plays():
+    d = days()["2026-11-30"]
+    live = odbori.row(d[1], "uzivo", cyr=False, site="/", stream="nsOdbor4")
+    assert 'data-hls="nsOdbor4"' in live and 'data-naziv="Odbor za administrativno' in live and "▶ Gledaj" in live
+    assert "data-hls" not in odbori.row(d[1], "uzivo", cyr=False, site="/")  # no sure channel: only the link
+    done = odbori.row(d[2], "zavrsena", cyr=True, site="/")
+    assert 'data-file="https://x/odbor2026113013.mp4"' not in done  # not the broadcaster's archive: a link only
+    arch = {**d[2], "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026113013.mp4"}
+    done = odbori.row(arch, "zavrsena", cyr=True, site="/")
+    assert 'data-file="https://arhiva.videonet.co.rs/' in done and "▶ Снимак" in done and "снимак ↗" not in done
+
+
+def test_the_hall_is_first_and_its_row_plays_the_hall():
+    hall = {"id": "sala-1", "vrsta": "sala", "sat": "15:00", "naslov": "седница Народне скупштине"}
+    w = {**what(), "danas": days()["2026-11-30"] + [hall], "video": "abcdefghijk"}
+    html = page(_snap(True), cyr=False, site="https://zailiprotiv.rs/", tz=TZ, skupstina=w)
+    lst = html[html.index('id="danas-u-skupstini"'):]
+    assert lst.index("Sala") < lst.index("Odbor")  # first, whatever its hour
+    assert 'data-yt="abcdefghijk" data-t="0" data-izbor="sala"' in lst
+    assert 'id="dsk-w"' in lst and "Nazad na salu" in lst and "<script data-izbor>" in html
+    assert "class=\"play dsk-offer" not in html  # the hall's player as it is
+
+
+def test_a_day_without_the_hall_offers_one_or_waits_for_a_choice():
+    one = page(_snap(False), cyr=False, site="/", tz=TZ, skupstina=what({"2026-11-30-c": "nsOdbor2"}))
+    screen = one[one.index('id="screen"'):one.index('id="screen"') + 900]
+    assert 'class="play dsk-offer"' in screen and 'data-hls="nsOdbor2"' in screen  # offered, still played only on a press
+    assert "<video" not in one and "xlcdn" in screen  # the offer is a link to the broadcaster's player without the script
+    two = page(_snap(False), cyr=False, site="/", tz=TZ, skupstina=what({"2026-11-30-c": "nsOdbor2", "2026-11-30-a": ""}))
+    assert 'class="dsk-wait"' in two and "2 odbora uživo · izaberite u rasporedu" in two
+    none = page(_snap(False), cyr=False, site="/", tz=TZ, skupstina=what())
+    assert "class=\"play dsk-offer" not in none and "class=\"dsk-wait" not in none
