@@ -189,6 +189,27 @@ as the change. The principles and the rules of work are in AGENTS.md.
   `STOP`. The schedule (every half hour) is left only to start the chain again should it break; a run that comes while
   another reads waits (one at a time). `gh workflow disable kanali` stops it. Still one page of the broadcaster's (6 KB)
   and, for each channel showing a title, its stream's list, a second apart: every five minutes instead of ten.
+- **A committee's sitting summed up once it is over, by a model in a session, not yet shown** (2 Dec 2026; the maintainer,
+  1 Dec: "dobro ali nam je potrebna obrada stvari koje ljudi govore i ko govori / voleo bih summary da radimo za sve
+  odbore / voleo bih da imamo jedan summary koji bi bio - danas u skupstini se desilo ovo i onda lepo izlistamo vesti",
+  and "za odbore ne bih radio preko placenog modela konstantu analizu nego samo na kraju rada odbora bi napravili summary
+  iz whispera"; 2 Dec, after the concept: "Napravi za sutra sve te promene"; `tools/odbor_obrada.py`). The same steps
+  for every committee sitting, public hearing and press conference: the recording's transcript and who speaks in it
+  (`docs/decisions/recordings.md`), then one summary of two to four sentences, each marked with its source: what was
+  decided, elected or voted only from what the Assembly published (the convening notice's agenda, the press service's
+  text on the sitting's page, minutes), the topics of the debate from the automatic transcript, in general words. No
+  quotation marks (an automatic transcript is no quote), no judging words, a name from the transcript only when the
+  chair's words and the voice agree (step 1 below), a name from the Assembly's text as it writes it, nothing about who
+  came (the lines of the press text on who attended are dropped before a model reads it). The rule is the tool's
+  `PRAVILO`, written so that any model can follow it from `paket.md` alone; no paid API is called (that is the
+  maintainer's decision apart); `proveri` checks a summary against it (sentences, length, source, quotation marks,
+  judging words, every capitalised word and every figure found in its source). `danas` makes "Danas u Skupštini": the
+  hall's day summary first, then each event by its hour in the Assembly's calendar, one line each with its summary and
+  links (recording, the Assembly's page, the committee's page, the notice). **Proposed shape, not yet kept:**
+  `data/<N>/odbori-sazeci/<sitting id>.json` = {"sednica", "dan", "automatski": true, "pisao" (the model), "recenice":
+  [{"tekst", "izvor": "objava" | "prepis"}], "govori": {"ime", "uloga", "nista"} counts}; a new folder no reader of
+  `data/<N>/` walks into. **Nothing of it goes on a page or into `data/` before the maintainer has read the first
+  summaries** (the conductor's word, 2 Dec 2026).
 
 ## Laws
 
