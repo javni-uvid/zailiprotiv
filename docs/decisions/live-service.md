@@ -261,3 +261,16 @@ changes an earlier one says so. Dates are the maintainer's decisions unless said
   answer costs its own time and is asked again the next hour: ten seconds a step of the net, twenty for reading a file
   whole (`mreza.site`'s `whole`: pieces that come one by one are each in time, so a file could have held the loop for
   ever), the loop's clock set between files, under the guard's 180 s; no error of it ends the loop.
+
+**What the page knows of the day beside the hall (2 Dec 2026; `skupstina.py`).** In the page's process only, in memory:
+nothing new under /data, nothing in the measuring. Off unless `SKUPSTINA=1` in `live/.env`. Two threads:
+- the days' events from the site's `mikrofon-skupstina.json` (`zailiprotiv.dan_skupstine.publish`: the newest
+  convocation, a day back to two weeks on), every half hour; the last good copy stays. The site builds it from
+  kalendar.json and odbori.json; **kalendar** now also reads at 6:17 on weekdays, and both it and **odbori** start
+  **pages** after they commit, so the list is at most a reading old. GitHub's schedule may come hours late: the hours on
+  the list are the calendar's, but what is on air is never taken from them;
+- the broadcaster's page of channels (`nsrsSvi.htm`, 6 KB, asked as a browser asks, as tools/kanali.py) once a minute, only
+  on a day with a committee, hearing or conference, from 7 to 22 o'clock. A reading older than three minutes counts for
+  nothing: with the broadcaster silent, the list has no "uživo" and no "Gledaj", only the links; the page is otherwise as
+  without it.
+The part is drawn again when the minute, what is on air or the hall's video changes (`Today.mark`, in `main._part`'s key).

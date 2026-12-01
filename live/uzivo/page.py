@@ -145,9 +145,11 @@ def _moment(snap: dict, at: float, text: str, cyr: bool) -> str:
 TURNS_SHOWN = 8  # of a day's turns, the latest this many are listed open; the earlier ones are folded under them
 
 
-def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = False, off: bool = False) -> str:
+def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = False, off: bool = False,
+             skupstina: dict | None = None) -> str:
     """The part of the page that changes: who speaks now, and today's turns. `off`: the site's copy shown while this
-    service is down (page's `off`)."""
+    service is down (page's `off`). `skupstina`: the day's committees and press conferences (odbori.parts; 1 Dec 2026,
+    only the local test, tools/mikrofon_lokalno.py, gives it)."""
     t = lambda k: escape(_t(k, cyr))
     if not config.SHOW_TRANSCRIPT:  # the transcript is written down but not shown (config.SHOW_TRANSCRIPT)
         bare = lambda d: {k: v for k, v in d.items() if k not in ("prepis", "reci")}
@@ -177,6 +179,9 @@ def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = Fal
         if n.get("adresa") and str(n["adresa"]).replace("-", "").isalnum():
             more += f' · <a href="{escape(site + ("cir/" if cyr else "") + "poslanik/" + n["adresa"])}">{t("news_page")}</a>'
         out.append(f'<p class="news"><b>{t("news")}</b> {text}{more}</p>')
+    if skupstina is not None:  # ordered by the styles: under the player, below the agenda, or on top (odbori.py)
+        from . import odbori
+        out.append(odbori.parts(snap, skupstina, cyr=cyr, site=site, tz=tz))
     out.append(_agenda(snap, cyr=cyr))
     card = _day_card(snap, cyr=cyr, site=site)
     out.append(card)
@@ -1547,10 +1552,14 @@ def _beacon(token: str) -> str:
             f'b.setAttribute("data-cf-beacon", \'{{"token": "{token}"}}\'); document.body.appendChild(b); }}</script>')
 
 
-def player(snap: dict, *, cyr: bool, live: str = "", tz: ZoneInfo | None = None, speech: int | None = None) -> str:
+def player(snap: dict, *, cyr: bool, live: str = "", tz: ZoneInfo | None = None, speech: int | None = None,
+           offer: str = "") -> str:
     """The player: while the broadcast is on, the YouTube video of it; between sittings, the last day's recording in
-    the broadcaster's archive, from its first turn. Only a button until clicked (AGENTS.md, principle 5)."""
+    the broadcaster's archive, from its first turn. Only a button until clicked (AGENTS.md, principle 5). `offer`: on a
+    day the hall is not on air, what the day's list offers in its place (odbori.screen; 1 Dec 2026, the local test)."""
     t = lambda k: escape(_t(k, cyr))
+    if offer:
+        return f'<section class="player">{_stage(offer, "", cyr)}</section>'
     if snap["stanje"] != "nema_prenosa" and live:
         # A facade (19 Nov 2026, the maintainer's decision, in place of YouTube's player on the page from the start):
         # our own picture of the moment (picture.py) with ▶; a press loads the player, playing, and is counted.
@@ -1596,6 +1605,24 @@ def player(snap: dict, *, cyr: bool, live: str = "", tz: ZoneInfo | None = None,
                     f'<details class="parts-more"><summary>{t("parts")} ({len(parts)})</summary><ul class="parts">{chips}</ul></details></section>')
     return (f'<section class="player">{_stage(button, onair, cyr)}'
             + (f'<p class="meta" data-nosnippet>{note}</p>' if note else "") + "</section>")
+
+
+def _offer(snap: dict, skupstina: dict | None, *, cyr: bool, tz: ZoneInfo) -> str:
+    if skupstina is None:
+        return ""
+    from . import odbori
+    return odbori.screen(snap, skupstina, cyr=cyr, tz=tz)
+
+
+def _held(skupstina: dict | None, cyr: bool) -> str:
+    """With the day's list and no player of the hall's (no recording of its last day): the one player, hidden until the
+    list's first press (odbori.js shows it), so that a recording or a stream still plays on the page."""
+    return f'<section class="player dsk-held" hidden>{_stage("", "", cyr)}</section>' if skupstina is not None else ""
+
+
+def _odbori_script(skupstina: dict | None) -> str:
+    """The day's list as the player's chooser (static/odbori.js), only with the list (the local test, 1 Dec 2026)."""
+    return f'<script data-izbor>{_own("odbori.js")}</script>' if skupstina is not None else ""
 
 
 def _stage(button: str, onair: str, cyr: bool) -> str:
@@ -1687,7 +1714,8 @@ def mail_card(api: str, *, cyr: bool, site: str, now_: str = "svake", see: str =
 
 def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiting: dict | None = None,
          live: str = "", analytics: str = "", api: str = "", push_key: str = "", version: str = "",
-         sample: bool = False, speech: int | None = None, sent: bool = False, off: bool | str = False) -> str:
+         sample: bool = False, speech: int | None = None, sent: bool = False, off: bool | str = False,
+         skupstina: dict | None = None) -> str:
     """`speech`: the second a shared speech began, when its link was opened (deljenje.py): the same page, with that
     link's preview, and the script's button for it. `off`: the page the site builds from its last day read from the
     recording, shown at this address while this service is down (the site's pages_mikrofon, live/edge; 27 Nov 2026):
@@ -1710,7 +1738,7 @@ def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiti
     sup = [escape(w) for w in _t("support_cta", cyr).split(" ", 1)]  # "Podrži", and " sajt" where there is room
     if off:
         alt = '<meta name="robots" content="noindex">'
-    day = fragment(snap, cyr=cyr, site=site, tz=tz, sent=sent, off=off)
+    day = fragment(snap, cyr=cyr, site=site, tz=tz, sent=sent, off=off, skupstina=skupstina)
     # "Obavesti me kad sednica počne": under the speaker's box while a broadcast is on; between sittings above the
     # day, which had put it half a phone's screens down, under the last day's summary (20 Nov 2026: one device asked)
     # each with a tile of its own, the app's as it will stand on the home screen, and what it gives under its name
@@ -1769,7 +1797,7 @@ def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiti
 <main id="sadrzaj">
 <p class="sr" id="ko" aria-live="polite"></p>
 <section class="hero"><h1>{t("h1")}</h1></section>
-{player(snap, cyr=cyr, live=live, tz=tz, speech=speech)}
+{player(snap, cyr=cyr, live=live, tz=tz, speech=speech, offer=_offer(snap, skupstina, cyr=cyr, tz=tz)) or _held(skupstina, cyr)}
 {rec_card(cyr=cyr, site=site)}
 {_shared_words(snap, cyr=cyr, live=bool(live) and snap["stanje"] != "nema_prenosa")}
 {pills}
@@ -1777,11 +1805,12 @@ def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiti
 <p class="rules-cta"><a href="{escape(home + "podrzi")}"><b>{t("support_cta")} →</b><span>{t("support_sub")}</span></a></p>
 <p class="site-cta"><a href="{escape(home)}">{t("site_cta")}: zailiprotiv.rs →</a></p>
 {waiting_part(waiting, cyr=cyr, site=site) if snap["stanje"] == "nema_prenosa" else ""}
-{mail_back}<details class="how"><summary>{t("how_title")}</summary><p>{t("how")}</p><p>{t("yt_live_note")} {t("archive_how")} {t("sp_how")} {t("listen_live_note")}</p><p>{t("nt_how")}</p><p>{t("pr_how")}</p><p>{t("rk_how")}</p><p>{t("why_how")}</p>{how_time}</details>
+{mail_back}<details class="how"><summary>{t("how_title")}</summary><p>{t("how")}</p><p>{t("yt_live_note")} {t("archive_how")} {t("sp_how")} {t("listen_live_note")}</p>{f'<p>{t("dsk_how")}</p>' if skupstina is not None else ""}<p>{t("nt_how")}</p><p>{t("pr_how")}</p><p>{t("rk_how")}</p><p>{t("why_how")}</p>{how_time}</details>
 </main>
 <dialog class="og" id="og" aria-labelledby="og-h"><div class="og-in"><button type="button" class="og-x" aria-label="{t("og_close")}">×</button><div class="og-b"></div></div></dialog>
 <footer><nav class="foot-nav" aria-label="{"За или Против" if cyr else "Za ili Protiv"}">{"За или Против" if cyr else "Za ili Protiv"}: <a href="{escape(home)}">zailiprotiv.rs</a> · <a href="{escape(site + ("cir/" if cyr else "") + "poslovnik-clanovi#pojmovi")}">{t("rules_word")}</a> · <a href="https://www.instagram.com/zailiprotiv.rs/" rel="me">{"Инстаграм" if cyr else "Instagram"}</a></nav>{(". " + t("counted")) if analytics else ""}{uses}.{f' <span class="ver">{t("version")} {escape(version)}</span>' if version else ""}</footer>
 <script>{SCRIPT}</script>
+{_odbori_script(skupstina)}
 {_beacon(analytics)}
 </body>
 </html>
