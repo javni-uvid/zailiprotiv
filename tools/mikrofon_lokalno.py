@@ -208,7 +208,7 @@ def draw(world: World, path: str, query: str) -> str:
     return html.replace('<a class="skip"', bar(q, at, mode, cyr, said) + '<a class="skip"', 1)
 
 
-def serve(world: World, port: int) -> None:
+def serve(world: World, port: int, host: str = "127.0.0.1") -> None:
     fonts = ROOT / "src" / "zailiprotiv" / "static" / "fonts"
     static = ROOT / "live" / "uzivo" / "static"
 
@@ -232,8 +232,8 @@ def serve(world: World, port: int) -> None:
         def log_message(self, *a):
             pass
 
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"lokalno: http://127.0.0.1:{port}/?dan=2026-12-02&sat=13.10  (Ctrl+C gasi)", flush=True)
+    server = ThreadingHTTPServer((host, port), Handler)
+    print(f"lokalno: http://{host}:{port}/?dan=2026-12-02&sat=13.10  (Ctrl+C gasi)", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
@@ -243,6 +243,7 @@ def serve(world: World, port: int) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--port", type=int, default=8099)
+    ap.add_argument("--host", default="127.0.0.1", help="the address to listen on; the computer's own address on the home network lets a phone on the same Wi-Fi open it")
     ap.add_argument("--folder", type=Path, default=Path.home() / ".zailiprotiv-lokalno",
                     help="where the site's two files are kept")
     ap.add_argument("--fetch", action="store_true", help="git fetch origin belezenje first (the channels' log)")
@@ -253,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
     world = World(a.folder)
     print(f"lokalno: {len(world.hall)} days of the hall, {sum(len(v) for v in world.events.values())} events, "
           f"{time.time() - t:.1f} s", flush=True)
-    serve(world, a.port)
+    serve(world, a.port, a.host)
     return 0
 
 
