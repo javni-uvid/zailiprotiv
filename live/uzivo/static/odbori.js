@@ -7,7 +7,14 @@
 (function () {
   var screen = document.getElementById("screen"), player = screen && screen.closest(".player");
   if (!screen || !player) return;
-  var STREAM = /^ns(Odbor([1-9]|1[0-2])|Konf)$/, HLS = "/hls-1.7.4.light.min.js";
+  // The only streams ever played, each address written here whole: a name from the page only picks one of them, by
+  // equality, so nothing the page carries is ever part of an address (2 Dec 2026, CodeQL js/xss-through-dom).
+  var NAMES = ["nsOdbor1", "nsOdbor2", "nsOdbor3", "nsOdbor4", "nsOdbor5", "nsOdbor6", "nsOdbor7", "nsOdbor8", "nsOdbor9",
+               "nsOdbor10", "nsOdbor11", "nsOdbor12", "nsKonf"], HLS = "/hls-1.7.4.light.min.js";
+  var STREAMS = NAMES.map(function (n) {
+    return "https://rrr.sz.xlcdn.com/?account=frametv&file=" + n + "&type=live&service=wowza&protocol=https&output=playlist.m3u8";
+  });
+  function streamOf(name) { for (var i = 0; i < NAMES.length; i++) if (NAMES[i] === name) return STREAMS[i]; return ""; }
   var bar = null, current = "sala", hls = null, stanje = state();
   function word(k) { var e = document.querySelector('#dsk-w [data-w="' + k + '"]'); return e ? e.textContent : ""; }
   function state() { var d = document.getElementById("deo"); return d ? d.getAttribute("data-stanje") || "" : ""; }
@@ -42,8 +49,8 @@
     say([el("p", "dsk-stop", word("stopped")), hallOn() ? backButton() : null, go]);
   }
   function live(name, label, link) {
-    if (!STREAM.test(name || "")) return;
-    var url = "https://rrr.sz.xlcdn.com/?account=frametv&file=" + name + "&type=live&service=wowza&protocol=https&output=playlist.m3u8";
+    var url = streamOf(name);
+    if (!url) return;
     stopHls();
     var v = document.createElement("video");
     v.controls = true; v.playsInline = true; v.autoplay = true;

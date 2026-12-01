@@ -218,6 +218,12 @@ def bar(q: dict, at: datetime, mode: str, cyr: bool, said: str, script: bool = F
             ).replace('<a href', '<a style="color:#93c5fd" href')
 
 
+def strip_scripts(html: str) -> str:
+    """Every <script>…</script>, in any case and with anything before the end tag's ">" (CodeQL py/bad-tag-filter,
+    2 Dec 2026)."""
+    return re.sub(r"<script\b.*?</script\b[^>]*>", "", html, flags=re.S | re.I)
+
+
 def draw(world: World, path: str, query: str) -> str:
     q = parse_qs(query)
     cyr = path.startswith("/cir")
@@ -238,8 +244,8 @@ def draw(world: World, path: str, query: str) -> str:
             "video": video if snap["stanje"] != "nema_prenosa" and video != "lokalno" else ""}
     html = live_page.page(snap, cyr=cyr, site=SITE, tz=TZ, waiting=world.waiting, live=video, api=NOWHERE,
                           skupstina=what)
-    chooser = re.search(r"<script data-izbor>.*?</script>", html, flags=re.S)
-    html = re.sub(r"<script\b.*?</script>", "", html, flags=re.S)  # nothing runs: no polling, no counter
+    chooser = re.search(r"<script data-izbor>.*?</script\b[^>]*>", html, flags=re.S | re.I)
+    html = strip_scripts(html)  # nothing runs: no polling, no counter
     if script and chooser:  # only the player and its chooser
         html = html.replace("</body>", player_script() + chooser.group(0) + "</body>", 1)
     said = (f"Sala: {'uživo' if snap['stanje'] != 'nema_prenosa' else 'ne zaseda'} (stanje servisa: {snap['stanje']}, "
