@@ -529,7 +529,6 @@ main:has(#deo:not([data-stanje="nema_prenosa"])) > .ml, main:has(#deo:not([data-
 .dsk-s.dsk-zavrsena { color: var(--ok); font-weight: 600; }
 .dsk-o { padding: 0 0 .6rem 3.35rem; font-size: var(--t-2); line-height: 1.45; } .dsk-o p { margin: 0 0 .2rem; } .dsk-o .t { font-weight: 650; } .dsk-o .x { color: var(--muted); }
 .dsk-ost summary, .dsk-ost li { color: var(--muted); } .dsk-ost ul { list-style: none; margin: 0; padding: 0 0 .6rem 3.35rem; font-size: var(--t-2); } .dsk-ost li { margin: 0 0 .25rem; }
-.dsk-note { font-size: var(--t-2); color: var(--muted); margin: .6rem 0 0; line-height: 1.45; }
 .dsk-top { margin: .9rem 0 0; border: 2px solid var(--line); border-radius: 12px; padding: .8rem 1rem; }
 .dsk-top.dsk-live { border: 0; border-left: 6px solid var(--muted); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--fg) 6%, var(--bg)); }
 .dsk-top p { margin: 0; } .dsk-top .k { font-size: var(--t-1); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; }

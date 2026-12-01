@@ -109,7 +109,7 @@ def test_a_hall_day_keeps_its_first_screen_and_says_the_rest_in_one_line():
     jump = html[html.index('class="dsk-jump"'):]
     assert "Još danas: 3 sednice odbora, 1 konferencija za novinare ↓" in jump  # the unlisted sitting too, "ostalo" not
     assert 'class="dsk-top' not in html  # nothing on top of the speaker
-    assert html.count("ne pratimo ko") == 1  # said once, under the list
+    assert "ne pratimo" not in html and "dsk-note" not in html  # no sentence of explanation (the maintainer, 1 Dec 2026)
     assert "dsk-ost" in html and "Ostalo u kalendaru: 1" in html
 
 
@@ -117,7 +117,7 @@ def test_a_day_without_the_hall_says_what_is_on_air_or_next_on_top():
     one = page(_snap(False), cyr=False, site="https://zailiprotiv.rs/", tz=TZ, skupstina=what({"2026-11-30-c"}))
     top = one[one.index('<div class="dsk-top dsk-live">'):]
     assert "Uživo sada" in top and "Odbor za administrativno-budžetska" in top[:top.index("</div>")]
-    assert "ne pratimo" not in top[:top.index("</div>")]  # the sentence stands under the list, not in the box
+    assert "ne pratimo" not in one
     two = page(_snap(False), cyr=False, site="https://zailiprotiv.rs/", tz=TZ, skupstina=what({"2026-11-30-c", "2026-11-30-a"}))
     assert "2 odbora uživo" in two
     none = page(_snap(False), cyr=True, site="https://zailiprotiv.rs/", tz=TZ, skupstina=what())

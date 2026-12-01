@@ -40,15 +40,12 @@ WORDS = {
     "st_uzivo": "uživo", "st_zavrsena": "završena", "st_zakazana": "zakazana",
     "at": "zakazana za {}",
     "sitting": "sednica",
-    "hall_here": "↑ Ko govori i dnevni red su gore na ovoj strani",
+    "hall_here": "↑ sala",
     "broadcasts": "Prenosi uživo (Videonet) ↗",
     "notice": "poziv ↗", "announce": "najava ↗", "recording": "snimak ↗", "page": "obaveštenje Skupštine ↗",
     "minutes": "zapisnik ↗", "report": "izveštaj ↗", "youtube": "YouTube ↗", "document": "dokument ↗",
     "bills": "Na dnevnom redu:",
     "other": "Ostalo u kalendaru",
-    "note": "Za odbore, javna slušanja i konferencije ne pratimo ko govori: nema prepisa ni sažetka, samo ono što "
-            "Skupština objavi (raspored, poziv, snimak, obaveštenje, zapisnik).",
-    "source": "Iz kalendara Skupštine i stranica sednica odbora. „Završena“ kad Skupština objavi snimak.",
     "live_now": "Uživo sada",
     "n_live": "{} uživo",
     "next_today": "Danas sledeće",
@@ -267,13 +264,12 @@ def _rows(evs: list[tuple[dict, str]], *, cyr: bool, site: str) -> str:
 
 
 def day_list(today: list[tuple[dict, str]], others: list[dict], *, cyr: bool, site: str, top: bool) -> str:
-    """"Danas u Skupštini": every event of the day by the hour, the others in one grey row, and once, under it, what
-    the page does not follow."""
+    """"Danas u Skupštini": every event of the day by the hour, the others in one grey row. No sentence of
+    explanation under it (1 Dec 2026, the maintainer: "ovo brisi i ovakva objasnjenja")."""
     if not today and not others:
         return ""
     return (f'<section class="dsk{" dsk-up" if top else ""}" id="danas-u-skupstini"><h2>{_w("head", cyr)}</h2>'
-            f'<ol class="dsk-l">{_rows(today, cyr=cyr, site=site)}{_other(others, cyr)}</ol>'
-            f'<p class="dsk-note">{_w("note", cyr)} {_w("source", cyr)}</p></section>')
+            f'<ol class="dsk-l">{_rows(today, cyr=cyr, site=site)}{_other(others, cyr)}</ol></section>')
 
 
 def jump(today: list[tuple[dict, str]], *, cyr: bool) -> str:
