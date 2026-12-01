@@ -2,13 +2,13 @@
 # it often, and "docker compose build --pull --no-cache" takes the newest.
 # The rest is built at the versions in constraints.txt (the Dockerfile passes it with -c).
 fastapi>=0.115
-uvicorn>=0.30
+uvicorn>=0.55.0
 pillow>=10
 numpy>=1.26
 pytesseract>=0.3.10
 tzdata
 yt-dlp[default]
 faster-whisper>=1.0
-anthropic>=2.8  # the model that tells the day's steps and sums the day up (uzivo/sudija.py)
-sherpa-onnx>=2.0  # the voice's numbers (uzivo/glas.py)
+anthropic>=2.14.0  # the model that tells the day's steps and sums the day up (uzivo/sudija.py)
+sherpa-onnx>=2.0.3  # the voice's numbers (uzivo/glas.py)
 cryptography>=44  # opens the subscribers' sealed addresses (uzivo/pretplata.py)
