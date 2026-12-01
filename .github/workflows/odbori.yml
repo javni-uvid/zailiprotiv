@@ -1,7 +1,7 @@
 # The committees' sittings of a convocation (odbori.py) → data/<N>/odbori.json, committed. Once a day in the evening for
 # the newest convocation (committees sit by day; minutes and reports come later, so the last two weeks are read again);
 # by hand for another one, or with "count" to learn how many pages a first reading would ask before asking them.
-# Nothing on the site reads the file yet.
+# The live page's list of the day takes each sitting's page, recording and minutes from it (mikrofon-skupstina.json; 2 Dec 2026).
 name: odbori
 
 on:
@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # the site built anew: the live page's list of the day comes from it (2 Dec 2026)
 
 concurrency:
   group: odbori
@@ -51,9 +52,11 @@ jobs:
       - name: Commit
         if: ${{ !inputs.count }}
         env:
+          GH_TOKEN: ${{ github.token }}
           IN_CONVOCATION: ${{ inputs.convocation || '15' }}
         run: |
           case "${IN_CONVOCATION}" in 14|15) ;; *) exit 1 ;; esac
           git add "data/${IN_CONVOCATION}/odbori.json"
           git diff --cached --quiet && exit 0
           sh tools/predaj.sh "The committees' sittings as the Assembly lists them (convocation ${IN_CONVOCATION})"
+          gh workflow run pages.yml --ref main || true  # sent: the site anew (bash -e stops above when not)

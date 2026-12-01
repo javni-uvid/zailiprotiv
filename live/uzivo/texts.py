@@ -271,7 +271,11 @@ TEXT = {
     "by_short_prepis": "po rečima predsedavajućeg",
     "cc_note": "Automatski prepis: kasni i može da greši, nije citat.",
     "mini_x": "Vrati snimak na njegovo mesto",
-    "archive_how": "Snimak iz arhive Skupštine (Videonet) učitava se tek na klik.",  # in the fold; under the player only the sound's line (29 Nov 2026)
+    "archive_how": "Snimak iz arhive Skupštine (Videonet) učitava se tek na klik.",
+    # with "Danas u Skupštini" only (2 Dec 2026, the sentence proposed in IZUZETAK.md for principle 5's exception)
+    "dsk_how": ("Sednice odbora, javna slušanja i konferencije za novinare puštamo iz Videonetovog prenosa, a posle njih "
+                "snimak iz njegove arhive, tek kad pritisnete „Gledaj“ ili „Snimak“; do tada strana ništa ne učitava od njih. "
+                "Pregledaču koji sam ne pušta takav prenos šaljemo program za puštanje (hls.js) sa našeg sajta."),  # in the fold; under the player only the sound's line (29 Nov 2026)
     "counted": "Bez kolačića; posete se samo broje (Cloudflare Web Analytics, bez praćenja pojedinaca)",
     "uses_counter": "Brojač sajta",  # in the footer a link to what is counted (the method page)
     "uses_counted": "zbraja po danu koliko je puta stranica otvorena, koliko dugo je gledana i šta je "

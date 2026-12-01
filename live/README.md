@@ -231,3 +231,14 @@ the environment to leave it out. Opened anywhere but at the project's own hosts 
 
 **Following an MP by mail** (`prati.py`): from nine the morning after, to those who asked on the site and confirmed, on the maintainer's click
 (`/mejl/prati`) until `PRATI_SAMO=1` is set. Both containers may have it set; only the page reads it.
+
+## "Danas u Skupštini" (`SKUPSTINA=1`)
+
+The day's committees, public hearings and press conferences beside the hall (`skupstina.py`, `odbori.py`,
+`static/odbori.js`; 2 Dec 2026). The page's process reads the site's `mikrofon-skupstina.json` every half hour and, on a
+day with any of them, the broadcaster's `nsrsSvi.htm` once a minute from 7 to 22 o'clock, both in memory only. A row on
+air whose channel is sure gets "▶ Gledaj" (the broadcaster's HLS, `rrr.sz.xlcdn.com/?…&file=nsOdborN`), a finished one
+"▶ Snimak" (its archive file); the page's one player plays the choice. hls.js is at `/hls-1.7.4.light.min.js`, loaded only
+on a press, only where the browser lacks HLS. Without the variable, or without the site's file, the page is as before; with
+the broadcaster silent for three minutes, the list keeps its links and has no "uživo".
+Locally, without Docker: `uv run python tools/mikrofon_lokalno.py --port 8097` (`?skripta=1`).

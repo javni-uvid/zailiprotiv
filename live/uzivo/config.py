@@ -210,3 +210,12 @@ MAIL_EDITOR = os.environ.get("MEJL_UREDNIK", "").strip()
 FOLLOW_ALONE = os.environ.get("PRATI_SAMO", "").strip() == "1"
 PUBLIC_URL = os.environ.get("PUBLIC_URL", "").strip()
 
+
+# "Danas u Skupštini" on the live page (2 Dec 2026, the maintainer: "Napravi za sutra sve te promene", of the local test
+# of 1 Dec): the day's committees, hearings and press conferences, the list choosing what the one player plays
+# (skupstina.py, odbori.py). Off unless SKUPSTINA=1: off, the page is as it was.
+SHOW_ASSEMBLY = os.environ.get("SKUPSTINA", "0").strip() == "1"
+# The site's file of the days' events (zailiprotiv.dan_skupstine.publish), and the broadcaster's page of its channels,
+# whose titles say what is on air (read once a minute, only on a day with any event, only while SHOW_ASSEMBLY).
+ASSEMBLY_URL = os.environ.get("SKUPSTINA_URL", SITE + "mikrofon-skupstina.json").strip()
+CHANNELS_URL = os.environ.get("KANALI_URL", "https://www.videonet.co.rs/nsrsSvi.htm").strip()

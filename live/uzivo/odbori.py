@@ -146,7 +146,10 @@ def hall_state(snap: dict, day: str) -> str:
 
 
 def state_of(ev: dict, *, day: str, now: datetime, tz: ZoneInfo, live: frozenset[str] | set[str], hall: str) -> str:
-    """"uzivo", "zavrsena" or "zakazana", by the one rule (the module's head)."""
+    """"uzivo", "zavrsena", "zakazana" or "prosla", by the one rule (the module's head). "prosla": its hour has passed,
+    nothing says it is on air and the Assembly has not given its recording yet; shown with no state at all, rather than
+    "zakazana" for a sitting that may be over or late (2 Dec 2026: on 30 Nov the sitting of 12.15 stood as "zakazana" all
+    afternoon), and with no sentence saying why."""
     if ev.get("vrsta") == "sala":
         return hall
     if ev["id"] in live:
@@ -156,6 +159,8 @@ def state_of(ev: dict, *, day: str, now: datetime, tz: ZoneInfo, live: frozenset
     # hall's sitting) not while the hall sits
     if ev.get("snimak") and (now >= at if at else hall != "uzivo"):
         return "zavrsena"
+    if at and now >= at:
+        return "prosla"
     return "zakazana"
 
 
@@ -271,6 +276,8 @@ def _links(ev: dict, st: str, *, cyr: bool, site: str) -> str:
 
 
 def _state(st: str, cyr: bool) -> str:
+    if st == "prosla":  # no word: the row keeps its place in the grid
+        return '<span class="dsk-s dsk-prosla"></span>'
     return f'<span class="dsk-s dsk-{st}">{_w("st_" + st, cyr)}</span>'
 
 
@@ -458,7 +465,14 @@ def parts(snap: dict, what: dict, *, cyr: bool, site: str, tz: ZoneInfo) -> str:
         d = datetime.fromisoformat(snap["dan"])
         when = f"{d.day}. {MONTHS[d.month - 1]}"
         out += f'<p class="dsk-sala meta">{_w("hall_last", cyr, when)}</p>'
-    return out
+    return out + _offer_now(snap, what, cyr=cyr, tz=tz)
+
+
+def _offer_now(snap: dict, what: dict, *, cyr: bool, tz: ZoneInfo) -> str:
+    """What the player would offer now (`screen`), in the part, which the page asks for again every few seconds: the
+    script puts it in the player while nothing plays there, so the offer follows what goes on and off air without the
+    page being opened again. Inside the player's fixed box: nothing on the page moves."""
+    return f'<template id="dsk-ponuda">{screen(snap, what, cyr=cyr, tz=tz)}</template>'
 
 
 def next_day(days: dict[str, list[dict]], day: str) -> tuple[str, list[dict]] | None:

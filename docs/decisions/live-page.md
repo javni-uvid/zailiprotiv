@@ -584,3 +584,31 @@ until the next ▶. To measure after a sitting week against 20 Nov: the share in
   says so) moved into "Kako ovo radi" as `archive_how`, beside the same sentence about YouTube; "O projektu" says it as before.
   The same day the line became his own words, "Slušaj samo zvuk: radi i sa zaključanim ekranom." ("Hoću baš moj tekst jer se
   to može odnositi i na video"): "Zvuk radi…" could be read as the video's sound.
+
+**"Danas u Skupštini": the day's list chooses what the one player plays (2 Dec 2026).** The maintainer, 1 Dec 2026: "nama
+pozeljna opcija jeste da ljudi dodju - mogu da vide raspored za dan - izaberu koji prenos zele da gledaju i da pustimo taj
+prenos", "svakako bih uvek prioritizovao skupstinu"; of a sentence of explanation under the list, "ovo brisi i ovakva
+objasnjenja"; having seen the local test, 2 Dec: "Napravi za sutra sve te promene"; of the words (the sentence on "Kako
+ovo radi", "O projektu" and "Politika o privatnosti", the short names): "Da za sva tri". On by `SKUPSTINA=1`
+(live-service.md); off, the page is as it was. What holds (`odbori.py`, `static/odbori.js`):
+- One row's shape for every committee, hearing, conference and group, by the hour; the hall first whatever its hour. No
+  "who speaks", transcript, summary or attendance for them; no sentence saying what is not followed or where it comes from.
+- A row's state by one rule: "uživo" by the broadcaster's channel titles; "završena" once the Assembly gives its
+  recording; "zakazana" before its hour; past its hour with neither, no state at all ("prosla", an empty mark: on 30 Nov the
+  sitting of 12.15 stood as "zakazana" all afternoon).
+- "▶ Gledaj" only where a channel's title names that one event alone and the channel's stream is known (`STREAMS`:
+  "Odbori 1–12", "Konferencije1"); elsewhere the link to all the channels. A finished row with the archive's file has
+  "▶ Snimak". Each is a link without the script.
+- One player on the page, never two sounds: a press plays the choice in it and scrolls to it; above it "Gledate" and the
+  full name, and "Nazad na salu" while the hall sits; the speaker's box still shows the hall. When the hall goes on after a
+  break, nothing is switched: "Sala je nastavila: vrati se na salu". When the chosen stream stops: back to the hall, or the
+  next one on the list.
+- A day the hall is not on air: the one event on air with a sure channel is offered in the player (still played only on a
+  press), several make it wait ("4 odbora uživo · izaberite u rasporedu ↓"), and the "Uživo sada" box goes; nothing on
+  air, as before. The offer is also in the part (`<template id="dsk-ponuda">`), and the script puts it in the player while
+  nothing plays there: it follows what goes on and off air inside the player's fixed box, so nothing on the page moves.
+- A committee's short name in the nominative, a hand-made list of the twenty (`data/odbori-kratko.json`): "Odbor · Kultura i
+  informisanje"; a body not in it keeps the rule (the full name without "Одбор за").
+- hls.js 1.7.4 (light build, Apache-2.0, 389 KB, byte for byte the npm tarball's), served by the service at
+  `/hls-1.7.4.light.min.js`, loaded on a press and only where the browser does not play HLS itself; where neither can,
+  "Ovaj pregledač ne pušta prenos na našoj strani." and the broadcaster's player as a link.

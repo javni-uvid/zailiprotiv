@@ -72,7 +72,7 @@ def test_the_states_by_one_rule():
     st = lambda e, now, live=(), hall="zakazana": odbori.state_of(e, day="2026-11-30", now=now, tz=TZ, live=set(live), hall=hall)
     assert st(d["2026-11-30-a"], at(12, 0)) == "zakazana"  # its recording is known now, but it had not begun
     assert st(d["2026-11-30-a"], at(13, 30)) == "zavrsena"
-    assert st(d["2026-11-30-c"], at(13, 30)) == "zakazana"  # no recording: "zakazana" with its hour, never guessed over
+    assert st(d["2026-11-30-c"], at(12, 0)) == "zakazana" and st(d["2026-11-30-c"], at(13, 30)) == "prosla"  # no recording: no state once past
     assert st(d["2026-11-30-c"], at(13, 30), live={"2026-11-30-c"}) == "uzivo"
     hourless = {"id": "x", "vrsta": "konferencija", "sat": "", "snimak": "https://x/k.mp4"}
     assert st(hourless, at(11, 0), hall="uzivo") == "zakazana" and st(hourless, at(11, 0)) == "zavrsena"
@@ -185,3 +185,65 @@ def test_a_day_without_the_hall_offers_one_or_waits_for_a_choice():
     assert 'class="dsk-wait"' in two and "2 odbora uživo · izaberite u rasporedu" in two
     none = page(_snap(False), cyr=False, site="/", tz=TZ, skupstina=what())
     assert "class=\"play dsk-offer" not in none and "class=\"dsk-wait" not in none
+
+
+def test_a_past_hour_without_a_recording_shows_no_state():
+    d = {e["id"]: e for e in days()["2026-11-30"]}
+    at = lambda h, m: datetime(2026, 11, 30, h, m, tzinfo=TZ)
+    st = odbori.state_of(d["2026-11-30-c"], day="2026-11-30", now=at(16, 0), tz=TZ, live=set(), hall="zakazana")
+    assert st == "prosla"  # 12.15, no recording, nothing on air: not "zakazana" all afternoon
+    row = odbori.row(d["2026-11-30-c"], st, cyr=False, site="/")
+    assert '<span class="dsk-s dsk-prosla"></span>' in row and "dsk-zakazana" not in row and "dsk-uzivo" not in row
+
+
+def test_the_part_carries_the_players_offer_for_the_script():
+    html = page(_snap(False), cyr=False, site="/", tz=TZ, skupstina=what({"2026-11-30-c": "nsOdbor2"}))
+    deo = html[html.index('<div id="deo"'):]
+    tpl = deo[deo.index('<template id="dsk-ponuda">'):]
+    assert tpl.index('data-hls="nsOdbor2"') < tpl.index("</template>")
+    none = page(_snap(False), cyr=False, site="/", tz=TZ, skupstina=what())
+    assert '<template id="dsk-ponuda"></template>' in none
+
+
+def test_the_service_reads_the_sites_days_and_the_channels_in_memory(monkeypatch):
+    import json
+    import time as _t
+
+    from uzivo import config, skupstina
+    page_ = ('<br>Odbori 3<br><div class="style5">Седница Одбора за заштиту животне средине</div>'
+             '<br>Odbori 4<br><div class="style5"></div>')
+    evs = [{"id": "a", "vrsta": "odbor", "sat": "09:30", "telo": "Одбор за заштиту животне средине", "naslov": "x"}]
+    t = skupstina.Today(fetch_site=lambda: json.dumps({"dani": {"2026-12-02": evs}}), fetch_channels=lambda: page_)
+    monkeypatch.setattr(config, "SHOW_ASSEMBLY", True)
+    assert t.what({}, now=0) is None  # nothing read yet: the page as it was
+    t.read_events()
+    at = datetime(2026, 12, 2, 10, 0, tzinfo=TZ)
+    t.read_channels(at)
+    assert t.titles["Odbori 3"].startswith("Седница") and t.titles["Odbori 4"] == ""
+    w = t.what({"stanje": "nema_prenosa"}, "vid", now=at.timestamp())
+    assert w["uzivo"] == {"a": "nsOdbor3"} and w["video"] == ""  # the hall's video only while it is on air
+    t.read_at = _t.time() - 600  # the broadcaster silent for ten minutes: no "uživo", the list with its links
+    assert t.what({}, now=at.timestamp())["uzivo"] == {}
+    late = datetime(2026, 12, 2, 23, 0, tzinfo=TZ)
+    assert not t.wanted(late) and not t.wanted(datetime(2026, 12, 3, 10, 0, tzinfo=TZ))  # night; a day with nothing
+    monkeypatch.setattr(config, "SHOW_ASSEMBLY", False)
+    assert t.what({}, now=at.timestamp()) is None  # off: the page as it was
+
+
+def test_the_site_publishes_the_days_around_today(tmp_path):
+    import datetime as dt
+    import json
+    (tmp_path / "15").mkdir()
+    cal = {"events": {k: v for k, v in CAL.items()}}
+    (tmp_path / "15" / "kalendar.json").write_text(json.dumps(cal, ensure_ascii=False), encoding="utf-8")
+    got = dan_skupstine.publish(tmp_path, "15", dt.date(2026, 12, 1))
+    assert got["saziv"] == "15" and list(got["dani"]) == ["2026-11-30", "2026-12-02"]
+    assert dan_skupstine.publish(tmp_path, "15", dt.date(2026, 12, 20))["dani"] == {}
+
+
+def test_short_names_are_the_nominative_list():
+    import json
+    from pathlib import Path
+    names = json.loads((Path(__file__).resolve().parents[1] / "data" / "odbori-kratko.json").read_text(encoding="utf-8"))["odbori"]
+    assert len(names) == 20 and names["Одбор за културу и информисање"] == "Култура и информисање"
+    assert names["Одбор за Косово и Метохију"] == "Косово и Метохија"

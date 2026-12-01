@@ -15,11 +15,13 @@ and a name the file lacks takes the rule."""
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 from pathlib import Path
 
 SHORT_FILE = "odbori-kratko.json"
+LIVE_FILE = "mikrofon-skupstina.json"  # for the live service (live/uzivo/skupstina.py)
 # "седница Одбора за …", "седницa Одбора …" (the Assembly writes a Latin "a" now and then), "седница Пододбора …"
 _SITTING = re.compile(r"^\s*(?:\S+\s+)?седниц[аa]\s+(.+?)\s*$", re.I)
 _GENITIVE = (("Одбора ", "Одбор "), ("Пододбора ", "Пододбор "), ("Анкетног одбора ", "Анкетни одбор "),
@@ -161,3 +163,11 @@ def load(data: Path, conv: str) -> dict[str, list[dict]]:
     pages = {b["bill_file"]: f"predlog/{slugs[pdf]}" for pdf, b in proc.items() if b.get("bill_file")}
     return day_events(read("kalendar.json").get("events") or {}, read("odbori.json").get("sittings") or {},
                       short=short_names(data), bill_pages=pages)
+
+
+def publish(data: Path, conv: str, today: dt.date, before: int = 1, after: int = 14) -> dict:
+    """mikrofon-skupstina.json, what the live service shows beside the hall (2 Dec 2026, the maintainer: "Napravi za sutra
+    sve te promene"): the newest convocation's events from `before` days ago to `after` days on, by day."""
+    lo, hi = (today - dt.timedelta(days=before)).isoformat(), (today + dt.timedelta(days=after)).isoformat()
+    days = load(data, conv)
+    return {"saziv": conv, "dani": {d: evs for d, evs in sorted(days.items()) if lo <= d <= hi}}

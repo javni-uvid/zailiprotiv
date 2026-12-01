@@ -99,8 +99,25 @@
       screen.scrollIntoView({ behavior: "smooth", block: "center" });
     } else stopHls();  // a recording (data-file): mikrofon.js plays it in the same player
   });
+  // What the player offers follows the part (its <template id="dsk-ponuda">, odbori._offer_now) while nothing plays in
+  // it: an event that goes on air is offered, one that goes off is no longer; inside the player's fixed box, so nothing
+  // on the page moves. What the screen held at first (the hall's last day) comes back when there is no offer.
+  var offered = /dsk-offer|dsk-wait/.test(screen.innerHTML), first = offered ? "" : screen.innerHTML, put = "";
+  function idle() { return !screen.querySelector("video, audio, iframe, .dsk-cant"); }
+  function follow() {
+    var tpl = document.getElementById("dsk-ponuda"), html = tpl ? tpl.innerHTML.trim() : "";
+    if (!tpl || !idle() || html === put) return;
+    put = html;
+    if (html) { screen.innerHTML = html; if (player.classList.contains("dsk-held")) player.hidden = false; }
+    else if (/dsk-offer|dsk-wait/.test(screen.innerHTML)) {
+      screen.innerHTML = first;
+      if (player.classList.contains("dsk-held") && !first) player.hidden = true;
+    }
+  }
+  if (offered) { var t0 = document.getElementById("dsk-ponuda"); put = t0 ? t0.innerHTML.trim() : ""; }
   // The hall goes on after a break while the reader watches something else: not switched for them, a line offers it.
   document.addEventListener("deo", function () {
+    follow();
     var was = stanje; stanje = state();
     if (current !== "sala" && was === "nema_prenosa" && stanje !== "nema_prenosa") {
       var b = backButton("resumed");

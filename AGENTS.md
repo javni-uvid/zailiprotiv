@@ -108,6 +108,14 @@ The project's promises to its readers. Never change them without the maintainer.
      finished speech that a reader chose to open (`/govor/<second>`, `#govor-<second>`) loads that player and starts
      it at the speech, only where the browser lets a page sound without a press; elsewhere its button waits for one
      and nothing is loaded. Every other player still only on a click;
+   - **the Assembly's other broadcasts on `mikrofon.zailiprotiv.rs`, only on a click** (2 Dec 2026, the maintainer, of the
+     exception: "1 da"; of the broadcaster: "ovo je u redu, sve sredjeno"; of the library: "mozemo"; of the words: "Da za
+     sva tri"): the day's list on the page chooses what its one player plays, the hall first. A committee's sitting, a
+     public hearing or a press conference on air, the broadcaster's live stream of it (Videonet, through its network
+     `xlcdn.com` and `jetstre.am`), only where the channel's title names that one event; once it is over, its recording
+     from the broadcaster's archive (`arhiva.videonet.co.rs`). Until a press the page shows our own button and loads
+     nothing from them. Where the browser does not play the stream itself, hls.js (an exact version, served from the
+     project) is loaded on the press. The page, "O projektu" and "Politika o privatnosti" say so;
    - **notifications from `mikrofon.zailiprotiv.rs`, only to who asks** (20 Nov 2026): one when a sitting's
      broadcast begins, once a day; one each time it goes on after a break of over 20 minutes (24 Nov
      2026, no limit); one when the day's summary is out; carried by the browser's own push service (Google, Apple, Mozilla).

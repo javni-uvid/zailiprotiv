@@ -1286,6 +1286,12 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
                           quiz_=pages_mikrofon.quiz(numbers=numbers, totals=floor_totals, active=active, items=items),
                           facts_=pages_mikrofon.facts(
         stats=stats, numbers=numbers, items=items, most_against=most_against, active=active, totals=floor_totals))
+    # The days' committees, hearings and press conferences for the live service (2 Dec 2026; live/uzivo/skupstina.py)
+    from zailiprotiv import dan_skupstine
+    from zoneinfo import ZoneInfo
+    (out / dan_skupstine.LIVE_FILE).write_text(json.dumps(dan_skupstine.publish(
+        root, NEWEST_, dt.datetime.now(ZoneInfo("Europe/Belgrade")).date()), ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8")
     from zailiprotiv import pages_lists
     by_area, lead = pages_lists.render(area_slug=area_slug, common=common, conv_list=conv_list, env=env,
         items_by_conv=items_by_conv, key_votes=key_votes, numbers=numbers, out=out, rows_mp=rows_mp,

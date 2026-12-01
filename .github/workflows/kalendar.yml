@@ -1,12 +1,16 @@
 # The Assembly's calendar of events (kalendar.py) → data/<N>/kalendar.json, committed: press conferences, committees'
 # sittings, plenary sittings and the rest, each with the day it was first seen. On weekday evenings for a week back and
 # three weeks ahead; by hand for another span (a month an answer), or with "count" to learn how many answers it asks.
-# Nothing on the site reads the files yet.
+# The site publishes the days around today for the live page (mikrofon-skupstina.json; 2 Dec 2026), built anew after a reading.
 name: kalendar
 
 on:
   schedule:
     - cron: "47 19 * * 1-5"  # 20:47 in Belgrade (winter), on weekdays
+    # and in the morning (2 Dec 2026): the live page's list of the day (mikrofon-skupstina.json, built from this) sees a
+    # sitting added or moved since the evening. GitHub's schedule may come hours late; what is on air comes from the
+    # broadcaster's channels, read by the live service itself, so the list's hours are never the only word on it.
+    - cron: "17 5 * * 1-5"   # 6:17 in Belgrade (winter)
   workflow_dispatch:
     inputs:
       from:
@@ -22,6 +26,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # the site built anew: the live page's list of the day comes from it (2 Dec 2026)
 
 concurrency:
   group: kalendar
@@ -51,7 +56,10 @@ jobs:
           uv run zailiprotiv kalendar ${IN_FROM:+--from "$IN_FROM"} ${IN_TO:+--to "$IN_TO"} ${IN_COUNT}
       - name: Commit
         if: ${{ !inputs.count }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add data/*/kalendar.json
           git diff --cached --quiet && exit 0
           sh tools/predaj.sh "The Assembly's calendar of events"
+          gh workflow run pages.yml --ref main || true  # sent: the site anew (bash -e stops above when not)

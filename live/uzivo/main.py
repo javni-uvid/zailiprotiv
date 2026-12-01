@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 
-from . import config, deljenje, picture, prati, pretplata, slusaj
+from . import config, deljenje, picture, prati, pretplata, skupstina, slusaj
 from .obavesti import Bell
 from .page import admin_page, fragment, listen_html, manifest, page, service_worker, transcript_page
 
@@ -33,6 +33,7 @@ _stop = threading.Event()
 bell = Bell()
 mailer = pretplata.Mailer(Path(config.STATE_PATH).parent / "mejl", pretplata.day_mail(tracker))
 following = prati.Following(tracker, mailer, _stop)
+assembly = skupstina.Today()  # the day's committees and conferences beside the hall, in memory (config.SHOW_ASSEMBLY)
 _tz = ZoneInfo(config.TZ)
 FONTS = Path(__file__).parent / "static" / "fonts"
 URL = os.environ.get("PUBLIC_URL", "").strip()  # the page's own address, for canonical links
@@ -45,6 +46,8 @@ async def lifespan(_: FastAPI):
         merenje.start(tracker, _stop, bell)
     pretplata.Watch(tracker, mailer, _stop).start()
     following.start()
+    if config.SHOW_ASSEMBLY:
+        assembly.start(_stop)
     yield
     _stop.set()
 
@@ -90,7 +93,8 @@ def _page(cyr: bool, speech: int | None = None) -> HTMLResponse:
     snap = tracker.snapshot()  # first: the rest is read with it
     return HTMLResponse(page(snap, cyr=cyr, site=config.SITE, tz=_tz, url=URL, waiting=tracker.waiting,
                              live=_video(), analytics=config.ANALYTICS_TOKEN, api=config.VOTES_API,
-                             push_key=config.PUSH_KEY, version=config.VERSION, sample=bool(_sample_day()), speech=speech, sent=_sent(snap)),
+                             push_key=config.PUSH_KEY, version=config.VERSION, sample=bool(_sample_day()), speech=speech, sent=_sent(snap),
+                             skupstina=None if speech else assembly.what(snap, _video())),
                         headers=NO_STORE)
 
 
@@ -145,7 +149,7 @@ def cyrillic_mail_sample() -> Response:
     return _sample(True)
 
 
-_parts: dict[bool, tuple[dict, str, str, bool]] = {}  # per script: the snapshot, the part, its mark, the mail sent
+_parts: dict[bool, tuple[dict, str, str, bool, str]] = {}  # per script: the snapshot, the part, its mark, the mail sent, the list's
 
 
 def _part(cyr: bool, request: Request) -> Response:
@@ -154,12 +158,14 @@ def _part(cyr: bool, request: Request) -> Response:
     snap = tracker.snapshot()
     kept = _parts.get(cyr)
     sent = _sent(snap)
-    if kept and kept[0] is snap and kept[3] == sent:
+    what = assembly.what(snap, _video())
+    mark = assembly.mark(what)
+    if kept and kept[0] is snap and kept[3] == sent and kept[4] == mark:
         html, tag = kept[1], kept[2]
     else:
-        html = fragment(snap, cyr=cyr, site=config.SITE, tz=_tz, sent=sent)
+        html = fragment(snap, cyr=cyr, site=config.SITE, tz=_tz, sent=sent, skupstina=what)
         tag = '"' + hashlib.blake2s(html.encode(), digest_size=8).hexdigest() + '"'
-        _parts[cyr] = (snap, html, tag, sent)
+        _parts[cyr] = (snap, html, tag, sent, mark)
     headers = {"Cache-Control": "no-cache", "ETag": tag}
     asked = [t.strip().removeprefix("W/") for t in request.headers.get("if-none-match", "").split(",")]
     if tag in asked:  # Cloudflare passes the mark on, made weak ("W/") when it compresses the answer
@@ -545,6 +551,14 @@ def caslav() -> FileResponse:
     """The cat in a heart beside "Podrži" (23 Nov 2026), served by the page itself."""
     return FileResponse(Path(__file__).parent / "static" / "caslav.webp", media_type="image/webp",
                         headers={"Cache-Control": "public, max-age=604800"})
+
+
+@app.get("/hls-1.7.4.light.min.js")
+def hls() -> FileResponse:
+    """hls.js 1.7.4 (Apache-2.0), served by the page itself (2 Dec 2026, the maintainer: "mozemo"): odbori.js loads it on a
+    press of "Gledaj", only where the browser does not play the broadcaster's HLS itself. Its name holds the version."""
+    return FileResponse(Path(__file__).parent / "static" / "hls-1.7.4.light.min.js", media_type="text/javascript",
+                        headers={"Cache-Control": "public, max-age=31536000, immutable"})
 
 
 @app.get("/fonts/{name}")
