@@ -483,3 +483,24 @@ records and recordings stays here:
   offer under the lead. The new words are the mail's: "Govorili su", "N poslanika", "Dan u Skupštini, po satu". What
   the site has no record of is not shown: the chair's measures (the mail's are from the chair's own words, `mere.py`,
   in the service only), and a step of the summary that tells one (`steps.MEASURE`).
+- **Who speaks on a committee's recording, by three steps** (2 Dec 2026; the maintainer, 1 Dec: "potrebna nam je obrada
+  stvari koje ljudi govore i ko govori"; `tools/odbor_obrada.py`, measured first on 30 Nov in the conductor's notes:
+  a committee's broadcast has no caption, the voice is known for few MPs, a face errs in one frame of six). Read once a
+  sitting is over, on the maintainer's computer: the recording's sound taken once (the picture is not kept), written
+  down by Whisper on the graphics card, the live service's own server, only while the live page says no sitting of
+  the hall is broadcast (`stanje.json`: "nema_prenosa"; else it waits), the voice's windows as `lice_glas.glas` makes
+  them. The voice's pieces (`komadi.pieces`) are cut again where the chair gives the floor (after "izvolite", or the
+  sentence naming whom): a committee's turn is often shorter than the 20 s the voice compares on each side. Each piece:
+  (1) **a name** only when the chair's words just before it give the floor to an MP (`hronika.floor`, now) and the
+  piece's voice is that MP's known voice among the committee's members and that MP (`komadi.whose`); the committee's
+  chair and deputy chair are never named by voice, as the hall's presiding officers; (2) **a role**: "predsedavajući"
+  by the chair's voice (the first piece in the chair's words, the chair opening the sitting) or by the chair's words
+  in a piece no one was given the floor to (on a first sitting the chair changes); a guest's role as the chair says it
+  (državni sekretar, predstavnik predlagača…), never a guest's name; "član odbora" for a member the chair gave the floor
+  to, or whose voice it is, "narodni poslanik" for another MP so given it; (3) **nothing**. The voices are a copy of the
+  live service's samples (`/data/glasovi.npz`, numbers only), kept outside the repository and deleted after; the
+  voice's windows and the sound are deleted at the end of each run. Nobody is named from a face; who came is not
+  counted, only who speaks. Tried on 30 Nov's two first sittings (5.7 and 6.5 min, nothing to name: 3 of 20 members
+  have a voice sample): every piece in the chair's words was the chair's; the member who proposed a candidate got
+  "član odbora" from the chair's words or nothing; "Narodni poslanik X ima reč" (the name before the words) is not
+  caught by `hronika.floor`.

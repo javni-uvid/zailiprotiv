@@ -1,0 +1,122 @@
+"""tools/odbor_obrada.py: a committee's sitting read once it is over: who speaks by three steps, the summary's rule
+checked, and the day's list (2 Dec 2026)."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(REPO / "tools")]
+
+import odbor_obrada as tool  # noqa: E402
+
+
+def words(*segments):
+    """Transcript lines from (start, text): each word half a second."""
+    out = []
+    for at, text in segments:
+        ws = [[at + i * 0.5, at + i * 0.5 + 0.4, w] for i, w in enumerate(text.split())]
+        out.append({"od": at, "do": ws[-1][1], "tekst": text, "reci": ws})
+    return out
+
+
+def test_the_address_is_the_sites():
+    from zailiprotiv.site import slug
+    for name in ("ЂОРЂЕВИЋ ХАМИДОВИЋ ТАЊА", "ЕЛ САРАГ САРАХ", "Čupić Aleksandar"):
+        n = tool.site_name(name)
+        assert tool.site_slug(n) == slug(n)
+    assert tool.site_name("АБРАМОВИЋ НЕНАД") == "Abramović Nenad"
+
+
+def test_a_guest_has_a_role_never_a_name():
+    assert tool.guest_role("Reč ima državni sekretar Marko Marković.") == "državni sekretar"
+    assert tool.guest_role("Izvolite, predstavnik predlagača.") == "predstavnik predlagača"
+    assert tool.guest_role("Reč ima pomoćnica ministra.") == "pomoćnik ministra"
+    assert tool.guest_role("Reč ima narodni poslanik Petar Mitov.") == ""
+    assert tool.guest_role("Ministarstvo je poslalo predlog.") == ""  # no floor given
+
+
+def test_the_floor_cuts_where_the_speaker_begins():
+    lines = words((10.0, "Reč ima narodni poslanik Petar Mitov. Izvolite. Hvala predsedavajuća."),
+                  (40.0, "Da li se još neko javlja za reč? Dajem reč koleginici Ani. Ja predlažem"))
+    cuts = tool.floor_cuts(lines)
+    assert cuts[0] == pytest.approx(10.0 + 6 * 0.5 + 0.4)  # after "Izvolite."
+    assert len(cuts) == 2 and 40.0 < cuts[1] < 48.0  # after the sentence that names whom
+
+
+def test_who_came_is_never_taken():
+    text = ("Članovi Odbora izabrali su za predsednicu Sanju Savčić.\n"
+            "Sednici su prisustvovali sledeći članovi: prof. dr Ana Anić, dr Marko Marić.\n"
+            "Sednici nisu prisustvovali: Jovan Jović.")
+    assert tool.published(text) == "Članovi Odbora izabrali su za predsednicu Sanju Savčić."
+
+
+def test_the_summarys_rule_is_checked():
+    objava = "Članovi Odbora izabrali su za predsednicu Odbora Sanju Savčić. Dnevni red: 1. Izbor predsednika Odbora."
+    said = "Reč ima Sara. Predlažem Sanju Savčić. Za je glasalo deset, jednoglasno."
+    good = {"recenice": [{"tekst": "Odbor je izabrao za predsednicu Sanju Savčić.", "izvor": "objava"},
+                         {"tekst": "Rasprave nije bilo, a Odbor je glasao jednoglasno.", "izvor": "prepis"}]}
+    assert tool.check(good, objava, said, set()) == []
+    bad = {"recenice": [{"tekst": "Burna sednica: „ne“ je rekao Jovan Jović, 77 puta.", "izvor": "prepis"},
+                        {"tekst": "Odbor je usvojio zakon.", "izvor": "dnevnik"}]}
+    got = "\n".join(tool.check(bad, objava, said, set()))
+    for fault in ("navodnici", "ocena „Burna“", "„Jovan“", "broj 77", "izvor mora"):
+        assert fault in got
+    # a name heard in the transcript only by step 1 (the chair's words and the voice agree)
+    named = {"recenice": [{"tekst": "Odbor je izabrao predsednicu.", "izvor": "objava"},
+                          {"tekst": "Petar Mitov je predložio zamenika.", "izvor": "prepis"}]}
+    assert tool.check(named, objava, said, set())
+    assert tool.check(named, objava, said, {"mitov", "petar"}) == []
+
+
+def test_the_days_list_hall_first_then_by_the_hour(tmp_path, monkeypatch):
+    conv = tmp_path / "data" / "15"
+    (conv / "sazetak").mkdir(parents=True)
+    page = "https://www.parlament.gov.rs/odbor.1.13.html"
+    sitting = lambda sid, body, rec: {"day": "2026-12-02", "title": f"седница Одбора за {body}", "recordings": rec,
+                                      "url": f"https://www.parlament.gov.rs/{sid}.43.html", "documents": [], "bills": [],
+                                      "bodies": [{"name": f"Одбор за {body}", "page": page}]}
+    (conv / "odbori.json").write_text(json.dumps({"sittings": {
+        "2": sitting("2", "финансије", ["https://arhiva.example/odbor2026120214.mp4"]),
+        "1": sitting("1", "здравље", []),
+        "3": {**sitting("3", "културу", []), "day": "2026-12-01"}}}), encoding="utf-8")
+    (conv / "kalendar.json").write_text(json.dumps({"events": {
+        "a": {"day": "2026-12-02", "kind": "odbor", "when": "9.30", "title": "седница Одбора за здравље"},
+        "b": {"day": "2026-12-02", "kind": "konferencija", "when": "12.00", "title": "конференција за новинаре"}}}),
+        encoding="utf-8")
+    (conv / "sazetak" / "2026-12-02.json").write_text(json.dumps({"kratko": "Sala je zasedala."}), encoding="utf-8")
+    out = tmp_path / "obrada"
+    (out / "2").mkdir(parents=True)
+    (out / "2" / "sazetak.json").write_text(json.dumps({"recenice": [{"tekst": "Odbor je raspravljao.", "izvor": "prepis"}]}),
+                                            encoding="utf-8")
+    monkeypatch.setattr(tool, "REPO", tmp_path)
+    tool.danas(type("A", (), {"saziv": "15", "dan": "2026-12-02", "izlaz": str(out)}))
+    lines = [ln for ln in (out / "danas.md").read_text(encoding="utf-8").splitlines() if ln.startswith("- ")]
+    assert lines[0].startswith("- **Sala.** Sala je zasedala.")
+    assert [ln.split("**")[1] for ln in lines[1:]] == ["9.30", "12.00", "14.00"]
+    assert "Odbor je raspravljao." in lines[3] and "[snimak](https://arhiva.example/odbor2026120214.mp4)" in lines[3]
+    assert "kulturu" not in "".join(lines)
+
+
+def test_a_name_only_when_the_chair_and_the_voice_agree():
+    np = pytest.importorskip("numpy")
+    from uzivo import names
+    A, B, C = np.eye(512)[:3]
+    people = [names.Person(names.person_key(n), n, tool.site_slug(n)) for n in ("Mitov Petar", "Ilić Aleksandra")]
+    refs = {"mitov-petar": A, "ilic-aleksandra": B}
+    members = {"mitov-petar": "član", "ilic-aleksandra": "predsednik"}
+    said = "Reč ima narodni poslanik Petar Mitov. Izvolite."
+    assert tool.whom({"v": A}, said, "", people, refs, members, None) == {"ime": "mitov-petar", "po": "najava i glas"}
+    # the chair's words name him, the voice is someone else's: a role, never the name
+    assert tool.whom({"v": C}, said, "", people, refs, members, None) == {"uloga": "član odbora", "po": "najava"}
+    # the voice alone names nobody
+    assert tool.whom({"v": A}, "Hvala.", "", people, refs, members, None) == {"uloga": "član odbora", "po": "glas"}
+    # the committee's chair is never named by voice
+    said_chair = "Reč ima narodna poslanica Aleksandra Ilić."
+    assert "ime" not in tool.whom({"v": B}, said_chair, "", people, refs, members, None)
+    # the chair's voice, or the chair's words in a piece no one was given
+    assert tool.whom({"v": C}, "", "", people, refs, members, C)["uloga"] == "predsedavajući"
+    own = "Prelazimo na drugu tačku dnevnog reda. Da li se neko javlja za reč?"
+    assert tool.whom({"v": C, "cut": False}, "", own, people, refs, members, None)["uloga"] == "predsedavajući"
+    assert tool.whom({"v": C}, "", "Ja predlažem zamenika.", people, refs, members, None) == {}
