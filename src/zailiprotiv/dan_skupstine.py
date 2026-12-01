@@ -1,0 +1,163 @@
+"""What is on in the Assembly on a day, for the live page (1 Dec 2026, the maintainer: "da li mozemo krenuti da pravimo
+lokalnu test verziju?", of the live page with the committees and the press conferences; a local test only, nothing of
+it on the site or the live service until he chooses).
+
+One list per day, every event by one rule, in the order of the hour: the calendar's events (kalendar.json), each
+committee's sitting joined to its page in the committees' listing (odbori.json) by the day and the body's name, so
+that it carries the sitting's number, its page, the convening notice, the recording, the minutes and the bills it names
+that are one of ours word for word (odbori.join_bills); a sitting the listing has and the calendar does not, without an
+hour. Words as the Assembly writes them (Cyrillic); the live page writes them in either script. Nothing about who
+came, who chaired or who spoke (the maintainer, 30 Nov 2026: "nemoj raditi to sa prisustvom").
+
+A committee's short name is the full one without "Одбор за", with a capital first letter, one rule for all twenty;
+the list made by the rule is kept in `data/odbori-kratko.json` as a proposal the maintainer approves (`short_names`),
+and a name the file lacks takes the rule."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+SHORT_FILE = "odbori-kratko.json"
+# "седница Одбора за …", "седницa Одбора …" (the Assembly writes a Latin "a" now and then), "седница Пододбора …"
+_SITTING = re.compile(r"^\s*(?:\S+\s+)?седниц[аa]\s+(.+?)\s*$", re.I)
+_GENITIVE = (("Одбора ", "Одбор "), ("Пододбора ", "Пододбор "), ("Анкетног одбора ", "Анкетни одбор "),
+             ("Комисије ", "Комисија "))
+
+
+def body_of(title: str) -> str:
+    """The body whose sitting a calendar title names, in the nominative ("седница Одбора за спољне послове" → "Одбор за
+    спољне послове"); "" when the title names no body this way."""
+    m = _SITTING.match(title.replace("седницa", "седница"))
+    if not m:
+        return ""
+    rest = m.group(1)
+    for gen, nom in _GENITIVE:
+        if rest.startswith(gen):
+            return nom + rest[len(gen):]
+    return ""
+
+
+def short_rule(name: str) -> str:
+    """A committee's short name by the one rule: without "Одбор за", the first letter capital ("Одбор за спољне
+    послове" → "Спољне послове"). Another body keeps its name."""
+    for head in ("Одбор за ", "Odbor za "):
+        if name.startswith(head):
+            rest = name[len(head):]
+            return rest[:1].upper() + rest[1:]
+    return name
+
+
+def short_names(root: Path) -> dict[str, str]:
+    """The approved short names (data/odbori-kratko.json: {"odbori": {full name: short name}}), {} without the file."""
+    try:
+        return dict(json.loads((root / SHORT_FILE).read_text(encoding="utf-8")).get("odbori") or {})
+    except (OSError, ValueError):
+        return {}
+
+
+def committees(offices: dict) -> list[str]:
+    """The convocation's committees (offices.json, kind "committee"), by name."""
+    return sorted({o["body"] for o in offices.get("offices") or [] if o.get("kind") == "committee" and o.get("body")})
+
+
+def bill_base(title: str) -> str:
+    """A bill's page's name from its title: its slug, "predlog-zakona-…" written "zakon-…"."""
+    from zailiprotiv.site import slug
+    base = slug(title)
+    return "zakon-" + base[len("predlog-zakona-"):] if base.startswith("predlog-zakona-") else base
+
+
+def bill_slugs(bills: dict) -> dict[str, str]:
+    """Each bill's page on the site (predlog/<slug>), by its PDF: `bill_base`, and when two bills share one, with the
+    file's own name at the Assembly (pages_procedure)."""
+    from zailiprotiv.site import slug
+    names: dict[str, list[str]] = {}
+    for pdf, b in bills.items():
+        names.setdefault(bill_base(b["title"]), []).append(pdf)
+    return {pdf: base if len(pdfs) == 1 else f"{base}-{slug(pdf.rsplit('/', 1)[-1].removesuffix('.pdf'))}"
+            for base, pdfs in names.items() for pdf in pdfs}
+
+
+def _place(place: str) -> str:
+    """The room, the place's last part ("Дом Народне скупштине, Трг Николе Пашића 13, сала 2" → "сала 2")."""
+    last = place.rsplit(",", 1)[-1].strip()
+    return last if last and last != place.strip() else ""
+
+
+def _docs(sitting: dict, kind: str) -> str:
+    return next((d["url"] for d in sitting.get("documents") or [] if d.get("kind") == kind and d.get("url")), "")
+
+
+def day_events(calendar: dict, sittings: dict, *, short: dict[str, str] | None = None,
+               bill_pages: dict[str, str] | None = None) -> dict[str, list[dict]]:
+    """Every day's events, by day, each one shaped for the live page (live/uzivo/odbori.py):
+    {"id", "vrsta" (sala, odbor, slusanje, konferencija, ostalo), "sat" ("13:00" or ""), "kada" (the hour as written),
+    "naslov" (the calendar's title), "telo" and "kratko" (a committee's name, full and short), "sednica" (its number
+    as written: "Прва"), "mesto" (the room), "poziv", "stranica" (the sitting's page at the Assembly), "snimak",
+    "youtube", "zapisnik", "izvestaj", "najava" (a conference's notice), "predlozi" ([{"naslov", "adresa"}]: our bill
+    pages), "grupe"}. A key is left out when empty. `bill_pages`: a bill's file (bill_file) → its page's address."""
+    short = short or {}
+    bill_pages = bill_pages or {}
+    by_body: dict[tuple[str, str], list[dict]] = {}
+    for s in sorted(sittings.values(), key=lambda s: int(s.get("id") or 0)):
+        for b in s.get("bodies") or []:
+            by_body.setdefault((s.get("day", ""), b.get("name", "")), []).append(s)
+    used: set[str] = set()
+    days: dict[str, list[dict]] = {}
+    for key, e in sorted(calendar.items(), key=lambda kv: (kv[1]["day"], kv[1].get("hour") or "99", kv[0])):
+        kind = e.get("kind", "ostalo")
+        row = {"id": key, "vrsta": kind, "sat": e.get("hour", ""), "kada": e.get("when", ""), "naslov": e.get("title", ""),
+               "mesto": _place(e.get("place", ""))}
+        if kind == "konferencija":
+            row.update(najava=e.get("document", ""), snimak=e.get("recording", ""), youtube=e.get("youtube", ""),
+                       grupe=e.get("groups") or [])
+        elif kind in ("odbor", "slusanje"):
+            row["poziv"] = e.get("document", "")
+            body = body_of(e.get("title", ""))
+            if body:
+                row.update(telo=body, kratko=short.get(body) or short_rule(body))
+                s = next((s for s in by_body.get((e["day"], body), []) if s["id"] not in used), None)
+                if s:
+                    used.add(s["id"])
+                    row.update(_sitting(s, bill_pages))
+        else:
+            row["dokument"] = e.get("document", "")
+        days.setdefault(e["day"], []).append({k: v for k, v in row.items() if v})
+    for s in sittings.values():  # a sitting the calendar did not list: without an hour, after the day's others
+        if s["id"] in used or not s.get("day"):
+            continue
+        body = ((s.get("bodies") or [{}])[0]).get("name", "")
+        row = {"id": "odbor-" + s["id"], "vrsta": "odbor", "sat": "", "naslov": s.get("title", ""),
+               "telo": body, "kratko": short.get(body) or short_rule(body) if body else "", **_sitting(s, bill_pages)}
+        days.setdefault(s["day"], []).append({k: v for k, v in row.items() if v})
+    return days
+
+
+def _sitting(s: dict, bill_pages: dict[str, str]) -> dict:
+    """What a committee's sitting adds from its page: number, page, notice, recording, minutes, report, our bills."""
+    bills, seen = [], set()
+    for b in s.get("bills") or []:
+        if b.get("bill") in bill_pages and b["bill"] not in seen:
+            seen.add(b["bill"])
+            bills.append({"naslov": b.get("matched", ""), "adresa": bill_pages[b["bill"]]})
+    out = {"sednica": s.get("number", ""), "stranica": s.get("url", ""), "snimak": (s.get("recordings") or [""])[0],
+           "zapisnik": _docs(s, "zapisnik"), "izvestaj": _docs(s, "izvestaj"), "predlozi": bills}
+    if _docs(s, "poziv"):
+        out["poziv"] = _docs(s, "poziv")
+    return {k: v for k, v in out.items() if v}
+
+
+def load(data: Path, conv: str) -> dict[str, list[dict]]:
+    """`day_events` from a convocation's files under data/ (kalendar.json, odbori.json, procedure.json)."""
+    def read(name: str) -> dict:
+        try:
+            return json.loads((data / conv / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+    proc = read("procedure.json").get("bills") or {}
+    slugs = bill_slugs(proc)
+    pages = {b["bill_file"]: f"predlog/{slugs[pdf]}" for pdf, b in proc.items() if b.get("bill_file")}
+    return day_events(read("kalendar.json").get("events") or {}, read("odbori.json").get("sittings") or {},
+                      short=short_names(data), bill_pages=pages)

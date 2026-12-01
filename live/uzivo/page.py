@@ -145,9 +145,11 @@ def _moment(snap: dict, at: float, text: str, cyr: bool) -> str:
 TURNS_SHOWN = 8  # of a day's turns, the latest this many are listed open; the earlier ones are folded under them
 
 
-def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = False, off: bool = False) -> str:
+def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = False, off: bool = False,
+             skupstina: dict | None = None) -> str:
     """The part of the page that changes: who speaks now, and today's turns. `off`: the site's copy shown while this
-    service is down (page's `off`)."""
+    service is down (page's `off`). `skupstina`: the day's committees and press conferences (odbori.parts; 1 Dec 2026,
+    only the local test, tools/mikrofon_lokalno.py, gives it)."""
     t = lambda k: escape(_t(k, cyr))
     if not config.SHOW_TRANSCRIPT:  # the transcript is written down but not shown (config.SHOW_TRANSCRIPT)
         bare = lambda d: {k: v for k, v in d.items() if k not in ("prepis", "reci")}
@@ -177,6 +179,9 @@ def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = Fal
         if n.get("adresa") and str(n["adresa"]).replace("-", "").isalnum():
             more += f' · <a href="{escape(site + ("cir/" if cyr else "") + "poslanik/" + n["adresa"])}">{t("news_page")}</a>'
         out.append(f'<p class="news"><b>{t("news")}</b> {text}{more}</p>')
+    if skupstina is not None:  # ordered by the styles: under the player, below the agenda, or on top (odbori.py)
+        from . import odbori
+        out.append(odbori.parts(snap, skupstina, cyr=cyr, site=site, tz=tz))
     out.append(_agenda(snap, cyr=cyr))
     card = _day_card(snap, cyr=cyr, site=site)
     out.append(card)
@@ -1687,7 +1692,8 @@ def mail_card(api: str, *, cyr: bool, site: str, now_: str = "svake", see: str =
 
 def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiting: dict | None = None,
          live: str = "", analytics: str = "", api: str = "", push_key: str = "", version: str = "",
-         sample: bool = False, speech: int | None = None, sent: bool = False, off: bool | str = False) -> str:
+         sample: bool = False, speech: int | None = None, sent: bool = False, off: bool | str = False,
+         skupstina: dict | None = None) -> str:
     """`speech`: the second a shared speech began, when its link was opened (deljenje.py): the same page, with that
     link's preview, and the script's button for it. `off`: the page the site builds from its last day read from the
     recording, shown at this address while this service is down (the site's pages_mikrofon, live/edge; 27 Nov 2026):
@@ -1710,7 +1716,7 @@ def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiti
     sup = [escape(w) for w in _t("support_cta", cyr).split(" ", 1)]  # "Podrži", and " sajt" where there is room
     if off:
         alt = '<meta name="robots" content="noindex">'
-    day = fragment(snap, cyr=cyr, site=site, tz=tz, sent=sent, off=off)
+    day = fragment(snap, cyr=cyr, site=site, tz=tz, sent=sent, off=off, skupstina=skupstina)
     # "Obavesti me kad sednica počne": under the speaker's box while a broadcast is on; between sittings above the
     # day, which had put it half a phone's screens down, under the last day's summary (20 Nov 2026: one device asked)
     # each with a tile of its own, the app's as it will stand on the home screen, and what it gives under its name

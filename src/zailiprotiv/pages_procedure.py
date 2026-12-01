@@ -48,16 +48,16 @@ def render(*, common, current, env, items_by_conv, loaded, out, root):
     # Every bill gets a page of its own (predlog/<name>.html): what is known of it while it waits. The name comes
     # from the title and, when two bills share one, the file's own name at the Assembly, so it does not move when
     # another bill arrives. A bill since passed keeps its address and sends the reader on to the law's page.
-    names = {}
-    for row in waiting + gone:
-        base = slug(row["title"])
-        names.setdefault("zakon-" + base[len("predlog-zakona-"):] if base.startswith("predlog-zakona-") else base, []).append(row)
+    from collections import Counter
+
+    from zailiprotiv.dan_skupstine import bill_base, bill_slugs  # one rule, also for the live page's committees (1 Dec 2026)
+    slugs = bill_slugs({row["pdf"]: row for row in waiting + gone})
     (out / "predlog").mkdir(exist_ok=True)
     page = env.get_template("bill.html")
-    for base, rows in names.items():
-        for row in rows:
-            row["slug"] = base if len(rows) == 1 else f"{base}-{slug(row['pdf'].rsplit('/', 1)[-1].removesuffix('.pdf'))}"
-    shared = {row["slug"] for rows in names.values() if len(rows) > 1 for row in rows}  # one title, several bills
+    for row in waiting + gone:
+        row["slug"] = slugs[row["pdf"]]
+    bases = Counter(bill_base(row["title"]) for row in waiting + gone)
+    shared = {row["slug"] for row in waiting + gone if bases[bill_base(row["title"])] > 1}  # one title, several bills
     for row in waiting + gone:
         row["summary"] = bill_data.get(row.get("bill_file", ""), {}).get("summary")
         row["ocr"] = bool(bill_data.get(row.get("bill_file", ""), {}).get("ocr"))
