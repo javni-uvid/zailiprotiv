@@ -53,7 +53,8 @@ jobs:
           uv run zailiprotiv --convocation "${IN_CONVOCATION}" odbori ${IN_COUNT} --again "${IN_AGAIN}"
       - name: Who sits on each committee, read now (offices.py; 2 Dec 2026, the Fifteenth's committees elect their chairs)
         if: ${{ !inputs.count }}
-        run: uv run zailiprotiv offices --tela || echo "::warning::offices gave an error: nothing of this reading is kept"
+        run: |
+          uv run zailiprotiv offices --tela || echo "::warning::offices gave an error: nothing of this reading is kept"
       - name: The agendas of the notices not read yet (pozivi.py; scanned ones by OCR)
         if: ${{ !inputs.count }}
         env:
@@ -79,7 +80,7 @@ jobs:
             sent=1
           fi
           # The members apart: the hourly **votes** writes the same files, and a conflict loses only this reading
-          git add data/15/offices.json data/vesti.json
+          for f in data/15/offices.json data/vesti.json; do [ ! -f "$f" ] || git add "$f"; done
           if ! git diff --cached --quiet; then
             if sh tools/predaj.sh "Who sits on each committee, read after a sitting"; then sent=1
             else echo "::warning::the committees' members not sent: read again by the next run"; fi
