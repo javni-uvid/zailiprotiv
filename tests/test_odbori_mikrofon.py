@@ -122,7 +122,7 @@ def test_a_day_without_the_hall_says_what_is_on_air_or_next_on_top():
     assert "2 odbora uživo" in two
     none = page(_snap(False), cyr=True, site="https://zailiprotiv.rs/", tz=TZ, skupstina=what())
     # what comes next is marked in the list itself, not said again in a box above it (2 Dec 2026)
-    assert "Данас следеће" not in none and '<div class="dsk-top' not in none and "сала 2" in none
+    assert "Данас следеће" not in none and '<div class="dsk-top' not in none and "сала 2" not in none  # no room
     nx = none[none.index('class="dsk-g dsk-g-nx"'):]
     assert nx.index("14.00") < nx.index("dsk-e dsk-zakazana dsk-nx") < nx.index("</li>")
     later = {**what(), "sada": datetime(2026, 11, 30, 18, 0, tzinfo=TZ).timestamp()}
@@ -130,9 +130,13 @@ def test_a_day_without_the_hall_says_what_is_on_air_or_next_on_top():
     assert "Sreda, 2. decembar: 1 sednica odbora, od 9.30" in html
 
 
-def test_an_open_row_carries_the_full_name_and_the_links_without_a_player():
+def test_a_row_carries_the_links_without_a_player_and_does_not_open():
     row = odbori.row(days()["2026-11-30"][2], "zavrsena", cyr=False, site="https://zailiprotiv.rs/")
-    assert "Odbor za ustavna pitanja i zakonodavstvo, Prva sednica" in row and "<details>" in row
+    # 2 Dec 2026, the maintainer: "nema potrebe da mozemo otvorati odbore samo da bi videli ime i salu, skloni tu opciju"
+    assert "<details" not in row and "<summary" not in row and "sala 2" not in row and "сала 2" not in row
+    assert ('<span aria-hidden="true">Ustav</span><span class="sr">Odbor za ustavna pitanja i zakonodavstvo, Prva '
+            'sednica</span>') in row  # the full name for screen readers alone
+    assert '<span class="dsk-z"><a href="https://x/odbor2026113013.mp4">snimak ↗</a>' in row  # quiet, under the name
     for href in ("https://x/odbor2026113013.mp4", "https://zailiprotiv.rs/predlog/zakon-o-necemu"):
         assert f'href="{href}"' in row
     # only the links that stand in for our player (2 Dec 2026, the maintainer: "Skloni link ka pozivima"; "trebaju
@@ -355,7 +359,7 @@ def test_the_list_is_one_card_by_the_hour_and_says_only_what_is_news():
     assert on.index('<b class="dsk-uzivo">uživo</b>') < on.index("</ol>")
     assert lst.index('class="dsk-g dsk-g-on"') < lst.index('class="dsk-g dsk-g-nx"')  # by the hour: 12.15, then 13.00
     one = odbori.row(a, "zakazana", cyr=False, site="/")
-    assert "<details>" in one and "<summary>" in one  # opens: the full name and the room
+    assert "<details" not in one and 'class="dsk-r"' in one  # it does not open
 
 
 def test_a_committees_day_has_no_line_on_top_that_the_hall_does_not_sit():

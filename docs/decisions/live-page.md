@@ -698,3 +698,16 @@ prenos na sajtu skupstine ako imamo plejer kod nas koji radi kao i switcher izme
 - One player, never two sounds; the one that plays is marked (`aria-pressed`, filled); buttons at least 44 px, by
   keyboard and touch; a press does not scroll the page. The group's name for screen readers is the page's "Uživo
   sada"; no new words. One broadcast or none: no chooser.
+
+**A row of the day's list does not open (2 Dec 2026).** The maintainer, 2 Dec 2026, looking at the live page: "nema
+potrebe da mozemo otvorati odbore samo da bi videli ime i salu, skloni tu opciju". What holds (`odbori.row`, `top`):
+- A row is a plain row: the hour, what is news of it, the short name, its button ("▶ Gledaj", "▶ Snimak") where there is
+  one; no `<details>`, no chevron. The room is off the page (in the row and in the box of one broadcast on air).
+- What a row had besides the name and the room, our pages of the bills on its agenda ("Na dnevnom redu: …") or its
+  recording elsewhere, stands under the name as a quiet line of links (`.dsk-z`), not behind a fold: one line of links
+  is not worth a press to open. The hall's row has no "↑ sala" (its word is gone).
+- The full name and which sitting are for screen readers in place of the short name (visually hidden, the short one
+  hidden from them), where the two differ.
+- Measured at 390 px: a row at least 47 px, the buttons 44 px; light and dark, Latin and Cyrillic looked at. With no
+  fold there is nothing a refresh of the part could open or close.
+- "Ostalo u kalendaru" (the Speaker's meetings and the like) still opens: it is a list, not a row's name and room.
