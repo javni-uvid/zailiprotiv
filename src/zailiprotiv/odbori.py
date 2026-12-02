@@ -7,7 +7,11 @@ press service's text about it, "Одбори везани за ову актив
 broadcaster's archive (a <video> of `arhiva.videonet.co.rs/…mp4`) and "Повезана документа": the convening notice
 (`saziv_odbori`), and where the Assembly attached them, the report (`izvestaj_odbori`), the minutes (`zapisnik_odbori`)
 and other documents. The current convocation's are listed on one page (`.82.html`), an earlier one's on its archive
-of activities ("радна-тела", `?offset=N`, newest first).
+of activities ("радна-тела", `?offset=N`, newest first). The Eleventh's to the Thirteenth's archives are known only in
+Latin ("radna-tela", 2 Dec 2026): a sitting there links its Latin page ("….48276.941.html"), whose Cyrillic twin has
+the next lower number ("….48275.43.html"), as with the plenary sittings (skupstina.archive_sittings). The twin is read
+when its title is the listed one; otherwise the Latin page itself. Either way the sitting is kept under the twin's
+number, so a run finds it known.
 
 What is kept of a sitting (`data/<N>/odbori.json`): the Assembly's id and page, the day, the title and the sitting's
 number as written, the bodies as the page names them, the documents (kind, the Assembly's name of the file, address)
@@ -30,12 +34,21 @@ from zailiprotiv.translit import latin
 LISTINGS = {
     "15": BASE + "/активности/народна-скупштина/радна-тела/одбори,-пододбори,-радне-групе.82.html",
     "14": BASE + "/активности/народна-скупштина/архива-активности/сазив-од-6-фебруара-2024/радна-тела.5209.html",
+    # Latin only (see the module's words); read for how long a committee waited for its second sitting (2 Dec 2026, the
+    # maintainer: "obradi ranije sazive"). Nothing on the site reads them.
+    "13": BASE + "/aktivnosti/narodna-skupstina/arhiva-aktivnosti/saziv-od-1-avgusta-2022/radna-tela.4923.html",
+    "12": BASE + "/aktivnosti/narodna-skupstina/arhiva-aktivnosti/saziv-od-3-avgusta-2020-godine/radna-tela.4622.html",
+    "11": BASE + "/aktivnosti/narodna-skupstina/arhiva-aktivnosti/saziv-od-3-juna-2016/radna-tela.4186.html",
 }
+# The listings in Latin: read whole in every run (a run may stop at --most, so what is known says nothing of what is
+# listed further on), each sitting checked against its Cyrillic twin's title.
+LATIN_LISTINGS = frozenset({"11", "12", "13"})
 
 # A sitting of a working body: "седница" and the body ("Одбора", "Пододбора", "Комисије", "радне групе",
 # "Анкетног одбора"); the listings also carry the bodies' other news (visits, meetings, public hearings).
 _BODY = re.compile(r"odbor|komisij|radn\w* grup", re.I)
 _PAGE_ID = re.compile(r"\.(\d+)\.43\.html$")
+_LATIN_ID = re.compile(r"\.(\d+)\.941\.html$")
 # A document's kind by the folder the Assembly keeps it in.
 KINDS = (("saziv_odbori", "poziv"), ("izvestaj_odbori", "izvestaj"), ("zapisnik_odbori", "zapisnik"))
 # Where a bill's title, as the text names it, ends.
@@ -56,13 +69,38 @@ def is_sitting(title: str) -> bool:
 
 
 def page_id(url: str) -> str:
-    m = _PAGE_ID.search(urllib.parse.unquote(urllib.parse.urlsplit(url).path))
-    return m.group(1) if m else ""
+    """The number a sitting is kept under: its Cyrillic page's, or for a Latin page its Cyrillic twin's (one lower)."""
+    path = urllib.parse.unquote(urllib.parse.urlsplit(url).path)
+    m = _PAGE_ID.search(path)
+    if m:
+        return m.group(1)
+    m = _LATIN_ID.search(path)
+    return str(int(m.group(1)) - 1) if m else ""
+
+
+def twin(url: str) -> str:
+    """A Latin sitting page's Cyrillic twin ("….48276.941.html" → ".../sednica.48275.43.html"); a Cyrillic page as it
+    is. The site goes by the number, not the words before it."""
+    m = _LATIN_ID.search(urllib.parse.unquote(urllib.parse.urlsplit(url).path))
+    return f"{BASE}/sednica.{int(m.group(1)) - 1}.43.html" if m else url
+
+
+def latin_page(sid: str) -> str:
+    """The Latin page of the sitting kept under `sid` (its Cyrillic twin's number)."""
+    return f"{BASE}/sednica.{int(sid) + 1}.941.html"
+
+
+def same_title(a: str, b: str) -> bool:
+    """Two titles of a sitting as one, in Latin, letter case, spaces and dashes aside."""
+    def norm(s: str) -> str:
+        return " ".join(latin(s).lower().translate(_SAME).replace("-", " ").split())
+    return norm(a) == norm(b)
 
 
 def listed(listing: str, get: Callable[[str], bytes] = fetch, known: set[str] | frozenset = frozenset()) -> list[tuple[str, str]]:
-    """The committee sittings a listing links to, (address, title), newest first, once each. Its pages (?offset=N)
-    are followed in order until one brings nothing that is not already known."""
+    """The committee sittings a listing links to, (address, title), newest first, once each; a Latin page's address as
+    its Cyrillic twin's (twin). Its pages (?offset=N) are followed in order until one brings nothing that is not
+    already known."""
     out, seen, pages, todo = [], set(), set(), [listing]
     while todo:
         page = todo.pop(0)
@@ -76,7 +114,7 @@ def listed(listing: str, get: Callable[[str], bytes] = fetch, known: set[str] | 
             sid = page_id(url)
             if sid and is_sitting(text) and sid not in seen:
                 seen.add(sid)
-                found.append((url, " ".join(text.split())))
+                found.append((twin(url), " ".join(text.split())))
         out += found
         if any(page_id(u) not in known for u, _ in found):
             todo += sorted((u for u in more if u not in pages), key=lambda u: int(re.search(r"offset=(\d+)", u).group(1)))
@@ -170,6 +208,8 @@ def read(html: str, url: str, bills: dict | None = None) -> dict:
     h2 = re.search(r"<h2>(.*?)</h2>", body, re.S)
     title = _text(h2.group(1)) if h2 else ""
     rel = body.find("Одбори везани за ову активност")
+    if rel < 0:
+        rel = body.find("Odbori vezani za ovu aktivnost")  # a Latin page (11th–13th convocations)
     text_part = body[:rel] if rel > 0 else body
     bodies = []
     if rel > 0:

@@ -5,6 +5,8 @@
 # Each run also reads the agendas of the notices not read yet (pozivi); the logging (tools/kanali.py) starts it when a
 # committee's sitting is over, every 20 minutes while a sitting of the day has begun and has no page yet, and once a
 # day (2 Dec 2026). Who sits on each committee is read by the logging itself, a committee at a time, on its day.
+# The Eleventh to the Thirteenth by hand, a part a run ("most"), for how long committees waited for their second sitting
+# (2 Dec 2026): only their sittings, no notices' agendas and no new site (nothing on it reads them).
 name: odbori
 
 on:
@@ -13,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       convocation:
-        description: "Convocation (15, 14)"
+        description: "Convocation (15, 14, 13, 12, 11)"
         default: "15"
       again:
         description: "The Assembly's ids of sittings to read again, space between"
@@ -22,13 +24,16 @@ on:
         description: "Only read the listing and say how many sittings would be read"
         type: boolean
         default: false
+      most:
+        description: "Read at most this many sittings' pages (0: all)"
+        default: "0"
 
 permissions:
   contents: write
   actions: write  # the site built anew: the live page's list of the day comes from it (2 Dec 2026)
 
-concurrency:
-  group: odbori
+concurrency:  # an earlier convocation's long reading by hand apart, so the evening's and the logging's runs never wait on it
+  group: ${{ contains(fromJSON('["11", "12", "13"]'), inputs.convocation || '') && format('odbori-{0}', inputs.convocation) || 'odbori' }}
   cancel-in-progress: false
 
 jobs:
@@ -47,13 +52,15 @@ jobs:
           IN_CONVOCATION: ${{ inputs.convocation || '15' }}
           IN_COUNT: ${{ inputs.count && '--count' || '' }}
           IN_AGAIN: ${{ inputs.again }}
+          IN_MOST: ${{ inputs.most || '0' }}
         run: |
           case "${IN_AGAIN}" in *[!0-9\ ]*) echo "::error::odbori: ids are numbers"; exit 1 ;; esac
-          case "${IN_CONVOCATION}" in 14|15) ;; *) echo "::error::odbori: no listing for convocation ${IN_CONVOCATION}"; exit 1 ;; esac
+          case "${IN_MOST}" in ''|*[!0-9]*) echo "::error::odbori: most is a number"; exit 1 ;; esac
+          case "${IN_CONVOCATION}" in 11|12|13|14|15) ;; *) echo "::error::odbori: no listing for convocation ${IN_CONVOCATION}"; exit 1 ;; esac
           pip install uv==0.13.9 && uv sync --frozen
-          uv run zailiprotiv --convocation "${IN_CONVOCATION}" odbori ${IN_COUNT} --again "${IN_AGAIN}"
+          uv run zailiprotiv --convocation "${IN_CONVOCATION}" odbori ${IN_COUNT} --again "${IN_AGAIN}" --most "${IN_MOST}"
       - name: The agendas of the notices not read yet (pozivi.py; scanned ones by OCR)
-        if: ${{ !inputs.count }}
+        if: ${{ !inputs.count && contains(fromJSON('["", "14", "15"]'), inputs.convocation || '') }}
         env:
           IN_CONVOCATION: ${{ inputs.convocation || '15' }}
         run: |
@@ -68,9 +75,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           IN_CONVOCATION: ${{ inputs.convocation || '15' }}
         run: |
-          case "${IN_CONVOCATION}" in 14|15) ;; *) exit 1 ;; esac
+          case "${IN_CONVOCATION}" in 11|12|13|14|15) ;; *) exit 1 ;; esac
           git add "data/${IN_CONVOCATION}/odbori.json"
           [ ! -f "data/${IN_CONVOCATION}/pozivi.json" ] || git add "data/${IN_CONVOCATION}/pozivi.json"
           git diff --cached --quiet && exit 0
           sh tools/predaj.sh "The committees' sittings and their notices' agendas (convocation ${IN_CONVOCATION})"
-          gh workflow run pages.yml --ref main || true  # sent: the site anew (bash -e stops above when not)
+          case "${IN_CONVOCATION}" in 14|15) gh workflow run pages.yml --ref main || true ;; esac  # sent: the site anew (bash -e stops above when not)

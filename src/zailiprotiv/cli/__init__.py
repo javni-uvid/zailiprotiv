@@ -219,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--recent", type=int, default=14, help="read again the sittings of the last N days")
     p.add_argument("--count", action="store_true", help="only read the listing and say how many sittings would be read")
     p.add_argument("--again", default="", help="the Assembly's ids of sittings to read again (comma or space between)")
+    p.add_argument("--most", type=int, default=0, help="read at most N pages of sittings in this run (0: all)")
     p.set_defaults(run=odbori_cmd)
     p = commands.add_parser("mp-years", help="MPs' years of birth from the Assembly's archive, and names that are two people")
     p.set_defaults(run=mp_years_cmd)

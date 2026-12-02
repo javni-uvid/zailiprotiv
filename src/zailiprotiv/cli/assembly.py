@@ -671,7 +671,8 @@ def odbori_cmd(args) -> int:
         return 1
     path = common.DATA / "odbori.json"
     kept = json.loads(json.dumps((jsonfile.load(path, {}) or {}).get("sittings") or {}))
-    found = odbori.listed(odbori.LISTINGS[conv], known=frozenset() if args.count else set(kept))
+    whole = args.count or conv in odbori.LATIN_LISTINGS
+    found = odbori.listed(odbori.LISTINGS[conv], known=frozenset() if whole else set(kept))
     today = dt.date.today()
     # an impossible day kept before ("2025-06-31") is read again, and is no day after it
     recent = {sid for sid, s in kept.items() if not _iso(s.get("day", ""))}
@@ -684,14 +685,27 @@ def odbori_cmd(args) -> int:
           f"({sum(1 for u, _ in found if odbori.page_id(u) not in kept)} new, {len(recent)} of the last {args.recent} days)")
     if args.count:
         return 0
+    most = getattr(args, "most", 0) or 0
+    if most and len(todo) > most:
+        print(f"odbori {conv}: {most} read in this run, {len(todo) - most} left for the next")
+        todo = todo[:most]
     bills_ = odbori.bills_of(common.DATA)
-    failed = 0
-    for url, _ in todo:
+    failed = latin_read = 0
+    for url, listed_title in todo:
+        sid = odbori.page_id(url)
         try:
-            kept[odbori.page_id(url)] = odbori.read(skupstina.fetch(url).decode("utf-8", "replace"), url, bills_)
+            got = odbori.read(skupstina.fetch(url).decode("utf-8", "replace"), url, bills_)
+            # A Latin listing's sitting: its Cyrillic twin when the titles are one, else its own Latin page
+            if conv in odbori.LATIN_LISTINGS and url == odbori.twin(url) and not odbori.same_title(got["title"], listed_title):
+                own = odbori.latin_page(sid)
+                got = odbori.read(skupstina.fetch(own).decode("utf-8", "replace"), own, bills_)
+                latin_read += 1
+            kept[sid] = got
         except skupstina.FetchError as e:
             failed += 1
             print(f"odbori: not read {url}: {e}")
+    if latin_read:
+        print(f"odbori {conv}: {latin_read} read from the Latin page (the next lower number was another page)")
     # A listing may show another convocation's sittings beside its own (the Fourteenth's archive showed the
     # Fifteenth's first): each convocation keeps the sittings of its own dates.
     for sid in [sid for sid, s in kept.items() if s.get("day") and not skupstina.within(s["day"], CONVOCATIONS[conv])]:

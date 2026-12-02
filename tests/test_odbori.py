@@ -135,3 +135,50 @@ def test_a_month_by_its_whole_word_and_a_day_the_calendar_has_not_is_no_day():
     assert odbori._day("Понедељак, 31. јун 2025.") == ""
     assert kalendar._day("среда, 1. јул", datetime.date(2026, 7, 1)) == "2026-07-01"
     assert kalendar._day("понедељак, 31. јун", datetime.date(2025, 6, 1)) == ""
+
+
+def test_a_latin_listing_names_each_sitting_by_its_cyrillic_twin():
+    """The Eleventh's to the Thirteenth's committees are listed in Latin only (2 Dec 2026): a sitting's Latin page has
+    a Cyrillic twin with the next lower number, and the sitting is kept under the twin's."""
+    listing = BASE + "/aktivnosti/narodna-skupstina/arhiva-aktivnosti/saziv-od-3-juna-2016/radna-tela.4186.html"
+    pages = {listing: '<a href="/Peta_sednica_Odbora_za_dijasporu.30459.941.html">Peta sednica Odbora za dijasporu</a>'
+                      '<a href="/Treće_javno_slušanje.30417.941.html">Treće javno slušanje Odbora</a>'}
+    got = odbori.listed(listing, lambda u: pages[u].encode())
+    assert got == [(BASE + "/sednica.30458.43.html", "Peta sednica Odbora za dijasporu")]
+    assert odbori.page_id(BASE + "/Peta_sednica.30459.941.html") == "30458" == odbori.page_id(got[0][0])
+    assert odbori.latin_page("30458") == BASE + "/sednica.30459.941.html"
+    assert odbori.same_title("Пета седница Одбора за дијаспору ", "Peta  sednica odbora za dijasporu")
+    assert not odbori.same_title("Шеста седница Одбора за дијаспору", "Peta sednica Odbora za dijasporu")
+
+
+def test_a_latin_page_is_read_as_a_cyrillic_one():
+    s = odbori.read(page("odbor-sednica.48276.941.html"), BASE + "/sednica.48276.941.html")
+    assert (s["id"], s["day"], s["number"]) == ("48275", "2023-10-26", "33.")
+    assert [b["name"] for b in s["bodies"]] == ["Odbor za ustavna pitanja i zakonodavstvo"]
+    assert s["recordings"] == ["https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2023102614.mp4"]
+    assert [d["kind"] for d in s["documents"]] == ["poziv", "dokument"]
+
+
+def test_the_twin_is_read_when_its_title_is_the_listed_one_else_the_latin_page(tmp_path, monkeypatch):
+    import json
+    from zailiprotiv import cli, skupstina
+    from zailiprotiv.cli import common
+    monkeypatch.setattr(common, "ROOT", tmp_path)
+    (tmp_path / "13").mkdir()
+    latin_page = page("odbor-sednica.48276.941.html")
+    cyrillic = latin_page.replace("33. sednica Odbora za ustavna pitanja i zakonodavstvo", "33. седница Одбора за уставна питања и законодавство")
+    other = latin_page.replace("33. sednica Odbora za ustavna pitanja i zakonodavstvo", "Друга вест")
+    listed = [(BASE + "/sednica.48275.43.html", "33. sednica Odbora za ustavna pitanja i zakonodavstvo"),
+              (BASE + "/sednica.48300.43.html", "33. sednica Odbora za ustavna pitanja i zakonodavstvo")]
+    monkeypatch.setattr(odbori, "listed", lambda listing, known=frozenset(): listed)
+    served = {BASE + "/sednica.48275.43.html": cyrillic, BASE + "/sednica.48300.43.html": other,
+              BASE + "/sednica.48301.941.html": latin_page}
+    asked = []
+    monkeypatch.setattr(skupstina, "fetch", lambda u: asked.append(u) or served[u].encode())
+    assert cli.main(["--convocation", "13", "odbori", "--recent", "0", "--most", "1"]) == 0
+    kept = json.loads((tmp_path / "13" / "odbori.json").read_text(encoding="utf-8"))["sittings"]
+    assert list(kept) == ["48275"] and kept["48275"]["title"].startswith("33. седница")
+    assert cli.main(["--convocation", "13", "odbori", "--recent", "0"]) == 0
+    kept = json.loads((tmp_path / "13" / "odbori.json").read_text(encoding="utf-8"))["sittings"]
+    assert kept["48300"]["url"] == BASE + "/sednica.48301.941.html" and kept["48300"]["id"] == "48300"
+    assert asked == [BASE + "/sednica.48275.43.html", BASE + "/sednica.48300.43.html", BASE + "/sednica.48301.941.html"]
