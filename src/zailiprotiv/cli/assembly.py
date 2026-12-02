@@ -748,6 +748,8 @@ def kalendar_cmd(args) -> int:
         path = common.ROOT / conv / "kalendar.json"
         before = jsonfile.load(path, {}) or {}
         kept = json.loads(json.dumps(before.get("events") or {}))
+        for row in kept.values():  # each kind by the rule as it is now, also for days no longer asked (2 Dec 2026)
+            row["kind"] = kalendar.kind(row["title"])
         for ev in found:
             k = kalendar.key(ev)
             old = kept.get(k, {})

@@ -210,6 +210,16 @@ as the change. The principles and the rules of work are in AGENTS.md.
   [{"tekst", "izvor": "objava" | "prepis"}], "govori": {"ime", "uloga", "nista"} counts}; a new folder no reader of
   `data/<N>/` walks into. **Nothing of it goes on a page or into `data/` before the maintainer has read the first
   summaries** (the conductor's word, 2 Dec 2026).
+- **"Sala" is only a plenary sitting** (2 Dec 2026, the conductor: the live page would have said the hall sits on 3 and 4
+  Dec, for three Deputy Speakers' meetings with the ambassador of Italy). The calendar's kind was "sala" for any title with
+  "sednic" or "zasedanj" and "Narodne skupštine" in it, and "sednic" stands in "potpredsednice" and "predsednice": 278 of
+  the 406 "sala" events of the Fourteenth and Fifteenth were the Speaker's or a Deputy Speaker's meetings, statements,
+  oaths of judges, consultations "o daljem toku Prve sednice", a sitting's simulation for students. Now a title is "sala"
+  only where it begins with the sitting itself, its continuation ("nastavak") or its day for voting ("Dan za glasanje o …
+  dnevnog reda"), the sitting named by ordinals and kinds only (prva, deveto vanredno, posebna, konstitutivna, svečana),
+  and `skupstina.plenary()` lets it through (no consultations, committees, delegations). Over both files every one of the
+  128 plenary titles stayed "sala" and nothing else became one; the 278 are "ostalo". Each reading gives every kept event
+  its kind by the rule as it is then, so days no longer asked are put right too.
 
 ## Laws
 
