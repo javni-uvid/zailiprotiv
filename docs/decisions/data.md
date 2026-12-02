@@ -269,6 +269,48 @@ as the change. The principles and the rules of work are in AGENTS.md.
   page's (`live/uzivo/odbori.py`). No reader of `data/<N>/` walks the new folder (`profiles`, `site`, `pages_floor`,
   `measures` each read their own). The first: 54125 and 54131 (30 Nov), 54134 (2 Dec). A press conference's summary is
   not kept until the maintainer has read the first two (the conductor's word).
+- **A committee sitting's agenda from its notice, and each committee's members** (2 Dec 2026, the maintainer, of the
+  live page's rows, through the conductor: "mozda pod time da se rasiri info o sednici cak i pre nego sto pocne mozemo
+  staviti na primer ko su clanovi, ko je predsednik ako znamo koja je tema itd"). **The agenda:** the notice that
+  convenes a sitting (its address in `kalendar.json` and `odbori.json`) is read once, on GitHub's runner, by
+  `zailiprotiv pozivi` (`pozivi.py`) into `data/<N>/pozivi.json` {address: {"procitan", "izvor" ("tekst" | "ocr"),
+  "dnevni_red": [items]} or {"procitan", "nije": why}}: a DOCX's paragraphs (Word's own numbering counted, as the text
+  has no "1."), a PDF's text, or a scan read twice by OCR (`tesseract -l srp`, 300 and 400 dpi) where both readings
+  must agree item for item. The items are the Assembly's words as written, in Cyrillic, each with its number taken off
+  and never retold. There is no agenda where the reading is not sure: no "Дневни ред", numbers not 1, 2, 3 …, words
+  before the first item, a group of items with its own numbering, an item that says where the sitting is, a wrapped
+  item not ending as an item ends, from OCR a character no notice writes (a Latin letter) or a last item without its
+  full stop, two readings that differ, an old Word `.doc`. Measured on the Fifteenth's 25 notices of 2 Dec: **15 read
+  cleanly** (14 scans by OCR, one DOCX), 10 not (a notice that the sitting is put off; seven scans not clean; the first
+  ABMI sitting's two copies, whose readings differ); on the Fourteenth's first 80 notices, 49 (all from a file's own
+  text; the rest mostly `.doc`, and agendas grouped under headings, which are left out). `dan_skupstine` gives a
+  committee's or hearing's event its "dnevni_red" by the notice's address, in `mikrofon-skupstina.json` and in the
+  logging's feed alike (both by `dan_skupstine.load`). The **kalendar** and **odbori** workflows read the notices not read
+  yet (poppler and tesseract installed only when there is one), at most 40 a run, a second apart (`skupstina.fetch`); a
+  notice the Assembly did not give is asked again in a later run, one it answered with an error is not.
+  **The members:** `mikrofon-skupstina.json` has once, beside "dani", "tela": {a committee's full name, as an event's
+  "telo" names it: {"predsednik", "zamenik" (each only once the Assembly's page of its composition names one), "clanovi"
+  (the members, "члан": not the chair, the deputy chair nor the deputy members, by surname in the Latin alphabet,
+  `site.collate`)}}, each person {"ime" (given name first, in Cyrillic, as the site writes it), "adresa"
+  ("poslanik/<slug>", only for a name exactly one sitting MP has), "grupa" (as `offices.json` has it)}. From
+  `offices.json`, the Assembly's pages of each committee's composition: membership, never who came, and a chair's name
+  never from our summary or a transcript. Some 23 KB for the Fifteenth's 20 committees (185 members, every one matched
+  to one MP). Not in the logging's feed: the live page takes it from the site (the names agreed with the worker of the
+  live page).
+- **Who sits on each committee, read again on its own** (2 Dec 2026, the maintainer, told that the Fifteenth had a chair
+  in the data for three committees only: "Napravi da se proveravaju automatski i drugi odbori za info"). The committees'
+  and delegations' pages were read once a week (and on a relevant news item, or a list's change); the Fifteenth's
+  committees elect their chairs these days and the page of a committee's composition changes after its first sitting.
+  Now `zailiprotiv offices` (in **votes**, every hour) reads them once a day, and every three hours while a committee's
+  page names no chair (`offices.CHAIRLESS`, `offices.chairless`); and `offices --tela` reads them at once, in each
+  **odbori** run, which the logging (`tools/kanali.py`) starts when a committee's sitting is over (its recording in the
+  archive, at most once an hour) and at its first reading of a day. Some 35 pages a reading, a second apart. **odbori**
+  commits the members apart from the sittings, after them: **votes** writes the same file, and a conflict loses only the
+  members' reading, which the next run makes again. A run says how many committees have a chair and which have none.
+  The first reading by these rules (2 Dec, 13:08): **8 of 20** with a chair (in the data before it: 3); none yet: Kosovo
+  and Metohija, the diaspora, European integration, the security services, culture, education, defence, the economy,
+  labour, foreign affairs, finance, human and minority rights (several of them sat for the first time that day). A chair
+  is taken from the page of the composition only; the notice or the Assembly's news of a sitting is not read for it.
 
 ## Laws
 

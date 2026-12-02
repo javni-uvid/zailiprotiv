@@ -122,14 +122,17 @@ def _summed(row: dict, sid: str, summed: dict[str, dict]) -> None:
 
 
 def day_events(calendar: dict, sittings: dict, *, short: dict[str, str] | None = None,
-               bill_pages: dict[str, str] | None = None, summed: dict[str, dict] | None = None) -> dict[str, list[dict]]:
+               bill_pages: dict[str, str] | None = None, summed: dict[str, dict] | None = None,
+               agendas: dict[str, list[str]] | None = None) -> dict[str, list[dict]]:
     """Every day's events, by day, each one shaped for the live page (live/uzivo/odbori.py):
     {"id", "vrsta" (sala, odbor, slusanje, konferencija, ostalo), "sat" ("13:00" or ""), "kada" (the hour as written),
     "naslov" (the calendar's title), "telo" and "kratko" (a committee's name, full and short), "sednica" (its number
     as written: "Прва"), "mesto" (the room), "poziv", "stranica" (the sitting's page at the Assembly), "snimak",
     "youtube", "zapisnik", "izvestaj", "najava" (a conference's notice), "predlozi" ([{"naslov", "adresa"}]: our bill
-    pages), "grupe", "sazetak" ([{"t", "izvor"}], once written: `summaries`)}. A key is left out when empty.
-    `bill_pages`: a bill's file (bill_file) → its page's address."""
+    pages), "grupe", "sazetak" ([{"t", "izvor"}], once written: `summaries`), "dnevni_red" (the items of its notice as
+    written, where read cleanly: pozivi.py)}. A key is left out when empty. `bill_pages`: a bill's file (bill_file) →
+    its page's address; `agendas`: a notice's address → its items."""
+    agendas = agendas or {}
     short = short or {}
     summed = summed or {}
     bill_pages = bill_pages or {}
@@ -160,6 +163,8 @@ def day_events(calendar: dict, sittings: dict, *, short: dict[str, str] | None =
             _summed(row, "", summed)
         else:
             row["dokument"] = e.get("document", "")
+        if kind in ("odbor", "slusanje") and agendas.get(row.get("poziv", "")):
+            row["dnevni_red"] = agendas[row["poziv"]]
         days.setdefault(e["day"], []).append({k: v for k, v in row.items() if v})
     for s in sittings.values():  # a sitting the calendar did not list: without an hour, after the day's others
         if s["id"] in used or not s.get("day"):
@@ -168,6 +173,8 @@ def day_events(calendar: dict, sittings: dict, *, short: dict[str, str] | None =
         row = {"id": "odbor-" + s["id"], "vrsta": "odbor", "sat": "", "naslov": s.get("title", ""),
                "telo": body, "kratko": short.get(body) or short_rule(body) if body else "", **_sitting(s, bill_pages)}
         _summed(row, s["id"], summed)
+        if agendas.get(row.get("poziv", "")):
+            row["dnevni_red"] = agendas[row["poziv"]]
         days.setdefault(s["day"], []).append({k: v for k, v in row.items() if v})
     return days
 
@@ -199,13 +206,66 @@ def load(data: Path, conv: str, calendar: dict | None = None) -> dict[str, list[
     pages = {b["bill_file"]: f"predlog/{slugs[pdf]}" for pdf, b in proc.items() if b.get("bill_file")}
     if calendar is None:
         calendar = read("kalendar.json").get("events") or {}
+    agendas = {u: v["dnevni_red"] for u, v in (read("pozivi.json").get("pozivi") or {}).items() if v.get("dnevni_red")}
     return day_events(calendar, read("odbori.json").get("sittings") or {},
-                      short=short_names(data), bill_pages=pages, summed=summaries(data, conv))
+                      short=short_names(data), bill_pages=pages, summed=summaries(data, conv), agendas=agendas)
 
 
-def publish(data: Path, conv: str, today: dt.date, before: int = 1, after: int = 14) -> dict:
+def bodies(offices_: list[dict], people: dict[str, dict] | None = None, order=None) -> dict[str, dict]:
+    """Each committee's members as the Assembly's page of its composition lists them (offices.json, kind "committee"),
+    for the live page's row of a sitting (2 Dec 2026, the maintainer: "ko su clanovi, ko je predsednik"): {full name:
+    {"predsednik": {"ime", "adresa", "grupa"}, "zamenik": {…}, "clanovi": [{…}]}}. The chair and the deputy chair only
+    where the page names them; "clanovi" the members ("члан"), not the chair, the deputy nor the deputy members, by
+    surname in the Latin alphabet (`order`). `people`: offices.mp_key of a name → {"ime" (given name first, as the site
+    writes it), "adresa" ("poslanik/<slug>")}, for an MP whose name only one MP has; another keeps the page's name
+    and no address. Membership, never who came to a sitting."""
+    from zailiprotiv import offices
+    people = people or {}
+    out: dict[str, dict] = {}
+
+    def person(o: dict) -> dict:
+        p = people.get(offices.mp_key(o["name"]))
+        row = {"ime": p["ime"], "adresa": p["adresa"]} if p else {"ime": _given_first_cyr(o["name"])}
+        if o.get("group"):
+            row["grupa"] = o["group"]
+        return row
+    for o in offices_:
+        if o.get("kind") != "committee" or not o.get("body"):
+            continue
+        body = out.setdefault(o["body"], {"clanovi": []})
+        role = o.get("role", "")
+        if role == "председник":
+            body["predsednik"] = person(o)
+        elif role == "заменик председника":
+            body["zamenik"] = person(o)
+        elif role == "члан":
+            body["clanovi"].append((o["name"], person(o)))
+    for body in out.values():
+        body["clanovi"] = [p for _, p in sorted(body["clanovi"], key=lambda np: (order or _plain_order)(np[0]))]
+    return out
+
+
+def _given_first_cyr(name: str) -> str:
+    """"ВАЛЕНТИК САРА" → "Сара Валентик": the page's name, surname first in capitals, as a sentence says it."""
+    words = [w if not w.isupper() else "-".join(p.capitalize() for p in w.split("-")) for w in name.split()]
+    return " ".join(words[-1:] + words[:-1])
+
+
+def _plain_order(name: str):
+    from zailiprotiv.translit import latin
+    return latin(name).lower()
+
+
+def publish(data: Path, conv: str, today: dt.date, before: int = 1, after: int = 14,
+            people: dict[str, dict] | None = None, order=None) -> dict:
     """mikrofon-skupstina.json, what the live service shows beside the hall (2 Dec 2026, the maintainer: "Napravi za sutra
-    sve te promene"): the newest convocation's events from `before` days ago to `after` days on, by day."""
+    sve te promene"): the newest convocation's events from `before` days ago to `after` days on, by day; and once, the
+    committees' members (`bodies`, "tela"), each event naming its committee by "telo"."""
     lo, hi = (today - dt.timedelta(days=before)).isoformat(), (today + dt.timedelta(days=after)).isoformat()
     days = load(data, conv)
-    return {"saziv": conv, "dani": {d: evs for d, evs in sorted(days.items()) if lo <= d <= hi}}
+    try:
+        offices_ = json.loads((data / conv / "offices.json").read_text(encoding="utf-8")).get("offices") or []
+    except (OSError, ValueError):
+        offices_ = []
+    return {"saziv": conv, "dani": {d: evs for d, evs in sorted(days.items()) if lo <= d <= hi},
+            "tela": bodies(offices_, people, order)}

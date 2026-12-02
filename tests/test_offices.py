@@ -244,7 +244,8 @@ def test_bodies_are_not_asked_for_every_hour_and_those_unread_are_said(tmp_path,
     monkeypatch.setattr(assembly.skupstina, "fetch", fetch)
     monkeypatch.setattr(assembly, "_government", lambda get: None)
     monkeypatch.setattr(assembly.dt, "datetime", Clock)
-    assert run() == 32 and said() == [] and run(1) == 0 and run(24) == 0
+    monkeypatch.setattr(offices, "CHAIRLESS", offices.DAY)  # these pages name no chair: that rule is tried below
+    assert run() == 32 and said() == [] and run(1) == 0 and run(23) == 0 and run(2) == 32 and run(1) == 0
     before = [o for o in json.loads(kept.read_text(encoding="utf-8"))["offices"] if o["kind"] == "committee"]
     assert len(before) == 400
 
@@ -259,6 +260,7 @@ def test_bodies_are_not_asked_for_every_hour_and_those_unread_are_said(tmp_path,
 
     shape["committee"] = COMMITTEE15
     assert run(25) == 32 and said() == [] and run(1) == 0
+    assert assembly.offices_cmd(SimpleNamespace(unread=False, tela=True)) == 0  # --tela: at once
     clock["now"] += dt.timedelta(days=9)  # never read again: each reading failed
     assert len(said()) == 1 and "nisu čitani" in said()[0]
 
@@ -322,3 +324,43 @@ def test_an_archive_that_would_lose_a_row_keeps_its_own_and_stops_the_rest(tmp_p
     assert got["offices"] == mine and got["lost"] == mine
     assert _archive_run(tmp_path, monkeypatch, capsys, {"13": mine, "14": mine})[1] == 0
     assert "listed" not in json.loads((tmp_path / "14" / "offices.json").read_text(encoding="utf-8"))
+
+
+def test_committees_without_a_chair_are_asked_for_every_three_hours(tmp_path, monkeypatch):
+    from zailiprotiv.config import NEWEST
+    (tmp_path / NEWEST).mkdir()
+    asked = []
+    clock = {"now": dt.datetime(2026, 12, 2, 8, 0, tzinfo=dt.timezone.utc)}
+
+    class Clock(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return clock["now"]
+
+    def fetch(url):
+        asked.append(url)
+        page = {offices.COMMITTEES: COMMITTEES15, offices.DELEGATIONS: DELEGATIONS15, offices.VICE: VICE,
+                offices.SPEAKER: SPEAKER}.get(url, "")
+        if not page and url.endswith(".13.html"):
+            page = COMMITTEE15
+        if not page and url.endswith(".14.html"):
+            page = DELEGATION15
+        return page.encode("utf-8")
+
+    def run(hours=0, **kw):
+        asked.clear()
+        clock["now"] += dt.timedelta(hours=hours)
+        assert assembly.offices_cmd(SimpleNamespace(unread=False, **kw)) == 0
+        return sum(u.endswith((".13.html", ".14.html")) for u in asked) - 2
+
+    monkeypatch.setattr(common, "ROOT", tmp_path)
+    monkeypatch.setattr(assembly.skupstina, "fetch", fetch)
+    monkeypatch.setattr(assembly, "_government", lambda get: None)
+    monkeypatch.setattr(assembly.dt, "datetime", Clock)
+    assert run() == 32 and run(2) == 0 and run(2) == 32 and run(0, tela=True) == 32 and run(1, tela=False) == 0
+
+
+def test_chairless():
+    rows = [{"kind": "committee", "body": "А", "role": "члан"}, {"kind": "committee", "body": "Б", "role": "председник"},
+            {"kind": "delegation", "body": "В", "role": "члан"}]
+    assert offices.chairless(rows) == ["А"]

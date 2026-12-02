@@ -54,12 +54,23 @@ jobs:
           done
           pip install uv==0.13.9 && uv sync --frozen
           uv run zailiprotiv kalendar ${IN_FROM:+--from "$IN_FROM"} ${IN_TO:+--to "$IN_TO"} ${IN_COUNT}
+      - name: The agendas of the notices not read yet (pozivi.py; scanned ones by OCR)
+        if: ${{ !inputs.count }}
+        env:
+          IN_CONVOCATION: 15
+        run: |
+          case "${IN_CONVOCATION}" in 14|15) ;; *) exit 1 ;; esac
+          if [ "$(uv run zailiprotiv --convocation "${IN_CONVOCATION}" pozivi --todo)" != "0" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-srp >/dev/null
+            uv run zailiprotiv --convocation "${IN_CONVOCATION}" pozivi || echo "::warning::pozivi gave an error"
+          fi
       - name: Commit
         if: ${{ !inputs.count }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add data/*/kalendar.json
+          [ ! -f data/15/pozivi.json ] || git add data/15/pozivi.json
           git diff --cached --quiet && exit 0
           sh tools/predaj.sh "The Assembly's calendar of events"
           gh workflow run pages.yml --ref main || true  # sent: the site anew (bash -e stops above when not)

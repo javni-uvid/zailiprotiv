@@ -158,3 +158,13 @@ def test_a_finished_events_archive_file_and_odbori_started_once_an_hour(monkeypa
     assert started == [1, 3] and not state["odbori_pending"]
     kanali._recordings(state, {"2026-12-03": [], "2026-12-04": []}, {}, now + dt.timedelta(days=1), get, lambda *a: {}, lambda: None)
     assert state["snimci"] == {}  # yesterday's let go
+
+
+def test_odbori_started_once_a_day_for_the_committees_members_and_the_notices():
+    started = []
+    at = dt.datetime(2026, 12, 3, 6, 0, tzinfo=dt.timezone.utc)
+    state = {"odbori_dan": "2026-12-02", "odbori_started": "2026-12-02T15:00:00+00:00"}
+    days = {"2026-12-03": [], "2026-12-04": []}
+    kanali._recordings(state, days, {}, at, None, lambda *a: {}, lambda: started.append(1))
+    kanali._recordings(state, days, {}, at + dt.timedelta(hours=2), None, lambda *a: {}, lambda: started.append(2))
+    assert started == [1] and state["odbori_dan"] == "2026-12-03"

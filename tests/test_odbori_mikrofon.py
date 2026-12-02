@@ -272,6 +272,37 @@ def test_the_site_publishes_the_days_around_today(tmp_path):
     assert dan_skupstine.publish(tmp_path, "15", dt.date(2026, 12, 20))["dani"] == {}
 
 
+
+def test_a_sittings_agenda_from_its_notice_and_each_committees_members(tmp_path):
+    """2 Dec 2026, the maintainer: "ko su clanovi, ko je predsednik ako znamo koja je tema"."""
+    import datetime as dt
+    import json
+    from zailiprotiv import offices, site
+    (tmp_path / "15").mkdir()
+    (tmp_path / "15" / "kalendar.json").write_text(json.dumps({"events": CAL}, ensure_ascii=False), encoding="utf-8")
+    (tmp_path / "15" / "pozivi.json").write_text(json.dumps({"pozivi": {
+        "https://x/saziv.pdf": {"izvor": "ocr", "dnevni_red": ["Избор председника Одбора;", "Разно."]},
+        "https://x/najava.doc": {"nije": "nije PDF ni DOCX (.doc)"}}}, ensure_ascii=False), encoding="utf-8")
+    body = "Одбор за уставна питања и законодавство"
+    rows = [("ШУЊИЋ ЖАРКО", "члан"), ("АНТИЋ ВЕРА", "члан"), ("ЧУПИЋ АНА", "председник"),
+            ("ЂУРИЋ ИВА", "члан"), ("ПЕТРОВИЋ ПЕТАР", "заменик члана"), ("МАРКОВИЋ МАРКО", "члан")]
+    kept = [{"kind": "committee", "body": body, "name": n, "role": r, "group": "Група"} for n, r in rows]
+    kept.append({"kind": "delegation", "body": "Делегација", "name": "АНТИЋ ВЕРА", "role": "члан"})
+    (tmp_path / "15" / "offices.json").write_text(json.dumps({"offices": kept}, ensure_ascii=False), encoding="utf-8")
+    people = {offices.mp_key("Antić Vera"): {"ime": "Вера Антић", "adresa": "poslanik/antic-vera"},
+              offices.mp_key("Čupić Ana"): {"ime": "Ана Чупић", "adresa": "poslanik/cupic-ana"}}
+    got = dan_skupstine.publish(tmp_path, "15", dt.date(2026, 12, 1), people=people, order=site.collate)
+    first = next(e for e in got["dani"]["2026-11-30"] if e["id"] == "2026-11-30-a")
+    assert first["dnevni_red"] == ["Избор председника Одбора;", "Разно."]
+    assert all("dnevni_red" not in e for d in got["dani"].values() for e in d if e["id"] != "2026-11-30-a")
+    assert got["tela"] == {body: {
+        "predsednik": {"ime": "Ана Чупић", "adresa": "poslanik/cupic-ana", "grupa": "Група"},
+        # by surname in the Latin alphabet: Antić, Đurić, Marković, Šunjić; no deputy chair yet, no deputy member
+        "clanovi": [{"ime": "Вера Антић", "adresa": "poslanik/antic-vera", "grupa": "Група"},
+                    {"ime": "Ива Ђурић", "grupa": "Група"}, {"ime": "Марко Марковић", "grupa": "Група"},
+                    {"ime": "Жарко Шуњић", "grupa": "Група"}]}}
+
+
 def test_short_names_are_the_nominative_list():
     import json
     from pathlib import Path

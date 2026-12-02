@@ -513,8 +513,13 @@ def offices_cmd(args) -> int:
     bodies, said = read_lists({"committee": offices.COMMITTEES, "delegation": offices.DELEGATIONS})
     last = dt.datetime.fromisoformat(old["parts_read"]) if old.get("parts_read") else None
     missed = old.get("unread", {})
-    again = (fresh or last is None or said != old.get("listed")
-             or (now - last).total_seconds() > (offices.DAY if missed else offices.WEEK))
+    # Once a day, and every few hours while a committee has no chair on its page (2 Dec 2026, the maintainer: "Napravi
+    # da se proveravaju automatski i drugi odbori za info": the Fifteenth's committees elect theirs these days); with
+    # --tela at once (the **odbori** workflow, started by the logging when a committee's sitting is over).
+    chairless = offices.chairless(old["offices"])
+    since = (now - last).total_seconds() if last else None
+    again = (fresh or last is None or said != old.get("listed") or getattr(args, "tela", False)
+             or since > (offices.CHAIRLESS if chairless else offices.DAY))
     if again:
         parts = {k: read_parts(bodies[k]) for k in bodies}
         missed = fewer(parts, said)
@@ -534,6 +539,10 @@ def offices_cmd(args) -> int:
         _government(get)
     found = offices.offices_of(speaker=speaker, vice=vice, chairs=chairs, committees=parts["committee"],
                                delegations=parts["delegation"], sources=sources)
+    if again:
+        left = offices.chairless(found)
+        print(f"offices: {len({o['body'] for o in found if o['kind'] == 'committee'}) - len(left)} committees with a chair, "
+              f"{len(left)} without" + (": " + "; ".join(left) if left else ""))
     if not found and old["offices"]:
         print(f"offices: none read, {len(old['offices'])} kept; the file stays")
         return 1
@@ -770,3 +779,42 @@ def kalendar_cmd(args) -> int:
               f"{sum(1 for r in conf if r.get('recording'))} with their archive file, "
               f"{sum(1 for r in conf if r.get('youtube'))} with a YouTube video)")
     return 0
+
+
+def pozivi_cmd(args) -> int:
+    """The agenda of each committee sitting's notice not read yet (pozivi.py) → data/<N>/pozivi.json, once a notice; at
+    most --most in a run. A notice the Assembly did not give (a network error) is asked again in a later run."""
+    import urllib.error
+
+    from zailiprotiv import pozivi
+    conv = common.CONVOCATION
+    path = common.ROOT / conv / pozivi.FILE
+    store = jsonfile.load(path, {}) or {}
+    kept = dict(store.get("pozivi") or {})
+    todo = [u for u in pozivi.wanted(common.ROOT / conv) if u not in kept][:args.most]
+    if args.todo:
+        print(len(todo))
+        return 0
+    print(f"pozivi {conv}: {len(kept)} read before, {len(todo)} to read")
+    for u in todo:
+        try:
+            body = skupstina.fetch(pozivi.address(u))
+        except urllib.error.HTTPError as e:
+            kept[u] = {"procitan": pozivi.now(), "nije": f"nije preuzet ({e.code})"}
+            continue
+        except OSError as e:
+            print(f"  not fetched, asked again later: {u} ({e})")
+            continue
+        try:
+            got = pozivi.read(body, u)
+        except Exception as e:  # a file no reader takes: said, and not asked again
+            got = {"nije": f"nije pročitan ({type(e).__name__})"}
+        kept[u] = {"procitan": pozivi.now(), **got}
+        print(f"  {got.get('izvor') or got.get('nije')}: {u}")
+    clean = sum(1 for v in kept.values() if v.get("dnevni_red"))
+    by = {k: sum(1 for v in kept.values() if v.get("izvor") == k) for k in ("tekst", "ocr")}
+    print(f"pozivi {conv}: {clean} of {len(kept)} with an agenda read cleanly ({by['tekst']} from text, {by['ocr']} by OCR)")
+    if todo:
+        path.write_text(jsonfile.dumps({"pozivi": kept}, "pozivi"), encoding="utf-8", newline="\n")
+    return 0
+

@@ -57,7 +57,15 @@ ARCHIVE = {
            "delegations": S + "/делегације/сазив-од-6-фебруара-2024-године.5180.html"},
 }
 
-DAY = 24 * 3600  # the pages, while one gives fewer members than listed, are asked for again this often, not every hour
+DAY = 24 * 3600  # the committees' and delegations' pages are read again this often (2 Dec 2026; it was a week)
+CHAIRLESS = 3 * 3600  # … and this often while a committee's page names no chair
+
+
+def chairless(offices_: list[dict]) -> list[str]:
+    """The committees whose page names no chair ("председник"), by name."""
+    bodies = {o["body"] for o in offices_ if o.get("kind") == "committee"}
+    chaired = {o["body"] for o in offices_ if o.get("kind") == "committee" and o.get("role") == "председник"}
+    return sorted(bodies - chaired)
 WEEK = 7 * DAY  # the committees' and delegations' pages are read again at least this often
 
 
