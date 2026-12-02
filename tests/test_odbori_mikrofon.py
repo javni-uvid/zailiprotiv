@@ -406,7 +406,7 @@ def test_the_list_is_one_card_by_the_hour_and_says_only_what_is_news():
     assert "Sledeće" in nxt and "14.00" in nxt
     done = lst[lst.index('class="dsk-b dsk-b-gt"'):]  # over: each card its hour, in the order of the day
     assert done.count('<span class="h">13.00</span>') == 2 and done.index("Ustav") < done.index("Prava deteta")
-    assert "Završene" in done
+    assert "Završeno" in done and "Završene" not in done  # 2 Dec 2026, the maintainer: "Može Završeno"
     one = _card(a, "zakazana", cyr=False, site="/")
     assert "<details" not in one and 'class="dsk-o"' in one  # nothing known of it: it does not open
 
@@ -836,3 +836,18 @@ def test_a_sitting_seen_on_air_is_over_once_its_channel_stops_and_a_restart_keep
     t.asked_at = 0
     t.read_channels(at)
     assert t.what({}, now=at.timestamp())["bila"] == ["u"] and len(asked) == 1  # yesterday's not; read once a day
+
+
+def test_a_committee_from_the_state_keeps_the_sites_faces_where_it_has_none():
+    # 2 Dec 2026, the conductor: the state made by code older than #455 drew initials only
+    from uzivo import skupstina
+    site = {"predsednik": {"ime": "А", "adresa": "poslanik/a", "foto": "1.jpg", "lista": "Studentska lista"},
+            "clanovi": [{"ime": "Б", "adresa": "poslanik/b", "foto": "2.jpg", "lista": "x"}]}
+    fresh = {"predsednik": {"ime": "А", "adresa": "poslanik/a", "izvor": "sastav"},
+             "zamenik": {"ime": "В", "adresa": "poslanik/v"},
+             "clanovi": [{"ime": "Б", "adresa": "poslanik/b", "foto": "3.jpg"}, {"ime": "Г"}]}
+    got = skupstina._with_faces(fresh, site)
+    assert got["predsednik"] == {"ime": "А", "adresa": "poslanik/a", "izvor": "sastav", "foto": "1.jpg", "lista": "Studentska lista"}
+    assert got["zamenik"] == fresh["zamenik"] and got["clanovi"][1] == {"ime": "Г"}  # nothing the site does not have
+    assert got["clanovi"][0]["foto"] == "3.jpg" and got["clanovi"][0]["lista"] == "x"  # the state's own wins
+    assert skupstina._with_faces(fresh, None) == fresh

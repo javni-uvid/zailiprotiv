@@ -777,12 +777,12 @@ sve izgleda mnogo bazicno"; of the three looks the conductor drew (A a line of t
 "B". What holds (`odbori.day_list`, `card`, `info`; live.css; odbori.js):
 - Three wholes, each by the hour: "Uživo sada" (a dark card for each broadcast going, the name large, "od HH.MM",
   "▶ Gledaj"; from the second on a size smaller), "Sledeće" (close rows of the hour and the name, the next marked),
-  "Završene" (cards with the hour, "završena", the name, the summary's first sentence with its source, and in one row
+  "Završeno" (cards with the hour, "završena", the name, the summary's first sentence with its source, and in one row
   "▶ Snimak" and the chair's and the deputy's faces; one with neither summary nor recording a small card, its name
-  alone). The hall first and on its own while it sits; "Ostalo u kalendaru" one grey line at the end. The one new word:
-  "Završene" / "Завршене".
+  alone). The hall first and on its own while it sits; "Ostalo u kalendaru" one grey line at the end. The one new word,
+  the third's heading: "Završeno" / "Завршено" (the maintainer, of "Završeno" proposed: "Može Završeno").
 - A sitting whose hour has passed and is neither on air nor over stays among "Sledeće", quiet, for an hour after its
-  own (it may be late, or on air on no channel we know); then it stands among "Završene" with no state said (`LATE_WAIT`).
+  own (it may be late, or on air on no channel we know); then it stands among "Završeno" with no state said (`LATE_WAIT`).
 - Every card opens once, where there is anything to show: its line is the control (a round sign, turned up once open);
   inside, all at once: the rest of the summary, the agenda with our bills, the chair and the deputy as a face with the
   name and the role, the members as a grid of faces with the given name and surname, each linked to our MP's page. No
@@ -797,10 +797,13 @@ sve izgleda mnogo bazicno"; of the three looks the conductor drew (A a line of t
   too, the page moved by what went.
 - At 390 px, with today's 18 events and all closed: 2.0 screens before they begin, 2.8 at noon with four on air, 2.5 in
   the evening.
-- A sitting seen on air today whose channel stopped is among "Završene" at once, with no word of a state (2 Dec 2026, the
+- A sitting seen on air today whose channel stopped is among "Završeno" at once, with no word of a state (2 Dec 2026, the
   conductor, at 14.05 on the real day: 13.20 and 13.40 stood under "Sledeće" after they had been on air): state "bila"
   (`odbori.state_of`, `what["bila"]`). The service keeps what it saw on air by the day (`skupstina.Today.seen`), and
   after a start reads the day's lines of the logging once (`kanali.csv` beside `stanje.json` on `belezenje`, through
   the same API; `Today.seed`), so a restart keeps it without `/data`; only today's lines count. One never seen on air
   stays among "Sledeće" for the hour after its own as before, but after what is still to come, quiet; then among
-  "Završene".
+  "Završeno".
+- A committee the logging's state carries keeps the site's portrait and list of a person where the state's entry has
+  none (`skupstina._with_faces`, by the same address; 2 Dec 2026, the conductor: a state made by code older than #455
+  drew the faces as initials). The state's own values win; nothing else is taken from the site's entry.

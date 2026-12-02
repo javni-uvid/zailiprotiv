@@ -247,6 +247,6 @@ recording elsewhere where there is no "Snimak") and our pages of the bills on it
 and something else is announced, the hall's last day is one line that leads to it, and the line on top that the hall
 does not sit is not shown, nor the hall's agenda (`odbori.quiet`). The list is three wholes, each by the hour (2 Dec 2026, "B"): "Uživo sada" (a dark card with "Gledaj" for each broadcast
 going, a channel joined to no row a card by its title: these cards are the player's chooser), "Sledeće" (close rows),
-"Završene" (the summary's first sentence and "Snimak"); the hall first and on its own. Each card opens once: the agenda,
+"Završeno" (the summary's first sentence and "Snimak"); the hall first and on its own. Each card opens once: the agenda,
 the chair, the deputy and the members as faces (`odbori.card`).
 Locally, without Docker: `uv run python tools/mikrofon_lokalno.py --port 8097` (`?skripta=1`).

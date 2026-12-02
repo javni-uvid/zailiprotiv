@@ -65,8 +65,8 @@ WORDS = {
     "hall_last": "Sala: poslednji dan sednice, {}",
     # where a finished sitting's summary says each thing from (2 Dec 2026, the maintainer: "moze na stranu - nek stoji")
     "src_objava": "objava Skupštine", "src_prepis": "automatski prepis",
-    # the day's wholes (2 Dec 2026, the maintainer: "B"): "Uživo sada" is live_now; "Završene" the one new word
-    "b_next": "Sledeće", "b_done": "Završene",
+    # the day's wholes (2 Dec 2026, the maintainer: "B"; of the third's heading: "Može Završeno"): "Uživo sada" is live_now
+    "b_next": "Sledeće", "b_done": "Završeno",
     # what opens under it: the agenda, and the committee's chair, deputy and members, the Assembly's own words
     "inf_agenda": "Dnevni red", "inf_chair": "Predsednik", "inf_deputy": "Zamenik predsednika", "inf_members": "Članovi",
     # one player, the day's list its chooser (1 Dec 2026, the maintainer: "ljudi dodju - mogu da vide raspored za dan -
@@ -528,7 +528,7 @@ def day_list(today: list[tuple[dict, str]], others: list[dict], *, cyr: bool, si
              live: dict | None = None, video: str = "", what: dict | None = None, offered: str = "",
              now: datetime | None = None, tz: ZoneInfo | None = None) -> str:
     """"Danas u Skupštini" as three wholes, each by the hour: "Uživo sada", "Sledeće" (with what has passed its hour
-    and is neither on air nor over, quiet), "Završene"; the hall first and on its own; the others in one grey line at
+    and is neither on air nor over, quiet), "Završeno"; the hall first and on its own; the others in one grey line at
     the end. Under the heading how many of each kind, so that a card need not say the kind most are of. No sentence of
     explanation (1 Dec 2026, the maintainer: "ovo brisi i ovakva objasnjenja")."""
     if not today and not others:

@@ -81,6 +81,25 @@ def feed_bodies(body: str) -> dict[str, dict]:
     return {k: v for k, v in tela.items() if isinstance(v, dict)} if isinstance(tela, dict) else {}
 
 
+def _with_faces(fresh: dict, site: dict | None) -> dict:
+    """A committee from the logging's state, a person's portrait and list ("foto", "lista") taken from the site's entry
+    by the same address where the state's has none (2 Dec 2026: a state made by code older than the two keys drew
+    initials only); nothing else of the site's."""
+    if not isinstance(site, dict):
+        return fresh
+    known = {p["adresa"]: p for p in [site.get("predsednik"), site.get("zamenik"), *(site.get("clanovi") or [])]
+             if isinstance(p, dict) and p.get("adresa")}
+
+    def add(p):
+        if not isinstance(p, dict) or p.get("adresa") not in known:
+            return p
+        return {**{k: known[p["adresa"]][k] for k in ("foto", "lista") if known[p["adresa"]].get(k)}, **{k: v for k, v in p.items() if v or k not in ("foto", "lista")}}
+    out = {k: add(v) for k, v in fresh.items() if k != "clanovi"}
+    if isinstance(fresh.get("clanovi"), list):
+        out["clanovi"] = [add(p) for p in fresh["clanovi"]]
+    return out
+
+
 def parse(body: str) -> tuple[dict[str, tuple[str, str]], float | None]:
     """Either source, told by its form: the logging's `stanje.json` ({"channels": {name: [title, the stream's answer]},
     "read": an ISO time}) gives each channel's title and answer and when the runner read them; the broadcaster's page
@@ -188,7 +207,7 @@ class Today:
         is the newer, read from a fresh main and its own readings), while that state is fresh as its days are."""
         if time.time() - self.fresh_at > STATE_FRESH:
             return self.tela
-        return {**self.tela, **self.fresh_tela}
+        return {**self.tela, **{k: _with_faces(v, self.tela.get(k)) for k, v in self.fresh_tela.items()}}
 
     def all_days(self) -> dict[str, list[dict]]:
         return {**self.days, **{d: self.day(d) for d in self.fresh_days}}
