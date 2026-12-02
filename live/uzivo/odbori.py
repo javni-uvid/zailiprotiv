@@ -35,14 +35,8 @@ from zoneinfo import ZoneInfo
 from .names import cyrillic, latin, normalize
 from .texts import MONTHS, WEEKDAYS
 
-# Where a row leads while our player cannot play it (its channel not sure, or not on air yet): the Assembly's own page
-# of that kind's broadcasts (2 Dec 2026: www.videonet.co.rs, the broadcaster's page of all channels it led to until then,
-# took no connection from the maintainer's network; the maintainer: "linkovi isto ne rade"). Found by the peek workflow.
-BROADCASTS = {"odbor": "https://www.parlament.gov.rs/prenosi/sednice-odbora-i-ostalih-radnih-tela.2094.html",
-              "slusanje": "https://www.parlament.gov.rs/prenosi/javna-slusanja.2084.html",
-              "konferencija": "https://www.parlament.gov.rs/prenosi/konferencije-za-novinare.2086.html"}
 # The broadcaster's streams by the channel's name on nsrsSvi.htm, where the name is known (tools/kanali.py, STREAMS): a
-# channel not here (the hearings', "Ostalo", "Predsednik") gets no player, only the link to the Assembly's page.
+# channel not here (the hearings', "Ostalo", "Predsednik") gets no player and no link to a broadcast elsewhere.
 STREAMS = {**{f"Odbori {i}": f"nsOdbor{i}" for i in range(1, 13)}, "Konferencije1": "nsKonf"}
 # What a live stream's address may be built from, here and in odbori.js: nothing else is ever played.
 STREAM_NAME = re.compile(r"^ns(Odbor([1-9]|1[0-2])|Konf)$")
@@ -59,7 +53,6 @@ WORDS = {
     "at": "zakazana za {}",
     "sitting": "sednica",
     "hall_here": "↑ sala",
-    "broadcasts": "Prenos na sajtu Skupštine ↗",
     "recording": "snimak ↗", "youtube": "YouTube ↗",
     "bills": "Na dnevnom redu:",
     "other": "Ostalo u kalendaru",
@@ -77,7 +70,7 @@ WORDS = {
     "watching": "Gledate", "back": "Nazad na salu",
     "resumed": "Sala je nastavila: vrati se na salu",
     "stopped": "Prenos je stao.", "next": "Sledeće: {}", "schedule": "Raspored ↓",
-    "no_hls": "Ovaj pregledač ne pušta prenos na našoj strani.", "open_there": "Otvori prenos kod emitera ↗",
+    "no_hls": "Ovaj pregledač ne pušta prenos na našoj strani.",
     "wait": "{} uživo · izaberite u rasporedu ↓",
 }
 _FORMS = {  # one, two to four, five and more
@@ -117,7 +110,7 @@ def stream_url(name: str) -> str:
 
 def player_url(name: str) -> str:
     """The broadcaster's own player of a channel, the link where a browser does not play HLS itself."""
-    return f"https://rrr.sz.xlcdn.com/?account=frametv&file={name}&type=live&service=wowza&output=player" if STREAM_NAME.match(name or "") else BROADCASTS["odbor"]
+    return f"https://rrr.sz.xlcdn.com/?account=frametv&file={name}&type=live&service=wowza&output=player" if STREAM_NAME.match(name or "") else "#"
 
 
 def _cap(s: str) -> str:
@@ -255,8 +248,6 @@ def _links(ev: dict, st: str, *, cyr: bool, site: str, played: bool = False) -> 
     out = []
     if ev.get("vrsta") == "sala":
         return f'<a href="#sadrzaj">{_w("hall_here", cyr)}</a>'
-    if not played and st != "zavrsena" and ev.get("vrsta") in BROADCASTS:
-        out.append(a(BROADCASTS[ev["vrsta"]], "broadcasts"))
     if not played and st == "zavrsena":
         if ev.get("snimak") and not ev["snimak"].startswith(ARCHIVE):
             out.append(a(ev["snimak"], "recording"))
@@ -387,7 +378,7 @@ def day_list(today: list[tuple[dict, str]], others: list[dict], *, cyr: bool, si
 
 def _words(cyr: bool) -> str:
     """The script's words (odbori.js), in the page's script: written here once, read there."""
-    keys = ("watching", "back", "resumed", "stopped", "next", "schedule", "no_hls", "open_there")
+    keys = ("watching", "back", "resumed", "stopped", "next", "schedule", "no_hls")
     return '<div id="dsk-w" hidden>' + "".join(f'<span data-w="{k}">{_w(k, cyr)}</span>' for k in keys) + "</div>"
 
 
