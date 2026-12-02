@@ -540,14 +540,17 @@ records and recordings stays here:
     "Odbora za" fit exactly one committee (a word Whisper split, "zd ravlje", read joined), else "nepoznato", never a
     guess. On 2 Dec's 17 transcripts: 12 of 13 openings found (Whisper dropped one at a piece's start, hence the
     overlap below), 10 of 12 bodies right, 2 "nepoznato" ("informiranje", "povlova"), none wrong. A sitting runs to the
-    last closing before the next opening, as a chair handing over says "ovim zaključujem" first.
+    last closing before the next opening, as a chair handing over says "ovim zaključujem" first. A closing that names the
+    body names it where no opening was heard (the children's rights committee, caught after its opening).
   - **Speech and pause by the sound's loudness, at once, with no model**: a second is speech when half its tenths are
     12 dB over the quiet (the tenth percentile of the last ten minutes). On 2 Dec's eleven recordings the longest quiet
     inside a sitting was 106 s (a vote and a chair handing over), seven of 292 quiets were 45 s or longer, and the
     pauses between sittings 569 and 600 s: so a channel is "pauza" after 180 s with no speech, or a minute after the
     chair's closing (speech going on after a closing undoes it), and "sednica" at the chair's opening, or after 20
     seconds of speech in half a minute when no opening was heard ("zvuk").
-  - **The process**: one ffmpeg a channel with a title, sound only, in pieces of two minutes named by the clock; a piece
+  - **The process**: one ffmpeg a channel with a title, sound only, in pieces of two minutes; a run's first piece is
+    placed by the clock in its name and the rest follow on from the sound before them, as the stream at first comes
+    faster than real time (the second piece of 2 Dec's first run was named 110 s after the first, which held 120 s); a piece
     is sent with the last 10 s of the one before; after a break, three tries 30 s apart, none after the chair's closing,
     and a channel whose stream stopped or never came is not asked again under the same title for ten minutes (no loop
     of requests at the broadcaster). When a sitting is over and its last piece written down, its sound is cut out, the

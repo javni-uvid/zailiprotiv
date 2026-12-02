@@ -18,7 +18,7 @@ BODIES = tool.bodies("15")
 
 
 def found(name):
-    return [(round(b["od"]), b["vrsta"][:3], b.get("telo", "").removeprefix("Odbor za ")[:20])
+    return [(round(b["od"]), b["vrsta"][:3], b["telo"].removeprefix("Odbor za ")[:20] if b["vrsta"] == "otvaranje" else "")
             for b in tool.boundaries(LINES[name], BODIES)]
 
 
@@ -123,3 +123,24 @@ def test_channels_are_the_known_streams_with_a_title():
     st = {"channels": {"Odbori 2": ["Прва седница Одбора за спољне послове", "200"], "Odbori 3": ["", ""],
                        "Ostalo1": ["нешто", "200"]}}
     assert cap.channels(st) == {"Odbori 2": ("nsOdbor2", "Прва седница Одбора за спољне послове")}
+
+
+def test_a_closing_names_the_body_where_no_opening_was_heard():
+    """Odbori 2, 2 Dec: the children's rights committee caught after its opening."""
+    sit = cap.Sitting()
+    seconds(sit, 1000, [(30, True)])
+    assert (sit.state, sit.body, sit.proof) == ("sednica", "", "zvuk")
+    sit.lines([{"od": 1030, "do": 1033, "tekst": "Zahvaljujem se svima na saradnji, zaključujem prvu sedmicu"},
+               {"od": 1033, "do": 1036, "tekst": "odbora za prava deteta, osim ako neko nema nešto da doda,"}], BODIES)
+    assert sit.body == "Odbor za prava deteta"
+
+
+def test_a_runs_pieces_follow_on_the_sounds_clock(tmp_path):
+    """The stream comes faster than real time at first: a piece starts where the one before it ended."""
+    c = cap.Catch.__new__(cap.Catch)
+    c.dir, c.clock, c.last = tmp_path, {}, ()
+    for name, secs in (("p20261202155041-0.wav", 120), ("p20261202155231-0.wav", 5), ("p20261202160000-1.wav", 1)):
+        (tmp_path / name).write_bytes(bytes(44 + 2 * cap.RATE * secs))
+    ps = c.pieces()
+    assert c.at(ps[1]) - c.at(ps[0]) == 120  # named 110 s later
+    assert c.at(ps[2]) == cap.piece_start(ps[2])  # a new ffmpeg after a break: by its name

@@ -155,7 +155,9 @@ class Sitting:
         elif not self.proof:
             self.proof = proof
 
-    def close(self, at: float) -> None:
+    def close(self, at: float, body: str = "") -> None:
+        if self.start is not None and body and self.body in ("", "nepoznato"):
+            self.body = body  # "zaključujem prvu sednicu Odbora za …": the body, when no opening was heard
         if self.start is not None:
             self.closed_at, self.state, self.since = at, "pauza", at
 
@@ -174,7 +176,7 @@ class Sitting:
             if b["vrsta"] == "otvaranje":
                 self.open(b["od"], b["telo"], "prepis")
             else:
-                self.close(b["od"])
+                self.close(b["od"], b.get("telo", ""))
 
     def view(self, now: float, title: str) -> dict:
         clock = time.strftime("%H:%M:%S", time.localtime(self.since)) if self.since else ""
@@ -208,6 +210,8 @@ class Catch:
         self.sit = Sitting()
         self.closed_by_chair = False
         self.pending: list[dict] = []  # sittings over whose last piece is not heard yet
+        self.clock: dict[str, float] = {}
+        self.last: tuple = ()
         self.start()
 
     def start(self):
@@ -221,7 +225,25 @@ class Catch:
         log(self.channel, "hvatam:", self.title)
 
     def pieces(self) -> list[Path]:
-        return sorted(self.dir.glob("p*.wav"))
+        ps = sorted(self.dir.glob("p*.wav"))
+        for p in ps:  # each piece's start on the sound's own clock, the first time it is seen
+            if p.name in self.clock:
+                continue
+            run = p.stem.rsplit("-", 1)[1]
+            if self.last and self.last[0].stem.rsplit("-", 1)[1] == run and self.last[0].exists():
+                self.clock[p.name] = self.clock[self.last[0].name] + len(piece_bytes(self.last[0])) / 2 / RATE
+            else:  # a new ffmpeg: its first piece by the wall clock in its name
+                self.clock[p.name] = piece_start(p)
+            self.last = (p,)
+        return ps
+
+    def at(self, p: Path) -> float:
+        """A piece's first second. The name's clock is when ffmpeg opened the piece; the stream at first comes faster
+        than real time (on 2 Dec the second piece was named 110 s after the first, which held 120 s), so a run's later
+        pieces follow on from the sound before them."""
+        if p.name not in self.clock:
+            self.pieces()
+        return self.clock[p.name]
 
     def whole(self) -> list[Path]:
         """Pieces not yet heard and whole: all but the newest while ffmpeg writes."""
@@ -237,7 +259,7 @@ class Catch:
             done = self.read_to.get(p.name, 0)
             if len(raw) <= done:
                 continue
-            t0 = piece_start(p) + done / 2 / RATE
+            t0 = self.at(p) + done / 2 / RATE
             for i, speech in enumerate(self.loud.feed(raw[done:len(raw) // 2 * 2])):
                 self.sit.second(t0 + i, speech)
             self.read_to[p.name] = len(raw) // 2 * 2
@@ -248,10 +270,10 @@ class Catch:
         ps = self.pieces()
         before = ps[ps.index(p) - 1] if ps.index(p) else None
         lead = piece_bytes(before)[-OVERLAP * RATE * 2:] if before and abs(
-            piece_start(p) - piece_start(before) - SEG) < 5 else b""
+            self.at(p) - self.at(before) - len(piece_bytes(before)) / 2 / RATE) < 3 else b""
         t = time.time()
         got = zvuk_dana.on_card(whisper, lead + piece_bytes(p), 0.0, "")
-        shift = piece_start(p) - len(lead) / 2 / RATE
+        shift = self.at(p) - len(lead) / 2 / RATE
         lines = []
         for ln in got:
             if (ln["od"] + ln["do"]) / 2 < len(lead) / 2 / RATE:
@@ -265,7 +287,7 @@ class Catch:
     def heard_to(self, b: float) -> bool:
         """Whether every piece that holds sound up to `b` is whole and heard."""
         for p in self.pieces():
-            if piece_start(p) <= b and p.name not in self.heard:
+            if self.at(p) <= b and p.name not in self.heard:
                 return False
         return True
 
@@ -280,14 +302,14 @@ def cut(c: Catch, s: dict, out: Path) -> tuple[Path, list[str]]:
     name = f"uzivo-{c.stream}-{time.strftime('%Y%m%d-%H%M%S', time.localtime(s['od']))}"
     folder = out / name
     folder.mkdir(parents=True, exist_ok=True)
-    gaps, ps = [], [p for p in c.pieces() if piece_start(p) < b]
+    gaps, ps = [], [p for p in c.pieces() if c.at(p) < b]
     have = 0.0
     with wave.open(str(folder / f"{name}.wav"), "wb") as w:
         w.setnchannels(1), w.setsampwidth(2), w.setframerate(RATE)
         at = a
         for p in ps:
             raw = piece_bytes(p)
-            p0, p1 = piece_start(p), piece_start(p) + len(raw) / 2 / RATE
+            p0, p1 = c.at(p), c.at(p) + len(raw) / 2 / RATE
             if p1 <= a:
                 continue
             lo, hi = max(a, p0), min(b, p1)
@@ -305,7 +327,7 @@ def cut(c: Catch, s: dict, out: Path) -> tuple[Path, list[str]]:
                                     reci=[[round(x - a, 2), round(y - a, 2), z] for x, y, z in ln.get("reci", [])]),
                                ensure_ascii=False) + "\n")
     (folder / f"{name}.done").write_text("")
-    first = min((piece_start(p) for p in c.pieces()), default=a)
+    first = min((c.at(p) for p in c.pieces()), default=a)
     why = []
     if s["potvrda"] != "prepis":
         why.append("otvaranje nije čuto")
@@ -334,7 +356,7 @@ def packet(c: Catch, s: dict, out: Path, a) -> None:
     folder, why = cut(c, s, out)
     name = folder.name
     title = s["telo"] if s["telo"] not in ("", "nepoznato") else c.title
-    args = [sys.executable, str(REPO / "tools" / "odbor_obrada.py"), "obradi", "--snimak", str(folder / f"{name}.wav"),
+    args = [sys.executable, str(REPO / "tools" / "odbor_obrada.py"), "obradi", "--snimak", f"https://uzivo.invalid/{name}.mp4",
             "--naslov", f"Sednica: {title}", "--dan", time.strftime("%Y-%m-%d", time.localtime(s["od"])),
             "--izlaz", str(out), "--saziv", a.saziv]
     body = body_cyrillic(s["telo"], a.saziv) if s["telo"] not in ("", "nepoznato") else ""
@@ -360,7 +382,7 @@ def prune(c: Catch) -> None:
     keep_from = min([s["od"] for s in c.pending] + [c.sit.start if c.sit.start is not None
                                                      else time.time() - PAUSE_AFTER - 2 * SEG])
     for p in c.pieces()[:-2]:
-        if piece_start(p) + SEG + OVERLAP < keep_from - 5 and p.name in c.heard:
+        if c.at(p) + SEG + OVERLAP < keep_from - 5 and p.name in c.heard:
             p.unlink(missing_ok=True)
             c.read_to.pop(p.name, None)
 
@@ -421,7 +443,7 @@ def main():
                 c.pending += c.sit.ended
                 c.sit.ended = []
             ready = [s for s in c.pending if c.heard_to(s["do"]) and (stopped or not c.whole() or
-                                                                       piece_start(c.pieces()[-1]) > s["do"])]
+                                                                       c.at(c.pieces()[-1]) > s["do"])]
             for s in ready:
                 c.pending.remove(s)
                 packet(c, s, out, a)
@@ -437,7 +459,7 @@ def main():
             if ps and tool.hall_free():
                 took = c.hear(ps[0], whisper)
                 lines = sorted((ln for p in sorted(c.heard) for ln in c.heard[p]), key=lambda x: x["od"])
-                new = [i for i, ln in enumerate(lines) if ln["od"] >= piece_start(ps[0])]
+                new = [i for i, ln in enumerate(lines) if ln["od"] >= c.at(ps[0])]
                 if new:  # the new piece's lines and the one before them: a sentence across two pieces
                     c.sit.lines(lines[max(0, new[0] - 1):new[-1] + 1], bodies)
                 log(c.channel, ps[0].name, f"prepis {took:.0f} s")

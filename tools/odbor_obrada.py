@@ -253,7 +253,8 @@ def body_named(said: str, bodies: list[str]) -> str:
 
 
 def boundaries(lines: list[dict], bodies: list[str]) -> list[dict]:
-    """[{"od", "vrsta": "otvaranje" | "zatvaranje", "telo" (opening only: the body or "nepoznato")}] in order. A line and
+    """[{"od", "vrsta": "otvaranje" | "zatvaranje", "telo"}] in order: an opening's body or "nepoznato", a closing's body
+    or "" (a closing names it only to help where no opening was heard). A line and
     the next are read together, as Whisper cuts a sentence across lines."""
     out = []
     for i, ln in enumerate(lines):
@@ -266,7 +267,7 @@ def boundaries(lines: list[dict], bodies: list[str]) -> list[dict]:
                     out.append({"od": ln["od"], "vrsta": "otvaranje", "telo": body})
                 continue
         if (m := _CLOSE.search(text)) and m.start() < len(own):
-            out.append({"od": ln["od"], "vrsta": "zatvaranje"})
+            out.append({"od": ln["od"], "vrsta": "zatvaranje", "telo": body_named(text[m.start():], bodies)})
     return out
 
 
