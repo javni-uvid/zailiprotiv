@@ -65,8 +65,8 @@ WORDS = {
     "hall_last": "Sala: poslednji dan sednice, {}",
     # where a finished sitting's summary says each thing from (2 Dec 2026, the maintainer: "moze na stranu - nek stoji")
     "src_objava": "objava Skupštine", "src_prepis": "automatski prepis",
-    # the day's wholes (2 Dec 2026, the maintainer: "B"): "Uživo sada" is live_now; "Završene" the one new word
-    "b_next": "Sledeće", "b_done": "Završene",
+    # the day's wholes (2 Dec 2026, the maintainer: "B"; of the third's heading: "Može Završeno"): "Uživo sada" is live_now
+    "b_next": "Sledeće", "b_done": "Završeno",
     # what opens under it: the agenda, and the committee's chair, deputy and members, the Assembly's own words
     "inf_agenda": "Dnevni red", "inf_chair": "Predsednik", "inf_deputy": "Zamenik predsednika", "inf_members": "Članovi",
     # one player, the day's list its chooser (1 Dec 2026, the maintainer: "ljudi dodju - mogu da vide raspored za dan -
@@ -145,7 +145,8 @@ def hall_state(snap: dict, day: str) -> str:
     return "zavrsena" if snap.get("dan") == day and snap.get("danas") else "zakazana"
 
 
-def state_of(ev: dict, *, day: str, now: datetime, tz: ZoneInfo, live: frozenset[str] | set[str], hall: str) -> str:
+def state_of(ev: dict, *, day: str, now: datetime, tz: ZoneInfo, live: frozenset[str] | set[str], hall: str,
+             was: frozenset[str] | set[str] = frozenset()) -> str:
     """"uzivo", "zavrsena", "zakazana" or "prosla", by the one rule (the module's head). "prosla": its hour has passed,
     nothing says it is on air and the Assembly has not given its recording yet; shown with no state at all, rather than
     "zakazana" for a sitting that may be over or late (2 Dec 2026: on 30 Nov the sitting of 12.15 stood as "zakazana" all
@@ -159,6 +160,8 @@ def state_of(ev: dict, *, day: str, now: datetime, tz: ZoneInfo, live: frozenset
     # hall's sitting) not while the hall sits
     if ev.get("snimak") and (now >= at if at else hall != "uzivo"):
         return "zavrsena"
+    if ev["id"] in was:  # seen on air today, its channel stopped since: over, with no word said (2 Dec 2026)
+        return "bila"
     if at and now >= at:
         return "prosla"
     return "zakazana"
@@ -515,8 +518,9 @@ def _unjoined(what: dict, *, cyr: bool) -> str:
     return "".join(out)
 
 
-# How long after its hour a sitting neither on air nor over stays among what comes next (it may be late, or on air on
-# no channel we know), quiet; after that it stands among the finished ones, with no state said (2 Dec 2026).
+# How long after its hour a sitting never seen on air nor over stays among what comes next (it may be late, or on air on
+# no channel we know), quiet and after what is still to come; after that it stands among the finished ones, with no
+# state said (2 Dec 2026). One seen on air whose channel stopped is among the finished at once ("bila").
 LATE_WAIT = 60 * 60
 
 
@@ -524,7 +528,7 @@ def day_list(today: list[tuple[dict, str]], others: list[dict], *, cyr: bool, si
              live: dict | None = None, video: str = "", what: dict | None = None, offered: str = "",
              now: datetime | None = None, tz: ZoneInfo | None = None) -> str:
     """"Danas u Skupštini" as three wholes, each by the hour: "Uživo sada", "Sledeće" (with what has passed its hour
-    and is neither on air nor over, quiet), "Završene"; the hall first and on its own; the others in one grey line at
+    and is neither on air nor over, quiet), "Završeno"; the hall first and on its own; the others in one grey line at
     the end. Under the heading how many of each kind, so that a card need not say the kind most are of. No sentence of
     explanation (1 Dec 2026, the maintainer: "ovo brisi i ovakva objasnjenja")."""
     if not today and not others:
@@ -541,8 +545,8 @@ def day_list(today: list[tuple[dict, str]], others: list[dict], *, cyr: bool, si
     def late(e: dict) -> bool:
         at = starts(e, day, tz) if day and tz else None
         return bool(at and now and (now - at).total_seconds() > LATE_WAIT)
-    nxt = [r for r in rest if r[1] == "zakazana" or (r[1] == "prosla" and not late(r[0]))]
-    done = [r for r in rest if r[1] == "zavrsena" or (r[1] == "prosla" and late(r[0]))]
+    nxt = ([r for r in rest if r[1] == "zakazana"] + [r for r in rest if r[1] == "prosla" and not late(r[0])])
+    done = [r for r in rest if r[1] in ("zavrsena", "bila") or (r[1] == "prosla" and late(r[0]))]
     out = []
     if hall:
         out.append(f'<ul class="dsk-kt dsk-b-sala">{_cards(hall, "on" if hall[0][1] == "uzivo" else "gt", **kw)}</ul>')
@@ -628,10 +632,11 @@ def _live(what: dict) -> dict[str, str]:
     return dict(got) if isinstance(got, dict) else {i: "" for i in got}
 
 
-def _today(events: list[dict], *, day: str, now: datetime, tz: ZoneInfo, live: dict, hall: str) -> list[tuple[dict, str]]:
+def _today(events: list[dict], *, day: str, now: datetime, tz: ZoneInfo, live: dict, hall: str,
+           was: frozenset[str] | set[str] = frozenset()) -> list[tuple[dict, str]]:
     """The day's rows with their states: the hall first whatever its hour (1 Dec 2026, the maintainer: "svakako bih
     uvek prioritizovao skupstinu"), the rest by the hour, as given."""
-    rows = [(e, state_of(e, day=day, now=now, tz=tz, live=live, hall=hall)) for e in events if e.get("vrsta") in SHOWN]
+    rows = [(e, state_of(e, day=day, now=now, tz=tz, live=live, hall=hall, was=was)) for e in events if e.get("vrsta") in SHOWN]
     return sorted(rows, key=lambda r: r[0].get("vrsta") != "sala")
 
 
@@ -677,7 +682,7 @@ def parts(snap: dict, what: dict, *, cyr: bool, site: str, tz: ZoneInfo) -> str:
     tela = what.get("tela") if isinstance(what.get("tela"), dict) else {}
     events = [{**e, "_telo": tela[e["telo"]]} if e.get("vrsta") in ("odbor", "slusanje") and e.get("telo") in tela else e
               for e in what.get("danas") or []]
-    today = _today(events, day=day, now=now, tz=tz, live=live, hall=hall)
+    today = _today(events, day=day, now=now, tz=tz, live=live, hall=hall, was=set(what.get("bila") or []))
     others = [e for e in events if e.get("vrsta") not in SHOWN]
     later = what.get("dalje")
     later = (later[0], [e for e in later[1] if e.get("vrsta") in SHOWN]) if later else None
