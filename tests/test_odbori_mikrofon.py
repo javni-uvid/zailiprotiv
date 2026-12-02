@@ -673,11 +673,18 @@ def test_our_bills_stand_right_under_the_agenda_and_an_item_naming_one_is_its_li
     assert "<details" not in alone and '<span class="dsk-z">Na dnevnom redu:' in alone
 
 
-def test_the_members_fold_into_one_line_only_behind_the_switch(monkeypatch):
-    # 2 Dec 2026, the conductor's proposal to the maintainer, "Članovi (17)": off until he answers
+def test_the_members_fold_into_one_line_and_every_fold_closes_at_its_foot_too(monkeypatch):
+    # 2 Dec 2026, the maintainer: "Može za te reči, nek stoji sklopljen / Daj opciju da se kartice sklope nazad isto"
     ev = {**days()["2026-11-30"][2], "_telo": {"clanovi": [{"ime": "Ана Бабић"}, {"ime": "Марко Илић"}]}}
-    assert '<span class="dsk-inf-h">Članovi</span><ul>' in odbori.row(ev, "zakazana", cyr=False, site="/")
-    monkeypatch.setattr(odbori, "MEMBERS_FOLDED", True)
     r = odbori.row(ev, "zakazana", cyr=False, site="/")
-    assert '<details class="dsk-inf dsk-cl" id="cl-2026-11-30-a"><summary>Članovi (2)</summary><ul><li>Ana Babić</li>' in r
+    foot = '<button type="button" class="dsk-zatvori" hidden tabindex="-1" aria-hidden="true"><i></i></button>'
+    assert ('<details class="dsk-inf dsk-cl" id="cl-2026-11-30-a"><summary>Članovi (2)</summary><ul><li>Ana Babić</li>'
+            '<li>Marko Ilić</li></ul>' + foot + "</details>") in r
+    assert r.endswith(foot + "</details></span></span></div></li>")  # the row's own fold closes at its foot too
     assert "Чланови (2)" in odbori.row(ev, "zakazana", cyr=True, site="/")
+    monkeypatch.setattr(odbori, "MEMBERS_FOLDED", False)
+    assert '<span class="dsk-inf-h">Članovi</span><ul>' in odbori.row(ev, "zakazana", cyr=False, site="/")
+    js = (Path(__file__).resolve().parents[1] / "live" / "uzivo" / "static" / "odbori.js").read_text(encoding="utf-8")
+    assert 'closest(".dsk-zatvori")' in js and "scrollBy" in js  # closed from the foot: its line where the foot was
+    css = (Path(__file__).resolve().parents[1] / "live" / "uzivo" / "static" / "live.css").read_text(encoding="utf-8")
+    assert ".dsk-sz-vise[open] > summary { display: none; }" not in css  # open, the line stays and closes it

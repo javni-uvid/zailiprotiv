@@ -543,7 +543,13 @@ main:has(#deo:not([data-stanje="nema_prenosa"])) > .ml, main:has(#deo:not([data-
 .dsk-e .dsk-sz-p { display: block; margin: 0 0 .35rem; } .dsk-e .dsk-izv { white-space: nowrap; font-size: var(--t-1); color: var(--muted); }
 .dsk-e.dsk-ima-sz .n > b { color: var(--fg); }
 .dsk-sz-vise > summary { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; margin: 0 0 .2rem; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; list-style: none; font-weight: 600; color: var(--fg); }
-.dsk-sz-vise > summary::-webkit-details-marker { display: none; } .dsk-sz-vise[open] > summary { display: none; }
+.dsk-sz-vise > summary::-webkit-details-marker { display: none; }
+/* Open, the line stays where it was with its arrow turned up, and closes it (2 Dec 2026); a long one also at its foot. */
+.dsk-sz-vise > summary::after, .dsk-cl > summary::after { margin: -.2rem 0 0 .55rem; }
+.dsk-sz-vise[open] > summary::after, .dsk-cl[open] > summary::after { margin: .3rem 0 0 .55rem; }
+.dsk-zatvori { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin: .3rem 0 .2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); cursor: pointer; }
+.dsk-zatvori[hidden] { display: none; } .dsk-zatvori i { width: .5rem; height: .5rem; margin-top: .3rem; border: solid var(--fg); border-width: 0 2px 2px 0; transform: rotate(-135deg); }
+@media (hover: hover) { .dsk-zatvori:hover, .dsk-sz-vise > summary:hover { border-color: var(--fg); } }
 /* What opens under "još" (2 Dec 2026): short blocks with quiet headings; members are membership, not presence. */
 .dsk-e .dsk-inf { display: block; margin: .5rem 0 .2rem; } .dsk-e .dsk-inf-h { display: block; font-size: var(--t-1); font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 .15rem; }
 .dsk-e .dsk-inf ol, .dsk-e .dsk-inf ul { margin: 0; padding-left: 1.4rem; list-style: decimal; } .dsk-e .dsk-inf li { display: list-item; border: 0; background: none; } .dsk-e .dsk-inf ul { list-style: none; padding-left: 0; } .dsk-e .dsk-inf li { margin: 0; padding: .55rem 0; line-height: 1.35; }

@@ -114,6 +114,24 @@
       if (!a.classList.contains("dsk-k")) screen.scrollIntoView({ behavior: "smooth", block: "center" });  // the chooser is beside it
     } else stopHls();  // a recording (data-file): mikrofon.js plays it in the same player
   });
+  // A row's fold (odbori.info) and its members' fold: open, a long one has its closing at its foot too; closed from
+  // there, the page moves by what went, so its line stands where the foot was and nothing jumps (2 Dec 2026).
+  function foot(d) {
+    var b = d.querySelector(":scope > .dsk-zatvori");
+    if (b) b.hidden = !d.open || d.getBoundingClientRect().height < window.innerHeight * 0.6;
+  }
+  document.addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (d && d.classList && (d.classList.contains("dsk-sz-vise") || d.classList.contains("dsk-cl"))) foot(d);
+  }, true);
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".dsk-zatvori") : null;
+    if (!b) return;
+    var d = b.parentNode, at = b.getBoundingClientRect().top;
+    d.open = false;
+    var s = d.querySelector(":scope > summary");
+    if (s) window.scrollBy(0, s.getBoundingClientRect().top - at);
+  });
   // What the player offers follows the part (its <template id="dsk-ponuda">, odbori._offer_now) while nothing plays in
   // it: an event that goes on air is offered, one that goes off is no longer; inside the player's fixed box, so nothing
   // on the page moves. What the screen held at first (the hall's last day) comes back when there is no offer.
