@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-02",
- "calendar_read": "2026-12-02T12:08:09+00:00",
+ "calendar_read": "2026-12-02T12:18:51+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -31,7 +31,7 @@
    ""
   ],
   "Odbori 2": [
-   "Прва седницa Одбора за одбрану и унутрашње послове 02.12.2026. у 12.40 часова",
+   "Прва седница Одбора за рад, социјална питања, друштвену укљученост и смањење сиромаштва 02.12.2026. у 13.20 часова",
    "200"
   ],
   "Odbori 3": [
@@ -140,6 +140,7 @@
   "dani": {
    "2026-12-02": [
     {
+     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv prve sednice O. za zast. zivotne sred..pdf",
      "id": "2026-12-02-6459832f77",
      "kada": "9.30",
      "kratko": "Заштита животне средине",
@@ -147,6 +148,20 @@
      "naslov": "седница Одбора за заштиту животне средине",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/saziv_odbori/15_saziv/Saziv prve sednice O. za zast. zivotne sred.pdf",
      "sat": "09:30",
+     "sazetak": [
+      {
+       "izvor": "objava",
+       "t": "Odbor za zaštitu životne sredine je na prvoj sednici izabrao za predsednika Odbora Imrea Krizmanića, a za zamenicu predsednika Gordanu Stefanović, oboje iz Poslaničke grupe Studentska lista."
+      },
+      {
+       "izvor": "prepis",
+       "t": "Predsedavajući je rekao da su kandidati dogovoreni na ranijem neformalnom sastanku članova, a o oba predloga Odbor je glasao bez rasprave."
+      },
+      {
+       "izvor": "prepis",
+       "t": "Na kraju je predsedavajući predložio da se uskoro zakaže nova sednica, možda već u ponedeljak, a jedan član je tražio da se termini usklade sa drugim odborima."
+      }
+     ],
      "sednica": "Прва",
      "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120209.mp4",
      "stranica": "https://www.parlament.gov.rs/Прва_седница_Одбора_за_заштиту.54134.43.html",
@@ -176,7 +191,6 @@
      "vrsta": "odbor"
     },
     {
-     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/02.12.2026. Najava Kab.  predsednika NS - OEBS.docx",
      "id": "2026-12-02-ec3909fb5b",
      "kada": "12.00",
      "mesto": "сала 1",
@@ -238,7 +252,6 @@
      "vrsta": "odbor"
     },
     {
-     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/02.12.2026. Najava Kab. predsednika NS - UN.docx",
      "id": "2026-12-02-8a403f52c0",
      "kada": "13.00",
      "mesto": "сала 1",
@@ -291,7 +304,6 @@
      "vrsta": "odbor"
     },
     {
-     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/02.12.2026. Najava Kab. predsednika NS - amb. FR.docx",
      "id": "2026-12-02-54d7874020",
      "kada": "14.00",
      "mesto": "сала 1",
@@ -344,7 +356,6 @@
      "vrsta": "odbor"
     },
     {
-     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/02.12.2026. Najava Kab. predsednika NS - Italija.docx",
      "id": "2026-12-02-8a0227f2c3",
      "kada": "15.00",
      "mesto": "сала 1",
@@ -377,7 +388,6 @@
    ],
    "2026-12-03": [
     {
-     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/03.12.2026. najava vise susreta sa ambasadorom Italije.doc",
      "id": "2026-12-03-fcea6a9100",
      "kada": "14.30",
      "mesto": "сала 2",
@@ -386,7 +396,6 @@
      "vrsta": "ostalo"
     },
     {
-     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/03.12.2026. najava vise susreta sa ambasadorom Italije.doc",
      "id": "2026-12-03-8c49ae110f",
      "kada": "15.00",
      "mesto": "сала 2",
@@ -395,7 +404,6 @@
      "vrsta": "ostalo"
     },
     {
-     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/03.12.2026. najava vise susreta sa ambasadorom Italije.doc",
      "id": "2026-12-03-0b4571632f",
      "kada": "15.30",
      "mesto": "сала 2",
@@ -405,11 +413,12 @@
     }
    ]
   },
-  "read": "2026-12-02T12:08:09+00:00"
+  "read": "2026-12-02T12:18:51+00:00"
  },
- "odbori_pending": false,
+ "odbori_dan": "2026-12-02",
+ "odbori_pending": true,
  "odbori_started": "2026-12-02T11:26:31+00:00",
- "read": "2026-12-02T12:13:27+00:00",
+ "read": "2026-12-02T12:18:51+00:00",
  "snimci": {
   "2026-12-02-6459832f77": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120209.mp4"
  }
