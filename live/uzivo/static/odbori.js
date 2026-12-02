@@ -40,10 +40,11 @@
     return p;
   }
   function stopHls() { if (hls) { try { hls.destroy(); } catch (e) {} hls = null; } }
-  // The chooser under the player (odbori.chooser): the one that plays is marked; drawn again with the part.
+  // The card that plays is marked (its whole "Uživo sada" is the chooser); drawn again with the part.
   function mark() {
-    [].forEach.call(document.querySelectorAll(".dsk-kan [data-izbor]"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-izbor") === current && (current !== "sala" || playing()) ? "true" : "false");
+    [].forEach.call(document.querySelectorAll("#danas-u-skupstini [data-izbor]"), function (b) {
+      var li = b.closest("li");
+      if (li) li.classList.toggle("dsk-gleda", b.getAttribute("data-izbor") === current && (current !== "sala" || playing()));
     });
   }
   function playing() { return !!screen.querySelector("video, iframe"); }
@@ -114,20 +115,21 @@
       if (!a.classList.contains("dsk-k")) screen.scrollIntoView({ behavior: "smooth", block: "center" });  // the chooser is beside it
     } else stopHls();  // a recording (data-file): mikrofon.js plays it in the same player
   });
-  // A row's fold (odbori.info) and its members' fold: open, a long one has its closing at its foot too; closed from
-  // there, the page moves by what went, so its line stands where the foot was and nothing jumps (2 Dec 2026).
+  // A card's one opening (odbori.card): open and long, its closing at its foot too; closed from there, the page moves by
+  // what went, so the card's line stands where the foot was and nothing jumps (2 Dec 2026).
   function foot(d) {
-    var b = d.querySelector(":scope > .dsk-zatvori");
+    var b = d.parentNode && d.parentNode.querySelector(":scope > .dsk-a > .dsk-zatvori");
     if (b) b.hidden = !d.open || d.getBoundingClientRect().height < window.innerHeight * 0.6;
   }
   document.addEventListener("toggle", function (e) {
     var d = e.target;
-    if (d && d.classList && (d.classList.contains("dsk-sz-vise") || d.classList.contains("dsk-cl"))) foot(d);
+    if (d && d.classList && d.classList.contains("dsk-o")) foot(d);
   }, true);
   document.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest(".dsk-zatvori") : null;
-    if (!b) return;
-    var d = b.parentNode, at = b.getBoundingClientRect().top;
+    var li = b && b.closest("li"), d = li && li.querySelector(":scope > .dsk-o");
+    if (!d) return;
+    var at = b.getBoundingClientRect().top;
     d.open = false;
     var s = d.querySelector(":scope > summary");
     if (s) window.scrollBy(0, s.getBoundingClientRect().top - at);

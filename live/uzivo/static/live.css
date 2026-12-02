@@ -519,68 +519,97 @@ main:has(#deo:not([data-stanje="nema_prenosa"])) > .ml, main:has(#deo:not([data-
 .dsk-jump .dsk-on { color: var(--stop); font-weight: 700; } @media (hover: hover) { .dsk-jump:hover { border-color: var(--fg); } }
 .dsk { order: 56; margin: 1.2rem 0 0; } .dsk h2 { margin: 0 0 .3rem; }
 #deo[data-stanje="nema_prenosa"] > .dsk, #deo[data-stanje="nema_prenosa"] > .dsk-top, #deo[data-stanje="nema_prenosa"] > .dsk-sala { order: 2; }
-/* The day's list (2 Dec 2026, the maintainer: "Ulepšaj kalendar"; "Mislio sam i na karticu, velicinu, dizajn"): the
-   hour and the name at the size read on a phone, what is news of a row above its name, past rows quieter, the next
-   marked, the one on air red as the hall's, every row a target of 44 px with a sign where it opens. One card, the events
-   grouped by the hour (the maintainer, of the two looks: "B"). */
+/* The day as three wholes (2 Dec 2026, the maintainer, of the three looks: "B"): "Uživo sada" dark cards as the player,
+   "Sledeće" close rows of the hour and the name, "Završene" cards with the summary's first sentence and "Snimak"; the hall
+   first and on its own. A card's line is its one control where it opens, with a round sign; inside, all at once; the
+   buttons in one row under it; every target 44 px; faces of a fixed size, loaded once a card is opened. */
 .dsk-c { margin: 0 0 .7rem; color: var(--muted); font-size: var(--t-2); }
-.dsk-l, .dsk-l ol { list-style: none; margin: 0; padding: 0; }
-.dsk-e summary, .dsk-e .dsk-r { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto 1rem; align-items: center; gap: .25rem .7rem; min-height: 2.75rem; padding: .75rem 0; list-style: none; line-height: 1.3; }
-.dsk-e summary { cursor: pointer; } .dsk-e summary::-webkit-details-marker { display: none; }
-.dsk-e .h { grid-column: 1; align-self: start; } .dsk-e .n { grid-column: 2; }
-.dsk-e summary::after { content: ""; grid-column: 4; justify-self: center; width: .5rem; height: .5rem; margin-top: -.25rem; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.dsk-e details[open] > summary::after { transform: rotate(-135deg); margin-top: .25rem; }
-.dsk-l .h { font: 700 var(--t-3)/1.3 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-.dsk-e .n > b { display: block; font-size: var(--t-3); font-weight: 650; overflow-wrap: break-word; }
-/* the name has the row's width, the button under it; on air the larger one */
-.dsk-e .dsk-go { grid-column: 2 / 4; grid-row: 2; justify-self: start; margin: .3rem 0 0; } .dsk-e.dsk-uzivo .dsk-go { padding: 0 1.4rem; }
-.dsk-e .h, .dsk-e summary::after { grid-row: 1; }
-.dsk-e .k { display: block; margin: 0 0 .1rem; font-size: var(--t-1); font-weight: 600; color: var(--muted); }
-.dsk-e .k b { font-weight: 700; } .dsk-e .k .dsk-uzivo { color: var(--stop); text-transform: uppercase; letter-spacing: .04em; } .dsk-e .k .dsk-uzivo::before { content: "\25CF  "; }
-.dsk-e.dsk-zavrsena .n > b, .dsk-e.dsk-prosla .n > b, .dsk-e.dsk-zavrsena .h, .dsk-e.dsk-prosla .h { color: var(--muted); font-weight: 500; }
-/* A finished sitting's summary (2 Dec 2026): read in full, not muted as the rest of the past; the source quiet. */
-.dsk-e .dsk-sz { display: block; margin: .3rem 0 0; font-size: var(--t-2); line-height: 1.5; color: var(--fg); font-weight: 400; }
-.dsk-e .dsk-sz-p { display: block; margin: 0 0 .35rem; } .dsk-e .dsk-izv { white-space: nowrap; font-size: var(--t-1); color: var(--muted); }
-.dsk-e.dsk-ima-sz .n > b { color: var(--fg); }
-.dsk-sz-vise > summary { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; margin: 0 0 .2rem; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; list-style: none; font-weight: 600; color: var(--fg); }
-.dsk-sz-vise > summary::-webkit-details-marker { display: none; }
-/* Open, the line stays where it was with its arrow turned up, and closes it (2 Dec 2026); a long one also at its foot. */
-.dsk-sz-vise > summary::after, .dsk-cl > summary::after { margin: -.2rem 0 0 .55rem; }
-.dsk-sz-vise[open] > summary::after, .dsk-cl[open] > summary::after { margin: .3rem 0 0 .55rem; }
-.dsk-zatvori { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin: .3rem 0 .2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); cursor: pointer; }
-.dsk-zatvori[hidden] { display: none; } .dsk-zatvori i { width: .5rem; height: .5rem; margin-top: .3rem; border: solid var(--fg); border-width: 0 2px 2px 0; transform: rotate(-135deg); }
-@media (hover: hover) { .dsk-zatvori:hover, .dsk-sz-vise > summary:hover { border-color: var(--fg); } }
-/* What opens under "još" (2 Dec 2026): short blocks with quiet headings; members are membership, not presence. */
-.dsk-e .dsk-inf { display: block; margin: .5rem 0 .2rem; } .dsk-e .dsk-inf-h { display: block; font-size: var(--t-1); font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 .15rem; }
-.dsk-e .dsk-inf ol, .dsk-e .dsk-inf ul { margin: 0; padding-left: 1.4rem; list-style: decimal; } .dsk-e .dsk-inf li { display: list-item; border: 0; background: none; } .dsk-e .dsk-inf ul { list-style: none; padding-left: 0; } .dsk-e .dsk-inf li { margin: 0; padding: .55rem 0; line-height: 1.35; }
-.dsk-e .dsk-inf-p { display: block; padding: .55rem 0; line-height: 1.35; } .dsk-e .dsk-inf .g { color: var(--muted); font-size: var(--t-1); }
-.dsk-e .dsk-inf a { display: inline-block; min-height: 1.5rem; }
-.dsk-e .dsk-cl > summary { display: flex; align-items: center; min-height: 2.75rem; cursor: pointer; list-style: none; font-size: var(--t-1); font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-.dsk-e .dsk-cl > summary::-webkit-details-marker { display: none; }
-.dsk-e .dsk-z { display: block; margin: .2rem 0 0; font-size: var(--t-2); line-height: 1.45; color: var(--muted); } .dsk-e .dsk-z a { color: inherit; }
-.dsk-ost .n > b { font-weight: 500; color: var(--muted); } .dsk-ost ul { list-style: none; margin: 0; padding: 0 0 .8rem 4.1rem; font-size: var(--t-2); color: var(--muted); } .dsk-ost li { margin: 0 0 .3rem; }
-.dsk-ost summary { grid-template-columns: 3.4rem minmax(0, 1fr) auto 1rem; } .dsk-ost .n { grid-column: 2; }
-.dsk-g { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); column-gap: .7rem; }
-.dsk-g > .h { padding: .85rem 0 0; } .dsk-g .dsk-e summary, .dsk-g .dsk-e .dsk-r { grid-template-columns: minmax(0, 1fr) auto 1rem; }
-.dsk-g .dsk-e .n { grid-column: 1; } .dsk-g .dsk-e summary::after { grid-column: 3; } .dsk-g .dsk-e .dsk-go { grid-column: 1 / 3; } .dsk-g + .dsk-ost ul { padding-left: 0; }
-.dsk-g ol > li + li { border-top: 1px solid var(--line); }
-.dsk-g-past > .h { color: var(--muted); font-weight: 500; }
-.dsk > .dsk-l { border: 1px solid var(--line); border-radius: 14px; padding: 0 .9rem; overflow: hidden; }
-.dsk > .dsk-l > li + li { border-top: 1px solid var(--line); }
-.dsk .dsk-g-on { margin: 0 -.9rem; padding: 0 .9rem 0 calc(.9rem - 4px); border-left: 4px solid var(--stop); background: color-mix(in srgb, var(--stop) 7%, var(--bg)); }
-.dsk .dsk-g-on > .h { color: var(--stop); } .dsk .dsk-g-on .dsk-e summary, .dsk .dsk-g-on .dsk-e .dsk-r { padding: 1rem 0; }
-.dsk .dsk-g-nx { margin: 0 -.9rem; padding: 0 .9rem 0 calc(.9rem - 4px); border-left: 4px solid var(--fg); }
-.dsk .dsk-g-past { background: color-mix(in srgb, var(--fg) 3%, var(--bg)); margin: 0 -.9rem; padding: 0 .9rem; }
-.dsk .dsk-ost summary { grid-template-columns: 3.4rem minmax(0, 1fr) auto 1rem; }
+.dsk-b { margin: 1.15rem 0 0; } .dsk-bh { font-family: var(--serif); font-size: var(--t-5); line-height: 1.2; margin: 0 0 .55rem; }
+.dsk-b-on .dsk-bh { color: var(--stop); }
+.dsk-b-on .dsk-bh::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; background: var(--stop); margin: 0 .55rem 0 .15rem; vertical-align: .12rem; box-shadow: 0 0 0 4px color-mix(in srgb, var(--stop) 22%, transparent); }
+.dsk-kt, .dsk-sl { list-style: none; margin: 0; padding: 0; } .dsk-kt { display: grid; gap: .6rem; } .dsk-b-sala { margin: .3rem 0 0; }
+.dsk-e { position: relative; }
+.dsk-k-gt { border: 1px solid var(--line); border-radius: 14px; padding: .75rem .9rem .8rem; background: color-mix(in srgb, var(--fg) 3%, var(--bg)); }
+.dsk-k-gt.dsk-mala { padding: .5rem .9rem; }
+.dsk-k-on { background: #15171c; color: #f4f4f1; border-radius: 16px; padding: .95rem 1rem 1rem; }
+@media (prefers-color-scheme: dark) { .dsk-k-on { background: #1f232b; box-shadow: inset 0 0 0 1px #3a3f4a; } }
+.dsk-k-on.dsk-gleda { box-shadow: 0 0 0 3px var(--stop); }
+.dsk-o > summary { display: block; position: relative; min-height: 2.75rem; padding-right: 2.8rem; cursor: pointer; list-style: none; }
+.dsk-o > summary::-webkit-details-marker { display: none; }
+.dsk-o > summary::before { content: ""; position: absolute; right: 0; top: 0; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: color-mix(in srgb, currentColor 9%, transparent); }
+.dsk-o > summary::after { content: ""; position: absolute; right: .98rem; top: .88rem; width: .45rem; height: .45rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.dsk-o[open] > summary::after { top: 1.05rem; transform: rotate(-135deg); }
+.dsk-o > summary:focus-visible { outline: 3px solid var(--za); outline-offset: 3px; border-radius: 8px; }
+@media (hover: hover) { .dsk-o > summary:hover::before { background: color-mix(in srgb, currentColor 16%, transparent); } }
+.dsk-m { display: block; margin: 0 0 .15rem; font-size: var(--t-1); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.dsk-m .h { font-variant-numeric: tabular-nums; } .dsk-m .dsk-zavrsena { color: var(--ok); }
+.dsk-m .dsk-uzivo { color: var(--stop); } .dsk-m .dsk-uzivo::before { content: "\25CF  "; }
+.dsk-k-on .dsk-m { color: #c5cad3; } .dsk-k-on .dsk-m .dsk-uzivo { color: #ff8a80; }
+.dsk-nm { display: block; font-size: var(--t-4); font-weight: 700; line-height: 1.25; overflow-wrap: break-word; }
+.dsk-k-on .dsk-nm { font-family: var(--serif); font-size: var(--t-6); line-height: 1.2; }
+.dsk-k-on + .dsk-k-on .dsk-nm { font-size: var(--t-5); }
+.dsk-k-gt .dsk-nm { font-family: var(--serif); font-size: var(--t-5); } .dsk-k-gt.dsk-mala .dsk-nm { font-family: inherit; font-size: var(--t-3); font-weight: 600; }
+/* a finished sitting's summary: read in full size, its source quiet (2 Dec 2026) */
+.dsk-sz { display: block; margin: .4rem 0 0; font-size: var(--t-3); line-height: 1.5; font-weight: 400; }
+.dsk-sz-p + .dsk-sz-p::before { content: " "; } .dsk-izv { white-space: nowrap; font-size: var(--t-1); color: var(--muted); }
+.dsk-k-on .dsk-izv { color: #c5cad3; }
+.dsk-a { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: .65rem 0 0; }
+.dsk-a .dsk-zatvori { margin: 0 0 0 auto; }
+.dsk-k-on .dsk-go { min-height: 3rem; padding: 0 1.5rem; font-size: var(--t-4); }
+.dsk-k-on + .dsk-k-on .dsk-go { min-height: 2.75rem; padding: 0 1.1rem; font-size: var(--t-3); }
+.dsk-z { flex-basis: 100%; font-size: var(--t-2); line-height: 1.45; color: var(--muted); } .dsk-z a { color: inherit; } .dsk-k-on .dsk-z { color: #c5cad3; }
+.dsk-st { display: inline-flex; } .dsk-st > span + span { margin-left: -8px; }
+.dsk-st img, .dsk-st i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--line); background: var(--line); object-fit: cover; object-position: top; font: 700 var(--t-1)/1 system-ui, sans-serif; font-style: normal; color: var(--fg); }
+/* what comes next: one bordered list of close rows, the next marked */
+.dsk-sl { border: 1px solid var(--line); border-radius: 14px; padding: 0 .9rem; } .dsk-sl > li + li { border-top: 1px solid var(--line); }
+.dsk-k-sl > .dsk-o > summary, .dsk-k-sl > div.dsk-o { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); column-gap: .6rem; align-items: baseline; padding-top: .75rem; padding-bottom: .75rem; }
+.dsk-k-sl > .dsk-o > summary::before { top: .4rem; } .dsk-k-sl > .dsk-o > summary::after { top: 1.28rem; } .dsk-k-sl > .dsk-o[open] > summary::after { top: 1.45rem; }
+.dsk-k-sl .h { font-weight: 700; font-variant-numeric: tabular-nums; } .dsk-k-sl .dsk-nm { font-size: var(--t-3); font-weight: 500; }
+.dsk-k-sl .dsk-m { grid-column: 2; margin: .15rem 0 0; }
+.dsk-k-sl.dsk-nx { margin: 0 -.9rem; padding: 0 .9rem 0 calc(.9rem - 4px); border-left: 4px solid var(--fg); }
+.dsk-k-sl.dsk-nx .h, .dsk-k-sl.dsk-nx .dsk-nm { font-weight: 800; }
+.dsk-k-sl.dsk-prosla .h, .dsk-k-sl.dsk-prosla .dsk-nm { color: var(--muted); }
+.dsk-k-sl > .dsk-a { margin: 0 0 .75rem; } .dsk-k-sl .dsk-in { padding-bottom: .3rem; }
+/* inside a card, all at once: the rest of the summary, the agenda, the chair and the deputy, the members' faces */
+.dsk-in { padding: .1rem 0 0; } .dsk-in > .dsk-sz { margin: .2rem 0 0; }
+.dsk-inf { margin: .85rem 0 0; }
+.dsk-inf-h { margin: 0 0 .35rem; font-size: var(--t-1); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.dsk-inf ol { margin: 0; padding-left: 1.3rem; } .dsk-inf li { padding: .25rem 0; line-height: 1.4; }
+.dsk-zak { margin: .4rem 0 0; font-size: var(--t-2); line-height: 1.45; }
+.dsk-pp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin: .95rem 0 0; }
+.dsk-fb { display: flex; align-items: center; gap: .55rem; min-height: 44px; color: inherit; text-decoration: none; }
+.dsk-fb > span { display: flex; flex-direction: column; min-width: 0; } .dsk-fb b { font-size: var(--t-2); line-height: 1.25; }
+.dsk-fb small, .dsk-fc small { font-size: var(--t-1); color: var(--muted); line-height: 1.25; }
+.dsk-mr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem .3rem; text-align: center; }
+.dsk-fc { display: flex; flex-direction: column; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
+.dsk-fc small { margin-top: .25rem; } .dsk-fc b { font-size: var(--t-1); line-height: 1.2; overflow-wrap: anywhere; }
+a.dsk-fc b, a.dsk-fb b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.dsk-fc img, .dsk-fc i, .dsk-fb img, .dsk-fb i { flex: none; display: grid; place-items: center; border-radius: 50%; border: 3px solid var(--line); background: var(--line); object-fit: cover; object-position: top; font-style: normal; font-weight: 700; color: var(--fg); }
+.dsk-fc img, .dsk-fc i { width: 48px; height: 48px; } .dsk-fb img, .dsk-fb i { width: 56px; height: 56px; }
+.r-c-sl img, .r-c-sl i { border-color: var(--c-sl); } .r-c-av img, .r-c-av i { border-color: var(--c-av); }
+.dsk-k-on .dsk-inf-h, .dsk-k-on .dsk-fb small, .dsk-k-on .dsk-fc small { color: #c5cad3; } .dsk-k-on .r-lx img, .dsk-k-on .r-lx i { border-color: #3a3f4a; }
+@media (max-width: 30em) { .dsk-mr { grid-template-columns: repeat(3, minmax(0, 1fr)); } }  /* a surname whole on a phone */
+@media (max-width: 19em) { .dsk-pp { grid-template-columns: 1fr; } }
+.dsk-o[open] ~ .dsk-a .dsk-st { display: none; }  /* opened, the chair and the deputy stand inside, larger */
+.dsk-zatvori { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+.dsk-zatvori[hidden] { display: none; } .dsk-zatvori i { width: .5rem; height: .5rem; margin-top: .3rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-135deg); }
+@media (hover: hover) { .dsk-zatvori:hover { border-color: currentColor; } }
+/* the calendar's others: one grey line at the end */
+.dsk-ost { margin: 1rem 0 0; border-top: 1px solid var(--line); }
+.dsk-ost > summary { display: flex; align-items: center; position: relative; min-height: 2.75rem; padding-right: 2.8rem; cursor: pointer; list-style: none; color: var(--muted); font-weight: 600; }
+.dsk-ost > summary::-webkit-details-marker { display: none; }
+.dsk-ost > summary::after { content: ""; position: absolute; right: .98rem; top: 1rem; width: .45rem; height: .45rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.dsk-ost[open] > summary::after { top: 1.2rem; transform: rotate(-135deg); }
+.dsk-ost ul { list-style: none; margin: 0; padding: 0 0 .6rem; font-size: var(--t-2); color: var(--muted); } .dsk-ost li { margin: 0 0 .35rem; }
+.dsk-ost .h { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .3rem; }
 /* the rows in the box of another day */
-.dsk-top .dsk-l > li + li { border-top: 1px solid var(--line); }
 .dsk-top { margin: .9rem 0 0; border: 1px solid var(--line); border-radius: 12px; padding: .8rem .9rem .2rem; }
 .dsk-top.dsk-live { border: 0; border-left: 6px solid var(--muted); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--fg) 6%, var(--bg)); }
 .dsk-top p { margin: 0; } .dsk-top .k { font-size: var(--t-1); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; }
 .dsk-top.dsk-live .k { color: var(--stop); } .dsk-top.dsk-live .k::before { content: "\25CF  "; }
 .dsk-top .nm { font-family: var(--serif); font-weight: 700; font-size: var(--t-5); line-height: 1.25; margin: .2rem 0 .25rem; }
-.dsk-top .x { font-size: var(--t-2); color: var(--muted); } .dsk-top .l { font-size: var(--t-2); margin: .35rem 0 0; } .dsk-top .dsk-l { margin-top: .5rem; }
-.dsk-more > summary { font-size: var(--t-2); min-height: 2.75rem; display: flex; align-items: center; cursor: pointer; color: var(--muted); } .dsk-more .dsk-l { margin: 0; }
+.dsk-top .x { font-size: var(--t-2); color: var(--muted); } .dsk-top .l { font-size: var(--t-2); margin: .35rem 0 0; } .dsk-top .dsk-sl, .dsk-top .dsk-kt { margin: .5rem 0 .7rem; }
+.dsk-more > summary { font-size: var(--t-2); min-height: 2.75rem; display: flex; align-items: center; cursor: pointer; color: var(--muted); } .dsk-more .dsk-sl { margin: 0 0 .7rem; }
 .dsk-sala { margin: 1.2rem 0 0; }
 /* The hall's last day as one line, on a day the hall does not sit and something else is announced (odbori.quiet; 2 Dec
    2026): a link to its page, or its review folded under the line. */
@@ -593,13 +622,7 @@ main:has(#deo:not([data-stanje="nema_prenosa"])) > .ml, main:has(#deo:not([data-
 .dsk-top .dsk-go { display: inline-block; margin: .4rem 0 .1rem; }
 .dsk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: 0 0 .5rem; font-size: var(--t-2); }
 .dsk-bar[hidden] { display: none; }
-/* The player's chooser (odbori.chooser; 2 Dec 2026): under the player, the one that plays filled. */
-#deo > .dsk-kan { order: 10; } #deo[data-stanje="nema_prenosa"] > .dsk-kan { order: 3; }  /* right under the player, whose order it follows */
-main:has(> .player:is(.dsk-held, :has(.dsk-offer, .dsk-wait))) > #deo[data-stanje="nema_prenosa"] > .dsk-kan { order: 2; }
-.dsk-kan { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0 0; }
-.dsk-k { font: 600 var(--t-2)/1.25 system-ui, sans-serif; min-height: 2.75rem; padding: .45rem .95rem; border: 1.5px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg); cursor: pointer; text-align: left; max-width: 100%; }
-.dsk-k[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-@media (hover: hover) { .dsk-k:hover { border-color: var(--fg); } } .dsk-k:focus-visible { outline: 3px solid var(--za); outline-offset: 2px; } .dsk-bar p { margin: 0; flex: 1 1 14rem; }
+.dsk-bar p { margin: 0; flex: 1 1 14rem; }
 .dsk-now .k { display: block; font-size: var(--t-1); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; }
 .dsk-back, .dsk-next { font: inherit; font-weight: 700; padding: .4rem .9rem; border-radius: 999px; border: 1.5px solid var(--fg); background: var(--bg); color: var(--fg); cursor: pointer; text-decoration: none; }
 .play.dsk-offer { position: absolute; font-size: var(--t-3); inset: 0; width: 100%; height: 100%; border-radius: 0; display: grid; align-content: center; justify-items: center; gap: .5rem; padding: 5% 7%; text-align: center; text-decoration: none; background: radial-gradient(120% 130% at 60% 100%, #1b212c, #0c0e12); color: #f1f1ee; }

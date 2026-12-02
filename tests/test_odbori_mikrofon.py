@@ -99,6 +99,11 @@ def _snap(live: bool):
     return snap
 
 
+def _card(ev, st, **kw):
+    """One event as its whole draws it (odbori.card): on air, over, or what comes next."""
+    return odbori.card(ev, st, whole={"uzivo": "on", "zavrsena": "gt"}.get(st, "sl"), **kw)
+
+
 def what(uzivo=()):
     d = days()
     return {"dan": "2026-11-30", "sada": datetime(2026, 11, 30, 13, 10, tzinfo=TZ).timestamp(), "danas": d["2026-11-30"],
@@ -124,15 +129,15 @@ def test_a_day_without_the_hall_says_what_is_on_air_or_next_on_top():
     none = page(_snap(False), cyr=True, site="https://zailiprotiv.rs/", tz=TZ, skupstina=what())
     # what comes next is marked in the list itself, not said again in a box above it (2 Dec 2026)
     assert "Данас следеће" not in none and '<div class="dsk-top' not in none and "сала 2" not in none  # no room
-    nx = none[none.index('class="dsk-g dsk-g-nx"'):]
-    assert nx.index("14.00") < nx.index("dsk-e dsk-zakazana dsk-nx") < nx.index("</li>")
+    nx = none[none.index('class="dsk-e dsk-zakazana dsk-k-sl dsk-nx'):]
+    assert nx.index("14.00") < nx.index("</li>") and none.count("dsk-k-sl dsk-nx") == 1
     later = {**what(), "sada": datetime(2026, 11, 30, 18, 0, tzinfo=TZ).timestamp()}
     html = page(_snap(False), cyr=False, site="https://zailiprotiv.rs/", tz=TZ, skupstina=later)
     assert "Sreda, 2. decembar: 1 sednica odbora, od 9.30" in html
 
 
 def test_a_row_carries_the_links_without_a_player_and_does_not_open():
-    row = odbori.row(days()["2026-11-30"][2], "zavrsena", cyr=False, site="https://zailiprotiv.rs/")
+    row = _card(days()["2026-11-30"][2], "zavrsena", cyr=False, site="https://zailiprotiv.rs/")
     # 2 Dec 2026, the maintainer: "nema potrebe da mozemo otvorati odbore samo da bi videli ime i salu, skloni tu opciju"
     assert "<details" not in row and "<summary" not in row and "sala 2" not in row and "сала 2" not in row
     assert ('<span aria-hidden="true">Ustav</span><span class="sr">Odbor za ustavna pitanja i zakonodavstvo, Prva '
@@ -146,21 +151,21 @@ def test_a_row_carries_the_links_without_a_player_and_does_not_open():
         assert href not in row
     assert "poziv" not in row and "zapisnik" not in row and "obaveštenje" not in row
     assert "/prenosi/" not in row and "<video" not in row and "<iframe" not in row  # over: no broadcast
-    live = odbori.row(days()["2026-11-30"][1], "uzivo", cyr=False, site="https://zailiprotiv.rs/")
+    live = _card(days()["2026-11-30"][1], "uzivo", cyr=False, site="https://zailiprotiv.rs/")
     # no "Gledaj" here: no link to a broadcast elsewhere in its place (2 Dec 2026, the maintainer: "linkovi isto ne
     # rade"; "nema potrebe da stavljamo prenos na sajtu skupstine ako imamo plejer kod nas")
     conf_ = next(e for e in days()["2026-11-30"] if e["vrsta"] == "konferencija")
-    for r in (live, odbori.row(conf_, "zakazana", cyr=False, site="/"), odbori.row(days()["2026-11-30"][1], "uzivo", cyr=True, site="/")):
+    for r in (live, _card(conf_, "zakazana", cyr=False, site="/"), _card(days()["2026-11-30"][1], "uzivo", cyr=True, site="/")):
         assert "videonet.co.rs" not in r and "/prenosi/" not in r and "xlcdn" not in r and "↗" not in r
     assert "Videonet" not in "".join(odbori.WORDS.values()) and "open_there" not in odbori.WORDS
     js = (Path(__file__).resolve().parents[1] / "live" / "uzivo" / "static" / "odbori.js").read_text(encoding="utf-8")
     assert "open_there" not in js  # the browser that plays no stream: the short line alone
     conf = next(e for e in days()["2026-11-30"] if e["vrsta"] == "konferencija")
-    assert "najava" not in odbori.row(conf, "zakazana", cyr=False, site="/")
+    assert "najava" not in _card(conf, "zakazana", cyr=False, site="/")
     arch = {**days()["2026-11-30"][2], "snimak": odbori.ARCHIVE + "filesnsrs/odbor/o.mp4", "youtube": "abcdefghijk"}
-    played = odbori.row(arch, "zavrsena", cyr=False, site="/")
+    played = _card(arch, "zavrsena", cyr=False, site="/")
     assert "dsk-rec" in played and "youtube.com" not in played and "snimak ↗" not in played  # our "Snimak" plays it
-    yt = odbori.row({**days()["2026-11-30"][2], "snimak": "", "youtube": "abcdefghijk"}, "zavrsena", cyr=False, site="/")
+    yt = _card({**days()["2026-11-30"][2], "snimak": "", "youtube": "abcdefghijk"}, "zavrsena", cyr=False, site="/")
     assert "youtube.com/watch?v=abcdefghijk" in yt
     words = " ".join(odbori.WORDS)
     assert not any(k in odbori.WORDS for k in ("notice", "announce", "page", "minutes", "report", "document")), words
@@ -184,13 +189,13 @@ def test_a_channel_is_given_only_where_the_link_is_sure():
 
 def test_the_list_chooses_what_the_one_player_plays():
     d = days()["2026-11-30"]
-    live = odbori.row(d[1], "uzivo", cyr=False, site="/", stream="nsOdbor4")
+    live = _card(d[1], "uzivo", cyr=False, site="/", stream="nsOdbor4")
     assert 'data-hls="nsOdbor4"' in live and 'data-naziv="Odbor za administrativno' in live and "▶ Gledaj" in live
-    assert "data-hls" not in odbori.row(d[1], "uzivo", cyr=False, site="/")  # no sure channel: only the link
-    done = odbori.row(d[2], "zavrsena", cyr=True, site="/")
+    assert "data-hls" not in _card(d[1], "uzivo", cyr=False, site="/")  # no sure channel: only the link
+    done = _card(d[2], "zavrsena", cyr=True, site="/")
     assert 'data-file="https://x/odbor2026113013.mp4"' not in done  # not the broadcaster's archive: a link only
     arch = {**d[2], "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026113013.mp4"}
-    done = odbori.row(arch, "zavrsena", cyr=True, site="/")
+    done = _card(arch, "zavrsena", cyr=True, site="/")
     assert 'data-file="https://arhiva.videonet.co.rs/' in done and "▶ Снимак" in done and "снимак ↗" not in done
 
 
@@ -221,8 +226,13 @@ def test_a_past_hour_without_a_recording_shows_no_state():
     at = lambda h, m: datetime(2026, 11, 30, h, m, tzinfo=TZ)
     st = odbori.state_of(d["2026-11-30-c"], day="2026-11-30", now=at(16, 0), tz=TZ, live=set(), hall="zakazana")
     assert st == "prosla"  # 12.15, no recording, nothing on air: not "zakazana" all afternoon
-    row = odbori.row(d["2026-11-30-c"], st, cyr=False, site="/")
-    assert 'class="dsk-e dsk-prosla"' in row and "zakazana" not in row and 'class="k"><b' not in row  # no word of a state
+    row = _card(d["2026-11-30-c"], st, cyr=False, site="/")
+    assert 'class="dsk-e dsk-prosla dsk-k-sl' in row and "zakazana" not in row and "<b class" not in row  # no word of a state
+    # within the hour after its own among what comes next, quiet; later among the finished ones, still with no state
+    for h, whole in ((13, "dsk-b-sl"), (16, "dsk-b-gt")):
+        html = page(_snap(False), cyr=False, site="/", tz=TZ, skupstina={**what(), "sada": at(h, 0).timestamp()})
+        chunk = next(c for c in html.split('<div class="dsk-b ')[1:] if c.startswith(whole))
+        assert "dsk-prosla" in chunk
 
 
 def test_the_part_carries_the_players_offer_for_the_script():
@@ -386,12 +396,17 @@ def test_the_list_is_one_card_by_the_hour_and_says_only_what_is_news():
     assert '<p class="dsk-c">4 sednice odbora, 1 konferencija za novinare</p>' in html  # the kind most are of, said once
     assert "Odbor ·" not in lst and "Odbor</span>" not in lst and ">Konferencija</span>" in lst  # the other kind in its row
     assert ">zakazana" not in lst and "zakazana za" not in lst  # an hour to come is enough
-    assert lst.count('<span class="h">13.00</span>') == 1  # one hour for two rows
-    on = lst[lst.index('class="dsk-g dsk-g-on"'):]
-    assert on.index('<b class="dsk-uzivo">uživo</b>') < on.index("</ol>")
-    assert lst.index('class="dsk-g dsk-g-on"') < lst.index('class="dsk-g dsk-g-nx"')  # by the hour: 12.15, then 13.00
-    one = odbori.row(a, "zakazana", cyr=False, site="/")
-    assert "<details" not in one and 'class="dsk-r"' in one  # it does not open
+    # 2 Dec 2026, the maintainer, of the three looks: "B": what is on air, what comes next, what is over, each by the hour
+    on = lst[lst.index('class="dsk-b dsk-b-on"'):]
+    assert on.index("Uživo sada") < on.index('<b class="dsk-uzivo">uživo</b>') < on.index("</ul>")
+    assert lst.index('class="dsk-b dsk-b-on"') < lst.index('class="dsk-b dsk-b-sl"') < lst.index('class="dsk-b dsk-b-gt"')
+    nxt = lst[lst.index('class="dsk-b dsk-b-sl"'):lst.index('class="dsk-b dsk-b-gt"')]
+    assert "Sledeće" in nxt and "14.00" in nxt
+    done = lst[lst.index('class="dsk-b dsk-b-gt"'):]  # over: each card its hour, in the order of the day
+    assert done.count('<span class="h">13.00</span>') == 2 and done.index("Ustav") < done.index("Prava deteta")
+    assert "Završene" in done
+    one = _card(a, "zakazana", cyr=False, site="/")
+    assert "<details" not in one and 'class="dsk-o"' in one  # nothing known of it: it does not open
 
 
 def test_a_committees_day_has_no_line_on_top_that_the_hall_does_not_sit():
@@ -537,32 +552,38 @@ def test_todays_events_from_the_loggings_fresher_reading_of_the_calendar(monkeyp
     assert [e["id"] for e in t.what({}, now=at.timestamp())["danas"]] == ["a", "odbor-7", "gone"]
 
 
-def test_the_player_chooses_among_every_channel_that_goes():
+def test_every_channel_that_goes_is_a_card_of_uzivo_sada_and_nothing_twice():
     # 2 Dec 2026, the maintainer: "nema potrebe da stavljamo prenos na sajtu skupstine ako imamo plejer kod nas koji
-    # radi kao i switcher izmedju kanala"
+    # radi kao i switcher izmedju kanala"; of the looks, "B": the player and "Uživo sada" say nothing twice
     assert odbori.channel_name("Прва седница Одбора за заштиту животне средине 02.12.2026. у 09.30 часова") == \
         "Прва седница Одбора за заштиту животне средине"
     going = [{"kanal": "Odbori 2", "tok": "nsOdbor2", "naslov": "Седница Одбора за уставна питања и законодавство"},
              {"kanal": "Odbori 7", "tok": "nsOdbor7", "naslov": "Друга седница Одбора за здравље 30.11.2026. у 13.00 часова"},
              {"kanal": "Odbori 9", "tok": "evil\"><script>", "naslov": "x"}]
-    w = {**what({"2026-11-30-a": "nsOdbor2"}), "kanali": going}
+    w = {**what({"2026-11-30-a": "nsOdbor2", "2026-11-30-c": ""}), "kanali": going}
     html = page(_snap(False), cyr=False, site="/", tz=TZ, skupstina=w)
-    box = html[html.index('<div class="dsk-kan"'):]
-    box = box[:box.index("</div>")]
-    assert 'role="group" aria-label="Uživo sada"' in box
-    # joined to one row for sure: its row's id and our short name; not joined: the broadcaster's title, without the hour
-    assert 'data-hls="nsOdbor2" data-izbor="2026-11-30-a" data-naziv="Ustav" aria-pressed="false">Ustav</button>' in box
-    assert 'data-hls="nsOdbor7" data-izbor="nsOdbor7" data-naziv="Druga sednica Odbora za zdravlje"' in box
-    assert "13.00" not in box and "evil" not in box and "<script" not in box and box.count("<button") == 2
+    assert 'class="dsk-kan"' not in html  # no chooser of its own: the cards are
+    on = html[html.index('class="dsk-b dsk-b-on"'):]
+    on = on[:on.index("</ul>")]
+    # joined to one row for sure: its card's button; not joined: a card of the broadcaster's title, without the hour
+    assert 'data-hls="nsOdbor2" data-izbor="2026-11-30-a"' in on
+    assert 'data-hls="nsOdbor7" data-izbor="nsOdbor7" data-naziv="Druga sednica Odbora za zdravlje">▶ Gledaj</a>' in on
+    assert '<span class="dsk-nm">Druga sednica Odbora za zdravlje</span>' in on
+    assert "30.11.2026" not in on and "evil" not in on and "<script" not in on and on.count("▶ Gledaj") == 2
     assert "Друга седница Одбора за здравље" in page(_snap(False), cyr=True, site="/", tz=TZ, skupstina=w)
-    assert all(len(b) for b in box.split("<button")[1:])
-    # the hall first while it sits
-    hall = page(_snap(True), cyr=False, site="/", tz=TZ, skupstina={**w, "video": "abcdefghijk", "kanali": going[:1]})
-    k = hall[hall.index('<div class="dsk-kan"'):]
-    assert k.index('data-izbor="sala"') < k.index('data-hls="nsOdbor2"') and 'data-yt="abcdefghijk" data-t="0"' in k
-    # one broadcast going, or none: no chooser
-    assert 'class="dsk-kan"' not in page(_snap(False), cyr=False, site="/", tz=TZ, skupstina={**w, "kanali": going[:1]})
-    assert 'class="dsk-kan"' not in page(_snap(True), cyr=False, site="/", tz=TZ, skupstina={**w, "video": "abcdefghijk", "kanali": []})
+    # one on air with a sure channel: the player offers it, and its card has no button of its own
+    one = page(_snap(False), cyr=False, site="/", tz=TZ, skupstina={**what({"2026-11-30-a": "nsOdbor2"}), "kanali": going[:1]})
+    card = one[one.index('class="dsk-b dsk-b-on"'):]
+    card = card[:card.index("</ul>")]
+    assert 'class="play dsk-offer"' in one and "Ustav" in card and "data-hls" not in card and "Gledaj" not in card
+    # the hall first and on its own while it sits, its card the hall's button
+    hall = {"id": "sala-1", "vrsta": "sala", "sat": "15:00", "naslov": "седница Народне скупштине"}
+    h = page(_snap(True), cyr=False, site="/", tz=TZ, skupstina={**w, "danas": w["danas"] + [hall], "video": "abcdefghijk"})
+    lst = h[h.index('id="danas-u-skupstini"'):]
+    assert lst.index('class="dsk-kt dsk-b-sala"') < lst.index('class="dsk-b dsk-b-on"')
+    assert 'data-yt="abcdefghijk" data-t="0" data-izbor="sala"' in lst[:lst.index('class="dsk-b dsk-b-on"')]
+    js = (Path(__file__).resolve().parents[1] / "live" / "uzivo" / "static" / "odbori.js").read_text(encoding="utf-8")
+    assert '"#danas-u-skupstini [data-izbor]"' in js and "dsk-gleda" in js  # the card that plays is marked
 
 
 def test_the_service_offers_only_the_channels_whose_stream_goes(monkeypatch):
@@ -595,21 +616,22 @@ def test_a_finished_sittings_summary_stands_under_its_name_with_its_sources():
           {"t": "Na kraju je predložio novu sednicu.", "izvor": "prepis"},
           {"t": "Bez izvora.", "izvor": "drugo"}, {"t": "  ", "izvor": "objava"}, "x"]
     ev = {**days()["2026-11-30"][2], "sazetak": sz}
-    row = odbori.row(ev, "zavrsena", cyr=False, site="/")
+    row = _card(ev, "zavrsena", cyr=False, site="/")
     assert ('<span class="dsk-sz"><span class="dsk-sz-p">Odbor je izabrao za predsednika Imrea Krizmanića. '
-            '<span class="dsk-izv">objava Skupštine</span></span>') in row  # the first sentence stands, its source after it
-    fold = row[row.index('<details class="dsk-sz-vise" id="sz-2026-11-30-a"><summary>još</summary>'):]
-    # the rest under "još", one word of the source after a run of sentences from it
+            '<span class="dsk-izv">objava Skupštine</span></span></span></summary>') in row  # on the card, its source after it
+    inside = row[row.index('<div class="dsk-in">'):]
+    # the rest once opened, one word of the source after a run of sentences from it
     assert ('Predsedavajući je rekao da su kandidati dogovoreni. Na kraju je predložio novu sednicu. '
-            '<span class="dsk-izv">automatski prepis</span>') in fold
-    assert "Bez izvora" not in row and "dsk-ima-sz" in row  # no sentence of no known source; the name not muted
-    cyr = odbori.row(ev, "zavrsena", cyr=True, site="/")
+            '<span class="dsk-izv">automatski prepis</span>') in inside
+    assert "Bez izvora" not in row and "dsk-mala" not in row  # no sentence of no known source; a card of full size
+    cyr = _card(ev, "zavrsena", cyr=True, site="/")
     assert "Одбор је изабрао за председника Имреа Кризманића." in cyr and "објава Скупштине" in cyr and "аутоматски препис" in cyr
-    short = odbori.row({**ev, "sazetak": sz[:1]}, "zavrsena", cyr=False, site="/")
+    short = _card({**ev, "sazetak": sz[:1]}, "zavrsena", cyr=False, site="/")
     assert "<details" not in short and "objava Skupštine" in short  # one sentence: nothing to open
     for st in ("uzivo", "zakazana"):  # a sitting not over says none
-        assert "dsk-sz" not in odbori.row(ev, st, cyr=False, site="/")
-    assert "dsk-sz" not in odbori.row(days()["2026-11-30"][2], "zavrsena", cyr=False, site="/")  # without it, as before
+        assert "dsk-sz" not in _card(ev, st, cyr=False, site="/")
+    plain = _card({**days()["2026-11-30"][2], "snimak": ""}, "zavrsena", cyr=False, site="/")
+    assert "dsk-sz" not in plain and "dsk-mala" in plain  # without summary or recording: a small card, its name alone
     assert "Imrea Krizmanića" in page(_snap(False), cyr=False, site="/", tz=TZ,
                                       skupstina={**what(), "danas": [ev if e["id"] == ev["id"] else e for e in days()["2026-11-30"]]})
 
@@ -634,42 +656,59 @@ def test_a_summary_once_written_goes_with_its_row(tmp_path):
     assert dan_skupstine.summaries(tmp_path, "14") == {}
 
 
-def test_what_is_known_of_a_sitting_opens_under_its_row_before_it_begins_too(monkeypatch):
+def test_what_is_known_of_a_sitting_opens_once_in_its_card_before_it_begins_too(monkeypatch):
     # 2 Dec 2026, the maintainer: "mozda pod time da se rasiri info o sednici cak i pre nego sto pocne mozemo staviti na
-    # primer ko su clanovi, ko je predsednik ako znamo koja je tema itd"
+    # primer ko su clanovi, ko je predsednik ako znamo koja je tema itd"; of the looks: "B" (one opening, faces)
     import json
 
     from uzivo import config, skupstina
     body = "Одбор за уставна питања и законодавство"
-    tela = {body: {"predsednik": {"ime": "Сања Савчић", "adresa": "poslanik/sanja-savcic", "grupa": "Студентска листа"},
-                   "clanovi": [{"ime": "Ана Бабић", "adresa": "poslanik/ana-babic", "grupa": "СНС"},
+    tela = {body: {"predsednik": {"ime": "Сања Савчић", "adresa": "poslanik/sanja-savcic", "grupa": "Студентска листа",
+                                  "foto": "1572.jpg", "lista": "Studentska lista"},
+                   "clanovi": [{"ime": "Ана Бабић", "adresa": "poslanik/ana-babic", "grupa": "СНС", "foto": "1.jpg\" onerror=x"},
                                {"ime": "Нико Нико", "adresa": "http://evil/x"}]}}
     evs = days()["2026-11-30"]
     a = next(e for e in evs if e["id"] == "2026-11-30-a")
-    a = {**a, "dnevni_red": ["Избор председника Одбора", "Разно"]}
-    w = {**what(), "danas": [a if e["id"] == a["id"] else e for e in evs], "tela": tela}
+    a = {**a, "dnevni_red": ["Избор председника Одбора", "Разно"], "snimak": ""}
+    w = {**what(), "sada": datetime(2026, 11, 30, 9, 0, tzinfo=TZ).timestamp(), "danas": [a if e["id"] == a["id"] else e for e in evs],
+         "tela": tela}
     html = page(_snap(False), cyr=False, site="https://zailiprotiv.rs/", tz=TZ, skupstina=w)
-    r = html[html.index('id="sz-2026-11-30-a"') - 40:]
+    r = html[html.index('<details class="dsk-o" id="o-2026-11-30-a">'):]
     r = r[:r.index("</details>")]
-    assert "<summary>još</summary>" in r  # before it begins: nothing stands, all under "još"
-    assert '<span class="dsk-inf-h">Dnevni red</span><ol><li>Izbor predsednika Odbora</li><li>Razno</li></ol>' in r
-    assert ('<span class="dsk-inf-h">Predsednik</span><span class="dsk-inf-p"><a href="https://zailiprotiv.rs/poslanik/'
-            'sanja-savcic">Sanja Savčić</a> <span class="g">Studentska lista</span>') in r
+    assert r.index("<summary>") < r.index("Ustav") < r.index("</summary>") < r.index("Dnevni red")  # the card's line opens it
+    assert "još" not in r and r.count("<details") == 1  # one opening, no fold in a fold
+    assert '<p class="dsk-inf-h">Dnevni red</p><ol><li>Izbor predsednika Odbora</li><li>Razno</li></ol>' in r
+    assert ('<a class="dsk-fb r-c-sl" href="https://zailiprotiv.rs/poslanik/sanja-savcic"><img src="https://zailiprotiv.rs/'
+            'foto/1572.jpg" width="56" height="56" alt="" loading="lazy"><span><b>Sanja Savčić</b><small>Predsednik</small>') in r
     assert "Zamenik predsednika" not in r  # not elected yet: not said
-    assert '<li><a href="https://zailiprotiv.rs/poslanik/ana-babic">Ana Babić</a>' in r and "<li>Niko Niko</li>" in r
-    assert "evil" not in html and "prisut" not in html.lower()  # membership only, never presence
+    assert ('<a class="dsk-fc r-lx" href="https://zailiprotiv.rs/poslanik/ana-babic"><i aria-hidden="true">AB</i>'
+            '<small>Ana</small><b>Babić</b></a>') in r  # a portrait's name not of its form: the initials
+    assert '<span class="dsk-fc r-lx"><i aria-hidden="true">NN</i><small>Niko</small><b>Niko</b></span>' in r
+    lst = html[html.index('id="danas-u-skupstini"'):html.index('id="dsk-w"')]
+    assert "evil" not in lst and "onerror" not in lst and "prisut" not in lst.lower()  # membership only, never presence
     cyr = page(_snap(False), cyr=True, site="https://zailiprotiv.rs/", tz=TZ, skupstina=w)
-    assert "https://zailiprotiv.rs/cir/poslanik/sanja-savcic\">Сања Савчић</a>" in cyr and "Чланови" in cyr and "Дневни ред" in cyr
-    # live and over: the same fold; over, with the summary's first sentence standing above it
+    assert 'href="https://zailiprotiv.rs/cir/poslanik/sanja-savcic"' in cyr and "<b>Сања Савчић</b>" in cyr
+    assert "Чланови" in cyr and "Дневни ред" in cyr
+    # over: the summary's first sentence on the card, the rest first once opened; the faces of the chair beside "Snimak"
     sz = [{"t": "Izabran je predsednik.", "izvor": "objava"}, {"t": "Glasalo se bez rasprave.", "izvor": "prepis"}]
-    over = odbori.row({**a, "_telo": tela[body], "sazetak": sz}, "zavrsena", cyr=False, site="/")
-    assert over.index("Izabran je predsednik.") < over.index("<summary>još</summary>") < over.index("Glasalo se bez rasprave.")
+    arch = odbori.ARCHIVE + "filesnsrs/odbor/u.mp4"
+    over = _card({**a, "_telo": tela[body], "sazetak": sz, "snimak": arch}, "zavrsena", cyr=False, site="/")
+    assert over.index("Izabran je predsednik.") < over.index("</summary>") < over.index("Glasalo se bez rasprave.")
     assert over.index("Glasalo se bez rasprave.") < over.index("Dnevni red") < over.index("Predsednik") < over.index("Članovi")
-    assert "<summary>još</summary>" in odbori.row({**a, "_telo": tela[body]}, "uzivo", cyr=False, site="/")
-    # a conference: no members; a row with nothing known: no fold, as before
+    acts = over[over.index('<div class="dsk-a">'):]
+    assert acts.index("▶ Snimak") < acts.index('<span class="dsk-st" aria-hidden="true">') < acts.index("dsk-zatvori")
+    assert "<details" in _card({**a, "_telo": tela[body]}, "uzivo", cyr=False, site="/")
+    # the members can be left out by one switch, the chair staying
+    monkeypatch.setattr(odbori, "MEMBERS_SHOWN", False)
+    off = _card({**a, "_telo": tela[body]}, "zakazana", cyr=False, site="/")
+    assert "Članovi" not in off and "Babić" not in off and "Sanja Savčić" in off
+    monkeypatch.setattr(odbori, "MEMBERS_SHOWN", True)
+    # a conference: no members; a card with nothing known: it does not open
     conf = next(e for e in evs if e["vrsta"] == "konferencija")
-    assert "dsk-inf" not in odbori.row(conf, "zakazana", cyr=False, site="/")
-    assert "<details" not in odbori.row(evs[1], "zakazana", cyr=False, site="/")
+    assert "dsk-inf" not in _card(conf, "zakazana", cyr=False, site="/")
+    assert "<details" not in _card(evs[1], "zakazana", cyr=False, site="/")
+    from uzivo import page as page_mod
+    assert odbori.RING == page_mod.LIST_COLOURS  # the rings in the lists' colours of the page
     # the service takes "tela" from the site's file and keeps the last good copy
     site_ = {"dani": {"2026-12-02": [{"id": "x", "vrsta": "odbor", "sat": "09:00", "naslov": "y"}]}, "tela": tela}
     t = skupstina.Today(fetch_site=lambda: json.dumps(site_), fetch_channels=lambda: "{}", check_stream=lambda n: "")
@@ -689,36 +728,33 @@ def test_our_bills_stand_right_under_the_agenda_and_an_item_naming_one_is_its_li
              {"naslov": "Predlog zakona o drugom", "adresa": "predlog/zakon-o-drugom"}]
     ev = {**days()["2026-11-30"][2], "predlozi": bills, "_telo": tela,
           "dnevni_red": ["Разматрање Предлог закона о нечему, у начелу", "Разно"]}
-    r = odbori.row(ev, "zakazana", cyr=False, site="/")
+    r = _card(ev, "zakazana", cyr=False, site="/")
     agenda = r[r.index("Dnevni red"):r.index("Predsednik")]
     assert '<li><a href="/predlog/zakon-o-necemu">Razmatranje Predlog zakona o nečemu, u načelu</a></li>' in agenda
-    assert ('<span class="dsk-inf-p dsk-zak">Na dnevnom redu: <a href="/predlog/zakon-o-drugom">Predlog zakona o drugom</a>'
+    assert ('<p class="dsk-zak">Na dnevnom redu: <a href="/predlog/zakon-o-drugom">Predlog zakona o drugom</a>'
             in agenda)  # the one no item names: its line right under the agenda
     assert r.count("zakon-o-necemu") == 1 and 'class="dsk-z"' not in r  # not again under the name
-    cyr = odbori.row(ev, "zakazana", cyr=True, site="/")
+    cyr = _card(ev, "zakazana", cyr=True, site="/")
     assert '<a href="/cir/predlog/zakon-o-necemu">Разматрање Предлог закона о нечему, у начелу</a>' in cyr
-    # no agenda: the line first in the fold, before the chair; no fold at all: under the name as before
-    no_agenda = odbori.row({**ev, "dnevni_red": []}, "zakazana", cyr=False, site="/")
+    # no agenda: the line first inside, before the chair; nothing to open: under the name as before
+    no_agenda = _card({**ev, "dnevni_red": []}, "zakazana", cyr=False, site="/")
     assert no_agenda.index("dsk-zak") < no_agenda.index("Predsednik")
-    alone = odbori.row({**ev, "dnevni_red": [], "_telo": {}}, "zakazana", cyr=False, site="/")
+    alone = _card({**ev, "dnevni_red": [], "_telo": {}}, "zakazana", cyr=False, site="/")
     assert "<details" not in alone and '<span class="dsk-z">Na dnevnom redu:' in alone
 
 
-def test_the_members_fold_into_one_line_and_every_fold_closes_at_its_foot_too(monkeypatch):
-    # 2 Dec 2026, the maintainer: "Može za te reči, nek stoji sklopljen / Daj opciju da se kartice sklope nazad isto"
+def test_a_card_closes_again_at_its_foot_and_stays_open_over_a_refresh():
+    # 2 Dec 2026, the maintainer: "Daj opciju da se kartice sklope nazad isto"
     ev = {**days()["2026-11-30"][2], "_telo": {"clanovi": [{"ime": "Ана Бабић"}, {"ime": "Марко Илић"}]}}
-    r = odbori.row(ev, "zakazana", cyr=False, site="/")
+    r = _card(ev, "zakazana", cyr=False, site="/")
     foot = '<button type="button" class="dsk-zatvori" hidden tabindex="-1" aria-hidden="true"><i></i></button>'
-    assert ('<details class="dsk-inf dsk-cl" id="cl-2026-11-30-a"><summary>Članovi (2)</summary><ul><li>Ana Babić</li>'
-            '<li>Marko Ilić</li></ul>' + foot + "</details>") in r
-    assert r.endswith(foot + "</details></span></span></div></li>")  # the row's own fold closes at its foot too
-    assert "Чланови (2)" in odbori.row(ev, "zakazana", cyr=True, site="/")
-    monkeypatch.setattr(odbori, "MEMBERS_FOLDED", False)
-    assert '<span class="dsk-inf-h">Članovi</span><ul>' in odbori.row(ev, "zakazana", cyr=False, site="/")
+    assert r.endswith('<div class="dsk-a">' + foot + "</div></li>")  # the one opening closes at its foot too
+    assert 'id="o-2026-11-30-a"' in r  # live.js keeps it open over a refresh by its id, in whichever whole it stands
     js = (Path(__file__).resolve().parents[1] / "live" / "uzivo" / "static" / "odbori.js").read_text(encoding="utf-8")
     assert 'closest(".dsk-zatvori")' in js and "scrollBy" in js  # closed from the foot: its line where the foot was
     css = (Path(__file__).resolve().parents[1] / "live" / "uzivo" / "static" / "live.css").read_text(encoding="utf-8")
-    assert ".dsk-sz-vise[open] > summary { display: none; }" not in css  # open, the line stays and closes it
+    assert "dsk-sz-vise" not in css and "dsk-cl" not in css and "MEMBERS_FOLDED" not in odbori.__dict__
+    assert "width: 48px; height: 48px" in css and "width: 56px; height: 56px" in css  # faces of a fixed size: nothing moves
 
 
 def test_a_committee_from_the_loggings_fresh_state_takes_the_sites_place(monkeypatch):
