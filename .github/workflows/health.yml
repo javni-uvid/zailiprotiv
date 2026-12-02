@@ -1,6 +1,8 @@
 # Every hour: do the site and what stands beside it answer? The site's front page, a law's page, the search index,
 # the visitors' votes counter, the notes' pages and the downloads, each asked from outside. An issue is opened
-# (or commented on) when one does not; nothing else is done.
+# (or commented on) when one does not; nothing else is done. And whether the live page's feed (tools/kanali.py, the
+# state on the branch `belezenje`) has read the calendar within the last half hour, in its window on a weekday: the
+# chain that writes it runs for good since 2 Dec 2026 and nothing else would tell that it stopped.
 name: health
 
 on:
@@ -40,6 +42,15 @@ jobs:
           ask https://glasovi.zailiprotiv.rs/pregled application/json "laws"
           ask https://beleske.zailiprotiv.rs/index.html text/html "beleške"
           ask https://podaci.zailiprotiv.rs/podaci/zakoni.csv text/csv ""
+          if [ "$(date -u +%u)" -le 5 ] && [ "$(date -u +%H%M)" -ge 620 ] && [ "$(date -u +%H%M)" -le 1950 ]; then
+            at=$(curl -sS --max-time 30 https://raw.githubusercontent.com/javni-uvid/zailiprotiv/belezenje/stanje.json \
+                 | jq -r '.kalendar.read // ""' 2>/dev/null || true)
+            age=$(( $(date -u +%s) - $(date -u -d "${at:-1970-01-01T00:00:00Z}" +%s 2>/dev/null || echo 0) ))
+            if [ "$age" -gt 1800 ]; then
+              echo "BAD the live page's feed: the calendar last read ${at:-never}"
+              echo "- the live page's feed (belezenje/stanje.json, kanali): the calendar last read ${at:-never}" >> bad.txt; bad=1
+            else echo "ok  the live page's feed, read $at"; fi
+          fi
           exit $bad
       - name: Tell the maintainer
         if: failure()

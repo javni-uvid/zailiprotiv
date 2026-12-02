@@ -220,6 +220,17 @@ as the change. The principles and the rules of work are in AGENTS.md.
   and `skupstina.plenary()` lets it through (no consultations, committees, delegations). Over both files every one of the
   128 plenary titles stayed "sala" and nothing else became one; the 278 are "ostalo". Each reading gives every kept event
   its kind by the rule as it is then, so days no longer asked are put right too.
+- **The calendar read every ten minutes, and main written on a change** (2 Dec 2026, the maintainer: "moramo praviti
+  redovna citanja da bi uhvatili konferencije"; the press conference of 2 Dec at 12.00, announced after the last
+  reading of 1 Dec at 09:07 UTC, was not on the live page, GitHub's schedule for **kalendar** having come late or not
+  at all on 1 and 2 Dec). The logging's run (`tools/kanali.py`, every five minutes, by its own chain and not by the
+  schedule) asks the calendar for today and the next 14 days every ten minutes, from 07:00 in Belgrade (was once a day
+  from 08:00): one answer, the project's User-Agent. Today's and tomorrow's events go into its state for the live page
+  (`docs/decisions/live-service.md`), and when an event of today or later is added or gone the run starts **kalendar**
+  (`gh workflow run`), which writes `kalendar.json` on main and builds the site only when something changed; on a day
+  with no change, nothing is committed to main. The first reading of a run that finds the state empty starts nothing.
+  **kalendar**'s own schedule stays (evening and morning) for the days further on. The lines of the logging stop after
+  14 Dec as before; the reading and the state have no stop day (`kanali.STOP` is the lines' only).
 
 ## Laws
 
