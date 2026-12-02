@@ -289,7 +289,8 @@ def test_a_sittings_agenda_from_its_notice_and_each_committees_members(tmp_path)
     kept = [{"kind": "committee", "body": body, "name": n, "role": r, "group": "Група"} for n, r in rows]
     kept.append({"kind": "delegation", "body": "Делегација", "name": "АНТИЋ ВЕРА", "role": "члан"})
     (tmp_path / "15" / "offices.json").write_text(json.dumps({"offices": kept}, ensure_ascii=False), encoding="utf-8")
-    people = {offices.mp_key("Antić Vera"): {"ime": "Вера Антић", "adresa": "poslanik/antic-vera"},
+    people = {offices.mp_key("Antić Vera"): {"ime": "Вера Антић", "adresa": "poslanik/antic-vera", "foto": "1.jpg",
+                                             "lista": "Studentska lista"},
               offices.mp_key("Čupić Ana"): {"ime": "Ана Чупић", "adresa": "poslanik/cupic-ana"}}
     got = dan_skupstine.publish(tmp_path, "15", dt.date(2026, 12, 1), people=people, order=site.collate)
     first = next(e for e in got["dani"]["2026-11-30"] if e["id"] == "2026-11-30-a")
@@ -298,7 +299,8 @@ def test_a_sittings_agenda_from_its_notice_and_each_committees_members(tmp_path)
     assert got["tela"] == {body: {
         "predsednik": {"ime": "Ана Чупић", "adresa": "poslanik/cupic-ana", "grupa": "Група", "izvor": "sastav"},
         # by surname in the Latin alphabet: Antić, Đurić, Marković, Šunjić; no deputy chair yet, no deputy member
-        "clanovi": [{"ime": "Вера Антић", "adresa": "poslanik/antic-vera", "grupa": "Група"},
+        "clanovi": [{"ime": "Вера Антић", "adresa": "poslanik/antic-vera", "foto": "1.jpg", "lista": "Studentska lista",
+                     "grupa": "Група"},
                     {"ime": "Ива Ђурић", "grupa": "Група"}, {"ime": "Марко Марковић", "grupa": "Група"},
                     {"ime": "Жарко Шуњић", "grupa": "Група"}]}}
 

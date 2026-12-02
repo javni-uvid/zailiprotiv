@@ -352,7 +352,8 @@ def _assembly(url: str) -> str:
 
 
 def _site_people(get=_get, now: dt.datetime | None = None) -> dict[str, dict]:
-    """offices.mp_key of a name → {"ime", "adresa"} as the site's last mikrofon-skupstina.json writes them; once an hour."""
+    """offices.mp_key of a name → {"ime", "adresa", "foto", "lista"} as the site's last mikrofon-skupstina.json writes
+    them; once an hour."""
     from zailiprotiv import offices
     now = now or dt.datetime.now(dt.timezone.utc)
     if _people_cache.get("at") and (now - _people_cache["at"]).total_seconds() < 3600:
@@ -367,7 +368,7 @@ def _site_people(get=_get, now: dt.datetime | None = None) -> dict[str, dict]:
         for b in tela.values():
             for p in [b.get("predsednik"), b.get("zamenik"), *(b.get("clanovi") or [])]:
                 if p and p.get("adresa") and p.get("ime"):
-                    people[offices.mp_key(p["ime"])] = {"ime": p["ime"], "adresa": p["adresa"]}
+                    people[offices.mp_key(p["ime"])] = {k: p[k] for k in ("ime", "adresa", "foto", "lista") if p.get(k)}
     _people_cache.update(at=now, people=people)
     return people
 
