@@ -320,6 +320,64 @@ def speakers(lines: list[dict], t, f, people, refs, members) -> list[dict]:
     return out
 
 
+def holders(title: str, people: list) -> list:
+    """The MPs a press conference's announcement names ("конференција за новинаре народне посланице Ане Брнабић"): the
+    surname whole and the given name but its last letter (the title has them in the genitive)."""
+    from uzivo.ispravke import fold
+    said = [fold(w) for w in re.findall(r"[^\W\d_]+", latin(title))]
+    out = []
+    for p in people:
+        *surname, given = [fold(w) for w in p.name.split()]
+        stem = given[:max(2, len(given) - 1)]  # "Ana" in "Ane", "Nina" in "Nine"
+        if surname and all(w in said for w in surname) and any(w.startswith(stem) for w in said):
+            out.append(p)
+    return out
+
+
+def held_by(title: str) -> str:
+    """The role of who holds it, as the announcement says: "poslanica", "poslanik", or "" (a group, the Speaker)."""
+    low = latin(title).lower()
+    return "poslanica" if "poslanice" in low else "poslanik" if "poslanika" in low else ""
+
+
+def conference_speakers(t, f, refs: dict, named: list, role: str) -> list[dict]:
+    """Who speaks at a press conference. The one who holds it is in the Assembly's announcement: with one MP named
+    there, the voice of the longest piece and every piece alike it (komadi.LIKE) is theirs, the name as the Assembly
+    writes it ("po": "najava"; "najava i glas" when their known voice agrees). Not taken when their known voice says
+    the longest piece is someone else's (komadi.against): then "govornik", and nobody named (a voice alone names no
+    one; 30 Nov 2026: the conference announced as Ana Brnabić's was spoken in another MP's voice). With more MPs named, a piece is one of them
+    only where the voice says so among them (as on a committee); the others' (journalists') voices are never named."""
+    import numpy as np
+    from uzivo.komadi import LIKE, SHORT, against, alike, pieces, unit, voice, whose
+    found = []
+    for a, b in pieces(t, f):
+        v = voice(t, f, a, b)
+        if v is not None and b - a >= SHORT:
+            found.append({"od": float(a), "do": float(b), "v": v})
+    out = [{"od": round(p["od"], 1), "do": round(p["do"], 1), "ko": {}} for p in found]
+    if not found:
+        return out
+    if len(named) == 1:
+        who = named[0].slug
+        seed = max(found, key=lambda p: p["do"] - p["od"])
+        own = unit(np.mean([p["v"] for p in found if float(p["v"] @ seed["v"]) >= LIKE], axis=0))
+        sims = alike(own, refs)
+        heard = whose(sims) == who
+        theirs = [p for p in found if float(p["v"] @ own) >= LIKE]
+        ok = not against(who, sims, sum(p["do"] - p["od"] for p in theirs))
+        for p, o in zip(found, out):
+            if float(p["v"] @ own) >= LIKE:
+                o["ko"] = ({"ime": who, "po": "najava i glas" if heard else "najava"} if ok
+                           else {"uloga": "govornik", "po": "glas nije najavljenog"})
+        return out
+    mine = {p.slug: refs[p.slug] for p in named if p.slug in refs}
+    for p, o in zip(found, out):
+        who = whose(alike(p["v"], mine)) if mine else ""
+        if who:
+            o["ko"] = {"ime": who, "po": "najava i glas"}
+    return out
+
+
 def load_refs(path: Path | None) -> dict:
     """The MPs' known voices (the live service's /data/glasovi.npz, a copy): those known from glas.LEAST windows."""
     if not path or not path.exists():
@@ -368,6 +426,31 @@ Odgovor je JSON, ništa drugo:
 {"recenice": [{"tekst": "...", "izvor": "objava"}, {"tekst": "...", "izvor": "prepis"}]}
 """
 
+PRAVILO_KONF = """Pišeš sažetak jedne konferencije za novinare u Narodnoj skupštini Srbije. Isto pravilo za svaku grupu i svakog
+poslanika, bez obzira ko drži konferenciju.
+
+Izvori, samo ova dva, ništa iz sopstvenog znanja:
+- OBJAVA: najava Skupštine (ko drži konferenciju, kada). Odatle samo ko i kada; ime kako ga Skupština piše.
+- PREPIS: automatski prepis snimka (Whisper), sa onim ko govori. Iz prepisa se piše o čemu je govoreno.
+
+Pravila:
+1. Dve do četiri rečenice, ukupno do 500 znakova. Prva kaže ko je održao konferenciju (iz objave); ostale o čemu je
+   govoreno (iz prepisa): teme, šta je tvrđeno, traženo ili najavljeno, pripisano govorniku (X je rekla da ...).
+2. Bez navodnika i bez citata: automatski prepis nije citat. Teške reči govornika se ne ublažavaju, ali se ni ne
+   stavljaju pod navodnike: prenose se pripisane govorniku. Bez sopstvenih ocena (burno, oštro, važno...), bez
+   nagađanja o namerama; o tome da li je tvrdnja tačna ne pišeš ništa.
+3. Imena: govornik po imenu samo kako ga Skupština piše u najavi; iz prepisa ime samo govornika kome je dato ime.
+   Novinare i druge ne imenuješ. Imena koja govornik izgovori (koga kritikuje, koga pominje) ostaju, ako su u prepisu.
+4. Broj ili datum samo ako stoji u prepisu ili u najavi.
+5. Jezik: srpski, latinica, ijekavica nikad; vreme prošlo, bez prvog lica.
+6. Ako u prepisu glavni govornik ima ulogu „govornik“ (glas nije onoga koga najava imenuje), ne pišeš da je
+   konferenciju održao poslanik iz najave: prva rečenica kaže samo da je konferencija bila najavljena kao njegova, a
+   ko je govorio samo onako kako se u prepisu predstavlja (poslanička grupa, uloga), bez imena.
+
+Odgovor je JSON, ništa drugo:
+{"recenice": [{"tekst": "...", "izvor": "objava"}, {"tekst": "...", "izvor": "prepis"}]}
+"""
+
 _QUOTES = re.compile(r"[\"„“”«»‚‘’']")
 _JUDGE = re.compile(r"\b(burn\w*|oštr\w*|žustr\w*|važn\w*|spor\w*|uspešn\w*|neuspešn\w*|skandal\w*|konačno|"
                     r"istorijsk\w*|kontroverzn\w*|žestok\w*|napet\w*)\b", re.I)
@@ -392,8 +475,8 @@ def check(summary: dict, objava: str, transcript_text: str, named: set[str]) -> 
             continue
         if _QUOTES.search(t):
             out.append(f"{i}: navodnici")
-        if m := _JUDGE.search(t):
-            out.append(f"{i}: ocena „{m.group(0)}“")
+        if (m := _JUDGE.search(t)) and not (where == "prepis" and m.group(0).lower()[:5] in src["prepis"].lower()):
+            out.append(f"{i}: ocena „{m.group(0)}“")  # unless the speaker said it (their words stand, attributed)
         base = (src[where] + " " + src["objava"]).lower() + " " + " ".join(named).lower()  # names as the Assembly writes them
         for k, w in enumerate(re.findall(r"[^\W\d_]+", t)):
             if k and w[:1].isupper() and w.lower()[:max(3, min(5, len(w) - 1))] not in base:  # the stem: names decline
@@ -420,7 +503,7 @@ def published(objava: str) -> str:
 def packet(meta: dict, objava: str, files: list[dict]) -> str:
     """paket.md: what the model reads, and nothing else."""
     objava = published(objava)
-    out = [PRAVILO, "\n---\n", f"Sednica: {meta['naslov']}", f"Dan: {meta['dan']}", "", "OBJAVA:", objava.strip() or "(nema)",
+    out = [PRAVILO_KONF if meta.get("vrsta") == "konferencija" else PRAVILO, "\n---\n", f"Sednica: {meta['naslov']}", f"Dan: {meta['dan']}", "", "OBJAVA:", objava.strip() or "(nema)",
            "", "PREPIS (automatski; uloga govora u zagradi):"]
     for x in files:
         for p in x["govori"]:
@@ -443,8 +526,24 @@ def sitting(conv: str, sid: str) -> dict:
             "dokumenta": d["documents"], "zakoni": d.get("bills", [])}
 
 
+def event(conv: str, eid: str) -> dict:
+    """A press conference (or another event) as the Assembly's calendar lists it, with its recording if tied."""
+    e = json.loads((REPO / "data" / conv / "kalendar.json").read_text(encoding="utf-8"))["events"][eid]
+    title = latin(e["title"])
+    return {"id": eid, "vrsta": e.get("kind", ""), "naslov": title[:1].upper() + title[1:], "dan": e["day"],
+            "sat": e.get("when", ""), "snimci": [e["recording"]] if e.get("recording") else [], "url": "", "tela": [],
+            "strane": [], "dokumenta": [{"kind": "najava", "url": e["document"]}] if e.get("document") else [],
+            "zakoni": [], "youtube": e.get("youtube", ""), "mesto": latin(e.get("place", ""))}
+
+
 def obradi(args) -> None:
-    if args.id:
+    if args.dogadjaj:
+        meta = event(args.saziv, args.dogadjaj)
+        if args.snimak:
+            meta["snimci"] = [args.snimak]
+        if not meta["snimci"]:
+            sys.exit(f"{args.dogadjaj}: kalendar nema snimak; --snimak <mp4>")
+    elif args.id:
         meta = sitting(args.saziv, args.id)
     else:
         meta = {"id": Path(urllib.parse.urlsplit(args.snimak).path).stem, "naslov": args.naslov, "dan": args.dan,
@@ -461,6 +560,9 @@ def obradi(args) -> None:
 
     people = roster(args.saziv)
     members = committee(args.saziv, meta["tela"])
+    named = holders(meta["naslov"], people) if meta.get("vrsta") == "konferencija" else []
+    if named:
+        members = {p.slug: "nosilac" for p in named}  # the names Whisper is told
     refs = load_refs(Path(args.glasovi) if args.glasovi else None)
     prompt_names = [" ".join(p.name.split()[-1:] + p.name.split()[:-1]) for p in people if p.slug in members]
     from uzivo import zvuk_dana
@@ -490,8 +592,12 @@ def obradi(args) -> None:
         log(name, "prozora glasa:", n)
         t0 = time.time()
         import numpy as np
-        z = np.load(npz)
-        spoken = speakers(said, z["t"].astype(np.float64), z["feat"], people, refs, members)
+        with np.load(npz) as z:
+            z = {k: z[k] for k in z.files}  # read whole, so the file is closed and can be deleted
+        if meta.get("vrsta") == "konferencija":
+            spoken = conference_speakers(z["t"].astype(np.float64), z["feat"], refs, named, held_by(meta["naslov"]))
+        else:
+            spoken = speakers(said, z["t"].astype(np.float64), z["feat"], people, refs, members)
         times["ko"] += time.time() - t0
         files.append({"url": url, "sekundi": round(seconds), "prepis": said, "govori": spoken})
     times["prepis"] -= times["cekanje"]
@@ -502,6 +608,12 @@ def obradi(args) -> None:
               "glasovi": {"clanova": len(members), "sa_uzorkom": sum(1 for k in members if k in refs)}}
     (out / "ko.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     objava = (out / "objava.txt").read_text(encoding="utf-8") if (out / "objava.txt").exists() else ""
+    if meta.get("vrsta") == "konferencija" and not objava:  # the announcement: who and when
+        objava = f"Najava Skupštine: {meta['naslov']}, {meta['dan']} u {meta['sat']}, {meta['mesto']}."
+        if named:
+            objava += " Narodni poslanik u najavi: " + ", ".join(
+                " ".join(p.name.split()[-1:] + p.name.split()[:-1]) for p in named) + "."
+        (out / "objava.txt").write_text(objava, encoding="utf-8")
     (out / "paket.md").write_text(packet(meta, objava, files), encoding="utf-8")
     rows = ["| Sekund | Snimak | Ime | Šta je predsedavajući rekao pre | Presuda |", "|---|---|---|---|---|"]
     for x in files:
@@ -562,9 +674,12 @@ def danas(args) -> None:
         if s["day"] != day:
             continue
         items.append((hour_of(s, kal), sid, s))
-    for _, e in kal.items():  # press conferences and the like: from the calendar, as it lists them
+    for eid, e in kal.items():  # press conferences: from the calendar, a line like any other, by the hour
         if e["day"] == day and e.get("kind") == "konferencija":
-            items.append((e.get("when") or "", "", {"title": e["title"], "recordings": [], "url": "", "bodies": [], "documents": []}))
+            docs = [{"kind": "najava", "url": e["document"]}] if e.get("document") else []
+            yt = [f"https://www.youtube.com/watch?v={e['youtube']}"] if e.get("youtube") else []
+            items.append((e.get("when") or "", eid, {"title": e["title"], "recordings": [e["recording"]] if e.get("recording") else [],
+                                                     "url": "", "bodies": [], "documents": docs, "youtube": yt}))
     for hour, sid, s in sorted(items, key=lambda x: (tuple(int(n) for n in x[0].split(".")) if x[0] else (99,), x[1])):
         folder = base / sid if sid else None
         text = ""
@@ -574,11 +689,12 @@ def danas(args) -> None:
         if s["url"]:
             links.append(f"[obaveštenje]({s['url']})")
         links += [f"[strana odbora]({b['page']})" for b in s["bodies"] if b.get("page")]
-        links += [f"[poziv]({urllib.parse.quote(x['url'], safe=':/')})" for x in s["documents"] if x["kind"] == "poziv"]
+        links += [f"[{x['kind']}]({urllib.parse.quote(x['url'], safe=':/')})" for x in s["documents"] if x["kind"] in ("poziv", "najava")]
+        links += [f"[YouTube]({u})" for u in s.get("youtube", [])]
         links += [f"[zakon](https://zailiprotiv.rs/{b['page']})" for b in s.get("bills", []) if isinstance(b, dict) and b.get("page")]
         title = latin(s["title"])
         lines.append(f"- **{hour or '—'}** {title[:1].upper() + title[1:]}. {text or '_(sažetak nije napisan)_'} " + " · ".join(links))
-    lines += ["", "_Sažeci odbora su automatski: teme rasprave iz automatskog prepisa, odluke iz objava Skupštine._"]
+    lines += ["", "_Sažeci su automatski: o čemu se govorilo iz automatskog prepisa, odluke i ko i kada iz objava Skupštine._"]
     (base / "danas.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(base / "danas.md")
 
@@ -589,6 +705,7 @@ def main() -> None:
     o = sub.add_parser("obradi")
     o.add_argument("id", nargs="?")
     o.add_argument("--snimak")
+    o.add_argument("--dogadjaj", help="a calendar event's id (kalendar.json): a press conference")
     o.add_argument("--naslov", default="")
     o.add_argument("--dan", default="")
     o.add_argument("--izlaz", required=True)

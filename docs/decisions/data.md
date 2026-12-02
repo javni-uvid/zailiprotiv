@@ -210,6 +210,13 @@ as the change. The principles and the rules of work are in AGENTS.md.
   [{"tekst", "izvor": "objava" | "prepis"}], "govori": {"ime", "uloga", "nista"} counts}; a new folder no reader of
   `data/<N>/` walks into. **Nothing of it goes on a page or into `data/` before the maintainer has read the first
   summaries** (the conductor's word, 2 Dec 2026).
+  **A press conference has a rule of its own** (2 Dec 2026, the maintainer: "konferencije su nam isto dosta bitne da ih
+  obradjujemo"; `PRAVILO_KONF`): no decisions, so from the announcement only who and when; the rest is what was said,
+  attributed to the speaker, the speaker's hard words neither softened nor put in quotation marks (a judging word passes
+  the check only in a sentence from the transcript that has it); names the speaker says stay; nothing on whether a claim
+  is true; where the voice is not the announced MP's, the summary says only that the conference was announced as theirs.
+  In "Danas u Skupštini" it is a line like any other, by the calendar's hour, with its recording, YouTube video and
+  announcement.
 - **"Sala" is only a plenary sitting** (2 Dec 2026, the conductor: the live page would have said the hall sits on 3 and 4
   Dec, for three Deputy Speakers' meetings with the ambassador of Italy). The calendar's kind was "sala" for any title with
   "sednic" or "zasedanj" and "Narodne skupštine" in it, and "sednic" stands in "potpredsednice" and "predsednice": 278 of

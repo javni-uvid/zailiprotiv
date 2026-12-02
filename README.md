@@ -128,7 +128,7 @@ uv run zailiprotiv --convocation 14 odbori --count  # the committees' sittings: 
 uv run zailiprotiv kalendar --count    # the Assembly's calendar (press conferences, committees): answers a span would ask
 uv run python tools/kanali.py sažetak <folder>  # the logging of the channels and the calendar (branch belezenje), summed up
 uv run python tools/kanali.py dovod <folder>    # today's and tomorrow's events as the live page gets them, read now
-python tools/odbor_obrada.py obradi <id> --izlaz <folder>  # a committee sitting once over: transcript, who speaks, the summary's material (numpy, sherpa-onnx, the card's Whisper)
+python tools/odbor_obrada.py obradi <id> | --dogadjaj <calendar id> --izlaz <folder>  # a committee sitting or a press conference once over: transcript, who speaks, the summary's material (numpy, sherpa-onnx, the card's Whisper)
 uv run python tools/mikrofon_lokalno.py --port 8097  # the live page with the day's list as its player's chooser, local only (?skripta=1)
 uv run zailiprotiv bills               # each bill's memorandum → bills/ (scans by OCR: tesseract, srp)
 uv run zailiprotiv link                # each law's kind, area, roll calls and final vote
