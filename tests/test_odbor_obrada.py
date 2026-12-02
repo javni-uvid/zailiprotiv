@@ -56,7 +56,7 @@ def test_the_summarys_rule_is_checked():
     objava = "Članovi Odbora izabrali su za predsednicu Odbora Sanju Savčić. Dnevni red: 1. Izbor predsednika Odbora."
     said = "Reč ima Sara. Predlažem Sanju Savčić. Za je glasalo deset, jednoglasno."
     good = {"recenice": [{"tekst": "Odbor je izabrao za predsednicu Sanju Savčić.", "izvor": "objava"},
-                         {"tekst": "Rasprave nije bilo, a Odbor je glasao jednoglasno.", "izvor": "prepis"}]}
+                         {"tekst": "Rasprave nije bilo, a drugih predloga nije bilo.", "izvor": "prepis"}]}
     assert tool.check(good, objava, said, set()) == []
     bad = {"recenice": [{"tekst": "Burna sednica: „ne“ je rekao Jovan Jović, 77 puta.", "izvor": "prepis"},
                         {"tekst": "Odbor je usvojio zakon.", "izvor": "dnevnik"}]}
@@ -68,6 +68,24 @@ def test_the_summarys_rule_is_checked():
                           {"tekst": "Petar Mitov je predložio zamenika.", "izvor": "prepis"}]}
     assert tool.check(named, objava, said, set())
     assert tool.check(named, objava, said, {"mitov", "petar"}) == []
+
+
+def test_a_votes_outcome_never_from_the_transcript():
+    """PRAVILO 5 (2 Dec 2026): Whisper mishears figures and names; a count or "jednoglasno" only from the Assembly's text."""
+    objava = "Članovi Odbora izabrali su jednoglasno za predsednicu Odbora Sanju Savčić."
+    said = "Za je glasalo deset, protiv niko, jednoglasno."
+    for bad in ("O oba predloga Odbor je glasao jednoglasno.", "Odbor je glasao sa deset glasova za.",
+                "Za je glasalo 9 članova.", "Bilo je 9 za i 0 protiv.", "Svi su glasali za.",
+                "Predlog je usvojen bez glasova protiv."):
+        got = tool.check({"recenice": [{"tekst": "Odbor je izabrao predsednicu.", "izvor": "objava"},
+                                       {"tekst": bad, "izvor": "prepis"}]}, objava, said + " 9 0", set())
+        assert any("glasova iz prepisa" in g for g in got), bad
+    for good in ("O oba predloga Odbor je glasao bez rasprave.", "Jedan član je predložio dva kandidata za zamenika.",
+                 "Izabrani predsednik je rekao da želi rotaciju."):
+        assert not tool._TALLY.search(good), good
+    # from the Assembly's text it stands
+    assert tool.check({"recenice": [{"tekst": "Odbor je jednoglasno izabrao predsednicu.", "izvor": "objava"},
+                                    {"tekst": "Rasprave nije bilo.", "izvor": "prepis"}]}, objava, said, set()) == []
 
 
 def test_the_days_list_hall_first_then_by_the_hour(tmp_path, monkeypatch):
@@ -175,3 +193,4 @@ def test_the_kept_summaries_keep_the_rule():
         for x in d["recenice"]:
             assert set(x) == {"t", "izvor"} and x["izvor"] in ("objava", "prepis")
             assert not tool._QUOTES.search(x["t"])
+            assert x["izvor"] == "objava" or not tool._TALLY.search(x["t"]), x["t"]

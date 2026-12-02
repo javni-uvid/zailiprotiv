@@ -269,6 +269,11 @@ as the change. The principles and the rules of work are in AGENTS.md.
   page's (`live/uzivo/odbori.py`). No reader of `data/<N>/` walks the new folder (`profiles`, `site`, `pages_floor`,
   `measures` each read their own). The first: 54125 and 54131 (30 Nov), 54134 (2 Dec). A press conference's summary is
   not kept until the maintainer has read the first two (the conductor's word).
+- **A vote's outcome and count only from the Assembly's text** (2 Dec 2026, the conductor, reading #453: Whisper mishears
+  figures and names, as it misheard 54146's chair's surname). A sentence from the transcript never gives a count of votes
+  (for, against, abstaining) or "jednoglasno"; it may say there was no debate, what the proposers said of a candidate,
+  what the elected chair said. `PRAVILO` 5 says so and `check` refuses such a sentence (`_TALLY`); the six summaries
+  kept until then were written again by it (54125, 54131, 54146, 54148, 54152; 54134 had none).
 - **A committee sitting's agenda from its notice, and each committee's members** (2 Dec 2026, the maintainer, of the
   live page's rows, through the conductor: "mozda pod time da se rasiri info o sednici cak i pre nego sto pocne mozemo
   staviti na primer ko su clanovi, ko je predsednik ako znamo koja je tema itd"). **The agenda:** the notice that

@@ -420,8 +420,11 @@ Pravila:
    predsedavajućeg i glas se slažu). Inače uloga: predsedavajući, član odbora, narodni poslanik, predstavnik Vlade,
    ministar... Gosta nikad po imenu iz prepisa. Ko je bio prisutan ne pišeš (bez prisustva).
 4. Broj, datum ili naziv zakona samo ako stoji u objavi ili u prepisu.
-5. Ako sednica nije imala raspravu (samo predsedavajući, glasanje bez reči), to se kaže kratko, bez rečenice iz prepisa.
-6. Jezik: srpski, latinica, ijekavica nikad; vreme prošlo ("Odbor je izabrao ..."), bez prvog lica.
+5. Ishod glasanja i broj glasova samo iz objave (2. 12. 2026, dirigent: Whisper pogrešno čuje baš brojeve i
+   imena). Iz prepisa nikad broj glasova (za, protiv, uzdržan) ni "jednoglasno"; sme "bez rasprave", "predlagači su
+   naveli ...", "izabrani predsednik je rekao ...".
+6. Ako sednica nije imala raspravu (samo predsedavajući, glasanje bez reči), to se kaže kratko, bez rečenice iz prepisa.
+7. Jezik: srpski, latinica, ijekavica nikad; vreme prošlo ("Odbor je izabrao ..."), bez prvog lica.
 
 Odgovor je JSON, ništa drugo:
 {"recenice": [{"tekst": "...", "izvor": "objava"}, {"tekst": "...", "izvor": "prepis"}]}
@@ -482,11 +485,20 @@ def check(summary: dict, objava: str, transcript_text: str, named: set[str]) -> 
         for k, w in enumerate(re.findall(r"[^\W\d_]+", t)):
             if k and w[:1].isupper() and w.lower()[:max(3, min(5, len(w) - 1))] not in base:  # the stem: names decline
                 out.append(f"{i}: „{w}“ nije u izvoru ({where})")
+        if where == "prepis" and (m := _TALLY.search(t)):
+            out.append(f"{i}: ishod ili broj glasova iz prepisa („{m.group(0)}“): samo iz objave")
         for d in re.findall(r"\d+", t):
             if d not in src[where]:
                 out.append(f"{i}: broj {d} nije u izvoru ({where})")
     return out
 
+
+# a vote's outcome or count told from the transcript (PRAVILO 5): "jednoglasno", "bez glasova …", or a figure by "glas",
+# "protiv", "uzdržan" (a bare "za" only after digits: "predložio za predsednika" is no count)
+_NUMBER = (r"(?:\d+|jedan|jedna|dva|dve|tri|četiri|pet|šest|sedam|osam|devet|deset|jedanaest|dvanaest|trinaest|"
+           r"četrnaest|petnaest|šesnaest|sedamnaest|osamnaest|devetnaest|dvadeset|svi|sva|nijedan|nijedna)")
+_TALLY = re.compile(r"jednoglasn|bez\s+glasova|\b" + _NUMBER + r"\s+(?:\w+\s+){0,2}?(?:glas|protiv|uzdrž)|\b\d+\s+za\b|"
+                    r"\b(?:glasal\w*|protiv|uzdrž\w*)\s+(?:je\s+)?(?:bilo\s+)?" + _NUMBER + r"\b", re.I)
 
 _PRESENT = re.compile(r"prisustvova|odsustvova|nisu prisustv", re.I)
 
