@@ -205,7 +205,7 @@ as the change. The principles and the rules of work are in AGENTS.md.
   maintainer's decision apart); `proveri` checks a summary against it (sentences, length, source, quotation marks,
   judging words, every capitalised word and every figure found in its source). `danas` makes "Danas u Skupštini": the
   hall's day summary first, then each event by its hour in the Assembly's calendar, one line each with its summary and
-  links (recording, the Assembly's page, the committee's page, the notice). **Proposed shape, not yet kept:**
+  links (recording, the Assembly's page, the committee's page, the notice). **Proposed shape** (kept since, below, as `odbor-<id>.json` with "t" for each sentence):
   `data/<N>/odbori-sazeci/<sitting id>.json` = {"sednica", "dan", "automatski": true, "pisao" (the model), "recenice":
   [{"tekst", "izvor": "objava" | "prepis"}], "govori": {"ime", "uloga", "nista"} counts}; a new folder no reader of
   `data/<N>/` walks into. **Nothing of it goes on a page or into `data/` before the maintainer has read the first
@@ -256,6 +256,19 @@ as the change. The principles and the rules of work are in AGENTS.md.
   later when an hour has not passed. The broadcaster is asked as a browser asks, a second between pages: the index and
   one page per committee due, every ten minutes, only while one is due. The same functions find a file for
   `tools/odbor_obrada.py`.
+- **A committee sitting's summary kept, and shown with its row** (2 Dec 2026, the maintainer, having read the first,
+  54134's, asked whether it may go on the page with its sources marked, and whether the second and third sentences' level
+  (what the chair said, no names, no quotation marks) is right or only decisions: "moze na stranu - nek stoji / 2 u redu
+  je ovako"). Kept in `data/<N>/odbori-sazeci/odbor-<the Assembly's sitting id>.json`: {"id", "dan", "napisano",
+  "automatski": true, "recenice": [{"t", "izvor": "objava" | "prepis"}], "linkovi" (only a link the committees'
+  listing does not have yet, the recording)}; never the transcript, who spoke or who came. Named by the Assembly's
+  sitting id, not the calendar's key, which is a digest of the title and changes with it (the conductor agreed). Written
+  only by `odbor_obrada.py upisi`, which refuses a summary its rule's check finds fault with (`proveri`); the rule and its
+  check are the tool's `PRAVILO` and `check` (above). `dan_skupstine` gives the event of that sitting in
+  `mikrofon-skupstina.json` its "sazetak" ([{"t", "izvor"}]) and a recording it lacked; how the live page draws it is the
+  page's (`live/uzivo/odbori.py`). No reader of `data/<N>/` walks the new folder (`profiles`, `site`, `pages_floor`,
+  `measures` each read their own). The first: 54125 and 54131 (30 Nov), 54134 (2 Dec). A press conference's summary is
+  not kept until the maintainer has read the first two (the conductor's word).
 
 ## Laws
 

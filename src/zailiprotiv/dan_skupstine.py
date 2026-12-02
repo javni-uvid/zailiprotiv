@@ -21,6 +21,7 @@ import re
 from pathlib import Path
 
 SHORT_FILE = "odbori-kratko.json"
+SUMMARIES = "odbori-sazeci"  # data/<N>/odbori-sazeci/<id>.json: a sitting's summary once it is over (odbor_obrada.py)
 LIVE_FILE = "mikrofon-skupstina.json"  # for the live service (live/uzivo/skupstina.py)
 # "седница Одбора за …", "седницa Одбора …" (the Assembly writes a Latin "a" now and then), "седница Пододбора …"
 _SITTING = re.compile(r"^\s*(?:\S+\s+)?седниц[аa]\s+(.+?)\s*$", re.I)
@@ -92,15 +93,45 @@ def _docs(sitting: dict, kind: str) -> str:
     return next((d["url"] for d in sitting.get("documents") or [] if d.get("kind") == kind and d.get("url")), "")
 
 
+def summaries(data: Path, conv: str) -> dict[str, dict]:
+    """The summaries written once a sitting was over (tools/odbor_obrada.py `upisi`), by their id: "odbor-<the
+    Assembly's sitting id>" for a committee's sitting, a press conference's own. {} without the folder."""
+    out = {}
+    for f in sorted((data / conv / SUMMARIES).glob("*.json")) if (data / conv / SUMMARIES).exists() else []:
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if d.get("id") and d.get("recenice"):
+            out[d["id"]] = d
+    return out
+
+
+def _summed(row: dict, sid: str, summed: dict[str, dict]) -> None:
+    """A row's summary, when one is written (2 Dec 2026, the maintainer: "moze na stranu - nek stoji"): its sentences,
+    each with its source (the Assembly's text, "objava", or the automatic transcript, "prepis"); and a link it brought
+    that the row lacks (a recording the sitting's page did not list yet)."""
+    d = summed.get(f"odbor-{sid}") if sid else None
+    d = d or summed.get(row["id"])
+    if not d:
+        return
+    row["sazetak"] = [{"t": x["t"], "izvor": x["izvor"]} for x in d["recenice"]]
+    for k, v in (d.get("linkovi") or {}).items():
+        if k in ("snimak", "stranica") and v and not row.get(k):
+            row[k] = v
+
+
 def day_events(calendar: dict, sittings: dict, *, short: dict[str, str] | None = None,
-               bill_pages: dict[str, str] | None = None) -> dict[str, list[dict]]:
+               bill_pages: dict[str, str] | None = None, summed: dict[str, dict] | None = None) -> dict[str, list[dict]]:
     """Every day's events, by day, each one shaped for the live page (live/uzivo/odbori.py):
     {"id", "vrsta" (sala, odbor, slusanje, konferencija, ostalo), "sat" ("13:00" or ""), "kada" (the hour as written),
     "naslov" (the calendar's title), "telo" and "kratko" (a committee's name, full and short), "sednica" (its number
     as written: "Прва"), "mesto" (the room), "poziv", "stranica" (the sitting's page at the Assembly), "snimak",
     "youtube", "zapisnik", "izvestaj", "najava" (a conference's notice), "predlozi" ([{"naslov", "adresa"}]: our bill
-    pages), "grupe"}. A key is left out when empty. `bill_pages`: a bill's file (bill_file) → its page's address."""
+    pages), "grupe", "sazetak" ([{"t", "izvor"}], once written: `summaries`)}. A key is left out when empty.
+    `bill_pages`: a bill's file (bill_file) → its page's address."""
     short = short or {}
+    summed = summed or {}
     bill_pages = bill_pages or {}
     by_body: dict[tuple[str, str], list[dict]] = {}
     for s in sorted(sittings.values(), key=lambda s: int(s.get("id") or 0)):
@@ -124,6 +155,9 @@ def day_events(calendar: dict, sittings: dict, *, short: dict[str, str] | None =
                 if s:
                     used.add(s["id"])
                     row.update(_sitting(s, bill_pages))
+                    _summed(row, s["id"], summed)
+        if "sazetak" not in row:
+            _summed(row, "", summed)
         else:
             row["dokument"] = e.get("document", "")
         days.setdefault(e["day"], []).append({k: v for k, v in row.items() if v})
@@ -133,6 +167,7 @@ def day_events(calendar: dict, sittings: dict, *, short: dict[str, str] | None =
         body = ((s.get("bodies") or [{}])[0]).get("name", "")
         row = {"id": "odbor-" + s["id"], "vrsta": "odbor", "sat": "", "naslov": s.get("title", ""),
                "telo": body, "kratko": short.get(body) or short_rule(body) if body else "", **_sitting(s, bill_pages)}
+        _summed(row, s["id"], summed)
         days.setdefault(s["day"], []).append({k: v for k, v in row.items() if v})
     return days
 
@@ -165,7 +200,7 @@ def load(data: Path, conv: str, calendar: dict | None = None) -> dict[str, list[
     if calendar is None:
         calendar = read("kalendar.json").get("events") or {}
     return day_events(calendar, read("odbori.json").get("sittings") or {},
-                      short=short_names(data), bill_pages=pages)
+                      short=short_names(data), bill_pages=pages, summed=summaries(data, conv))
 
 
 def publish(data: Path, conv: str, today: dt.date, before: int = 1, after: int = 14) -> dict:

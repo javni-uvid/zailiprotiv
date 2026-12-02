@@ -1,6 +1,7 @@
 """The live page's committees and press conferences (live/uzivo/odbori.py, zailiprotiv/dan_skupstine.py; 1 Dec 2026, a
 local test only): the day's events joined by one rule, their states, the channels' titles, and where the parts stand."""
 
+import json
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -580,3 +581,23 @@ def test_a_finished_sittings_summary_stands_under_its_name_with_its_sources():
     assert "dsk-sz" not in odbori.row(days()["2026-11-30"][2], "zavrsena", cyr=False, site="/")  # without it, as before
     assert "Imrea Krizmanića" in page(_snap(False), cyr=False, site="/", tz=TZ,
                                       skupstina={**what(), "danas": [ev if e["id"] == ev["id"] else e for e in days()["2026-11-30"]]})
+
+
+def test_a_summary_once_written_goes_with_its_row(tmp_path):
+    """data/<N>/odbori-sazeci/: a committee's sitting by the Assembly's id (odbor-<id>), whether the calendar lists it or
+    not; its sentences with their sources; a link the row lacks; nothing for a row with none (2 Dec 2026)."""
+    folder = tmp_path / "15" / dan_skupstine.SUMMARIES
+    folder.mkdir(parents=True)
+    say = [{"t": "Odbor je izabrao predsednicu.", "izvor": "objava"}, {"t": "Rasprave nije bilo.", "izvor": "prepis"}]
+    for sid, extra in (("odbor-54125", {}), ("odbor-54140", {"linkovi": {"snimak": "https://x/odbor2026113015.mp4"}})):
+        (folder / f"{sid}.json").write_text(json.dumps({"id": sid, "dan": "2026-11-30", "automatski": True,
+                                                        "recenice": say, **extra}), encoding="utf-8")
+    (folder / "prazan.json").write_text("{}", encoding="utf-8")
+    summed = dan_skupstine.summaries(tmp_path, "15")
+    assert set(summed) == {"odbor-54125", "odbor-54140"}
+    d = dan_skupstine.day_events(CAL, SITTINGS, summed=summed)["2026-11-30"]
+    by_id = {e["id"]: e for e in d}
+    assert by_id["2026-11-30-a"]["sazetak"] == say  # joined to the calendar's row by the sitting
+    assert by_id["odbor-54140"]["sazetak"] == say and by_id["odbor-54140"]["snimak"] == "https://x/odbor2026113015.mp4"
+    assert all("sazetak" not in e for k, e in by_id.items() if k not in ("2026-11-30-a", "odbor-54140"))
+    assert dan_skupstine.summaries(tmp_path, "14") == {}
