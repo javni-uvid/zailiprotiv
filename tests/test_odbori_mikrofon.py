@@ -719,3 +719,30 @@ def test_the_members_fold_into_one_line_and_every_fold_closes_at_its_foot_too(mo
     assert 'closest(".dsk-zatvori")' in js and "scrollBy" in js  # closed from the foot: its line where the foot was
     css = (Path(__file__).resolve().parents[1] / "live" / "uzivo" / "static" / "live.css").read_text(encoding="utf-8")
     assert ".dsk-sz-vise[open] > summary { display: none; }" not in css  # open, the line stays and closes it
+
+
+def test_a_committee_from_the_loggings_fresh_state_takes_the_sites_place(monkeypatch):
+    # 2 Dec 2026, the calendar's worker: a chair newly elected reaches the page within ten minutes
+    import json
+    import time as _t
+
+    from uzivo import config, skupstina
+    site = {"dani": {"2026-12-02": [{"id": "a", "vrsta": "odbor", "sat": "09:30", "naslov": "x", "telo": "A"}]},
+            "tela": {"A": {"clanovi": [{"ime": "Стари"}]}, "B": {"clanovi": [{"ime": "Б"}]}}}
+    fresh = {"A": {"predsednik": {"ime": "Нови", "izvor": "obavestenje", "dan": "2026-12-02"}, "clanovi": []}}
+    read = [_t.time() - 60]
+    state = lambda: json.dumps({"channels": {}, "read": datetime.fromtimestamp(_t.time(), TZ).isoformat(),
+                                "kalendar": {"read": datetime.fromtimestamp(read[0], TZ).isoformat(),
+                                             "dani": {"2026-12-02": site["dani"]["2026-12-02"]}, "tela": fresh}})
+    t = skupstina.Today(fetch_site=lambda: json.dumps(site), fetch_channels=state, check_stream=lambda n: "")
+    monkeypatch.setattr(config, "SHOW_ASSEMBLY", True)
+    t.read_events()
+    at = datetime(2026, 12, 2, 10, 0, tzinfo=TZ)
+    t.read_channels(at)
+    tela = t.what({}, now=at.timestamp())["tela"]
+    assert tela["A"] == fresh["A"] and tela["B"] == site["tela"]["B"]  # the fresh entry whole; the others the site's
+    read[0] = _t.time() - 1300  # the state's calendar older than 20 minutes: the site's alone
+    t.asked_at = 0
+    t.read_channels(at)
+    assert t.what({}, now=at.timestamp())["tela"] == site["tela"]
+    assert skupstina.feed_bodies('<br>Odbori 3<br>') == {} and skupstina.feed_bodies('{"kalendar": {"tela": []}}') == {}
