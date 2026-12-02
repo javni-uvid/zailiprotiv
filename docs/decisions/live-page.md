@@ -797,3 +797,10 @@ sve izgleda mnogo bazicno"; of the three looks the conductor drew (A a line of t
   too, the page moved by what went.
 - At 390 px, with today's 18 events and all closed: 2.0 screens before they begin, 2.8 at noon with four on air, 2.5 in
   the evening.
+- A sitting seen on air today whose channel stopped is among "Završene" at once, with no word of a state (2 Dec 2026, the
+  conductor, at 14.05 on the real day: 13.20 and 13.40 stood under "Sledeće" after they had been on air): state "bila"
+  (`odbori.state_of`, `what["bila"]`). The service keeps what it saw on air by the day (`skupstina.Today.seen`), and
+  after a start reads the day's lines of the logging once (`kanali.csv` beside `stanje.json` on `belezenje`, through
+  the same API; `Today.seed`), so a restart keeps it without `/data`; only today's lines count. One never seen on air
+  stays among "Sledeće" for the hour after its own as before, but after what is still to come, quiet; then among
+  "Završene".

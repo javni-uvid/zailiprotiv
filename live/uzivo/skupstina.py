@@ -132,7 +132,7 @@ def has_events(evs: list[dict]) -> bool:
 
 
 class Today:
-    def __init__(self, tz: str = config.TZ, fetch_site=None, fetch_channels=None, check_stream=None) -> None:
+    def __init__(self, tz: str = config.TZ, fetch_site=None, fetch_channels=None, check_stream=None, fetch_log=None) -> None:
         self.tz = ZoneInfo(tz)
         self.days: dict[str, list[dict]] = {}
         self.tela: dict[str, dict] = {}  # the committees' chairs and members, by the body's full name (the site's file)
@@ -147,6 +147,12 @@ class Today:
         self._site = fetch_site or (lambda: mreza.site(config.ASSEMBLY_URL, timeout=10, whole=20))
         self._channels = fetch_channels or (lambda: _get(config.CHANNELS_URL))
         self._stream = check_stream or stream_on
+        # what was on air today, by the event's id (`what`'s "bila"): seen here, and once a day after a start from the
+        # logging's lines (kanali.csv beside stanje.json), so that a restart of the page keeps it without /data
+        self.seen: dict[str, set[str]] = {}
+        self.seeded: tuple[str, float] = ("", 0.0)  # the day read from the lines, and when last tried
+        log_url = config.CHANNELS_URL.replace("/stanje.json?", "/kanali.csv?") if "/stanje.json?" in config.CHANNELS_URL else ""
+        self._log = fetch_log or ((lambda: _get(log_url)) if log_url else None)
 
     # -- reading -----------------------------------------------------------------------------------------------------
     def read_events(self) -> None:
@@ -221,6 +227,27 @@ class Today:
             except Exception as exc:  # stale titles go on their own (self.fresh)
                 log.warning("channels not read (%s)", exc)
         self.check_streams(now)
+        self.seed(now)
+
+    def seed(self, now: datetime) -> None:
+        """What was on air earlier today, from the logging's lines (each channel's title and answer as it changed): read
+        once a day after a start, again ten minutes after a failure; the events by the same rule as now (from_channels)
+        at each moment a line was written."""
+        day = now.date().isoformat()
+        if self._log is None or self.seeded[0] == day or time.time() - self.seeded[1] < 600:
+            return
+        self.seeded = ("", time.time())
+        try:
+            rows = odbori.channel_rows(self._log())
+        except Exception as exc:
+            log.warning("the channels' lines not read (%s)", exc)
+            return
+        events = self.day(day)
+        today = [r for r in rows if r[0].astimezone(self.tz).date().isoformat() == day]
+        found = self.seen.setdefault(day, set())
+        for at in sorted({r[0] for r in today}):
+            found.update(odbori.from_channels(today, at, events))  # today's lines alone: yesterday's last title is not today's
+        self.seeded = (day, time.time())
 
     def check_streams(self, now: datetime) -> None:
         """Each known channel's stream whose channel shows a title, asked once (stream_on); with nothing fresh, none."""
@@ -268,15 +295,20 @@ class Today:
         day = at.date().isoformat()
         today = self.day(day)
         on_air = snap.get("stanje") not in (None, "nema_prenosa", "nepoznato")
+        live = self.live(at, today)
+        if any(d != day for d in self.seen):  # only today's is kept
+            self.seen = {day: self.seen.get(day, set())}
+        was = self.seen.setdefault(day, set())
+        was.update(live)
         return {"dan": day, "sada": at.timestamp(), "danas": today, "dalje": odbori.next_day(self.all_days(), day),
-                "uzivo": self.live(at, today), "video": video if on_air else "", "kanali": self.going(), "tela": self.bodies()}
+                "uzivo": live, "bila": sorted(was), "video": video if on_air else "", "kanali": self.going(), "tela": self.bodies()}
 
     def mark(self, what: dict | None) -> str:
         """What the part depends on besides the snapshot, short: the drawn part is kept while this stays (main._part)."""
         if what is None:
             return ""
         minute = int(what["sada"] // 60)
-        return hashlib.blake2s(json.dumps([minute, sorted(what["uzivo"].items()), what["video"], len(what["danas"]),
+        return hashlib.blake2s(json.dumps([minute, sorted(what["uzivo"].items()), what.get("bila", []), what["video"], len(what["danas"]),
                                            [k["tok"] + k["naslov"] for k in what.get("kanali") or []]],
                                           ensure_ascii=False).encode(), digest_size=6).hexdigest()
 

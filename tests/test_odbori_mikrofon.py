@@ -799,3 +799,40 @@ def test_a_chair_from_the_notice_where_the_page_of_the_composition_names_none_ye
     got = dan_skupstine.bodies(rows, chosen=dan_skupstine.chosen(sittings, rows))["О"]
     assert got["zamenik"] == {"ime": "Гордана Стефановић", "grupa": "Г", "izvor": "sastav", "dan": "2026-12-03"}
     assert got["predsednik"]["izvor"] == "obavestenje"
+
+
+def test_a_sitting_seen_on_air_is_over_once_its_channel_stops_and_a_restart_keeps_it(monkeypatch):
+    # 2 Dec 2026, the conductor, at 14.05 on the real day: 13.20 stood under "Sledeće" after it had been on air and ended
+    import json
+    import time as _t
+
+    from uzivo import config, skupstina
+    w = {**what(), "sada": datetime(2026, 11, 30, 13, 20, tzinfo=TZ).timestamp(), "bila": ["2026-11-30-c"]}
+    html = page(_snap(False), cyr=False, site="/", tz=TZ, skupstina=w)
+    chunks = {c.split('"', 1)[0]: c for c in html.split('<div class="dsk-b ')[1:]}
+    assert "dsk-bila" in chunks["dsk-b-gt"] and "dsk-bila" not in chunks.get("dsk-b-sl", "")  # among the finished at once
+    card = chunks["dsk-b-gt"][chunks["dsk-b-gt"].index("dsk-bila"):]
+    card = card[:card.index("</li>")]
+    assert "završena" not in card and "uživo" not in card and "dsk-mala" in card  # no word of a state it does not know
+    # never seen on air, its hour just past: quiet among "Sledeće", after what is still to come
+    w2 = {**what(), "sada": datetime(2026, 11, 30, 13, 20, tzinfo=TZ).timestamp()}
+    sl = page(_snap(False), cyr=False, site="/", tz=TZ, skupstina=w2).split('<div class="dsk-b dsk-b-sl"')[1]
+    assert sl.index("dsk-zakazana") < sl.index("dsk-prosla")
+    # the service: seen while on air, and after a start from the logging's lines of the day
+    lines = ("vreme,kanal,naslov,prenos\n"
+             "2026-12-02T08:30:00+00:00,Odbori 2,Седница Одбора за уставна питања и законодавство,200\n"
+             "2026-12-02T09:30:00+00:00,Odbori 2,Седница Одбора за уставна питања и законодавство,404\n"
+             "2026-12-01T08:30:00+00:00,Odbori 3,Седница Одбора за права детета,200\n")
+    day = [{"id": "u", "vrsta": "odbor", "sat": "09:30", "naslov": "x", "telo": "Одбор за уставна питања и законодавство"},
+           {"id": "p", "vrsta": "odbor", "sat": "09:30", "naslov": "y", "telo": "Одбор за права детета"}]
+    state = json.dumps({"channels": {}, "read": datetime.fromtimestamp(_t.time(), TZ).isoformat()})
+    asked = []
+    t = skupstina.Today(fetch_site=lambda: json.dumps({"dani": {"2026-12-02": day}}), fetch_channels=lambda: state,
+                        check_stream=lambda n: "", fetch_log=lambda: asked.append(1) or lines)
+    monkeypatch.setattr(config, "SHOW_ASSEMBLY", True)
+    t.read_events()
+    at = datetime(2026, 12, 2, 12, 0, tzinfo=TZ)
+    t.read_channels(at)
+    t.asked_at = 0
+    t.read_channels(at)
+    assert t.what({}, now=at.timestamp())["bila"] == ["u"] and len(asked) == 1  # yesterday's not; read once a day
