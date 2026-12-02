@@ -241,7 +241,13 @@ def _full(ev: dict, cyr: bool) -> str:
     return _src(_cap(ev.get("naslov", "")), cyr)
 
 
-def _links(ev: dict, st: str, *, cyr: bool, site: str, played: bool = False) -> str:
+def _bills(ev: dict, *, cyr: bool, site: str) -> list[tuple[dict, str]]:
+    """Our pages of the bills on the sitting's agenda, each with its link (the title as matched is Latin: join_bills)."""
+    return [(b, f'<a href="{escape(site + ("cir/" if cyr else "") + b["adresa"])}">{escape(cyrillic(b["naslov"]) if cyr else b["naslov"])}</a>')
+            for b in ev.get("predlozi") or [] if isinstance(b, dict) and b.get("adresa") and b.get("naslov")]
+
+
+def _links(ev: dict, st: str, *, cyr: bool, site: str, played: bool = False, bills: bool = True) -> str:
     """Only the links that stand in for the page's own player (2 Dec 2026, the maintainer: "Skloni link ka pozivima";
     "trebaju ostati samo linkovi koji zamene plejer kod nas"): the broadcaster's channels while there is no "Gledaj" here,
     the recording elsewhere (a file not in the archive, YouTube) while there is no "Snimak" here (`played`: the row has
@@ -257,10 +263,9 @@ def _links(ev: dict, st: str, *, cyr: bool, site: str, played: bool = False) -> 
         elif ev.get("youtube"):
             out.append(a("https://www.youtube.com/watch?v=" + ev["youtube"], "youtube"))
     links = " · ".join(out)
-    bills = [f'<a href="{escape(site + ("cir/" if cyr else "") + b["adresa"])}">{escape(cyrillic(b["naslov"]) if cyr else b["naslov"])}</a>'
-             for b in ev.get("predlozi") or [] if b.get("adresa")]
-    if bills:  # the bill's title as matched is Latin (odbori.join_bills)
-        links += (f'<br>' if links else "") + f'{_w("bills", cyr)} ' + "; ".join(bills)
+    ours = [a for _, a in _bills(ev, cyr=cyr, site=site)] if bills else []
+    if ours:  # where the row has no fold; with one, they are under its agenda (`info`)
+        links += (f'<br>' if links else "") + f'{_w("bills", cyr)} ' + "; ".join(ours)
     return links
 
 
@@ -348,9 +353,26 @@ def info(ev: dict, st: str, *, cyr: bool, site: str) -> tuple[str, str]:
     if said[SUMMARY_SHOWN:]:
         blocks.append(_runs(said[SUMMARY_SHOWN:], cyr))
     items = [x for x in ev.get("dnevni_red") or [] if isinstance(x, str) and x.strip()]
+    # Our bills right under the agenda (2 Dec 2026, the conductor, of the first look): an item that names one word for
+    # word is itself the link, and the separate line goes for that one.
+    bills, named = _bills(ev, cyr=cyr, site=site), set()
+    lis = []
+    for x in items:
+        said = " ".join(latin(x).lower().split())
+        b = next(((i, (bill, a)) for i, (bill, a) in enumerate(bills)
+                  if i not in named and " ".join(bill["naslov"].lower().split()) in said), None)
+        text = _src(x.strip(), cyr)
+        if b:
+            named.add(b[0])
+            text = f'<a href="{escape(site + ("cir/" if cyr else "") + b[1][0]["adresa"])}">{text}</a>'
+        lis.append(f"<li>{text}</li>")
+    rest = [a for i, (_, a) in enumerate(bills) if i not in named]
+    line = f'<span class="dsk-inf-p dsk-zak">{_w("bills", cyr)} {"; ".join(rest)}</span>' if rest else ""
     if items:
         blocks.append(f'<span class="dsk-inf"><span class="dsk-inf-h">{_w("inf_agenda", cyr)}</span><ol>'
-                      + "".join(f"<li>{_src(x.strip(), cyr)}</li>" for x in items) + "</ol></span>")
+                      + "".join(lis) + f"</ol>{line}</span>")
+    elif line:
+        blocks.append(f'<span class="dsk-inf">{line}</span>')
     body = ev.get("_telo") if isinstance(ev.get("_telo"), dict) else {}
     for key, word in (("predsednik", "inf_chair"), ("zamenik", "inf_deputy")):
         if isinstance(body.get(key), dict) and body[key].get("ime"):
@@ -360,7 +382,7 @@ def info(ev: dict, st: str, *, cyr: bool, site: str) -> tuple[str, str]:
     if members:
         blocks.append(f'<span class="dsk-inf"><span class="dsk-inf-h">{_w("inf_members", cyr)}</span><ul>'
                       + "".join(f"<li>{_person(m, cyr=cyr, site=site)}</li>" for m in members) + "</ul></span>")
-    if not blocks:
+    if not blocks or blocks == [f'<span class="dsk-inf">{line}</span>']:  # the bills alone open nothing: under the name
         return head, ""
     fold = "sz-" + re.sub(r"[^A-Za-z0-9-]", "", str(ev.get("id", "")))  # kept open over a refresh by its id (live.js)
     return head, (f'<details class="dsk-sz-vise" id="{fold}"><summary>{_w("sz_more", cyr)}</summary>'
@@ -377,8 +399,8 @@ def row(ev: dict, st: str, *, cyr: bool, site: str, stream: str = "", video: str
     button = go(ev, st, cyr=cyr, stream=stream, video=video)
     short, full = _name(ev, cyr), _full(ev, cyr)
     name = short if full == short else f'<span aria-hidden="true">{short}</span><span class="sr">{full}</span>'
-    links = _links(ev, st, cyr=cyr, site=site, played=bool(button))
     first, more = info(ev, st, cyr=cyr, site=site)
+    links = _links(ev, st, cyr=cyr, site=site, played=bool(button), bills=not more)
     told = f'<span class="dsk-sz">{first}{more}</span>' if first or more else ""
     k = []
     if st in ("uzivo", "zavrsena"):

@@ -649,3 +649,25 @@ def test_what_is_known_of_a_sitting_opens_under_its_row_before_it_begins_too(mon
     assert t.tela == tela
     monkeypatch.setattr(config, "SHOW_ASSEMBLY", True)
     assert t.what({}, now=datetime(2026, 12, 2, 10, 0, tzinfo=TZ).timestamp())["tela"] == tela
+
+
+def test_our_bills_stand_right_under_the_agenda_and_an_item_naming_one_is_its_link():
+    # 2 Dec 2026, the conductor, of the first look: the bill's line stood under the members
+    tela = {"predsednik": {"ime": "Сања Савчић"}, "clanovi": [{"ime": "Ана Бабић"}]}
+    bills = [{"naslov": "Predlog zakona o nečemu", "adresa": "predlog/zakon-o-necemu"},
+             {"naslov": "Predlog zakona o drugom", "adresa": "predlog/zakon-o-drugom"}]
+    ev = {**days()["2026-11-30"][2], "predlozi": bills, "_telo": tela,
+          "dnevni_red": ["Разматрање Предлог закона о нечему, у начелу", "Разно"]}
+    r = odbori.row(ev, "zakazana", cyr=False, site="/")
+    agenda = r[r.index("Dnevni red"):r.index("Predsednik")]
+    assert '<li><a href="/predlog/zakon-o-necemu">Razmatranje Predlog zakona o nečemu, u načelu</a></li>' in agenda
+    assert ('<span class="dsk-inf-p dsk-zak">Na dnevnom redu: <a href="/predlog/zakon-o-drugom">Predlog zakona o drugom</a>'
+            in agenda)  # the one no item names: its line right under the agenda
+    assert r.count("zakon-o-necemu") == 1 and 'class="dsk-z"' not in r  # not again under the name
+    cyr = odbori.row(ev, "zakazana", cyr=True, site="/")
+    assert '<a href="/cir/predlog/zakon-o-necemu">Разматрање Предлог закона о нечему, у начелу</a>' in cyr
+    # no agenda: the line first in the fold, before the chair; no fold at all: under the name as before
+    no_agenda = odbori.row({**ev, "dnevni_red": []}, "zakazana", cyr=False, site="/")
+    assert no_agenda.index("dsk-zak") < no_agenda.index("Predsednik")
+    alone = odbori.row({**ev, "dnevni_red": [], "_telo": {}}, "zakazana", cyr=False, site="/")
+    assert "<details" not in alone and '<span class="dsk-z">Na dnevnom redu:' in alone
