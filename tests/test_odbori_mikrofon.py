@@ -481,7 +481,8 @@ def test_todays_events_from_the_loggings_fresher_reading_of_the_calendar(monkeyp
     state = lambda: json.dumps({"channels": {"Konferencije1": ["конференција за новинаре народне посланице Нине Кубуровић", "200"]},
                                 "read": datetime.fromtimestamp(_t.time(), TZ).isoformat(),
                                 "kalendar": {"read": datetime.fromtimestamp(read[0], TZ).isoformat(), "dani": {
-                                    "2026-12-02": [{"id": "a", "vrsta": "odbor", "sat": "09:30", "naslov": "x"},
+                                    "2026-12-02": [{"id": "a", "vrsta": "odbor", "sat": "09:30", "naslov": "x",
+                                                    "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120209.mp4"},
                                                    {"id": "k", "vrsta": "konferencija", "sat": "12:00",
                                                     "naslov": "конференција за новинаре народне посланице Нине Кубуровић"}],
                                     "2026-12-03": []}}})
@@ -495,6 +496,7 @@ def test_todays_events_from_the_loggings_fresher_reading_of_the_calendar(monkeyp
     # the site's row where it has the event (its sitting's page), the new conference, the site's sitting the calendar
     # lacks; the event gone from the calendar is gone
     assert [e["id"] for e in w["danas"]] == ["a", "k", "odbor-7"] and w["danas"][0]["stranica"].endswith("/s1")
+    assert w["danas"][0]["snimak"].endswith("odbor2026120209.mp4")  # the archive's file the logging found, added
     assert w["uzivo"] == {"k": "nsKonf"}  # its channel joined by the title
     assert w["dalje"][0] == "2026-12-07"  # tomorrow is empty by the fresher word
     read[0] = _t.time() - 1300  # the runner's reading of the calendar older than 20 minutes: the site's file alone

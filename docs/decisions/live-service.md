@@ -323,3 +323,8 @@ rrr.sz.xlcdn.com answers); GitHub's runner reads it as before (the branch `belez
   on) every ten minutes. When it stops, the page falls back to the site's file within 20 minutes and stays right; the
   hourly **health** opens an issue when, on a weekday in the window, the state's calendar reading is over half an hour
   old. `gh workflow disable kanali` stops it all.
+- **A row's recording from the logging before the site has it** (2 Dec 2026, the maintainer: "da li je izasao snimak za
+  zastitnu zivotne sredine?"). The logging puts the archive's file of a finished committee sitting or press conference
+  into its feed's row (`snimak`, `docs/decisions/data.md`); `Today.day` takes the site's row where it has the event and
+  adds to it what only the feed has, so "▶ Snimak" comes some ten minutes after the file is in the archive, and stays
+  once the site's file has it too.

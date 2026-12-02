@@ -87,7 +87,8 @@ def _append(path: Path, head: list[str], rows: list[list[str]]) -> None:
         w.writerows(rows)
 
 
-def log(folder: Path, now: dt.datetime | None = None, get=_get, calendar=None, feed=None, changed=None) -> int:
+def log(folder: Path, now: dt.datetime | None = None, get=_get, calendar=None, feed=None, changed=None,
+        archive=None, start_odbori=None) -> int:
     """One reading. Returns the number of lines written, and one more where the live page's feed changed."""
     import time
     now = now or dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
@@ -139,6 +140,7 @@ def log(folder: Path, now: dt.datetime | None = None, get=_get, calendar=None, f
                 print(f"::warning::kanali: the feed not made ({e})", flush=True)
                 days = None
             if days is not None:
+                _recordings(state, days, seen, now, get, archive, start_odbori)
                 if days != (state.get("kalendar") or {}).get("dani"):
                     written += 1
                 state["kalendar"] = {"read": t, "dani": days}
@@ -202,6 +204,118 @@ def _send(folder: Path):
         if r.returncode:
             print("::warning::kanali: not sent this time; the next send tries again", flush=True)
     return send
+
+
+ODBORI_EVERY = 3600  # the **odbori** workflow started at most once an hour (the Assembly's pages of the sittings)
+ARCHIVE_FROM, ARCHIVE_UNTIL = dt.timedelta(minutes=20), dt.timedelta(hours=8)  # after an event's hour, asked for its file
+
+
+def _core(e: dict) -> str:
+    """What a channel's title holds while the event is on air: a committee's name after "za", a conference's after
+    "novinare" (as live/uzivo/odbori.py joins them)."""
+    from zailiprotiv.translit import latin
+    if e.get("telo"):
+        name = " ".join(latin(e["telo"]).lower().split())
+        return name.split(" za ", 1)[1] if " za " in name else name
+    t = " ".join(latin(e.get("naslov", "")).lower().split())
+    return t.split(" novinare ", 1)[1] if " novinare " in t else ""
+
+
+def archive(rows: list[dict], titles: dict[str, str], now: dt.datetime, found: dict[str, str], get=_get,
+            conv: str | None = None) -> dict[str, str]:
+    """The broadcaster's archive files of today's committee sittings and press conferences that are over (2 Dec 2026,
+    the maintainer: "da li je izasao snimak za zastitnu zivotne sredine?", of a recording out in the archive hours before
+    the Assembly's page had it): {event id: MP4 address}. An event is asked for from 20 minutes after its hour, while no
+    channel shows its name, for eight hours, until found: a committee's by its page in the archive, found by its full
+    name word for word, the day's one file, or with more sittings of it that day the one file with the hour in its name
+    (`kalendar.committee_file`); a conference's by its title and day (`kalendar.tie`). Where it is not sure, nothing."""
+    import time
+    from zoneinfo import ZoneInfo
+
+    from zailiprotiv import kalendar
+    from zailiprotiv.config import NEWEST
+    from zailiprotiv.translit import latin
+    conv = conv or str(NEWEST)
+    local = now.astimezone(ZoneInfo(TZ))
+    day = local.date().isoformat()
+    shown = [" ".join(latin(x).lower().split()) for x in titles.values() if x]
+
+    def due(e: dict) -> bool:
+        if e.get("snimak") or e["id"] in found or e.get("vrsta") not in ("odbor", "slusanje", "konferencija"):
+            return False
+        if not re.fullmatch(r"\d{2}:\d{2}", e.get("sat", "")):
+            return False
+        if not (e.get("telo") or e.get("vrsta") == "konferencija"):
+            return False
+        at = dt.datetime.combine(local.date(), dt.time.fromisoformat(e["sat"]), local.tzinfo)
+        if not ARCHIVE_FROM <= local - at <= ARCHIVE_UNTIL:
+            return False
+        core = _core(e)
+        return not (core and any(core in s for s in shown))  # still on a channel: not over
+
+    todo = [e for e in rows if due(e)]
+    if not todo:
+        return {}
+
+    def fetch(url: str) -> str:
+        time.sleep(1)
+        status, body = get(url)
+        return body.decode("utf-8", "replace") if status == 200 else ""
+
+    out: dict[str, str] = {}
+    sittings = [e for e in todo if e.get("telo")]
+    if sittings:
+        pages = kalendar.committee_pages(fetch(f"{kalendar.VIDEONET}nsrsArhiva{conv}O.htm"))
+        for body in sorted({e["telo"] for e in sittings}):
+            files = kalendar.committee_recording(pages, body, fetch)
+            hours = [r.get("sat", "") for r in rows if r.get("telo") and kalendar._same_body(r["telo"], body)]
+            for e in sittings:
+                if e["telo"] == body and (f := kalendar.committee_file(files, day, e["sat"], hours)):
+                    out[e["id"]] = f
+    conferences = [e for e in todo if e.get("vrsta") == "konferencija"]
+    if conferences:
+        files = kalendar.archive_files(fetch(f"{kalendar.VIDEONET}nsrsArhiva{conv}K.htm"))
+        for e in conferences:
+            tied = kalendar.tie({"day": day, "title": e.get("naslov", "")}, files, [])
+            if tied.get("recording"):
+                out[e["id"]] = tied["recording"]
+    return out
+
+
+def _recordings(state: dict, days: dict[str, list[dict]], titles: dict[str, str], now: dt.datetime, get,
+                archive_=None, start_odbori=None) -> None:
+    """Today's finished events' archive files into the feed's rows (`snimak`), kept in the state (`snimci`) for the days
+    of the feed; a committee's new file starts **odbori** (its page at the Assembly: the notice, the minutes), at most
+    once an hour, later where an hour has not passed."""
+    found = {k: v for k, v in (state.get("snimci") or {}).items() if k[:10] in days}
+    today = min(days) if days else ""
+    try:
+        new = (archive_ or archive)(days.get(today, []), titles, now, found, get)
+    except Exception as e:  # asked again at the next reading
+        print(f"::warning::kanali: the archive not read ({e})", flush=True)
+        new = {}
+    if any(e["id"] in new and e.get("telo") for e in days.get(today, [])):
+        state["odbori_pending"] = True
+    found.update(new)
+    state["snimci"] = found
+    for evs in days.values():
+        for e in evs:
+            if e["id"] in found and not e.get("snimak"):
+                e["snimak"] = found[e["id"]]
+    last = state.get("odbori_started", "")
+    if state.get("odbori_pending") and (not last or (now - dt.datetime.fromisoformat(last)).total_seconds() >= ODBORI_EVERY):
+        (start_odbori or _start_odbori)()
+        state["odbori_pending"], state["odbori_started"] = False, now.isoformat()
+
+
+def _start_odbori() -> None:
+    """The **odbori** workflow started: the sittings' pages at the Assembly read, main written, the site built."""
+    import subprocess
+    if not os.environ.get("GH_TOKEN"):
+        print("kanali: a sitting's file came (no token here: odbori not started)", flush=True)
+        return
+    r = subprocess.run(["gh", "workflow", "run", "odbori.yml", "--ref", "main"], check=False)
+    print(f"kanali: a sitting's file came, odbori {'started' if r.returncode == 0 else 'NOT started'}", flush=True)
 
 
 def _start_kalendar() -> None:

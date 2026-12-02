@@ -150,13 +150,15 @@ class Today:
 
     def day(self, day: str) -> list[dict]:
         """A day's events: the logging's fresh reading of the calendar where it has the day, each event the site's file
-        has too as the site's file has it (with its sitting's page, recording, minutes), and the site's sittings the
+        has too as the site's file has it (with its sitting's page, recording, minutes) and with what only the logging
+        has added (the archive file it found, 2 Dec 2026), and the site's sittings the
         calendar does not list after them; otherwise the site's file."""
         site = self.days.get(day, [])
         if time.time() - self.fresh_at > STATE_FRESH or day not in self.fresh_days:
             return site
         by_id = {e["id"]: e for e in site}
-        rows = [by_id.get(e["id"], e) for e in self.fresh_days[day]]
+        # the site's row where it has the event; what only the logging has (an archive file found since) added to it
+        rows = [{**e, **by_id[e["id"]]} if e["id"] in by_id else e for e in self.fresh_days[day]]
         pages = {e.get("stranica") for e in rows if e.get("stranica")}
         ids = {e["id"] for e in rows}
         return rows + [e for e in site if e["id"].startswith("odbor-") and e["id"] not in ids
