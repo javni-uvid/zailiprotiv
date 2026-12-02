@@ -330,6 +330,11 @@ def _runs(part: list[tuple[str, str]], cyr: bool) -> str:
                    f'<span class="dsk-izv">{_w("src_" + src, cyr)}</span></span>' for src, ts in out)
 
 
+# The members inside the fold folded once more into one line, "Članovi (17)" (2 Dec 2026, the conductor's proposal to
+# the maintainer, not yet answered): off until he says so; on, nothing else changes.
+MEMBERS_FOLDED = False
+
+
 def _person(p: dict, *, cyr: bool, site: str) -> str:
     """A member: the name (Cyrillic in the data) linked to our MP's page where it is known, and the group, quiet."""
     name = _src(str(p.get("ime", "")), cyr)
@@ -380,8 +385,13 @@ def info(ev: dict, st: str, *, cyr: bool, site: str) -> tuple[str, str]:
                           f'<span class="dsk-inf-p">{_person(body[key], cyr=cyr, site=site)}</span></span>')
     members = [m for m in body.get("clanovi") or [] if isinstance(m, dict) and m.get("ime")]
     if members:
-        blocks.append(f'<span class="dsk-inf"><span class="dsk-inf-h">{_w("inf_members", cyr)}</span><ul>'
-                      + "".join(f"<li>{_person(m, cyr=cyr, site=site)}</li>" for m in members) + "</ul></span>")
+        listed = "<ul>" + "".join(f"<li>{_person(m, cyr=cyr, site=site)}</li>" for m in members) + "</ul>"
+        if MEMBERS_FOLDED:  # kept open over a refresh by its id (live.js)
+            mid = "cl-" + re.sub(r"[^A-Za-z0-9-]", "", str(ev.get("id", "")))
+            blocks.append(f'<details class="dsk-inf dsk-cl" id="{mid}"><summary>{_w("inf_members", cyr)} ({len(members)})'
+                          f'</summary>{listed}</details>')
+        else:
+            blocks.append(f'<span class="dsk-inf"><span class="dsk-inf-h">{_w("inf_members", cyr)}</span>{listed}</span>')
     if not blocks or blocks == [f'<span class="dsk-inf">{line}</span>']:  # the bills alone open nothing: under the name
         return head, ""
     fold = "sz-" + re.sub(r"[^A-Za-z0-9-]", "", str(ev.get("id", "")))  # kept open over a refresh by its id (live.js)

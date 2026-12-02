@@ -751,3 +751,5 @@ ako znamo koja je tema itd". What holds (`odbori.info`, `row`, `parts`; `skupsti
 (`odbori.info`): an item of the agenda that names one of the bills word for word (the matched title within the item,
 either script) is itself the link to its page, and the line keeps only the bills no item names; with no agenda the line
 is the fold's first block after the summary. A row without a fold keeps the line under its name, as before.
+- Ready, not on (`odbori.MEMBERS_FOLDED`, False): the members folded once more into one line "Članovi (N)" inside the
+  fold, kept open over a refresh by its id (`cl-<event>`); the conductor's proposal to the maintainer, not yet answered.

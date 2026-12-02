@@ -549,6 +549,8 @@ main:has(#deo:not([data-stanje="nema_prenosa"])) > .ml, main:has(#deo:not([data-
 .dsk-e .dsk-inf ol, .dsk-e .dsk-inf ul { margin: 0; padding-left: 1.4rem; list-style: decimal; } .dsk-e .dsk-inf li { display: list-item; border: 0; background: none; } .dsk-e .dsk-inf ul { list-style: none; padding-left: 0; } .dsk-e .dsk-inf li { margin: 0; padding: .55rem 0; line-height: 1.35; }
 .dsk-e .dsk-inf-p { display: block; padding: .55rem 0; line-height: 1.35; } .dsk-e .dsk-inf .g { color: var(--muted); font-size: var(--t-1); }
 .dsk-e .dsk-inf a { display: inline-block; min-height: 1.5rem; }
+.dsk-e .dsk-cl > summary { display: flex; align-items: center; min-height: 2.75rem; cursor: pointer; list-style: none; font-size: var(--t-1); font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.dsk-e .dsk-cl > summary::-webkit-details-marker { display: none; }
 .dsk-e .dsk-z { display: block; margin: .2rem 0 0; font-size: var(--t-2); line-height: 1.45; color: var(--muted); } .dsk-e .dsk-z a { color: inherit; }
 .dsk-ost .n > b { font-weight: 500; color: var(--muted); } .dsk-ost ul { list-style: none; margin: 0; padding: 0 0 .8rem 4.1rem; font-size: var(--t-2); color: var(--muted); } .dsk-ost li { margin: 0 0 .3rem; }
 .dsk-ost summary { grid-template-columns: 3.4rem minmax(0, 1fr) auto 1rem; } .dsk-ost .n { grid-column: 2; }

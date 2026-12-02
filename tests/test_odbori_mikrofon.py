@@ -671,3 +671,13 @@ def test_our_bills_stand_right_under_the_agenda_and_an_item_naming_one_is_its_li
     assert no_agenda.index("dsk-zak") < no_agenda.index("Predsednik")
     alone = odbori.row({**ev, "dnevni_red": [], "_telo": {}}, "zakazana", cyr=False, site="/")
     assert "<details" not in alone and '<span class="dsk-z">Na dnevnom redu:' in alone
+
+
+def test_the_members_fold_into_one_line_only_behind_the_switch(monkeypatch):
+    # 2 Dec 2026, the conductor's proposal to the maintainer, "Članovi (17)": off until he answers
+    ev = {**days()["2026-11-30"][2], "_telo": {"clanovi": [{"ime": "Ана Бабић"}, {"ime": "Марко Илић"}]}}
+    assert '<span class="dsk-inf-h">Članovi</span><ul>' in odbori.row(ev, "zakazana", cyr=False, site="/")
+    monkeypatch.setattr(odbori, "MEMBERS_FOLDED", True)
+    r = odbori.row(ev, "zakazana", cyr=False, site="/")
+    assert '<details class="dsk-inf dsk-cl" id="cl-2026-11-30-a"><summary>Članovi (2)</summary><ul><li>Ana Babić</li>' in r
+    assert "Чланови (2)" in odbori.row(ev, "zakazana", cyr=True, site="/")
