@@ -185,7 +185,7 @@ def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = Fal
         out.append(f'<p class="news"><b>{t("news")}</b> {text}{more}</p>')
     if skupstina is not None:  # ordered by the styles: under the player, below the agenda, or on top (odbori.py)
         out.append(odbori.parts(snap, skupstina, cyr=cyr, site=site, tz=tz))
-    out.append(_agenda(snap, cyr=cyr))
+    out.append("" if aside else _agenda(snap, cyr=cyr))  # not the hall's agenda on a day of committees (2 Dec 2026)
     card = "" if aside else _day_card(snap, cyr=cyr, site=site)
     out.append(card)
     out.append('<section class="sp-top">')
