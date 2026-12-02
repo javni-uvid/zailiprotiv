@@ -347,6 +347,18 @@ as the change. The principles and the rules of work are in AGENTS.md.
   lists 9 members and 9 deputy members, all of „Студентска листа“, and its list of committees says 9; of the 375 places
   in committees `offices.json` has, 371 are of that group and 4 of MPs in none: the other group has no one on the
   committees' pages yet. That is the source as it stands, not a reading's fault.
+- **The Eleventh's to the Thirteenth's committee sittings, as data** (2 Dec 2026, the maintainer: "koliko dugo u proseku
+  se ceka od prve konstituivne sednice do druge sednice, istorijski gledano? … obradi ranije sazive"). Their archives of
+  activities are known only in Latin (`radna-tela.4923`, `.4622`, `.4186`; the Cyrillic ids guessed beside them are other
+  pages): a sitting's Latin page ("….48276.941.html") has its Cyrillic twin one number lower, as the plenary sittings'
+  have. The twin is read when its title is the listed one, letters, case and spaces aside (`odbori.same_title`), else
+  the Latin page itself (`read` takes "Odbori vezani za ovu aktivnost" too); either way the sitting is kept under the
+  twin's number, in the same `data/<N>/odbori.json` shape. A Latin listing is read whole every run (`LATIN_LISTINGS`),
+  and `--most N` reads a part of the sittings a run, so the Assembly is asked once, over several runs a second a page.
+  **odbori** takes 11–13 by hand, in a concurrency group of its own (the evening's and the logging's runs never wait on
+  it), and for them reads no notices' agendas (`pozivi`) and starts no site: nothing on the site reads these files, and
+  no reader of `data/<N>/` walks `odbori.json` but the newest convocation's (`dan_skupstine`, `kanali`). How long each
+  body waited from its first sitting to its second, by the titles' whole words, is `tools/prva_druga.py`.
 
 ## Laws
 

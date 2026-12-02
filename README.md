@@ -125,6 +125,8 @@ uv run zailiprotiv votes               # every roll call not read yet → votes/
 uv run zailiprotiv unread              # the roll calls listed and not read, if any
 uv run zailiprotiv offices --unread    # the committees and delegations whose members were not all read
 uv run zailiprotiv --convocation 14 odbori --count  # the committees' sittings: how many pages a reading would ask
+uv run zailiprotiv --convocation 11 odbori --most 500  # an earlier convocation's sittings (Latin listing), a part a run
+uv run python tools/prva_druga.py 11 12 13 14 15  # how long each committee waited from its first sitting to its second
 uv run zailiprotiv kalendar --count    # the Assembly's calendar (press conferences, committees): answers a span would ask
 uv run zailiprotiv --convocation 15 pozivi --todo  # the committees' notices whose agenda is not read yet (pozivi.py)
 uv run python tools/kanali.py sažetak <folder>  # the logging of the channels and the calendar (branch belezenje), summed up
