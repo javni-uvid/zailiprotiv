@@ -753,3 +753,15 @@ either script) is itself the link to its page, and the line keeps only the bills
 is the fold's first block after the summary. A row without a fold keeps the line under its name, as before.
 - Ready, not on (`odbori.MEMBERS_FOLDED`, False): the members folded once more into one line "Članovi (N)" inside the
   fold, kept open over a refresh by its id (`cl-<event>`); the conductor's proposal to the maintainer, not yet answered.
+
+**The members folded; every fold closes again plainly (2 Dec 2026).** The maintainer, 2 Dec 2026, of the words
+"Predsednik", "Zamenik predsednika", "Članovi" and of the members open or folded: "Može za te reči, nek stoji sklopljen /
+Daj opciju da se kartice sklope nazad isto". What holds (`odbori.MEMBERS_FOLDED`, `FOOT`; `odbori.js`):
+- The members are one line "Članovi (N)" inside the row's fold (`MEMBERS_FOLDED` True).
+- Open, a fold's line ("još", "Članovi (N)") stays where it was with its arrow turned up and closes it: a disclosure,
+  its state told to screen readers, by the keyboard as by touch, 44 px. No new word.
+- A long open part (over 0.6 of the screen) also has, at its foot, a round 44-px button with the same arrow turned up,
+  for touch and the mouse only (out of the tab order, hidden from screen readers, as the line on top does the same for
+  them). Closed from there, the page is moved by what went, so the fold's line stands where the button was: nothing
+  jumps and the row stays in view.
+- The folds keep their state over a refresh of the part (live.js, by their ids), and so does the button at the foot.
