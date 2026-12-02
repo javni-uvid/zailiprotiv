@@ -130,6 +130,7 @@ uv run zailiprotiv --convocation 15 pozivi --todo  # the committees' notices who
 uv run python tools/kanali.py sažetak <folder>  # the logging of the channels and the calendar (branch belezenje), summed up
 uv run python tools/kanali.py dovod <folder>    # today's and tomorrow's events as the live page gets them, read now
 python tools/odbor_obrada.py obradi <id> | --dogadjaj <calendar id> --izlaz <folder>  # a committee sitting or a press conference once over: transcript, who speaks, the summary's material (numpy, sherpa-onnx, the card's Whisper)
+python tools/odbori_hvatanje.py --izlaz <folder> [--do 22:00]  # the committees' live streams caught (sound only), where a sitting opens and closes by the chair's words, its packet ready when it ends; odbori-uzivo.json: sitting or pause by channel (a trial, not live)
 uv run python tools/mikrofon_lokalno.py --port 8097  # the live page with the day's list as its player's chooser, local only (?skripta=1)
 uv run zailiprotiv bills               # each bill's memorandum → bills/ (scans by OCR: tesseract, srp)
 uv run zailiprotiv link                # each law's kind, area, roll calls and final vote
