@@ -65,6 +65,8 @@ WORDS = {
     "hall_last": "Sala: poslednji dan sednice, {}",
     # where a finished sitting's summary says each thing from (2 Dec 2026, the maintainer: "moze na stranu - nek stoji")
     "src_objava": "objava Skupštine", "src_prepis": "automatski prepis", "sz_more": "još",
+    # what opens under it: the agenda, and the committee's chair, deputy and members, the Assembly's own words
+    "inf_agenda": "Dnevni red", "inf_chair": "Predsednik", "inf_deputy": "Zamenik predsednika", "inf_members": "Članovi",
     # one player, the day's list its chooser (1 Dec 2026, the maintainer: "ljudi dodju - mogu da vide raspored za dan -
     # izaberu koji prenos zele da gledaju i da pustimo taj prenos"; "svakako bih uvek prioritizovao skupstinu")
     "watch": "▶ Gledaj", "rec": "▶ Snimak",
@@ -303,31 +305,66 @@ def _next_hour(rows: list[tuple[dict, str]]) -> str:
 SUMMARY_SHOWN = 1  # a summary's sentences shown, the rest under "još" (the one place a row opens): 17 in full were 10.5 screens
 
 
-def summary(ev: dict, *, cyr: bool) -> str:
-    """A finished sitting's summary (`sazetak`: [{"t": a sentence, "izvor": "objava" | "prepis"}], written in Latin) as
-    text under its name, each run of sentences from one source followed by a quiet word of where it is from: the
-    Assembly's notice or the automatic transcript (2 Dec 2026, the maintainer: "moze na stranu - nek stoji / 2 u redu je
-    ovako"). A sentence of no known source is left out; "" without any. The first SUMMARY_SHOWN sentences stand, the
-    rest open under "još": a long day's 17 summaries in full were ten screens of a phone."""
-    said = [(x["izvor"], " ".join(x["t"].split())) for x in ev.get("sazetak") or []
+def _said(ev: dict) -> list[tuple[str, str]]:
+    """A finished sitting's summary (`sazetak`: [{"t": a sentence, "izvor": "objava" | "prepis"}], written in Latin), as
+    (source, sentence); a sentence of no known source, or empty, left out."""
+    return [(x["izvor"], " ".join(x["t"].split())) for x in ev.get("sazetak") or []
             if isinstance(x, dict) and x.get("izvor") in ("objava", "prepis") and isinstance(x.get("t"), str) and x["t"].strip()]
-    if not said:
-        return ""
 
-    def runs(part: list[tuple[str, str]]) -> str:
-        out: list[tuple[str, list[str]]] = []
-        for src, text in part:
-            if out and out[-1][0] == src:
-                out[-1][1].append(text)
-            else:
-                out.append((src, [text]))
-        return "".join(f'<span class="dsk-sz-p">{escape(cyrillic(" ".join(ts)) if cyr else " ".join(ts))} '
-                       f'<span class="dsk-izv">{_w("src_" + src, cyr)}</span></span>' for src, ts in out)
-    head, rest = said[:SUMMARY_SHOWN], said[SUMMARY_SHOWN:]
+
+def _runs(part: list[tuple[str, str]], cyr: bool) -> str:
+    """Sentences as text, each run from one source followed by a quiet word of where it is from: the Assembly's notice
+    or the automatic transcript (2 Dec 2026, the maintainer: "moze na stranu - nek stoji / 2 u redu je ovako")."""
+    out: list[tuple[str, list[str]]] = []
+    for src, text in part:
+        if out and out[-1][0] == src:
+            out[-1][1].append(text)
+        else:
+            out.append((src, [text]))
+    return "".join(f'<span class="dsk-sz-p">{escape(cyrillic(" ".join(ts)) if cyr else " ".join(ts))} '
+                   f'<span class="dsk-izv">{_w("src_" + src, cyr)}</span></span>' for src, ts in out)
+
+
+def _person(p: dict, *, cyr: bool, site: str) -> str:
+    """A member: the name (Cyrillic in the data) linked to our MP's page where it is known, and the group, quiet."""
+    name = _src(str(p.get("ime", "")), cyr)
+    href = str(p.get("adresa", ""))
+    if re.fullmatch(r"poslanik/[a-z0-9-]+", href):
+        name = f'<a href="{escape(site + ("cir/" if cyr else "") + href)}">{name}</a>'
+    group = f' <span class="g">{_src(str(p["grupa"]), cyr)}</span>' if p.get("grupa") else ""
+    return name + group
+
+
+def info(ev: dict, st: str, *, cyr: bool, site: str) -> tuple[str, str]:
+    """What is known of a sitting, before it begins too (2 Dec 2026, the maintainer: "mozda pod time da se rasiri info o
+    sednici cak i pre nego sto pocne mozemo staviti na primer ko su clanovi, ko je predsednik ako znamo koja je tema
+    itd"): (what stands under its name, what opens under "još"). Standing: once it is over, its summary's first sentence.
+    Under "još", in short blocks with quiet headings: the rest of the summary; its agenda as the notice gives it
+    (`dnevni_red`); who chairs the committee, its deputy and its members (`_telo`: the site's `tela`, by the body's
+    name), each linked to our MP's page. Membership only, never who was at the sitting."""
+    said = _said(ev) if st in ("zavrsena", "prosla") else []
+    head = _runs(said[:SUMMARY_SHOWN], cyr)
+    blocks = []
+    if said[SUMMARY_SHOWN:]:
+        blocks.append(_runs(said[SUMMARY_SHOWN:], cyr))
+    items = [x for x in ev.get("dnevni_red") or [] if isinstance(x, str) and x.strip()]
+    if items:
+        blocks.append(f'<span class="dsk-inf"><span class="dsk-inf-h">{_w("inf_agenda", cyr)}</span><ol>'
+                      + "".join(f"<li>{_src(x.strip(), cyr)}</li>" for x in items) + "</ol></span>")
+    body = ev.get("_telo") if isinstance(ev.get("_telo"), dict) else {}
+    for key, word in (("predsednik", "inf_chair"), ("zamenik", "inf_deputy")):
+        if isinstance(body.get(key), dict) and body[key].get("ime"):
+            blocks.append(f'<span class="dsk-inf"><span class="dsk-inf-h">{_w(word, cyr)}</span>'
+                          f'<span class="dsk-inf-p">{_person(body[key], cyr=cyr, site=site)}</span></span>')
+    members = [m for m in body.get("clanovi") or [] if isinstance(m, dict) and m.get("ime")]
+    if members:
+        blocks.append(f'<span class="dsk-inf"><span class="dsk-inf-h">{_w("inf_members", cyr)}</span><ul>'
+                      + "".join(f"<li>{_person(m, cyr=cyr, site=site)}</li>" for m in members) + "</ul></span>")
+    if not blocks:
+        return head, ""
     fold = "sz-" + re.sub(r"[^A-Za-z0-9-]", "", str(ev.get("id", "")))  # kept open over a refresh by its id (live.js)
-    more = (f'<details class="dsk-sz-vise" id="{fold}"><summary>{_w("sz_more", cyr)}</summary>{runs(rest)}</details>'
-            if rest else "")
-    return f'<span class="dsk-sz">{runs(head)}{more}</span>'
+    return head, (f'<details class="dsk-sz-vise" id="{fold}"><summary>{_w("sz_more", cyr)}</summary>'
+                  f'{"".join(blocks)}</details>')
 
 
 def row(ev: dict, st: str, *, cyr: bool, site: str, stream: str = "", video: str = "", plain: str = "",
@@ -341,7 +378,8 @@ def row(ev: dict, st: str, *, cyr: bool, site: str, stream: str = "", video: str
     short, full = _name(ev, cyr), _full(ev, cyr)
     name = short if full == short else f'<span aria-hidden="true">{short}</span><span class="sr">{full}</span>'
     links = _links(ev, st, cyr=cyr, site=site, played=bool(button))
-    told = summary(ev, cyr=cyr) if st in ("zavrsena", "prosla") else ""
+    first, more = info(ev, st, cyr=cyr, site=site)
+    told = f'<span class="dsk-sz">{first}{more}</span>' if first or more else ""
     k = []
     if st in ("uzivo", "zavrsena"):
         k.append(f'<b class="dsk-{st}">{_w("st_" + st, cyr)}</b>')
@@ -350,7 +388,7 @@ def row(ev: dict, st: str, *, cyr: bool, site: str, stream: str = "", video: str
     head = ((f'<span class="h">{hour(ev)}</span>' if with_hour else "")
             + f'<span class="n">' + (f'<span class="k">{" · ".join(k)}</span>' if k else "")
             + f'<b>{name}</b>' + told + (f'<span class="dsk-z">{links}</span>' if links else "") + f'</span>{button}')
-    cls = f"dsk-e dsk-{st}" + (" dsk-nx" if nx else "") + (" dsk-ima-sz" if told else "")
+    cls = f"dsk-e dsk-{st}" + (" dsk-nx" if nx else "") + (" dsk-ima-sz" if first else "")
     return f'<li class="{cls}"><div class="dsk-r">{head}</div></li>'
 
 
@@ -554,7 +592,9 @@ def parts(snap: dict, what: dict, *, cyr: bool, site: str, tz: ZoneInfo) -> str:
     day, now = what["dan"], datetime.fromtimestamp(what["sada"], tz)
     hall = hall_state(snap, day)
     live = _live(what)
-    events = what.get("danas") or []
+    tela = what.get("tela") if isinstance(what.get("tela"), dict) else {}
+    events = [{**e, "_telo": tela[e["telo"]]} if e.get("vrsta") in ("odbor", "slusanje") and e.get("telo") in tela else e
+              for e in what.get("danas") or []]
     today = _today(events, day=day, now=now, tz=tz, live=live, hall=hall)
     others = [e for e in events if e.get("vrsta") not in SHOWN]
     later = what.get("dalje")

@@ -728,3 +728,20 @@ a sentence in Latin, "izvor": "objava" | "prepis"}]):
   summary, the list in screens of 844 px: without summaries 2.5, all folded 3.6, one sentence 6.6, two 8.9, in full
   10.5. The first sentence is the notice's (what was decided) as a rule, the most said in the least room.
 - Without the field the row is as it was.
+
+**What is known of a sitting opens under its row, before it begins too (2 Dec 2026).** The maintainer, 2 Dec 2026: "mozda
+pod time da se rasiri info o sednici cak i pre nego sto pocne mozemo staviti na primer ko su clanovi, ko je predsednik
+ako znamo koja je tema itd". What holds (`odbori.info`, `row`, `parts`; `skupstina.Today.tela`):
+- One fold, "još", under a committee's (or hearing's) row whatever its state, where anything is known; once over, the
+  summary's first sentence stands above it. Inside, short blocks with quiet headings, in this order: the rest of the
+  summary; "Dnevni red", the sitting's agenda as its notice gives it (the event's `dnevni_red`, only when the notice was
+  read cleanly; without it nothing); "Predsednik" and "Zamenik predsednika" once elected; "Članovi", each linked to our
+  MP's page where the name is one MP's, with the group, quiet. The words are the Assembly's own for these roles
+  ("Dnevni red" the page had); "Predsednik", "Zamenik predsednika" and "Članovi" are new on the live page.
+- Membership only: nothing anywhere of who was at a sitting, no count of those present.
+- The data: the site's `mikrofon-skupstina.json` carries once, beside "dani", `tela`: {the body's full name (an event's
+  `telo`): {"predsednik", "zamenik": {"ime", "adresa": "poslanik/<slug>", "grupa"}, "clanovi": [the same, by surname]}}
+  (the worker of the calendar, the same day); the service keeps the last good copy, the logging's feed does not carry it.
+  A link is drawn only for an address of the form `poslanik/<slug>`.
+- A conference has no body: no members; its title says who holds it. A row with nothing known has no fold, as before.
+- The fold keeps its state over a refresh by its id; its button is 44 px; a member's row is about 44 px.
