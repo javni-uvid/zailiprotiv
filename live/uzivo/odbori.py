@@ -62,7 +62,6 @@ WORDS = {
     "other": "Ostalo u kalendaru",
     "live_now": "Uživo sada",
     "n_live": "{} uživo",
-    "next_today": "Danas sledeće",
     "next_none_left": "Danas više nema sednice ni konferencije · sledeće",
     "next_none": "Danas nema sednice ni konferencije · sledeće",
     "next_from": "od {}",
@@ -268,12 +267,6 @@ def _links(ev: dict, st: str, *, cyr: bool, site: str, played: bool = False) -> 
     return links
 
 
-def _state(st: str, cyr: bool) -> str:
-    if st == "prosla":  # no word: the row keeps its place in the grid
-        return '<span class="dsk-s dsk-prosla"></span>'
-    return f'<span class="dsk-s dsk-{st}">{_w("st_" + st, cyr)}</span>'
-
-
 def go(ev: dict, st: str, *, cyr: bool, stream: str = "", video: str = "") -> str:
     """The row's button for the page's one player, or "": the hall's broadcast while it sits (`video`, its YouTube id),
     an event on air whose channel is sure (`stream`), a finished one's recording in the broadcaster's archive. Each a
@@ -293,21 +286,47 @@ def go(ev: dict, st: str, *, cyr: bool, stream: str = "", video: str = "") -> st
     return ""
 
 
-def row(ev: dict, st: str, *, cyr: bool, site: str, stream: str = "", video: str = "") -> str:
-    """One event: hour, kind and short name, state, and the player's button where there is one (`go`); opened, the
-    full name, which sitting, the room, the links."""
+def _quiet_kind(evs: list[dict]) -> str:
+    """The kind more than half of the rows (the hall's aside) are of, said once over the list, so no row says it; "" when
+    no kind is. One rule for every list."""
+    kinds = [e.get("vrsta") for e in evs if e.get("vrsta") != "sala"]
+    top = max(set(kinds), key=kinds.count) if kinds else ""
+    return top if top and kinds.count(top) * 2 > len(kinds) else ""
+
+
+def _count(evs: list[dict], cyr: bool) -> str:
+    """"16 sednica odbora", "3 sednice odbora, 1 konferencija za novinare": the day's events by kind, our words."""
+    said = ", ".join(_form(n, k) for k in ("odbor", "slusanje", "konferencija") if (n := sum(1 for e in evs if e.get("vrsta") == k)))
+    return escape(cyrillic(said) if cyr else said)
+
+
+def _next_hour(rows: list[tuple[dict, str]]) -> str:
+    """The hour of what comes next: the earliest of the rows not begun ("zakazana" is before its hour)."""
+    return min((e.get("sat") for e, st in rows if st == "zakazana" and e.get("sat")), default="")
+
+
+def row(ev: dict, st: str, *, cyr: bool, site: str, stream: str = "", video: str = "", plain: str = "",
+        nx: bool = False, with_hour: bool = True) -> str:
+    """One event: its hour, above its short name what is news of it ("uživo", "završena") and its kind where the list
+    does not say it (`plain`, the kind said once), the player's button where there is one (`go`); opened, the full
+    name, which sitting, the room, and the links that stand in for the player. `nx`: what comes next."""
     x = [_src(ev["mesto"], cyr)] if ev.get("mesto") else []
-    if ev.get("sat") and st == "zakazana":
-        x.append(_w("at", cyr, hour(ev)))
-    elif not ev.get("sat") and ev.get("kada"):
+    if not ev.get("sat") and ev.get("kada"):
         x.append(_src(ev["kada"], cyr))
     button = go(ev, st, cyr=cyr, stream=stream, video=video)
-    head = (f'<span class="h">{hour(ev)}</span><span class="n"><i>{_w("kind_" + ev["vrsta"], cyr)} · </i>'
-            f'<b>{_name(ev, cyr)}</b></span>{_state(st, cyr)}{button}')
+    k = []
+    if st in ("uzivo", "zavrsena"):
+        k.append(f'<b class="dsk-{st}">{_w("st_" + st, cyr)}</b>')
+    if ev.get("vrsta") != plain:
+        k.append(_w("kind_" + ev["vrsta"], cyr))
+    head = ((f'<span class="h">{hour(ev)}</span>' if with_hour else "")
+            + f'<span class="n">' + (f'<span class="k">{" · ".join(k)}</span>' if k else "")
+            + f'<b>{_name(ev, cyr)}</b></span>{button}')
+    cls = f"dsk-e dsk-{st}" + (" dsk-nx" if nx else "")
     links, full = _links(ev, st, cyr=cyr, site=site, played=bool(button)), _full(ev, cyr)
     if not links and not x and full == _name(ev, cyr):  # nothing more to open: no sign that it opens (2 Dec 2026)
-        return f'<li class="dsk-{st}"><div class="dsk-r">{head}</div></li>'
-    return (f'<li class="dsk-{st}"><details><summary>{head}</summary><div class="dsk-o"><p class="t">{full}</p>'
+        return f'<li class="{cls}"><div class="dsk-r">{head}</div></li>'
+    return (f'<li class="{cls}"><details><summary>{head}</summary><div class="dsk-o"><p class="t">{full}</p>'
             + (f'<p class="x">{" · ".join(x)}</p>' if x else "") + (f'<p class="l">{links}</p>' if links else "")
             + '</div></details></li>')
 
@@ -317,23 +336,50 @@ def _other(events: list[dict], cyr: bool) -> str:
     if not events:
         return ""
     items = "".join(f'<li><span class="h">{hour(e)}</span> {_src(_cap(e.get("naslov", "")), cyr)}</li>' for e in events)
-    return (f'<li class="dsk-ost"><details><summary><span class="h"></span><span class="n">{_w("other", cyr)}: {len(events)}</span>'
-            f'<span class="dsk-s"></span></summary><ul>{items}</ul></details></li>')
+    return (f'<li class="dsk-e dsk-ost"><details><summary><span class="n"><b>{_w("other", cyr)}: {len(events)}</b></span>'
+            f'</summary><ul>{items}</ul></details></li>')
 
 
-def _rows(evs: list[tuple[dict, str]], *, cyr: bool, site: str, live: dict | None = None, video: str = "") -> str:
+def _rows(evs: list[tuple[dict, str]], *, cyr: bool, site: str, live: dict | None = None, video: str = "",
+          plain: str | None = None, nx: str = "") -> str:
+    """The rows grouped under their hour, the hour said once (2 Dec 2026, the maintainer, of the two looks: "B"); the
+    hall's row a group of its own. `plain`: the kind not said in a row (by default the one most of these rows are of);
+    `nx`: the next hour."""
     live = live or {}
-    return "".join(row(e, st, cyr=cyr, site=site, stream=live.get(e["id"], ""), video=video) for e, st in evs)
+    plain = _quiet_kind([e for e, _ in evs]) if plain is None else plain
+    one = lambda e, st, h=True: row(e, st, cyr=cyr, site=site, stream=live.get(e["id"], ""), video=video, plain=plain,
+                                    nx=bool(nx) and st == "zakazana" and e.get("sat") == nx, with_hour=h)
+    groups: list[list[tuple[dict, str]]] = []
+    for e, st in evs:
+        if groups and e.get("vrsta") != "sala" and groups[-1][0][0].get("vrsta") != "sala" and groups[-1][0][0].get("sat") == e.get("sat"):
+            groups[-1].append((e, st))
+        else:
+            groups.append([(e, st)])
+    out = []
+    for g in groups:
+        sts = {st for _, st in g}
+        cls = ("dsk-g-on" if "uzivo" in sts else "dsk-g-nx" if nx and g[0][0].get("sat") == nx and "zakazana" in sts
+               else "dsk-g-past" if sts <= {"zavrsena", "prosla"} else "")
+        out.append(f'<li class="dsk-g {cls}"><span class="h">{hour(g[0][0])}</span><ol>'
+                   + "".join(one(e, st, False) for e, st in g) + "</ol></li>")
+    return "".join(out)
 
 
 def day_list(today: list[tuple[dict, str]], others: list[dict], *, cyr: bool, site: str, top: bool,
              live: dict | None = None, video: str = "") -> str:
-    """"Danas u Skupštini": every event of the day by the hour, the others in one grey row. No sentence of
-    explanation under it (1 Dec 2026, the maintainer: "ovo brisi i ovakva objasnjenja")."""
+    """"Danas u Skupštini": every event of the day by the hour, the others in one grey row; under the heading how many
+    of each kind, so that a row need not say the kind most are of. What is past is quieter, what comes next marked,
+    what is on air red, as the hall's. No sentence of explanation under it (1 Dec 2026, the maintainer: "ovo brisi i
+    ovakva objasnjenja")."""
     if not today and not others:
         return ""
+    evs = [e for e, _ in today]
+    plain = _quiet_kind(evs)
+    count = _count(evs, cyr)
     return (f'<section class="dsk{" dsk-up" if top else ""}" id="danas-u-skupstini"><h2>{_w("head", cyr)}</h2>'
-            f'<ol class="dsk-l">{_rows(today, cyr=cyr, site=site, live=live, video=video)}{_other(others, cyr)}</ol>{_words(cyr)}</section>')
+            + (f'<p class="dsk-c">{count}</p>' if count else "")
+            + f'<ol class="dsk-l">{_rows(today, cyr=cyr, site=site, live=live, video=video, plain=plain, nx=_next_hour(today))}'
+            f'{_other(others, cyr)}</ol>{_words(cyr)}</section>')
 
 
 def _words(cyr: bool) -> str:
@@ -382,11 +428,8 @@ def top(today: list[tuple[dict, str]], later: tuple[str, list[dict]] | None, *, 
                 f'<ol class="dsk-l">{_rows(on, cyr=cyr, site=site, live=live)}</ol></div>')
     coming = [(e, st) for e, st in today if st == "zakazana" and e["vrsta"] != "sala"
               and (at := starts(e, day, tz)) is not None and at >= now]  # one without an hour can't be said next
-    if coming:
-        e, st = coming[0]
-        return (f'<div class="dsk-top"><p class="k">{_w("next_today", cyr)}</p><p class="nm">{hour(e)} · {_full(e, cyr)}</p>'
-                + (f'<p class="x">{_src(e["mesto"], cyr)}</p>' if e.get("mesto") else "")
-                + f'<p class="l">{_links(e, st, cyr=cyr, site=site)}</p></div>')
+    if coming:  # marked in the list below (`dsk-nx`), not said twice in a row
+        return ""
     if not later:
         return f'<div class="dsk-top"><p class="k">{_w("nothing", cyr)}</p></div>'
     when, evs = later

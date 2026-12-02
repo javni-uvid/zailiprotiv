@@ -634,3 +634,31 @@ plejer kod nas". What holds (`odbori.quiet`, `page.fragment`, `odbori._links`):
   no "▶ Snimak". No notice, announcement, page, minutes, report or document of the Assembly's; `odbori.json` and the
   site's file keep them (for the sitting's processing and committees' pages later). Our own pages of the bills on its
   agenda ("Na dnevnom redu:") stay until the maintainer says otherwise. A row with nothing more to open has no fold.
+
+**"Danas u Skupštini" as one card by the hour; a committees' day without the line on top; no "Da li ste znali" (2 Dec
+2026).** The maintainer, 2 Dec 2026: "Ulepšaj kalendar"; asked what he meant, "Mislio sam i na karticu, velicinu,
+dizajn"; shown two looks at 390 px (A, a card for each event; B, one card with the events grouped by the hour), "B"; of
+"NE ZASEDA" and the hall's next item on a day of committees, "Oba nek se sklone"; of the links to our pages of laws and
+the facts at the foot, "Linkovi ka zakonima ostaju ali bih ili sklonio ili znantno unapredio da li ste znali na dnu"
+(the conductor chose to take it off: quicker and sure; bettering it would be work of its own). What holds
+(`odbori.row`, `_rows`, `day_list`; `page._status`; the styles' `.dsk-*`):
+- One card (the page's cards' line and radius), the events grouped by the hour, the hour said once on the left; the
+  hall a group of its own, first. Hour and name at the size read on a phone (`--t-3`, 18 px); a row is at least 44 px,
+  and where it opens a chevron says so.
+- A row says above its name only what is news: "uživo" (red, with a dot, as the hall's) or "završena"; an hour to come
+  says nothing but its hour ("zakazana" is gone from the rows). The kind is said once under the heading ("16 sednica
+  odbora", the words the jump line already had) and in a row only where it is not the kind more than half the rows are
+  of: one rule for every list.
+- Past groups quieter (a muted tint and hour), the next hour's group marked by a dark bar on the left, a group on air by
+  a red bar and a red tint, its rows taller, "▶ Gledaj" under the name at 44 px. The button's text is the page's
+  background, for contrast in the dark theme too.
+- "Danas sledeće" above the list is gone: what is next is marked in the list, so the same row is not said twice in a row.
+  The box of the next day with anything stays when today has nothing more. The player's wait for a choice is a pill.
+- A day the hall is not in the calendar and something else is (`odbori.quiet`): no line on top, neither "Ne zaseda" nor
+  "na redu: …"; the page begins with its heading, then the player when it offers something, then the day's list. A day
+  with the hall, and a day with nothing announced, keep the line. A convened sitting's card on top stays (it is news of
+  the hall, not that it does not sit).
+- "Da li ste znali" is off the live page on every day (`waiting_part` gone, its two words with it); the site still
+  makes the facts in `mikrofon-cekanje.json`, whose other parts the page uses (the next sitting, notices, the agenda,
+  corrections). The links to our pages of laws in a row stay.
+- On a phone the list of 16 sittings is about 1.75 screens (it was one at the small size).

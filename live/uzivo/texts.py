@@ -302,8 +302,6 @@ TEXT = {
     "q_all": "Sve tačno! Skupštinu pratite pažljivije od većine.",
     "q_some": "Brojke iznenade i one koji prate sednice. Svaka je na sajtu, s pravilom kako je izračunata.",
     "q_none": "Ništa? Zato i postoji ovaj sajt: sve brojke su tamo, s pravilom kako su izračunate.",
-    "know": "Da li ste znali",
-    "facts_note": "Brojevi su iz dokumenata Skupštine, izračunati istim pravilom kao na stranicama na koje vode.",
     "home": "Svi zakoni i glasanja poslanika",
     "o_votes": "Konačna glasanja o zakonima:",
     "v_za": "za",

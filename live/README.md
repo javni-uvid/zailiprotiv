@@ -85,10 +85,9 @@ read afterwards from the whole recording (`data/<N>/snimak/<date>.json`, publish
 that day instead and says so. It does so only for a day the same as or later than the service's own last day, and
 never for today. `/dan/<date>.json` stays the service's own record.
 
-**"Da li ste znali".** While there is no broadcast the page also carries a few facts from the site's own
-counts (`zailiprotiv.rs/mikrofon-cekanje.json`, fetched with the list and kept as `/data/cekanje.json`), each linked
-to the page that says how it is computed. The same file's quiz is no longer shown here (22 Nov 2026); the site's
-`mikrofon` page keeps it.
+**The site's file of what waits** (`zailiprotiv.rs/mikrofon-cekanje.json`, fetched with the list and kept as
+`/data/cekanje.json`) gives the page the next sitting, the Assembly's notices, the agenda and the corrections. Its quiz
+is no longer shown here (22 Nov 2026), nor its facts, "Da li ste znali" (2 Dec 2026).
 
 **The player.** Above the list, a button: while the broadcast is on, our own picture of the moment with
 "▶ Gledaj prenos", whose press (or that of the same words on the button after "Slušaj") loads the YouTube video of it (`youtube-nocookie.com`), playing, and adds one to the
@@ -243,5 +242,6 @@ on a press, only where the browser lacks HLS. Without the variable, or without t
 the broadcaster silent for three minutes, the list keeps its links and has no "uživo".
 A row's links are only those that stand in for the page's player (the broadcaster's channels where there is no "Gledaj", a
 recording elsewhere where there is no "Snimak") and our pages of the bills on its agenda. On a day the hall does not sit
-and something else is announced, the hall's last day is one line that leads to it (`odbori.quiet`).
+and something else is announced, the hall's last day is one line that leads to it, and the line on top that the hall
+does not sit is not shown (`odbori.quiet`). The list is one card, the events grouped by the hour.
 Locally, without Docker: `uv run python tools/mikrofon_lokalno.py --port 8097` (`?skripta=1`).
