@@ -43,6 +43,11 @@ WINDOW = (dt.time(6, 0), dt.time(19, 50))  # UTC: 07:00–20:50 in Belgrade (win
 CAL_EVERY = 600  # the calendar read every ten minutes (2 Dec 2026; until then once a day)
 TZ = "Europe/Belgrade"
 STEP = 300
+# Every minute while something is on today's calendar or a channel's stream goes (2 Dec 2026: the finance committee
+# ended at 14.12.30 and the feed had the next title at 14.18; the maintainer: "mozemo sa svim tim promenama"); a
+# channel's stream asked at most every STREAM_EVERY, and at once when its title changes.
+BUSY_STEP = 60
+STREAM_EVERY = 300
 LONGEST = 5 * 3600 + 30 * 60
 SEND_EVERY = 600  # the live page counts a state older than 20 minutes for nothing (live/uzivo/skupstina.py)
 SVI = "https://www.videonet.co.rs/nsrsSvi.htm"
@@ -103,11 +108,17 @@ def log(folder: Path, now: dt.datetime | None = None, get=_get, calendar=None, f
     seen = channels(body.decode("utf-8", "replace")) if status == 200 else {}
     old = state.get("channels", {})
     lines = []
+    asked = state.get("streams_read", "")
+    streams_due = not asked or (now - dt.datetime.fromisoformat(asked)).total_seconds() >= STREAM_EVERY - 5
+    if streams_due:
+        state["streams_read"] = t
     for name, title in sorted(seen.items()):
         answer = ""
-        if title and name in STREAMS:
+        if title and name in STREAMS and (streams_due or (old.get(name) or [""])[0] != title):
             time.sleep(1)
             answer = str(get(STREAM.format(STREAMS[name]))[0])
+        elif title and name in STREAMS:
+            answer = (old.get(name) or ["", ""])[1]
         if old.get(name) != [title, answer]:
             lines.append([t, name, title, answer])
         old[name] = [title, answer]
@@ -176,9 +187,22 @@ def opens(now: dt.datetime) -> dt.datetime | None:
     return None
 
 
-def loop(folder: Path, send, clock=None, sleep=None, read=None) -> bool:
-    """One run: wait for the window, read every STEP seconds while it is open, send what changed (and the state at least
-    every SEND_EVERY), for at most LONGEST. Returns whether a next run is needed (always, as the feed has no stop day)."""
+def busy(folder: Path, now: dt.datetime) -> bool:
+    """Whether today's calendar (the feed's) has an event, or a channel's stream answered: then a reading every BUSY_STEP."""
+    from zoneinfo import ZoneInfo
+    try:
+        state = json.loads((folder / "stanje.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    today = now.astimezone(ZoneInfo(TZ)).date().isoformat()
+    return bool(((state.get("kalendar") or {}).get("dani") or {}).get(today)) or any(
+        (v or ["", ""])[1] == "200" for v in (state.get("channels") or {}).values())
+
+
+def loop(folder: Path, send, clock=None, sleep=None, read=None, pace=None) -> bool:
+    """One run: wait for the window, read every STEP seconds while it is open (`pace`: the seconds to the next reading,
+    BUSY_STEP on a busy day in the workflow), send what changed (and the state at least every SEND_EVERY), for at most
+    LONGEST. Returns whether a next run is needed (always, as the feed has no stop day)."""
     import time
     clock = clock or (lambda: dt.datetime.now(dt.timezone.utc).replace(microsecond=0))
     sleep = sleep or time.sleep
@@ -202,7 +226,7 @@ def loop(folder: Path, send, clock=None, sleep=None, read=None) -> bool:
         if read(now) or (now - sent).total_seconds() >= SEND_EVERY:
             send(f"What the channels showed and the calendar announced, {now.strftime('%Y-%m-%dT%H:%M')}")
             sent = now
-        sleep(STEP)
+        sleep(pace(now) if pace else STEP)
 
 
 def _send(folder: Path):
@@ -584,7 +608,8 @@ if __name__ == "__main__":
     if what == "beleži":
         log(where)
     elif what == "petlja":
-        again = loop(where, _send(where), read=lambda now: log(where, now, fresh=_fresh, tela=bodies))
+        again = loop(where, _send(where), read=lambda now: log(where, now, fresh=_fresh, tela=bodies),
+                     pace=lambda now: BUSY_STEP if busy(where, now) else STEP)
         print(f"kanali: {'the next run is needed' if again else 'nothing more to log'}", flush=True)
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
