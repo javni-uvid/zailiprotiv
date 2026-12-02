@@ -356,6 +356,17 @@ as the change. The principles and the rules of work are in AGENTS.md.
   service still reads the state every two minutes (30 an hour, GitHub's limit for it), so a new title reaches the page
   within about three minutes instead of seven. Where the delay was: the 5-minute reading alone; on 2 Dec the reading
   at 13.53.24 still had the economy committee, closed at 13.53.13, and the one at 13.58.40 had finance.
+  **Measured afterwards** (2 Dec, the page of channels read every 30 s from 14.39 to 16.29 by a probe; the sittings'
+  hours from their transcripts, by the worker of the committees' summaries): the broadcaster's page is late, and its title
+  is not the sitting on air. The foreign affairs committee sat on Odbori 2 from 15.25.27 to 15.37.45 and the page never
+  named it: Odbori 2 said "европске интеграције" (whose sitting was 15.03.06–15.08.01) from before 14.39 until between
+  15.39.26 and 15.39.56, and then the children's rights committee, the next one. So after a sitting ends the page took
+  **some two minutes** (1 min 41 s to 2 min 11 s) to change the title, and gave the next sitting's, not the one that had
+  sat. Odbori 1 kept the education committee's title for **41 minutes** after it closed (14.58.23; its stream stopped at
+  14.59.09), until the same change at 15.39.56. **Our reading**, already every minute: the logging wrote that change to
+  the branch at 15.41.10, **1 min 14 s to 1 min 44 s** after the page; the live page showed it at 15.43.29 (the service
+  reads the state every two minutes). A channel's title is therefore a hint of what is on air, never proof of it: the
+  stream's answer and the calendar's hour say more, and a title alone must not name the sitting on the live page.
 
 ## Laws
 
