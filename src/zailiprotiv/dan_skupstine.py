@@ -218,8 +218,9 @@ def bodies(offices_: list[dict], people: dict[str, dict] | None = None, order=No
     {"predsednik": {"ime", "adresa", "grupa"}, "zamenik": {…}, "clanovi": [{…}]}}. The chair and the deputy chair only
     where the page names them; "clanovi" the members ("члан"), not the chair, the deputy nor the deputy members, by
     surname in the Latin alphabet (`order`). `people`: offices.mp_key of a name → {"ime" (given name first, as the site
-    writes it), "adresa" ("poslanik/<slug>")}, for an MP whose name only one MP has; another keeps the page's name
-    and no address. Membership, never who came to a sitting. A chair and a deputy chair say where from: "izvor"
+    writes it), "adresa" ("poslanik/<slug>"), "foto" and "lista" (the portrait's file and the electoral list in Latin,
+    as mikrofon-poslanici.json has them)}, for an MP whose name only one MP has; another keeps the page's name and no
+    address. Membership, never who came to a sitting. A chair and a deputy chair say where from: "izvor"
     "sastav" (the page of the composition) with "dan" (since when it lists them), or "obavestenje" (the Assembly's notice
     of the sitting that elected them, `chosen`: {committee: {"dan", role: a row of its members}}, offices.elected) where
     the page names no one yet; the page comes first, and one elected is no longer among the members."""
@@ -229,7 +230,7 @@ def bodies(offices_: list[dict], people: dict[str, dict] | None = None, order=No
 
     def person(o: dict) -> dict:
         p = people.get(offices.mp_key(o["name"]))
-        row = {"ime": p["ime"], "adresa": p["adresa"]} if p else {"ime": _given_first_cyr(o["name"])}
+        row = {k: p[k] for k in ("ime", "adresa", "foto", "lista") if p.get(k)} if p else {"ime": _given_first_cyr(o["name"])}
         if o.get("group"):
             row["grupa"] = o["group"]
         return row

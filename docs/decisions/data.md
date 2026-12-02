@@ -336,6 +336,12 @@ as the change. The principles and the rules of work are in AGENTS.md.
   every committee is still read once a day by **votes**. On main at 13.34 (cabe6586), with the notices read as **odbori** will:
   a chair for 10 of the 20 committees (all from the page of the composition), a deputy chair for 9 (8 from it, one,
   culture's, from the notice); of the day's 17 sittings, 10 with an agenda and 6 with their page in the listing yet.
+  Each person in "tela" also has "foto" and "lista" where the site has them (the portrait's file and the electoral list in
+  Latin, as `mikrofon-poslanici.json` gives them), for the live page's faces in their list's ring (asked by the worker
+  of the live page). Checked against the Assembly's page of the environment committee (одбори.163.13.html, 2 Dec): it
+  lists 9 members and 9 deputy members, all of „Студентска листа“, and its list of committees says 9; of the 375 places
+  in committees `offices.json` has, 371 are of that group and 4 of MPs in none: the other group has no one on the
+  committees' pages yet. That is the source as it stands, not a reading's fault.
 
 ## Laws
 
