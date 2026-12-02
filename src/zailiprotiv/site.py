@@ -1292,7 +1292,12 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
     # each committee's members with their names and pages as the site writes them; a name two MPs share: no page
     tela_names = {r["slug"]: re.sub(r"\s*\(\d{4}\)$", "", latin(r.get("name") or "")).strip() for r in member_rows}
     named = Counter(offices_mod.mp_key(n) for n in tela_names.values())
-    tela_people = {offices_mod.mp_key(n): {"ime": cyr(given_first(n)), "adresa": f"poslanik/{slug}"}
+    tela_rows = {r["slug"]: r for r in member_rows}
+    # with the portrait and the electoral list as mikrofon-poslanici.json gives them (pages_mikrofon.speakers): the
+    # live page draws a member's face in its list's ring (2 Dec 2026)
+    tela_people = {offices_mod.mp_key(n): {"ime": cyr(given_first(n)), "adresa": f"poslanik/{slug}",
+                                           **({"foto": tela_rows[slug]["photo"]} if tela_rows[slug].get("photo") else {}),
+                                           **({"lista": latin(tela_rows[slug]["group"])} if tela_rows[slug].get("group") else {})}
                    for slug, n in tela_names.items() if n and named[offices_mod.mp_key(n)] == 1}
     (out / dan_skupstine.LIVE_FILE).write_text(json.dumps(dan_skupstine.publish(
         root, NEWEST_, dt.datetime.now(ZoneInfo("Europe/Belgrade")).date(), people=tela_people,
