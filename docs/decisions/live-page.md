@@ -670,3 +670,19 @@ in the whole page and in the part asked for again (`/deo`) alike; no new words. 
 script only counts a press on its line (`live.js`, `#dnevni-red`), the folds keep what is open by id, and `dnevni-red`
 in `steps.py` is the site's anchor of the Rules, not this card. A day with the hall, and a day with nothing announced,
 keep the card. "Kept as they were" above no longer holds for it.
+
+**A row's link to the broadcast leads to the Assembly's page, not the broadcaster's (2 Dec 2026).** The maintainer, 2 Dec
+2026, of the rows' "Prenosi uživo (Videonet) ↗": "linkovi isto ne rade". It led to www.videonet.co.rs/nsrsSvi.htm, which
+takes no connection from his network, nor from the live service's (`live-service.md`, the same day). What holds
+(`odbori.BROADCASTS`, `_links`):
+- A row without "▶ Gledaj" (its channel not sure, or not on air yet) leads to the Assembly's own page of that kind's
+  broadcasts, found by the peek workflow: committees `prenosi/sednice-odbora-i-ostalih-radnih-tela.2094.html`, public
+  hearings `javna-slusanja.2084.html`, press conferences `konferencije-za-novinare.2086.html`. Its word is "Prenos na
+  sajtu Skupštine ↗" (the conductor shows it to the maintainer before it goes live).
+- Where our player has a sure stream but the browser cannot play it, "Otvori prenos kod emitera ↗" and the "Gledaj"
+  link without the script lead to the stream's own player on its network (`rrr.sz.xlcdn.com/?…&output=player`, which
+  answers from here), as before; www.videonet.co.rs is no longer linked from the list.
+- Measured the same day: the Assembly's three pages answer from here, but each plays the broadcast in a frame from
+  www.videonet.co.rs (`nsrsOdbori1l.htm`, `nsrsSaslusanja1l.htm`, `nsrsKonferencije1l.htm`), so on a network that does
+  not reach the broadcaster the page opens and its player does not. A link that plays there needs the channel, which only
+  a sure title gives (then the row has "Gledaj").

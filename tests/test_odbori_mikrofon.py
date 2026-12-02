@@ -140,10 +140,18 @@ def test_an_open_row_carries_the_full_name_and_the_links_without_a_player():
     for href in ("https://x/poziv.pdf", "https://x/54125", "https://x/z.pdf"):
         assert href not in row
     assert "poziv" not in row and "zapisnik" not in row and "obaveštenje" not in row
-    assert odbori.BROADCASTS not in row and "<video" not in row and "<iframe" not in row  # over: no broadcast
+    assert "/prenosi/" not in row and "<video" not in row and "<iframe" not in row  # over: no broadcast
     live = odbori.row(days()["2026-11-30"][1], "uzivo", cyr=False, site="https://zailiprotiv.rs/")
-    assert odbori.BROADCASTS in live  # no "Gledaj" here: the broadcaster's channels in its place
-    assert odbori.BROADCASTS not in odbori.row(days()["2026-11-30"][1], "uzivo", cyr=False, site="/", stream="nsOdbor4")
+    # no "Gledaj" here: the Assembly's page of the kind's broadcasts in its place, never www.videonet.co.rs (2 Dec 2026,
+    # the maintainer: "linkovi isto ne rade"; that address takes no connection from his network)
+    assert ('<a href="https://www.parlament.gov.rs/prenosi/sednice-odbora-i-ostalih-radnih-tela.2094.html">'
+            'Prenos na sajtu Skupštine ↗</a>') in live and "www.videonet.co.rs" not in live
+    conf_ = next(e for e in days()["2026-11-30"] if e["vrsta"] == "konferencija")
+    assert "konferencije-za-novinare.2086.html" in odbori.row(conf_, "zakazana", cyr=False, site="/")
+    assert "Пренос на сајту Скупштине ↗" in odbori.row(days()["2026-11-30"][1], "uzivo", cyr=True, site="/")
+    assert "/prenosi/" not in odbori.row(days()["2026-11-30"][1], "uzivo", cyr=False, site="/", stream="nsOdbor4")
+    # where our player cannot play a sure stream (no HLS), the stream's own player, never www.videonet.co.rs
+    assert odbori.player_url("nsOdbor4").startswith("https://rrr.sz.xlcdn.com/?account=frametv&file=nsOdbor4&")
     conf = next(e for e in days()["2026-11-30"] if e["vrsta"] == "konferencija")
     assert "najava" not in odbori.row(conf, "zakazana", cyr=False, site="/")
     arch = {**days()["2026-11-30"][2], "snimak": odbori.ARCHIVE + "filesnsrs/odbor/o.mp4", "youtube": "abcdefghijk"}

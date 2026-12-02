@@ -35,11 +35,14 @@ from zoneinfo import ZoneInfo
 from .names import cyrillic, latin, normalize
 from .texts import MONTHS, WEEKDAYS
 
-# The broadcaster's page of all the Assembly's channels (tools/kanali.py reads it): which channel carries which
-# committee is not said there before it begins, so every row leads to it.
-BROADCASTS = "https://www.videonet.co.rs/nsrsSvi.htm"
+# Where a row leads while our player cannot play it (its channel not sure, or not on air yet): the Assembly's own page
+# of that kind's broadcasts (2 Dec 2026: www.videonet.co.rs, the broadcaster's page of all channels it led to until then,
+# took no connection from the maintainer's network; the maintainer: "linkovi isto ne rade"). Found by the peek workflow.
+BROADCASTS = {"odbor": "https://www.parlament.gov.rs/prenosi/sednice-odbora-i-ostalih-radnih-tela.2094.html",
+              "slusanje": "https://www.parlament.gov.rs/prenosi/javna-slusanja.2084.html",
+              "konferencija": "https://www.parlament.gov.rs/prenosi/konferencije-za-novinare.2086.html"}
 # The broadcaster's streams by the channel's name on nsrsSvi.htm, where the name is known (tools/kanali.py, STREAMS): a
-# channel not here (the hearings', "Ostalo", "Predsednik") gets no player, only the link to all the channels.
+# channel not here (the hearings', "Ostalo", "Predsednik") gets no player, only the link to the Assembly's page.
 STREAMS = {**{f"Odbori {i}": f"nsOdbor{i}" for i in range(1, 13)}, "Konferencije1": "nsKonf"}
 # What a live stream's address may be built from, here and in odbori.js: nothing else is ever played.
 STREAM_NAME = re.compile(r"^ns(Odbor([1-9]|1[0-2])|Konf)$")
@@ -56,7 +59,7 @@ WORDS = {
     "at": "zakazana za {}",
     "sitting": "sednica",
     "hall_here": "↑ sala",
-    "broadcasts": "Prenosi uživo (Videonet) ↗",
+    "broadcasts": "Prenos na sajtu Skupštine ↗",
     "recording": "snimak ↗", "youtube": "YouTube ↗",
     "bills": "Na dnevnom redu:",
     "other": "Ostalo u kalendaru",
@@ -114,7 +117,7 @@ def stream_url(name: str) -> str:
 
 def player_url(name: str) -> str:
     """The broadcaster's own player of a channel, the link where a browser does not play HLS itself."""
-    return f"https://rrr.sz.xlcdn.com/?account=frametv&file={name}&type=live&service=wowza&output=player" if STREAM_NAME.match(name or "") else BROADCASTS
+    return f"https://rrr.sz.xlcdn.com/?account=frametv&file={name}&type=live&service=wowza&output=player" if STREAM_NAME.match(name or "") else BROADCASTS["odbor"]
 
 
 def _cap(s: str) -> str:
@@ -252,8 +255,8 @@ def _links(ev: dict, st: str, *, cyr: bool, site: str, played: bool = False) -> 
     out = []
     if ev.get("vrsta") == "sala":
         return f'<a href="#sadrzaj">{_w("hall_here", cyr)}</a>'
-    if not played and st != "zavrsena":
-        out.append(a(BROADCASTS, "broadcasts"))
+    if not played and st != "zavrsena" and ev.get("vrsta") in BROADCASTS:
+        out.append(a(BROADCASTS[ev["vrsta"]], "broadcasts"))
     if not played and st == "zavrsena":
         if ev.get("snimak") and not ev["snimak"].startswith(ARCHIVE):
             out.append(a(ev["snimak"], "recording"))
