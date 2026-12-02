@@ -63,6 +63,8 @@ WORDS = {
     "nothing": "U kalendaru Skupštine za sledeće dve nedelje nema sednice ni konferencije.",
     "more_rows": "još {}",
     "hall_last": "Sala: poslednji dan sednice, {}",
+    # where a finished sitting's summary says each thing from (2 Dec 2026, the maintainer: "moze na stranu - nek stoji")
+    "src_objava": "objava Skupštine", "src_prepis": "automatski prepis", "sz_more": "još",
     # one player, the day's list its chooser (1 Dec 2026, the maintainer: "ljudi dodju - mogu da vide raspored za dan -
     # izaberu koji prenos zele da gledaju i da pustimo taj prenos"; "svakako bih uvek prioritizovao skupstinu")
     "watch": "▶ Gledaj", "rec": "▶ Snimak",
@@ -298,6 +300,36 @@ def _next_hour(rows: list[tuple[dict, str]]) -> str:
     return min((e.get("sat") for e, st in rows if st == "zakazana" and e.get("sat")), default="")
 
 
+SUMMARY_SHOWN = 1  # a summary's sentences shown, the rest under "još" (the one place a row opens): 17 in full were 10.5 screens
+
+
+def summary(ev: dict, *, cyr: bool) -> str:
+    """A finished sitting's summary (`sazetak`: [{"t": a sentence, "izvor": "objava" | "prepis"}], written in Latin) as
+    text under its name, each run of sentences from one source followed by a quiet word of where it is from: the
+    Assembly's notice or the automatic transcript (2 Dec 2026, the maintainer: "moze na stranu - nek stoji / 2 u redu je
+    ovako"). A sentence of no known source is left out; "" without any. The first SUMMARY_SHOWN sentences stand, the
+    rest open under "još": a long day's 17 summaries in full were ten screens of a phone."""
+    said = [(x["izvor"], " ".join(x["t"].split())) for x in ev.get("sazetak") or []
+            if isinstance(x, dict) and x.get("izvor") in ("objava", "prepis") and isinstance(x.get("t"), str) and x["t"].strip()]
+    if not said:
+        return ""
+
+    def runs(part: list[tuple[str, str]]) -> str:
+        out: list[tuple[str, list[str]]] = []
+        for src, text in part:
+            if out and out[-1][0] == src:
+                out[-1][1].append(text)
+            else:
+                out.append((src, [text]))
+        return "".join(f'<span class="dsk-sz-p">{escape(cyrillic(" ".join(ts)) if cyr else " ".join(ts))} '
+                       f'<span class="dsk-izv">{_w("src_" + src, cyr)}</span></span>' for src, ts in out)
+    head, rest = said[:SUMMARY_SHOWN], said[SUMMARY_SHOWN:]
+    fold = "sz-" + re.sub(r"[^A-Za-z0-9-]", "", str(ev.get("id", "")))  # kept open over a refresh by its id (live.js)
+    more = (f'<details class="dsk-sz-vise" id="{fold}"><summary>{_w("sz_more", cyr)}</summary>{runs(rest)}</details>'
+            if rest else "")
+    return f'<span class="dsk-sz">{runs(head)}{more}</span>'
+
+
 def row(ev: dict, st: str, *, cyr: bool, site: str, stream: str = "", video: str = "", plain: str = "",
         nx: bool = False, with_hour: bool = True) -> str:
     """One event: its hour, above its short name what is news of it ("uživo", "završena") and its kind where the list
@@ -309,6 +341,7 @@ def row(ev: dict, st: str, *, cyr: bool, site: str, stream: str = "", video: str
     short, full = _name(ev, cyr), _full(ev, cyr)
     name = short if full == short else f'<span aria-hidden="true">{short}</span><span class="sr">{full}</span>'
     links = _links(ev, st, cyr=cyr, site=site, played=bool(button))
+    told = summary(ev, cyr=cyr) if st in ("zavrsena", "prosla") else ""
     k = []
     if st in ("uzivo", "zavrsena"):
         k.append(f'<b class="dsk-{st}">{_w("st_" + st, cyr)}</b>')
@@ -316,8 +349,8 @@ def row(ev: dict, st: str, *, cyr: bool, site: str, stream: str = "", video: str
         k.append(_w("kind_" + ev["vrsta"], cyr))
     head = ((f'<span class="h">{hour(ev)}</span>' if with_hour else "")
             + f'<span class="n">' + (f'<span class="k">{" · ".join(k)}</span>' if k else "")
-            + f'<b>{name}</b>' + (f'<span class="dsk-z">{links}</span>' if links else "") + f'</span>{button}')
-    cls = f"dsk-e dsk-{st}" + (" dsk-nx" if nx else "")
+            + f'<b>{name}</b>' + told + (f'<span class="dsk-z">{links}</span>' if links else "") + f'</span>{button}')
+    cls = f"dsk-e dsk-{st}" + (" dsk-nx" if nx else "") + (" dsk-ima-sz" if told else "")
     return f'<li class="{cls}"><div class="dsk-r">{head}</div></li>'
 
 

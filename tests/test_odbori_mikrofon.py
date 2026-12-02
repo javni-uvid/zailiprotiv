@@ -552,3 +552,29 @@ def test_the_service_offers_only_the_channels_whose_stream_goes(monkeypatch):
     assert t.what({}, now=at.timestamp())["kanali"] == t.going()
     t.read_at = _t.time() - 3600  # nothing fresh: none offered
     assert t.going() == []
+
+
+def test_a_finished_sittings_summary_stands_under_its_name_with_its_sources():
+    # 2 Dec 2026, the maintainer: "moze na stranu - nek stoji / 2 u redu je ovako"
+    sz = [{"t": "Odbor je izabrao za predsednika Imrea Krizmanića.", "izvor": "objava"},
+          {"t": "Predsedavajući je rekao da su kandidati dogovoreni.", "izvor": "prepis"},
+          {"t": "Na kraju je predložio novu sednicu.", "izvor": "prepis"},
+          {"t": "Bez izvora.", "izvor": "drugo"}, {"t": "  ", "izvor": "objava"}, "x"]
+    ev = {**days()["2026-11-30"][2], "sazetak": sz}
+    row = odbori.row(ev, "zavrsena", cyr=False, site="/")
+    assert ('<span class="dsk-sz"><span class="dsk-sz-p">Odbor je izabrao za predsednika Imrea Krizmanića. '
+            '<span class="dsk-izv">objava Skupštine</span></span>') in row  # the first sentence stands, its source after it
+    fold = row[row.index('<details class="dsk-sz-vise" id="sz-2026-11-30-a"><summary>još</summary>'):]
+    # the rest under "još", one word of the source after a run of sentences from it
+    assert ('Predsedavajući je rekao da su kandidati dogovoreni. Na kraju je predložio novu sednicu. '
+            '<span class="dsk-izv">automatski prepis</span>') in fold
+    assert "Bez izvora" not in row and "dsk-ima-sz" in row  # no sentence of no known source; the name not muted
+    cyr = odbori.row(ev, "zavrsena", cyr=True, site="/")
+    assert "Одбор је изабрао за председника Имреа Кризманића." in cyr and "објава Скупштине" in cyr and "аутоматски препис" in cyr
+    short = odbori.row({**ev, "sazetak": sz[:1]}, "zavrsena", cyr=False, site="/")
+    assert "<details" not in short and "objava Skupštine" in short  # one sentence: nothing to open
+    for st in ("uzivo", "zakazana"):  # a sitting not over says none
+        assert "dsk-sz" not in odbori.row(ev, st, cyr=False, site="/")
+    assert "dsk-sz" not in odbori.row(days()["2026-11-30"][2], "zavrsena", cyr=False, site="/")  # without it, as before
+    assert "Imrea Krizmanića" in page(_snap(False), cyr=False, site="/", tz=TZ,
+                                      skupstina={**what(), "danas": [ev if e["id"] == ev["id"] else e for e in days()["2026-11-30"]]})

@@ -711,3 +711,20 @@ potrebe da mozemo otvorati odbore samo da bi videli ime i salu, skloni tu opciju
 - Measured at 390 px: a row at least 47 px, the buttons 44 px; light and dark, Latin and Cyrillic looked at. With no
   fold there is nothing a refresh of the part could open or close.
 - "Ostalo u kalendaru" (the Speaker's meetings and the like) still opens: it is a list, not a row's name and room.
+
+**A finished sitting's summary under its row (2 Dec 2026).** The maintainer read the first summary (the Committee on
+Environmental Protection, 2 Dec) and approved it; asked whether it may go on the page beside the sitting's row, and
+whether what is from the Assembly's notice and what from the transcript should be said, "moze na stranu - nek stoji / 2
+u redu je ovako". What holds (`odbori.summary`, `row`; the field `sazetak` of an event in `mikrofon-skupstina.json`: [{"t":
+a sentence in Latin, "izvor": "objava" | "prepis"}]):
+- A finished row (or one whose hour has passed) with a summary shows it under its name as text, at `--t-2`, in the
+  page's own colour: not muted as the rest of the past, while the row still reads as over ("završena", the hour muted,
+  the past group's tint). Its name is not muted either.
+- After each run of sentences from one source, quiet and small, where they are from: "objava Skupštine" or "automatski
+  prepis" (new words, shown to the maintainer before they go live). A sentence of no known source is left out. On the
+  Cyrillic page the text is transliterated as the rest.
+- The first sentence stands, the rest under "još" (a new word), the one place a row opens; the fold keeps its state over
+  a refresh by its id (`sz-<event>`). Measured at 390 px on an evening of 17 finished sittings each with a three-sentence
+  summary, the list in screens of 844 px: without summaries 2.5, all folded 3.6, one sentence 6.6, two 8.9, in full
+  10.5. The first sentence is the notice's (what was decided) as a rule, the most said in the least room.
+- Without the field the row is as it was.
