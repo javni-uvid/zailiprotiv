@@ -120,3 +120,30 @@ def test_a_name_only_when_the_chair_and_the_voice_agree():
     own = "Prelazimo na drugu tačku dnevnog reda. Da li se neko javlja za reč?"
     assert tool.whom({"v": C, "cut": False}, "", own, people, refs, members, None)["uloga"] == "predsedavajući"
     assert tool.whom({"v": C}, "", "Ja predlažem zamenika.", people, refs, members, None) == {}
+
+
+def test_a_conference_is_held_by_whom_the_announcement_names():
+    from uzivo import names
+    people = [names.Person(names.person_key(n), n, tool.site_slug(n)) for n in ("Brnabić Ana", "Kuburović Nina", "Brnabić Marko")]
+    got = tool.holders("конференција за новинаре народне посланице Ане Брнабић", people)
+    assert [p.slug for p in got] == ["brnabic-ana"]
+    assert [p.slug for p in tool.holders("konferencija narodne poslanice Nine Kuburović", people)] == ["kuburovic-nina"]
+    assert tool.holders("konferencija Poslaničke grupe Studentska lista", people) == []
+    assert tool.held_by("конференција за новинаре народне посланице Ане Брнабић") == "poslanica"
+
+
+def test_a_conferences_speaker_named_from_the_announcement_unless_the_voice_says_otherwise():
+    np = pytest.importorskip("numpy")
+    from uzivo import names
+    A, B, C = np.eye(512)[:3]
+    t = np.arange(0, 240, 1.5)
+    f = np.array([A if x < 150 else B if x < 190 else A for x in t], np.float32)  # the holder, a journalist, the holder
+    ana = [names.Person(names.person_key("Brnabić Ana"), "Brnabić Ana", "brnabic-ana")]
+    got = tool.conference_speakers(t, f, {"brnabic-ana": A}, ana, "poslanica")
+    assert [g["ko"].get("ime") for g in got] == ["brnabic-ana", None, "brnabic-ana"]
+    assert got[0]["ko"]["po"] == "najava i glas"
+    # with no sample, the announcement alone names the voice that holds it
+    assert tool.conference_speakers(t, f, {}, ana, "poslanica")[0]["ko"] == {"ime": "brnabic-ana", "po": "najava"}
+    # her known voice is not the one heard: nobody is named
+    other = tool.conference_speakers(t, f, {"brnabic-ana": C, "mirkovic-aleksandar": A}, ana, "poslanica")
+    assert other[0]["ko"] == {"uloga": "govornik", "po": "glas nije najavljenog"}

@@ -504,3 +504,15 @@ records and recordings stays here:
   have a voice sample): every piece in the chair's words was the chair's; the member who proposed a candidate got
   "član odbora" from the chair's words or nothing; "Narodni poslanik X ima reč" (the name before the words) is not
   caught by `hronika.floor`.
+- **A press conference read as a committee's sitting is, a kind of its own** (2 Dec 2026, the maintainer: "konferencije su
+  nam isto dosta bitne da ih obradjujemo", passed on by the conductor; `odbor_obrada.py obradi --dogadjaj <calendar id>`).
+  The event, its hour and its recording come from the Assembly's calendar (`kalendar.json`, the archive's file tied by
+  title and day). Who holds it is whom the Assembly's announcement names: the MPs whose surname stands there whole and
+  given name but its last letter (the title is in the genitive), written as the Assembly's list writes them. With one
+  MP named, the voice of the longest piece and every piece alike it is theirs ("po": "najava", "najava i glas" when
+  their known voice agrees); when their known voice says that voice is someone else's (`komadi.against`), nobody is
+  named ("govornik"): a voice alone names no one. With more MPs named, a piece is one of them only where the voice says
+  so among them. Journalists and others are never named. Tried on 30 Nov's conference announced as Ana Brnabić's (38.7
+  min, 0.32 GB; transcript 85 s on the card, voice 44 s): the whole of it was spoken in a man's voice 0.81-0.88 alike
+  another MP's sample and 0.2 alike hers, so it went as "govornik"; the journalist's question (0.60 to the nearest) as
+  nobody's.
