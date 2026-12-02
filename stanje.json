@@ -1,5 +1,6 @@
 {
  "calendar_day": "2026-12-02",
+ "calendar_read": "2026-12-02T09:31:46+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -122,17 +123,285 @@
   "2026-12-02|15.45|odbor|седница Одбора за права детета",
   "2026-12-02|9.30|odbor|седница Одбора за заштиту животне средине",
   "2026-12-03|14.30|ostalo|састанак потпредседника Народне скупштине Адема Маврића са амбасадором Италије у Србији",
-  "2026-12-03|15.00|sala|састанак потпредседнице Народне скупштине Саре Валентик са амбасадором Италије у Србији",
-  "2026-12-03|15.30|sala|састанак потпредседнице Народне скупштине Јелене Петровић са амбасадором Италије у Србији",
+  "2026-12-03|15.00|ostalo|састанак потпредседнице Народне скупштине Саре Валентик са амбасадором Италије у Србији",
+  "2026-12-03|15.30|ostalo|састанак потпредседнице Народне скупштине Јелене Петровић са амбасадором Италије у Србији",
   "2026-12-04|10.00|ostalo|посета студента политичких наука Универзитета Денвер Дому Народне скупштине",
   "2026-12-04|11.00|ostalo|посета ученика Основне школе „Intellectum Аcademy“ из Београда Дому Народне скупштине",
   "2026-12-04|12.30|ostalo|посета ученика Средње медицинске школе - Звездара Дому Народне скупштине",
-  "2026-12-04|13.00|sala|састанак потпредседнице Народне скупштине Марије Бјелобрк са амбасадором Италије у Србији",
+  "2026-12-04|13.00|ostalo|састанак потпредседнице Народне скупштине Марије Бјелобрк са амбасадором Италије у Србији",
   "2026-12-05|11.00|ostalo|посета ученика Основне школе „Мирко Јовановић“ из Крагујевца Дому Народне скупштине",
   "2026-12-05|9.30|ostalo|Приближимо институције грађанима",
   "2026-12-07|11.00|ostalo|посета студената Факултета политичких наука - Српски политички форум Дому Народне скупштине",
   "2026-12-07|12.00|ostalo|посета студената Факултета политичких наука - Мрежа студената политичких наука Дому Народне скупштине",
   "2026-12-07|13.00|ostalo|посета чланова удружења OPENS из Новог Сада Дому Народне скупштине"
  ],
- "read": "2026-12-02T09:10:53+00:00"
+ "kalendar": {
+  "dani": {
+   "2026-12-02": [
+    {
+     "id": "2026-12-02-6459832f77",
+     "kada": "9.30",
+     "kratko": "Заштита животне средине",
+     "mesto": "сала 2",
+     "naslov": "седница Одбора за заштиту животне средине",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv prve sednice O. za zast. zivotne sred..pdf",
+     "sat": "09:30",
+     "telo": "Одбор за заштиту животне средине",
+     "vrsta": "odbor"
+    },
+    {
+     "id": "2026-12-02-41ea563011",
+     "kada": "12.00",
+     "kratko": "Просторно планирање, саобраћај, инфраструктура и телекомуникације",
+     "mesto": "сала 3",
+     "naslov": "седница Одбора за просторно планирање, саобраћај, инфраструктуру и телекомуникације",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv prve sednice prostorno 021226.pdf",
+     "sat": "12:00",
+     "telo": "Одбор за просторно планирање, саобраћај, инфраструктуру и телекомуникације",
+     "vrsta": "odbor"
+    },
+    {
+     "id": "2026-12-02-62c6404009",
+     "kada": "12.00",
+     "kratko": "Косово и Метохија",
+     "mesto": "сала 2",
+     "naslov": "седницa Одбора за Косово и Метохију",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Odbor za KIM 021226.PDF",
+     "sat": "12:00",
+     "telo": "Одбор за Косово и Метохију",
+     "vrsta": "odbor"
+    },
+    {
+     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/02.12.2026. Najava Kab.  predsednika NS - OEBS.docx",
+     "id": "2026-12-02-ec3909fb5b",
+     "kada": "12.00",
+     "mesto": "сала 1",
+     "naslov": "састанак председника Народне скупштине са представницима Мисијe ОЕБС у Републици Србији",
+     "sat": "12:00",
+     "vrsta": "ostalo"
+    },
+    {
+     "id": "2026-12-02-f864978c9b",
+     "kada": "12.00",
+     "mesto": "централни хол",
+     "najava": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/najava KZN  Nina Kuburovic za 021226.docx",
+     "naslov": "конференција за новинаре народне посланице Нине Кубуровић",
+     "sat": "12:00",
+     "vrsta": "konferencija"
+    },
+    {
+     "id": "2026-12-02-10a1743736",
+     "kada": "12.20",
+     "kratko": "Здравље и породица",
+     "mesto": "сала 3",
+     "naslov": "седница Одбора за здравље и породицу",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Prva sednica Odbora za zdravlje.pdf",
+     "sat": "12:20",
+     "telo": "Одбор за здравље и породицу",
+     "vrsta": "odbor"
+    },
+    {
+     "id": "2026-12-02-db2960ef75",
+     "kada": "12.20",
+     "kratko": "Пољопривреда, шумарство и водопривреда",
+     "mesto": "сала 2",
+     "naslov": "седница Одбора за пољопривреду, шумарство и водопривреду",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv 1. ODB poljoprivreda.pdf",
+     "sat": "12:20",
+     "telo": "Одбор за пољопривреду, шумарство и водопривреду",
+     "vrsta": "odbor"
+    },
+    {
+     "id": "2026-12-02-0b6647e398",
+     "kada": "12.40",
+     "kratko": "Контрола служби безбедности",
+     "mesto": "сала 3",
+     "naslov": "седницa Одбора за контролу служби безбедности",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Odbor za kontrolu sluzbi bezbednosti 021226.pdf",
+     "sat": "12:40",
+     "telo": "Одбор за контролу служби безбедности",
+     "vrsta": "odbor"
+    },
+    {
+     "id": "2026-12-02-b95144a302",
+     "kada": "12.40",
+     "kratko": "Култура и информисање",
+     "mesto": "сала 2",
+     "naslov": "седница Одбора за културу и информисање",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv 1. sednice Odbora za kulturu i informisanje.pdf",
+     "sat": "12:40",
+     "telo": "Одбор за културу и информисање",
+     "vrsta": "odbor"
+    },
+    {
+     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/02.12.2026. Najava Kab. predsednika NS - UN.docx",
+     "id": "2026-12-02-8a403f52c0",
+     "kada": "13.00",
+     "mesto": "сала 1",
+     "naslov": "састанак председника Народне скупштине са представницима Уједињених нација у Републици Србији",
+     "sat": "13:00",
+     "vrsta": "ostalo"
+    },
+    {
+     "id": "2026-12-02-adeeea2659",
+     "kada": "13.00",
+     "kratko": "Одбрана и унутрашњи послови",
+     "mesto": "сала 2",
+     "naslov": "седницa Одбора за одбрану и унутрашње послове",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Odbor za odbranu i unutrasnje poslove.pdf",
+     "sat": "13:00",
+     "telo": "Одбор за одбрану и унутрашње послове",
+     "vrsta": "odbor"
+    },
+    {
+     "id": "2026-12-02-b5ab91f400",
+     "kada": "13.00",
+     "kratko": "Људска и мањинска права и равноправност полова",
+     "mesto": "сала 3",
+     "naslov": "седницa Одбора за људска и мањинска права и равноправност полова",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv Prve sednice Odbora za ljudska i manjinska prava i ravnopravnost polova.pdf",
+     "sat": "13:00",
+     "telo": "Одбор за људска и мањинска права и равноправност полова",
+     "vrsta": "odbor"
+    },
+    {
+     "id": "2026-12-02-1ad124c838",
+     "kada": "13.20",
+     "kratko": "Рад, социјална питања, друштвена укљученост и смањење сиромаштва",
+     "mesto": "сала 2",
+     "naslov": "седница Одбора за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv 1. ODB rad.pdf",
+     "sat": "13:20",
+     "telo": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "vrsta": "odbor"
+    },
+    {
+     "id": "2026-12-02-e43b3b6bea",
+     "kada": "13.40",
+     "kratko": "Привреда, регионални развој, трговина, туризам и енергетика",
+     "mesto": "сала 2",
+     "naslov": "седница Одбора за привреду, регионални развој, трговину, туризам и енергетику",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Odbor za privredu 021226.pdf",
+     "sat": "13:40",
+     "telo": "Одбор за привреду, регионални развој, трговину, туризам и енергетику",
+     "vrsta": "odbor"
+    },
+    {
+     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/02.12.2026. Najava Kab. predsednika NS - amb. FR.docx",
+     "id": "2026-12-02-54d7874020",
+     "kada": "14.00",
+     "mesto": "сала 1",
+     "naslov": "састанак председника Народне скупштине са амбасадорком Француске у Републици Србији",
+     "sat": "14:00",
+     "vrsta": "ostalo"
+    },
+    {
+     "id": "2026-12-02-ed32de9844",
+     "kada": "14.00",
+     "kratko": "Финансије, републички буџет и контрола трошења јавних средстава",
+     "mesto": "сала 2",
+     "naslov": "седницa Одбора за финансије, републички буџет и контролу трошења јавних средстава",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Odbor za finansije 02.12.26..pdf",
+     "sat": "14:00",
+     "telo": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "vrsta": "odbor"
+    },
+    {
+     "id": "2026-12-02-ed22b8dd8a",
+     "kada": "14.20",
+     "kratko": "Дијаспора и Срби у региону",
+     "mesto": "сала 2",
+     "naslov": "седницa Одбора за дијаспору и Србе у региону",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv prve sednice Odbora za dijasporu i Srbe u regionu.pdf",
+     "sat": "14:20",
+     "telo": "Одбор за дијаспору и Србе у региону",
+     "vrsta": "odbor"
+    },
+    {
+     "id": "2026-12-02-dba8a172c8",
+     "kada": "14.40",
+     "kratko": "Образовање, наука, технолошки развој и информатичко друштво",
+     "mesto": "сала 3",
+     "naslov": "седница Одбора за образовање, науку, технолошки развој и информатичко друштво",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Obavestenje-Saziv_Odbor_za_obrazovanje021226.pdf",
+     "sat": "14:40",
+     "telo": "Одбор за образовање, науку, технолошки развој и информатичко друштво",
+     "vrsta": "odbor"
+    },
+    {
+     "id": "2026-12-02-83cb2b54e5",
+     "kada": "15.00",
+     "kratko": "Европске интеграције",
+     "mesto": "сала 2",
+     "naslov": "седницa Одбора за европске интеграције",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv I sednice Odbora za evropske integracije 01.12.2026..pdf",
+     "sat": "15:00",
+     "telo": "Одбор за европске интеграције",
+     "vrsta": "odbor"
+    },
+    {
+     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/02.12.2026. Najava Kab. predsednika NS - Italija.docx",
+     "id": "2026-12-02-8a0227f2c3",
+     "kada": "15.00",
+     "mesto": "сала 1",
+     "naslov": "састанак председника Народне скупштине са амбасадором Италије у Републици Србији",
+     "sat": "15:00",
+     "vrsta": "ostalo"
+    },
+    {
+     "id": "2026-12-02-0418d81511",
+     "kada": "15.20",
+     "kratko": "Спољни послови",
+     "mesto": "сала 2",
+     "naslov": "седницa Одбора за спољне послове",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/SAZIV 1. ODB  za spoljne poslove.pdf",
+     "sat": "15:20",
+     "telo": "Одбор за спољне послове",
+     "vrsta": "odbor"
+    },
+    {
+     "id": "2026-12-02-cc70392258",
+     "kada": "15.45",
+     "kratko": "Права детета",
+     "mesto": "сала 2",
+     "naslov": "седница Одбора за права детета",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv I sednice Odbora za prava deteta.pdf",
+     "sat": "15:45",
+     "telo": "Одбор за права детета",
+     "vrsta": "odbor"
+    }
+   ],
+   "2026-12-03": [
+    {
+     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/03.12.2026. najava vise susreta sa ambasadorom Italije.doc",
+     "id": "2026-12-03-fcea6a9100",
+     "kada": "14.30",
+     "mesto": "сала 2",
+     "naslov": "састанак потпредседника Народне скупштине Адема Маврића са амбасадором Италије у Србији",
+     "sat": "14:30",
+     "vrsta": "ostalo"
+    },
+    {
+     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/03.12.2026. najava vise susreta sa ambasadorom Italije.doc",
+     "id": "2026-12-03-8c49ae110f",
+     "kada": "15.00",
+     "mesto": "сала 2",
+     "naslov": "састанак потпредседнице Народне скупштине Саре Валентик са амбасадором Италије у Србији",
+     "sat": "15:00",
+     "vrsta": "ostalo"
+    },
+    {
+     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/03.12.2026. najava vise susreta sa ambasadorom Italije.doc",
+     "id": "2026-12-03-0b4571632f",
+     "kada": "15.30",
+     "mesto": "сала 2",
+     "naslov": "састанак потпредседнице Народне скупштине Јелене Петровић са амбасадором Италије у Србији",
+     "sat": "15:30",
+     "vrsta": "ostalo"
+    }
+   ]
+  },
+  "read": "2026-12-02T09:31:46+00:00"
+ },
+ "read": "2026-12-02T09:31:46+00:00"
 }
