@@ -215,7 +215,10 @@ PUBLIC_URL = os.environ.get("PUBLIC_URL", "").strip()
 # of 1 Dec): the day's committees, hearings and press conferences, the list choosing what the one player plays
 # (skupstina.py, odbori.py). Off unless SKUPSTINA=1: off, the page is as it was.
 SHOW_ASSEMBLY = os.environ.get("SKUPSTINA", "0").strip() == "1"
-# The site's file of the days' events (zailiprotiv.dan_skupstine.publish), and the broadcaster's page of its channels,
-# whose titles say what is on air (read once a minute, only on a day with any event, only while SHOW_ASSEMBLY).
+# The site's file of the days' events (zailiprotiv.dan_skupstine.publish), and the channels' titles, which say what is
+# on air (only on a day with any event, only while SHOW_ASSEMBLY): by default the logging's state on the branch
+# `belezenje` through GitHub's API (2 Dec 2026: this computer gets no connection to www.videonet.co.rs; skupstina.py),
+# or the broadcaster's page itself (https://www.videonet.co.rs/nsrsSvi.htm) where KANALI_URL names it.
 ASSEMBLY_URL = os.environ.get("SKUPSTINA_URL", SITE + "mikrofon-skupstina.json").strip()
-CHANNELS_URL = os.environ.get("KANALI_URL", "https://www.videonet.co.rs/nsrsSvi.htm").strip()
+CHANNELS_URL = (os.environ.get("KANALI_URL", "").strip()
+                or "https://api.github.com/repos/javni-uvid/zailiprotiv/contents/stanje.json?ref=belezenje")

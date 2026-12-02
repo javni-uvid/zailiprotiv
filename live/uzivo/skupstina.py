@@ -5,9 +5,15 @@ nothing of it is written under /data.
 Two things are kept, each by a thread of its own, so that neither ever holds a page up:
 - the days' events, from the site's file (config.ASSEMBLY_URL, zailiprotiv.dan_skupstine.publish), asked for at the
   start and every half hour; the last good copy stays when it does not come;
-- the titles the broadcaster's channels show (config.CHANNELS_URL, 6 KB), asked for once a minute only on a day with
-  a committee, a hearing or a conference, from 7 to 22 o'clock. A title older than three minutes counts for nothing: with
-  the broadcaster silent, the list is as with no channels at all (no "uživo", the links), never stale.
+- the titles the broadcaster's channels show (config.CHANNELS_URL), only on a day with a committee, a hearing or a
+  conference, from 7 to 22 o'clock. By default the logging's state on the branch `belezenje` (2 Dec 2026: from this
+  computer www.videonet.co.rs takes no connection; GitHub's runner reads it every five minutes, tools/kanali.py), asked
+  of GitHub's API every two minutes (60 an hour without a token); the broadcaster's page itself (`nsrsSvi.htm`) where
+  KANALI_URL names it, once a minute. Which of the two came is told by its form (`parse`). A state whose own reading
+  ("read") is older than STATE_FRESH, or a page older than three minutes, counts for nothing: the list is then as with
+  no channels at all (no "uživo", the links), never stale.
+- whether a channel's stream is on, asked of the stream itself (`stream_on`) at most once a minute, only for a channel
+  whose title names one of today's events, its redirect followed: "uživo" goes the minute the stream stops.
 
 `what(snap, video)` gives the page odbori.parts' `what`, or None when off (config.SHOW_ASSEMBLY) or without the site's
 file: the page is then as it was. Only the standard library, as page.py."""
@@ -20,6 +26,7 @@ import logging
 import re
 import threading
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -30,7 +37,9 @@ log = logging.getLogger("skupstina")
 
 EVENTS_EVERY = 1800  # seconds between readings of the site's file
 CHANNELS_EVERY = 60  # … and of the channels, on a day with something on
-CHANNELS_FRESH = 180  # a reading older than this says nothing
+CHANNELS_FRESH = 180  # a reading of the broadcaster's page older than this says nothing
+STATE_EVERY = 120  # GitHub's API, without a token: 60 an hour; once in two minutes leaves room
+STATE_FRESH = 1200  # the logging's state whose own reading is older than this says nothing (it sends every ten minutes)
 HOURS = (7, 22)  # the channels are read from 7 to 22 o'clock
 # The broadcaster's page is asked as a browser asks it (tools/kanali.py does the same since 30 Nov 2026).
 AGENT = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
@@ -44,10 +53,50 @@ def channels(page: str) -> dict[str, str]:
     return out
 
 
+def parse(body: str) -> tuple[dict[str, tuple[str, str]], float | None]:
+    """Either source, told by its form: the logging's `stanje.json` ({"channels": {name: [title, the stream's answer]},
+    "read": an ISO time}) gives each channel's title and answer and when the runner read them; the broadcaster's page
+    gives the titles alone (answer "") and None, as it is read now."""
+    if body.lstrip().startswith("{"):
+        got = json.loads(body)
+        chans = got.get("channels") if isinstance(got, dict) else None
+        if not isinstance(chans, dict):
+            raise ValueError("no channels in the state")
+        out = {}
+        for name, v in chans.items():
+            if isinstance(v, list) and v and isinstance(v[0], str):
+                out[" ".join(str(name).split())] = (" ".join(v[0].split()), str(v[1]) if len(v) > 1 else "")
+        return out, datetime.fromisoformat(str(got.get("read", ""))).timestamp()
+    return {k: (v, "") for k, v in channels(body).items()}, None
+
+
 def _get(url: str, timeout: float = 15) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": AGENT})
+    if url.startswith("https://api.github.com/"):  # the file itself, not its description; the project by name
+        head = {"User-Agent": "zailiprotiv-uzivo", "Accept": "application/vnd.github.raw"}
+    else:  # the broadcaster's page is asked as a browser asks it
+        head = {"User-Agent": AGENT}
+    req = urllib.request.Request(url, headers=head)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read(1 << 20).decode("utf-8", "replace")
+
+
+def stream_on(name: str, timeout: float = 8, opener=None) -> str:
+    """The broadcaster's stream of a channel asked once, as tools/kanali.py asks it: the first answer is a redirect to
+    its server whether it goes or not (measured 2 Dec 2026), so the redirect is followed and its answer said: "200"
+    where the playlist came, "404" where it did not; a channel the server does not know gets its film of "404"
+    (`VDO-X-404`), which is said as "404"; "" where nothing came (the last answer then stands)."""
+    url = odbori.stream_url(name)
+    if not url:
+        return ""
+    opener = opener or urllib.request.build_opener()
+    try:
+        with opener.open(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=timeout) as r:
+            r.read(4096)
+            return "404" if "VDO-X-404" in r.geturl() else str(r.status)
+    except urllib.error.HTTPError as exc:
+        return str(exc.code)
+    except Exception:
+        return ""
 
 
 def has_events(evs: list[dict]) -> bool:
@@ -55,13 +104,17 @@ def has_events(evs: list[dict]) -> bool:
 
 
 class Today:
-    def __init__(self, tz: str = config.TZ, fetch_site=None, fetch_channels=None) -> None:
+    def __init__(self, tz: str = config.TZ, fetch_site=None, fetch_channels=None, check_stream=None) -> None:
         self.tz = ZoneInfo(tz)
         self.days: dict[str, list[dict]] = {}
         self.titles: dict[str, str] = {}
-        self.read_at = 0.0  # when the channels were last read well
+        self.answers: dict[str, str] = {}  # each channel's stream's answer: the logging's, then our own (stream_on)
+        self.read_at = 0.0  # when the channels were read well: by the runner (the state) or here (the page)
+        self.fresh = CHANNELS_FRESH  # how long that reading counts: by its source
+        self.asked_at = 0.0  # when the source was last asked
         self._site = fetch_site or (lambda: mreza.site(config.ASSEMBLY_URL, timeout=10, whole=20))
         self._channels = fetch_channels or (lambda: _get(config.CHANNELS_URL))
+        self._stream = check_stream or stream_on
 
     # -- reading -----------------------------------------------------------------------------------------------------
     def read_events(self) -> None:
@@ -82,11 +135,31 @@ class Today:
         now = now or datetime.now(self.tz)
         if not self.wanted(now):
             return
-        try:
-            self.titles = channels(self._channels())
-            self.read_at = time.time()
-        except Exception as exc:  # stale titles go on their own (CHANNELS_FRESH)
-            log.warning("channels not read (%s)", exc)
+        clock = time.time()
+        every = STATE_EVERY if config.CHANNELS_URL.startswith("https://api.github.com/") else CHANNELS_EVERY
+        if clock - self.asked_at >= every - 5:
+            self.asked_at = clock
+            try:
+                got, read = parse(self._channels())
+                self.titles = {k: v[0] for k, v in got.items()}
+                self.answers = {k: v[1] for k, v in got.items()}
+                self.read_at, self.fresh = (read, STATE_FRESH) if read is not None else (clock, CHANNELS_FRESH)
+            except Exception as exc:  # stale titles go on their own (self.fresh)
+                log.warning("channels not read (%s)", exc)
+        self.check_streams(now)
+
+    def check_streams(self, now: datetime) -> None:
+        """Each stream whose channel's title names one of today's events, asked once (stream_on); with nothing fresh,
+        none."""
+        if time.time() - self.read_at > self.fresh:
+            return
+        events = self.days.get(now.date().isoformat(), [])
+        named = odbori.from_channels([(now, ch, t, "") for ch, t in self.titles.items()], now, events)
+        channel = {v: k for k, v in odbori.STREAMS.items()}
+        for name in sorted({s for s in named.values() if s}):
+            answer = self._stream(name)
+            if answer and name in channel:
+                self.answers[channel[name]] = answer
 
     def start(self, stop: threading.Event) -> None:
         def events():
@@ -104,9 +177,9 @@ class Today:
     # -- for the page ------------------------------------------------------------------------------------------------
     def live(self, now: datetime, events: list[dict]) -> dict[str, str]:
         """The events on air, with their streams where the channel is sure (odbori.from_channels), from a fresh reading only."""
-        if time.time() - self.read_at > CHANNELS_FRESH:
+        if time.time() - self.read_at > self.fresh:
             return {}
-        rows = [(now, ch, title, "") for ch, title in self.titles.items()]
+        rows = [(now, ch, title, self.answers.get(ch, "")) for ch, title in self.titles.items()]
         return odbori.from_channels(rows, now, events)
 
     def what(self, snap: dict, video: str = "", now: float | None = None) -> dict | None:
