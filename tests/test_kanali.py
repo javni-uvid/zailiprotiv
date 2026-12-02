@@ -237,3 +237,50 @@ def test_the_feed_has_the_members_and_mains_data_is_brought_first(tmp_path, monk
     members = {"О": {"clanovi": [], "predsednik": {"ime": "А"}}}  # only the members changed: the feed is sent
     assert kanali.log(tmp_path, at + dt.timedelta(minutes=10), get, lambda d: events, feed, lambda: None, lambda *a: {},
                       lambda: None, fresh=lambda: None, tela=tela) >= 1
+
+
+def test_every_minute_on_a_busy_day_and_a_stream_asked_every_five_minutes_or_on_a_new_title(tmp_path, monkeypatch):
+    """2 Dec 2026: a committee ended at 14.12.30 and the feed had the next title at 14.18; the maintainer: "mozemo sa svim
+    tim promenama"."""
+    import json
+    import time
+    monkeypatch.setattr(time, "sleep", lambda s: None)
+    utc = dt.timezone.utc
+    at = dt.datetime(2026, 12, 2, 12, 0, tzinfo=utc)
+    assert not kanali.busy(tmp_path, at)  # no state yet
+    (tmp_path / "stanje.json").write_text(json.dumps({"kalendar": {"dani": {"2026-12-02": [{"id": "k"}]}}}), encoding="utf-8")
+    assert kanali.busy(tmp_path, at) and not kanali.busy(tmp_path, at + dt.timedelta(days=1))
+    (tmp_path / "stanje.json").write_text(json.dumps({"channels": {"Odbori 2": ["x", "200"]}}), encoding="utf-8")
+    assert kanali.busy(tmp_path, at)
+    (tmp_path / "stanje.json").unlink()
+
+    page = [SVI]
+    asked = []
+
+    def get(url):
+        if url == kanali.SVI:
+            return 200, page[0]
+        asked.append(url.split("file=")[1].split("&")[0])
+        return 200, b""
+    read = lambda when: kanali.log(tmp_path, when, get, lambda d: [], lambda e, n: {}, lambda: None)
+    read(at)
+    assert sorted(asked) == ["nsKonf", "nsOdbor1", "nsOdbor2", "nsOdbor3"]  # the first reading: every stream with a title
+    asked.clear()
+    assert read(at + dt.timedelta(minutes=1)) == 0 and asked == []  # a minute on: the page only
+    page[0] = SVI.replace("Прва седница Одбора за уставна питања".encode(), "Друга седница Одбора за уставна питања".encode())
+    assert read(at + dt.timedelta(minutes=2)) == 1 and asked == ["nsOdbor2"]  # a new title: its stream at once, one line
+    state = json.loads((tmp_path / "stanje.json").read_text(encoding="utf-8"))
+    assert state["channels"]["Odbori 1"][1] == "200"  # the others keep their answer
+    asked.clear()
+    read(at + dt.timedelta(minutes=5))
+    assert len(asked) == 4  # five minutes on: every stream again
+
+
+def test_the_pace_of_a_run():
+    utc = dt.timezone.utc
+    c = Clock(dt.datetime(2026, 12, 2, 12, 0, tzinfo=utc))
+    reads = []
+    kanali.loop(Path("."), lambda m: None, clock=c, sleep=c.sleep, read=lambda now: reads.append(now) or 0,
+                pace=lambda now: kanali.BUSY_STEP if now.hour < 13 else kanali.STEP)
+    gaps = [(b - a).total_seconds() for a, b in zip(reads, reads[1:])]
+    assert set(gaps[:59]) == {kanali.BUSY_STEP} and set(gaps[61:70]) == {kanali.STEP}

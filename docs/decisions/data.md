@@ -347,6 +347,15 @@ as the change. The principles and the rules of work are in AGENTS.md.
   lists 9 members and 9 deputy members, all of „Студентска листа“, and its list of committees says 9; of the 375 places
   in committees `offices.json` has, 371 are of that group and 4 of MPs in none: the other group has no one on the
   committees' pages yet. That is the source as it stands, not a reading's fault.
+- **The logging every minute on a busy day** (2 Dec 2026, the conductor's measure: the finance committee ended at
+  14.12.30 and the feed had the channel's next title at 14.18; the maintainer: "mozemo sa svim tim promenama"). The
+  broadcaster's page of channels (`nsrsSvi.htm`, some 6 KB) is read every minute (`BUSY_STEP`) while today's calendar
+  has an event or a channel's stream answers (`kanali.busy`), otherwise every five minutes as before. A channel's
+  stream is asked at most every five minutes (`STREAM_EVERY`), and at once when its title changes. Lines and commits
+  only on a change, as before; on 2 Dec the branch had at most 8 commits an hour and 32 changes in the day. The live
+  service still reads the state every two minutes (30 an hour, GitHub's limit for it), so a new title reaches the page
+  within about three minutes instead of seven. Where the delay was: the 5-minute reading alone; on 2 Dec the reading
+  at 13.53.24 still had the economy committee, closed at 13.53.13, and the one at 13.58.40 had finance.
 
 ## Laws
 
