@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-02",
- "calendar_read": "2026-12-02T12:39:44+00:00",
+ "calendar_read": "2026-12-02T12:53:06+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -136,6 +136,19 @@
   "2026-12-07|12.00|ostalo|посета студената Факултета политичких наука - Мрежа студената политичких наука Дому Народне скупштине",
   "2026-12-07|13.00|ostalo|посета чланова удружења OPENS из Новог Сада Дому Народне скупштине"
  ],
+ "izbor": {
+  "Одбор за културу и информисање": {
+   "dan": "2026-12-02",
+   "заменик председника": {
+    "group": "Народни посланици који нису чланови посланичких група",
+    "name": "МЕХМЕТИ ВИСАР"
+   },
+   "председник": {
+    "group": "„Студентска листа“",
+    "name": "БУБЊЕВИЋ СЛОБОДАН"
+   }
+  }
+ },
  "kalendar": {
   "dani": {
    "2026-12-02": [
@@ -169,14 +182,20 @@
      "vrsta": "odbor"
     },
     {
+     "dnevni_red": [
+      "Избор председника Одбора;",
+      "Избор заменика председника Одбора."
+     ],
      "id": "2026-12-02-41ea563011",
      "kada": "12.00",
      "kratko": "Просторно планирање, саобраћај, инфраструктура и телекомуникације",
      "mesto": "сала 3",
      "naslov": "седница Одбора за просторно планирање, саобраћај, инфраструктуру и телекомуникације",
-     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv prve sednice prostorno 021226.pdf",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/saziv_odbori/15_saziv/Saziv prve sednice prostorno.pdf",
      "sat": "12:00",
+     "sednica": "Прва",
      "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120212.mp4",
+     "stranica": "https://www.parlament.gov.rs/Прва_седница_Одбора_за_просторно.54146.43.html",
      "telo": "Одбор за просторно планирање, саобраћај, инфраструктуру и телекомуникације",
      "vrsta": "odbor"
     },
@@ -208,49 +227,76 @@
      "naslov": "конференција за новинаре народне посланице Нине Кубуровић",
      "sat": "12:00",
      "snimak": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026120212.mp4",
-     "vrsta": "konferencija"
+     "vrsta": "konferencija",
+     "youtube": "JsxqcoqCTtY"
     },
     {
+     "dnevni_red": [
+      "Избор председника Одбора;",
+      "Избор заменика председника Одбора."
+     ],
      "id": "2026-12-02-10a1743736",
      "kada": "12.20",
      "kratko": "Здравље и породица",
      "mesto": "сала 3",
      "naslov": "седница Одбора за здравље и породицу",
-     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Prva sednica Odbora za zdravlje.pdf",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/saziv_odbori/15_saziv/Prva sednica Odbora za zdravlje.pdf",
      "sat": "12:20",
+     "sednica": "Прва",
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120212c.mp4",
+     "stranica": "https://www.parlament.gov.rs/Прва_седница_Одбора_за_здравље.54152.43.html",
      "telo": "Одбор за здравље и породицу",
      "vrsta": "odbor"
     },
     {
+     "dnevni_red": [
+      "Избор председника Одбора;",
+      "Избор заменика председника Одбора."
+     ],
      "id": "2026-12-02-db2960ef75",
      "kada": "12.20",
      "kratko": "Пољопривреда, шумарство и водопривреда",
      "mesto": "сала 2",
      "naslov": "седница Одбора за пољопривреду, шумарство и водопривреду",
-     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv 1. ODB poljoprivreda.pdf",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/saziv_odbori/15_saziv/Saziv 1. ODB poljoprivreda.pdf",
      "sat": "12:20",
+     "sednica": "Прва",
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120212b.mp4",
+     "stranica": "https://www.parlament.gov.rs/Прва_седница_Одбора_за_пољопривреду,.54148.43.html",
      "telo": "Одбор за пољопривреду, шумарство и водопривреду",
      "vrsta": "odbor"
     },
     {
+     "dnevni_red": [
+      "Избор председника Одбора;",
+      "Избор заменика председника Одбора."
+     ],
      "id": "2026-12-02-0b6647e398",
      "kada": "12.40",
      "kratko": "Контрола служби безбедности",
      "mesto": "сала 3",
      "naslov": "седницa Одбора за контролу служби безбедности",
-     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Odbor za kontrolu sluzbi bezbednosti 021226.pdf",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/saziv_odbori/15_saziv/Odbor za kontrolu sluzbi bezbednosti.pdf",
      "sat": "12:40",
+     "sednica": "Прва",
+     "stranica": "https://www.parlament.gov.rs/Прва_седница_Одбора_за_контролу.54155.43.html",
      "telo": "Одбор за контролу служби безбедности",
      "vrsta": "odbor"
     },
     {
+     "dnevni_red": [
+      "Избор председника Одбора;",
+      "Избор заменика председника Одбора."
+     ],
      "id": "2026-12-02-b95144a302",
      "kada": "12.40",
      "kratko": "Култура и информисање",
      "mesto": "сала 2",
      "naslov": "седница Одбора за културу и информисање",
-     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv 1. sednice Odbora za kulturu i informisanje.pdf",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/saziv_odbori/15_saziv/Saziv 1. sednice Odbora za kulturu i informisanje.pdf",
      "sat": "12:40",
+     "sednica": "Прва",
+     "stranica": "https://www.parlament.gov.rs/Прва_седница_Одбора_за_културу.54157.43.html",
      "telo": "Одбор за културу и информисање",
      "vrsta": "odbor"
     },
@@ -263,6 +309,10 @@
      "vrsta": "ostalo"
     },
     {
+     "dnevni_red": [
+      "Избор председника Одбора;",
+      "Избор заменика председника Одбора."
+     ],
      "id": "2026-12-02-adeeea2659",
      "kada": "13.00",
      "kratko": "Одбрана и унутрашњи послови",
@@ -274,6 +324,10 @@
      "vrsta": "odbor"
     },
     {
+     "dnevni_red": [
+      "Избор председника Одбора;",
+      "Избор заменика председника Одбора."
+     ],
      "id": "2026-12-02-b5ab91f400",
      "kada": "13.00",
      "kratko": "Људска и мањинска права и равноправност полова",
@@ -296,6 +350,10 @@
      "vrsta": "odbor"
     },
     {
+     "dnevni_red": [
+      "Избор председника Одбора;",
+      "Избор заменика председника Одбора."
+     ],
      "id": "2026-12-02-e43b3b6bea",
      "kada": "13.40",
      "kratko": "Привреда, регионални развој, трговина, туризам и енергетика",
@@ -315,6 +373,10 @@
      "vrsta": "ostalo"
     },
     {
+     "dnevni_red": [
+      "Избор председника Одбора;",
+      "Избор заменика председника Одбора."
+     ],
      "id": "2026-12-02-ed32de9844",
      "kada": "14.00",
      "kratko": "Финансије, републички буџет и контрола трошења јавних средстава",
@@ -326,6 +388,10 @@
      "vrsta": "odbor"
     },
     {
+     "dnevni_red": [
+      "Избор председника Одбора;",
+      "Избор заменика председника Одбора."
+     ],
      "id": "2026-12-02-ed22b8dd8a",
      "kada": "14.20",
      "kratko": "Дијаспора и Срби у региону",
@@ -416,16 +482,1847 @@
     }
    ]
   },
-  "read": "2026-12-02T12:39:44+00:00"
+  "read": "2026-12-02T12:53:06+00:00",
+  "tela": {
+   "Одбор за Косово и Метохију": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/dimovic-fedja",
+      "grupa": "„Студентска листа“",
+      "ime": "Феђа Димовић"
+     },
+     {
+      "adresa": "poslanik/djurdjev-dejan",
+      "grupa": "„Студентска листа“",
+      "ime": "Дејан Ђурђев"
+     },
+     {
+      "adresa": "poslanik/djurdjevic-dusan",
+      "grupa": "„Студентска листа“",
+      "ime": "Душан Ђурђевић"
+     },
+     {
+      "adresa": "poslanik/gasic-jugoslav",
+      "grupa": "„Студентска листа“",
+      "ime": "Југослав Гашић"
+     },
+     {
+      "adresa": "poslanik/mikic-nikola",
+      "grupa": "„Студентска листа“",
+      "ime": "Никола Микић"
+     },
+     {
+      "adresa": "poslanik/petrovic-milena",
+      "grupa": "„Студентска листа“",
+      "ime": "Милена Петровић"
+     },
+     {
+      "adresa": "poslanik/petrovic-ropret-tatjana",
+      "grupa": "„Студентска листа“",
+      "ime": "Татјана Петровић-Ропрет"
+     },
+     {
+      "adresa": "poslanik/puric-daliborka",
+      "grupa": "„Студентска листа“",
+      "ime": "Далиборка Пурић"
+     },
+     {
+      "adresa": "poslanik/tomas-sasa",
+      "grupa": "„Студентска листа“",
+      "ime": "Саша Томас"
+     }
+    ]
+   },
+   "Одбор за дијаспору и Србе у региону": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/andric-miroslav",
+      "grupa": "„Студентска листа“",
+      "ime": "Мирослав Андрић"
+     },
+     {
+      "adresa": "poslanik/djurdjev-dejan",
+      "grupa": "„Студентска листа“",
+      "ime": "Дејан Ђурђев"
+     },
+     {
+      "adresa": "poslanik/gasic-jugoslav",
+      "grupa": "„Студентска листа“",
+      "ime": "Југослав Гашић"
+     },
+     {
+      "adresa": "poslanik/mikic-uros",
+      "grupa": "„Студентска листа“",
+      "ime": "Урош Микић"
+     },
+     {
+      "adresa": "poslanik/stanic-tihomir",
+      "grupa": "„Студентска листа“",
+      "ime": "Тихомир Станић"
+     },
+     {
+      "adresa": "poslanik/scepanovic-katarina",
+      "grupa": "„Студентска листа“",
+      "ime": "Катарина Шћепановић"
+     },
+     {
+      "adresa": "poslanik/trifunovic-ana",
+      "grupa": "„Студентска листа“",
+      "ime": "Ана Трифуновић"
+     },
+     {
+      "adresa": "poslanik/uzunovic-slavoljub",
+      "grupa": "„Студентска листа“",
+      "ime": "Славољуб Узуновић"
+     },
+     {
+      "adresa": "poslanik/zunic-tatjana",
+      "grupa": "„Студентска листа“",
+      "ime": "Татјана Жунић"
+     }
+    ]
+   },
+   "Одбор за европске интеграције": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/baucal-aleksander",
+      "grupa": "„Студентска листа“",
+      "ime": "Александер Бауцал"
+     },
+     {
+      "adresa": "poslanik/hubac-zeljko",
+      "grupa": "„Студентска листа“",
+      "ime": "Жељко Хубач"
+     },
+     {
+      "adresa": "poslanik/krstic-maja",
+      "grupa": "„Студентска листа“",
+      "ime": "Маја Крстић"
+     },
+     {
+      "adresa": "poslanik/ljubomirovic-irena",
+      "grupa": "„Студентска листа“",
+      "ime": "Ирена Љубомировић"
+     },
+     {
+      "adresa": "poslanik/neskovic-aleksandar",
+      "grupa": "„Студентска листа“",
+      "ime": "Александар Нешковић"
+     },
+     {
+      "adresa": "poslanik/pisaric-milana",
+      "grupa": "„Студентска листа“",
+      "ime": "Милана Писарић"
+     },
+     {
+      "adresa": "poslanik/srdanovic-ilija",
+      "grupa": "„Студентска листа“",
+      "ime": "Илија Срдановић"
+     },
+     {
+      "adresa": "poslanik/toskovic-oliver",
+      "grupa": "„Студентска листа“",
+      "ime": "Оливер Тошковић"
+     },
+     {
+      "adresa": "poslanik/vujicic-jovan",
+      "grupa": "„Студентска листа“",
+      "ime": "Јован Вујичић"
+     },
+     {
+      "adresa": "poslanik/vukosavic-slobodan",
+      "grupa": "„Студентска листа“",
+      "ime": "Слободан Вукосавић"
+     }
+    ]
+   },
+   "Одбор за заштиту животне средине": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/cvetkovic-dragan",
+      "grupa": "„Студентска листа“",
+      "ime": "Драган Цветковић"
+     },
+     {
+      "adresa": "poslanik/djordjevic-dragana",
+      "grupa": "„Студентска листа“",
+      "ime": "Драгана Ђорђевић"
+     },
+     {
+      "adresa": "poslanik/kokanovic-zlatko",
+      "grupa": "„Студентска листа“",
+      "ime": "Златко Кокановић"
+     },
+     {
+      "adresa": "poslanik/lesjak-marija",
+      "grupa": "„Студентска листа“",
+      "ime": "Марија Лесјак"
+     },
+     {
+      "adresa": "poslanik/ramadanovic-sanela",
+      "grupa": "„Студентска листа“",
+      "ime": "Санела Рамадановић"
+     },
+     {
+      "adresa": "poslanik/savic-ana",
+      "grupa": "„Студентска листа“",
+      "ime": "Ана Савић"
+     },
+     {
+      "adresa": "poslanik/stevanovic-zoran",
+      "grupa": "„Студентска листа“",
+      "ime": "Зоран Стевановић"
+     }
+    ],
+    "predsednik": {
+     "adresa": "poslanik/krizmanic-imre",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Имре Кризманић",
+     "izvor": "sastav"
+    },
+    "zamenik": {
+     "adresa": "poslanik/stefanovic-gordana",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Гордана Стефановић",
+     "izvor": "sastav"
+    }
+   },
+   "Одбор за здравље и породицу": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/bjelobrk-marija",
+      "grupa": "„Студентска листа“",
+      "ime": "Марија Бјелобрк"
+     },
+     {
+      "adresa": "poslanik/cvetkovic-aleksandar",
+      "grupa": "„Студентска листа“",
+      "ime": "Александар Цветковић"
+     },
+     {
+      "adresa": "poslanik/dimitrijevic-lidija",
+      "grupa": "„Студентска листа“",
+      "ime": "Лидија Димитријевић"
+     },
+     {
+      "adresa": "poslanik/krstic-maja",
+      "grupa": "„Студентска листа“",
+      "ime": "Маја Крстић"
+     },
+     {
+      "adresa": "poslanik/maric-milina",
+      "grupa": "„Студентска листа“",
+      "ime": "Милина Марић"
+     },
+     {
+      "adresa": "poslanik/savic-vladimir",
+      "grupa": "„Студентска листа“",
+      "ime": "Владимир Савић"
+     },
+     {
+      "adresa": "poslanik/stimac-aleksandra",
+      "grupa": "„Студентска листа“",
+      "ime": "Александра Штимац"
+     }
+    ],
+    "predsednik": {
+     "adresa": "poslanik/stankovic-katarina",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Катарина Станковић",
+     "izvor": "sastav"
+    },
+    "zamenik": {
+     "adresa": "poslanik/andric-miroslav",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Мирослав Андрић",
+     "izvor": "sastav"
+    }
+   },
+   "Одбор за контролу служби безбедности": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/bakic-jovo",
+      "grupa": "„Студентска листа“",
+      "ime": "Јово Бакић"
+     },
+     {
+      "adresa": "poslanik/ilic-aleksandra",
+      "grupa": "„Студентска листа“",
+      "ime": "Александра Илић"
+     },
+     {
+      "adresa": "poslanik/stanarevic-svetlana",
+      "grupa": "„Студентска листа“",
+      "ime": "Светлана Станаревић"
+     }
+    ],
+    "predsednik": {
+     "adresa": "poslanik/krstic-mitar",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Митар Крстић",
+     "izvor": "sastav"
+    },
+    "zamenik": {
+     "adresa": "poslanik/sibinovic-mikica",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Микица Сибиновић",
+     "izvor": "sastav"
+    }
+   },
+   "Одбор за културу и информисање": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/cvetkovic-markovic-marijana",
+      "grupa": "„Студентска листа“",
+      "ime": "Маријана Цветковић Марковић"
+     },
+     {
+      "adresa": "poslanik/dimitrijevic-bojan",
+      "grupa": "„Студентска листа“",
+      "ime": "Бојан Димитријевић"
+     },
+     {
+      "adresa": "poslanik/djordjijevic-milena",
+      "grupa": "„Студентска листа“",
+      "ime": "Милена Ђорђијевић"
+     },
+     {
+      "adresa": "poslanik/mikic-nikola",
+      "grupa": "„Студентска листа“",
+      "ime": "Никола Микић"
+     },
+     {
+      "adresa": "poslanik/mikic-uros",
+      "grupa": "„Студентска листа“",
+      "ime": "Урош Микић"
+     },
+     {
+      "adresa": "poslanik/mladenovic-stefan",
+      "grupa": "„Студентска листа“",
+      "ime": "Стефан Младеновић"
+     },
+     {
+      "adresa": "poslanik/nikolic-mirjana",
+      "grupa": "„Студентска листа“",
+      "ime": "Мирјана Николић"
+     },
+     {
+      "adresa": "poslanik/radovanovic-brkanovic-biljana",
+      "grupa": "„Студентска листа“",
+      "ime": "Биљана Радовановић Бркановић"
+     },
+     {
+      "adresa": "poslanik/vulovic-marija",
+      "grupa": "„Студентска листа“",
+      "ime": "Марија Вуловић"
+     }
+    ],
+    "predsednik": {
+     "adresa": "poslanik/bubnjevic-slobodan",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Слободан Бубњевић",
+     "izvor": "sastav"
+    },
+    "zamenik": {
+     "dan": "2026-12-02",
+     "grupa": "Народни посланици који нису чланови посланичких група",
+     "ime": "Висар Мехмети",
+     "izvor": "obavestenje"
+    }
+   },
+   "Одбор за образовање, науку, технолошки развој и информатичко друштво": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/bulatovic-andjelka",
+      "grupa": "„Студентска листа“",
+      "ime": "Анђелка Булатовић"
+     },
+     {
+      "adresa": "poslanik/crnogorac-djuric-maja",
+      "grupa": "„Студентска листа“",
+      "ime": "Маја Црногорац Ђурић"
+     },
+     {
+      "adresa": "poslanik/jovanovic-milica",
+      "grupa": "„Студентска листа“",
+      "ime": "Милица Јовановић"
+     },
+     {
+      "adresa": "poslanik/petrovic-ropret-tatjana",
+      "grupa": "„Студентска листа“",
+      "ime": "Татјана Петровић-Ропрет"
+     },
+     {
+      "adresa": "poslanik/puric-daliborka",
+      "grupa": "„Студентска листа“",
+      "ime": "Далиборка Пурић"
+     },
+     {
+      "adresa": "poslanik/rogan-suzana",
+      "grupa": "„Студентска листа“",
+      "ime": "Сузана Роган"
+     },
+     {
+      "adresa": "poslanik/saicic-radomir",
+      "grupa": "„Студентска листа“",
+      "ime": "Радомир Саичић"
+     },
+     {
+      "adresa": "poslanik/scepanovic-katarina",
+      "grupa": "„Студентска листа“",
+      "ime": "Катарина Шћепановић"
+     },
+     {
+      "adresa": "poslanik/vasiljevic-blagojevic-milica",
+      "grupa": "„Студентска листа“",
+      "ime": "Милица Васиљевић Благојевић"
+     },
+     {
+      "adresa": "poslanik/zdravkovic-milan",
+      "grupa": "„Студентска листа“",
+      "ime": "Милан Здравковић"
+     }
+    ]
+   },
+   "Одбор за одбрану и унутрашње послове": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/arsic-aleksandar",
+      "grupa": "„Студентска листа“",
+      "ime": "Александар Арсић"
+     },
+     {
+      "adresa": "poslanik/bakic-jovo",
+      "grupa": "„Студентска листа“",
+      "ime": "Јово Бакић"
+     },
+     {
+      "adresa": "poslanik/dimovic-fedja",
+      "grupa": "„Студентска листа“",
+      "ime": "Феђа Димовић"
+     },
+     {
+      "adresa": "poslanik/fustar-stanko",
+      "grupa": "„Студентска листа“",
+      "ime": "Станко Фуштар"
+     },
+     {
+      "adresa": "poslanik/ivanisevic-dejan",
+      "grupa": "„Студентска листа“",
+      "ime": "Дејан Иванишевић"
+     },
+     {
+      "adresa": "poslanik/krstic-mitar",
+      "grupa": "„Студентска листа“",
+      "ime": "Митар Крстић"
+     },
+     {
+      "adresa": "poslanik/oparnica-ljubica",
+      "grupa": "„Студентска листа“",
+      "ime": "Љубица Опарница"
+     },
+     {
+      "adresa": "poslanik/pisaric-milana",
+      "grupa": "„Студентска листа“",
+      "ime": "Милана Писарић"
+     }
+    ],
+    "predsednik": {
+     "adresa": "poslanik/stanarevic-svetlana",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Светлана Станаревић",
+     "izvor": "sastav"
+    },
+    "zamenik": {
+     "adresa": "poslanik/mrdja-predrag",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Предраг Мрђа",
+     "izvor": "sastav"
+    }
+   },
+   "Одбор за пољопривреду, шумарство и водопривреду": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/bogojevic-dragan",
+      "grupa": "„Студентска листа“",
+      "ime": "Драган Богојевић"
+     },
+     {
+      "adresa": "poslanik/cegledi-igor",
+      "grupa": "„Студентска листа“",
+      "ime": "Игор Цегледи"
+     },
+     {
+      "adresa": "poslanik/curcic-djoka",
+      "grupa": "„Студентска листа“",
+      "ime": "Ђока Ћурчић"
+     },
+     {
+      "adresa": "poslanik/devetakovic-jovana",
+      "grupa": "„Студентска листа“",
+      "ime": "Јована Деветаковић"
+     },
+     {
+      "adresa": "poslanik/jemovic-jovana",
+      "grupa": "„Студентска листа“",
+      "ime": "Јована Јемовић"
+     },
+     {
+      "adresa": "poslanik/krstic-mladen",
+      "grupa": "„Студентска листа“",
+      "ime": "Младен Крстић"
+     },
+     {
+      "adresa": "poslanik/tomas-sasa",
+      "grupa": "„Студентска листа“",
+      "ime": "Саша Томас"
+     },
+     {
+      "adresa": "poslanik/vasov-aleksandar",
+      "grupa": "„Студентска листа“",
+      "ime": "Александар Васов"
+     }
+    ],
+    "predsednik": {
+     "adresa": "poslanik/kokanovic-zlatko",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Златко Кокановић",
+     "izvor": "sastav"
+    },
+    "zamenik": {
+     "adresa": "poslanik/stojanovic-zorica",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Зорица Стојановић",
+     "izvor": "sastav"
+    }
+   },
+   "Одбор за права детета": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/bjelobrk-marija",
+      "grupa": "„Студентска листа“",
+      "ime": "Марија Бјелобрк"
+     },
+     {
+      "adresa": "poslanik/crnogorac-djuric-maja",
+      "grupa": "„Студентска листа“",
+      "ime": "Маја Црногорац Ђурић"
+     },
+     {
+      "adresa": "poslanik/dimitrijevic-lidija",
+      "grupa": "„Студентска листа“",
+      "ime": "Лидија Димитријевић"
+     },
+     {
+      "adresa": "poslanik/lazar-tibor",
+      "grupa": "„Студентска листа“",
+      "ime": "Тибор Лазар"
+     },
+     {
+      "adresa": "poslanik/mavric-adem",
+      "grupa": "„Студентска листа“",
+      "ime": "Адем Маврић"
+     },
+     {
+      "adresa": "poslanik/milovanovic-marija",
+      "grupa": "„Студентска листа“",
+      "ime": "Марија Миловановић"
+     },
+     {
+      "adresa": "poslanik/mitrovic-marija",
+      "grupa": "„Студентска листа“",
+      "ime": "Марија Митровић"
+     },
+     {
+      "adresa": "poslanik/petrovic-jelena",
+      "grupa": "„Студентска листа“",
+      "ime": "Јелена Петровић"
+     },
+     {
+      "adresa": "poslanik/valentik-sara",
+      "grupa": "„Студентска листа“",
+      "ime": "Сара Валентик"
+     }
+    ],
+    "predsednik": {
+     "adresa": "poslanik/cupic-aleksandar",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Александар Чупић",
+     "izvor": "sastav"
+    }
+   },
+   "Одбор за привреду, регионални развој, трговину, туризам и енергетику": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/ciric-ivan",
+      "grupa": "„Студентска листа“",
+      "ime": "Иван Ћирић"
+     },
+     {
+      "adresa": "poslanik/draskovic-drazen",
+      "grupa": "„Студентска листа“",
+      "ime": "Дражен Драшковић"
+     },
+     {
+      "adresa": "poslanik/dzunic-marija",
+      "grupa": "„Студентска листа“",
+      "ime": "Марија Џунић"
+     },
+     {
+      "adresa": "poslanik/jaksic-dejan",
+      "grupa": "„Студентска листа“",
+      "ime": "Дејан Јакшић"
+     },
+     {
+      "adresa": "poslanik/perisic-goran",
+      "grupa": "„Студентска листа“",
+      "ime": "Горан Перишић"
+     },
+     {
+      "adresa": "poslanik/spasojevic-brkic-vesna",
+      "grupa": "„Студентска листа“",
+      "ime": "Весна Спасојевић Бркић"
+     },
+     {
+      "adresa": "poslanik/stefanovic-gordana",
+      "grupa": "„Студентска листа“",
+      "ime": "Гордана Стефановић"
+     },
+     {
+      "adresa": "poslanik/stojanovic-sreten",
+      "grupa": "„Студентска листа“",
+      "ime": "Сретен Стојановић"
+     },
+     {
+      "adresa": "poslanik/stosic-panic-danijela",
+      "grupa": "„Студентска листа“",
+      "ime": "Данијела Стошић Панић"
+     },
+     {
+      "adresa": "poslanik/todorovic-milos",
+      "grupa": "„Студентска листа“",
+      "ime": "Милош Тодоровић"
+     }
+    ]
+   },
+   "Одбор за просторно планирање, саобраћај, инфраструктуру и телекомуникације": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/arsic-aleksandar",
+      "grupa": "„Студентска листа“",
+      "ime": "Александар Арсић"
+     },
+     {
+      "adresa": "poslanik/djajic-zoran",
+      "grupa": "„Студентска листа“",
+      "ime": "Зоран Ђајић"
+     },
+     {
+      "adresa": "poslanik/krizmanic-imre",
+      "grupa": "„Студентска листа“",
+      "ime": "Имре Кризманић"
+     },
+     {
+      "adresa": "poslanik/maruna-marija",
+      "grupa": "„Студентска листа“",
+      "ime": "Марија Маруна"
+     },
+     {
+      "adresa": "poslanik/mikitisin-igor",
+      "grupa": "„Студентска листа“",
+      "ime": "Игор Микитишин"
+     },
+     {
+      "adresa": "poslanik/milicev-dragan",
+      "grupa": "„Студентска листа“",
+      "ime": "Драган Милићев"
+     },
+     {
+      "adresa": "poslanik/milosavljevic-ivan",
+      "grupa": "„Студентска листа“",
+      "ime": "Иван Милосављевић"
+     },
+     {
+      "adresa": "poslanik/nikolic-marko",
+      "grupa": "„Студентска листа“",
+      "ime": "Марко Николић"
+     }
+    ],
+    "predsednik": {
+     "adresa": "poslanik/milojkovic-aleksandar",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Александар Милојковић",
+     "izvor": "sastav"
+    },
+    "zamenik": {
+     "adresa": "poslanik/fric-sanja",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Сања Фриц",
+     "izvor": "sastav"
+    }
+   },
+   "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/jovanovic-vladan",
+      "grupa": "„Студентска листа“",
+      "ime": "Владан Јовановић"
+     },
+     {
+      "adresa": "poslanik/krstic-nemanja",
+      "grupa": "„Студентска листа“",
+      "ime": "Немања Крстић"
+     },
+     {
+      "adresa": "poslanik/medjedovic-janko",
+      "grupa": "„Студентска листа“",
+      "ime": "Јанко Међедовић"
+     },
+     {
+      "adresa": "poslanik/mijailovic-ivan",
+      "grupa": "„Студентска листа“",
+      "ime": "Иван Мијаиловић"
+     },
+     {
+      "adresa": "poslanik/milovanovic-zivojin",
+      "grupa": "„Студентска листа“",
+      "ime": "Живојин Миловановић"
+     },
+     {
+      "adresa": "poslanik/reljanovic-mario",
+      "grupa": "„Студентска листа“",
+      "ime": "Марио Рељановић"
+     },
+     {
+      "adresa": "poslanik/ristic-jugoslav",
+      "grupa": "„Студентска листа“",
+      "ime": "Југослав Ристић"
+     },
+     {
+      "adresa": "poslanik/sreckovic-vesna",
+      "grupa": "„Студентска листа“",
+      "ime": "Весна Срећковић"
+     },
+     {
+      "adresa": "poslanik/stojiljkovic-zoran",
+      "grupa": "„Студентска листа“",
+      "ime": "Зоран Стојиљковић"
+     },
+     {
+      "adresa": "poslanik/veljkovic-tomislav",
+      "grupa": "„Студентска листа“",
+      "ime": "Томислав Вељковић"
+     }
+    ]
+   },
+   "Одбор за спољне послове": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/jovanovic-milica",
+      "grupa": "„Студентска листа“",
+      "ime": "Милица Јовановић"
+     },
+     {
+      "adresa": "poslanik/jovanovic-vladan",
+      "grupa": "„Студентска листа“",
+      "ime": "Владан Јовановић"
+     },
+     {
+      "adresa": "poslanik/mavric-adem",
+      "grupa": "„Студентска листа“",
+      "ime": "Адем Маврић"
+     },
+     {
+      "adresa": "poslanik/milosevic-stanislav",
+      "grupa": "„Студентска листа“",
+      "ime": "Станислав Милошевић"
+     },
+     {
+      "adresa": "poslanik/neskovic-aleksandar",
+      "grupa": "„Студентска листа“",
+      "ime": "Александар Нешковић"
+     },
+     {
+      "adresa": "poslanik/paunovic-tatjana",
+      "grupa": "„Студентска листа“",
+      "ime": "Татјана Пауновић"
+     },
+     {
+      "adresa": "poslanik/petrovic-ivana",
+      "grupa": "„Студентска листа“",
+      "ime": "Ивана Петровић"
+     },
+     {
+      "adresa": "poslanik/petrovic-milena",
+      "grupa": "„Студентска листа“",
+      "ime": "Милена Петровић"
+     },
+     {
+      "adresa": "poslanik/sibinovic-mikica",
+      "grupa": "„Студентска листа“",
+      "ime": "Микица Сибиновић"
+     },
+     {
+      "adresa": "poslanik/zukorlic-usame",
+      "grupa": "Народни посланици који нису чланови посланичких група",
+      "ime": "Усаме Зукорлић"
+     }
+    ]
+   },
+   "Одбор за финансије, републички буџет и контролу трошења јавних средстава": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/besedes-nadj-andrea",
+      "grupa": "„Студентска листа“",
+      "ime": "Андреа Беседеш Нађ"
+     },
+     {
+      "adresa": "poslanik/dzunic-marija",
+      "grupa": "„Студентска листа“",
+      "ime": "Марија Џунић"
+     },
+     {
+      "adresa": "poslanik/djurdjevic-dusan",
+      "grupa": "„Студентска листа“",
+      "ime": "Душан Ђурђевић"
+     },
+     {
+      "adresa": "poslanik/jaksic-dejan",
+      "grupa": "„Студентска листа“",
+      "ime": "Дејан Јакшић"
+     },
+     {
+      "adresa": "poslanik/jevtic-milos",
+      "grupa": "„Студентска листа“",
+      "ime": "Милош Јевтић"
+     },
+     {
+      "adresa": "poslanik/milicev-dragan",
+      "grupa": "„Студентска листа“",
+      "ime": "Драган Милићев"
+     },
+     {
+      "adresa": "poslanik/stojic-dragan",
+      "grupa": "„Студентска листа“",
+      "ime": "Драган Стојић"
+     },
+     {
+      "adresa": "poslanik/stojkovic-dragan",
+      "grupa": "„Студентска листа“",
+      "ime": "Драган Стојковић"
+     },
+     {
+      "adresa": "poslanik/soskic-dejan",
+      "grupa": "„Студентска листа“",
+      "ime": "Дејан Шошкић"
+     },
+     {
+      "adresa": "poslanik/todorovic-milos",
+      "grupa": "„Студентска листа“",
+      "ime": "Милош Тодоровић"
+     }
+    ]
+   },
+   "Одбор за људска и мањинска права и равноправност полова": {
+    "clanovi": [
+     {
+      "adresa": "poslanik/filipovic-slavica",
+      "grupa": "„Студентска листа“",
+      "ime": "Славица Филиповић"
+     },
+     {
+      "adresa": "poslanik/petrovic-jelena",
+      "grupa": "„Студентска листа“",
+      "ime": "Јелена Петровић"
+     },
+     {
+      "adresa": "poslanik/petrovic-julich-marina",
+      "grupa": "„Студентска листа“",
+      "ime": "Марина Петровић Јулицх"
+     },
+     {
+      "adresa": "poslanik/petrovic-ropret-tatjana",
+      "grupa": "„Студентска листа“",
+      "ime": "Татјана Петровић-Ропрет"
+     },
+     {
+      "adresa": "poslanik/savic-vladimir",
+      "grupa": "„Студентска листа“",
+      "ime": "Владимир Савић"
+     },
+     {
+      "adresa": "poslanik/senicic-vesna",
+      "grupa": "„Студентска листа“",
+      "ime": "Весна Сеничић"
+     },
+     {
+      "adresa": "poslanik/valentik-sara",
+      "grupa": "„Студентска листа“",
+      "ime": "Сара Валентик"
+     },
+     {
+      "adresa": "poslanik/vasov-aleksandar",
+      "grupa": "„Студентска листа“",
+      "ime": "Александар Васов"
+     }
+    ],
+    "predsednik": {
+     "adresa": "poslanik/kamberi-saip",
+     "dan": "2026-12-02",
+     "grupa": "Народни посланици који нису чланови посланичких група",
+     "ime": "Шаип Камбери",
+     "izvor": "sastav"
+    },
+    "zamenik": {
+     "adresa": "poslanik/jemovic-jovana",
+     "dan": "2026-12-02",
+     "grupa": "„Студентска листа“",
+     "ime": "Јована Јемовић",
+     "izvor": "sastav"
+    }
+   }
+  }
  },
  "odbori_dan": "2026-12-02",
  "odbori_pending": false,
- "odbori_started": "2026-12-02T12:29:17+00:00",
- "read": "2026-12-02T12:45:00+00:00",
+ "odbori_started": "2026-12-02T12:53:06+00:00",
+ "read": "2026-12-02T12:53:06+00:00",
+ "sastav": {
+  "Одбор за Косово и Метохију": {
+   "read": "2026-12-02T12:53:06+00:00",
+   "rows": [
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ГАШИЋ ЈУГОСЛАВ",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "САИЧИЋ РАДОМИР",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ДИМОВИЋ ФЕЂА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЂОРЂЕВИЋ ДРАГАНА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЂУРЂЕВ ДЕЈАН",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "КРСТИЋ МЛАДЕН",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЂУРЂЕВИЋ ДУШАН",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ПЕТРОВИЋ ИВАНА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МИКИЋ НИКОЛА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ШТИМАЦ АЛЕКСАНДРА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ПЕТРОВИЋ МИЛЕНА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ВУЛОВИЋ МАРИЈА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ПЕТРОВИЋ - РОПРЕТ ТАТЈАНА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЈЕМОВИЋ ЈОВАНА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ПУРИЋ ДАЛИБОРКА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ДРАШКОВИЋ ДРАЖЕН",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ТОМАС САША",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    },
+    {
+     "body": "Одбор за Косово и Метохију",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЦЕГЛЕДИ ИГОР",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.167.13.html"
+    }
+   ]
+  },
+  "Одбор за културу и информисање": {
+   "read": "2026-12-02T12:53:06+00:00",
+   "rows": [
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "БУБЊЕВИЋ СЛОБОДАН",
+     "role": "председник",
+     "since": "2026-12-02",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ПЕТРОВИЋ ИВАНА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ВУЛОВИЋ МАРИЈА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "СТАНИЋ ТИХОМИР",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ДИМИТРИЈЕВИЋ БОЈАН",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ХУБАЧ ЖЕЉКО",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЂОРЂИЈЕВИЋ МИЛЕНА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЛАЗАР ТИБОР",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МИКИЋ НИКОЛА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "РОГАН СУЗАНА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МИКИЋ УРОШ",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ПОПИН АЛЕКСАНДРА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МЛАДЕНОВИЋ СТЕФАН",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "УЗУНОВИЋ СЛАВОЉУБ",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "НИКОЛИЋ МИРЈАНА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЈОВАНОВИЋ ДРАГАН",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "РАДОВАНОВИЋ БРКАНОВИЋ БИЉАНА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МЕЂЕДОВИЋ ЈАНКО",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЦВЕТКОВИЋ МАРКОВИЋ МАРИЈАНА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    },
+    {
+     "body": "Одбор за културу и информисање",
+     "group": "Народни посланици који нису чланови посланичких група",
+     "kind": "committee",
+     "name": "МЕХМЕТИ ВИСАР",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.166.13.html"
+    }
+   ]
+  },
+  "Одбор за одбрану и унутрашње послове": {
+   "read": "2026-12-02T12:53:06+00:00",
+   "rows": [
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "АРСИЋ АЛЕКСАНДАР",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ВАСИЉЕВИЋ БЛАГОЈЕВИЋ МИЛИЦА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "БАКИЋ ЈОВО",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "САИЧИЋ РАДОМИР",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ДИМОВИЋ ФЕЂА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МАТИЋ МИЛАН",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ИВАНИШЕВИЋ ДЕЈАН",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "СИБИНОВИЋ МИКИЦА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "КРСТИЋ МИТАР",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "БУБЊЕВИЋ СЛОБОДАН",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МРЂА ПРЕДРАГ",
+     "role": "заменик председника",
+     "since": "2026-12-02",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "КРСТИЋ МЛАДЕН",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ОПАРНИЦА ЉУБИЦА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МЕЂЕДОВИЋ ЈАНКО",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ПИСАРИЋ МИЛАНА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МАНЧИЋ ВЛАДАН",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "СТАНАРЕВИЋ СВЕТЛАНА",
+     "role": "председник",
+     "since": "2026-12-02",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЈОВИЋ РАСТКО",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ФУШТАР СТАНКО",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    },
+    {
+     "body": "Одбор за одбрану и унутрашње послове",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "БОГУНОВИЋ МИЛАН",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.177.13.html"
+    }
+   ]
+  },
+  "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва": {
+   "read": "2026-12-02T12:53:06+00:00",
+   "rows": [
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ВЕЉКОВИЋ ТОМИСЛАВ",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "БАУЦАЛ АЛЕКСАНДЕР",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЈОВАНОВИЋ ВЛАДАН",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЋУРЧИЋ ЂОКА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "КРСТИЋ НЕМАЊА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "АКСЕНТИЈЕВИЋ ЈЕЛКА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МЕЂЕДОВИЋ ЈАНКО",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЦВЕТКОВИЋ АЛЕКСАНДАР",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МИЈАИЛОВИЋ ИВАН",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "БЈЕЛОБРК МАРИЈА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МИЛОВАНОВИЋ ЖИВОЈИН",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МАРИЋ МИЛИНА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "РЕЉАНОВИЋ МАРИО",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ПЕРКОВ АЛЕКСАНДРА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "РИСТИЋ ЈУГОСЛАВ",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ПЕРИШИЋ ГОРАН",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "СРЕЋКОВИЋ ВЕСНА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ТОШКОВИЋ ОЛИВЕР",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "СТОЈИЉКОВИЋ ЗОРАН",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    },
+    {
+     "body": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЦРНОГОРАЦ ЂУРИЋ МАЈА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.165.13.html"
+    }
+   ]
+  },
+  "Одбор за људска и мањинска права и равноправност полова": {
+   "read": "2026-12-02T12:53:06+00:00",
+   "rows": [
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ВАЛЕНТИК САРА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "НИКОЛИЋ МИРЈАНА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ВАСОВ АЛЕКСАНДАР",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "РИСТИЋ ЈУГОСЛАВ",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЈЕМОВИЋ ЈОВАНА",
+     "role": "заменик председника",
+     "since": "2026-12-02",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЈОВАНОВИЋ ВЛАДАН",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "Народни посланици који нису чланови посланичких група",
+     "kind": "committee",
+     "name": "КАМБЕРИ ШАИП",
+     "role": "председник",
+     "since": "2026-12-02",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЂОРЂИЈЕВИЋ МИЛЕНА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ПЕТРОВИЋ ЈЕЛЕНА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "КРСТИЋ НЕМАЊА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ПЕТРОВИЋ - РОПРЕТ ТАТЈАНА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ХУБАЧ ЖЕЉКО",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ПЕТРОВИЋ ЈУЛИЦХ МАРИНА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "БЕСЕДЕШ НАЂ АНДРЕА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "САВИЋ ВЛАДИМИР",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "РАМУСОВИЋ МИРЗА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "СЕНИЧИЋ мр ВЕСНА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "СТОЈИЋ ДРАГАН",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ФИЛИПОВИЋ СЛАВИЦА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    },
+    {
+     "body": "Одбор за људска и мањинска права и равноправност полова",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЂОРЂЕВИЋ ХАМИДОВИЋ ТАЊА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.174.13.html"
+    }
+   ]
+  }
+ },
  "snimci": {
+  "2026-12-02-10a1743736": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120212c.mp4",
   "2026-12-02-41ea563011": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120212.mp4",
   "2026-12-02-62c6404009": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120212a.mp4",
   "2026-12-02-6459832f77": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120209.mp4",
+  "2026-12-02-db2960ef75": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120212b.mp4",
   "2026-12-02-f864978c9b": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026120212.mp4"
+ },
+ "tela_citano": {
+  "Одбор за Косово и Метохију": "2026-12-02T12:53:06+00:00",
+  "Одбор за културу и информисање": "2026-12-02T12:53:06+00:00",
+  "Одбор за одбрану и унутрашње послове": "2026-12-02T12:53:06+00:00",
+  "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва": "2026-12-02T12:53:06+00:00",
+  "Одбор за људска и мањинска права и равноправност полова": "2026-12-02T12:53:06+00:00"
  }
 }
