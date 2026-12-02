@@ -601,3 +601,51 @@ def test_a_summary_once_written_goes_with_its_row(tmp_path):
     assert by_id["odbor-54140"]["sazetak"] == say and by_id["odbor-54140"]["snimak"] == "https://x/odbor2026113015.mp4"
     assert all("sazetak" not in e for k, e in by_id.items() if k not in ("2026-11-30-a", "odbor-54140"))
     assert dan_skupstine.summaries(tmp_path, "14") == {}
+
+
+def test_what_is_known_of_a_sitting_opens_under_its_row_before_it_begins_too(monkeypatch):
+    # 2 Dec 2026, the maintainer: "mozda pod time da se rasiri info o sednici cak i pre nego sto pocne mozemo staviti na
+    # primer ko su clanovi, ko je predsednik ako znamo koja je tema itd"
+    import json
+
+    from uzivo import config, skupstina
+    body = "Одбор за уставна питања и законодавство"
+    tela = {body: {"predsednik": {"ime": "Сања Савчић", "adresa": "poslanik/sanja-savcic", "grupa": "Студентска листа"},
+                   "clanovi": [{"ime": "Ана Бабић", "adresa": "poslanik/ana-babic", "grupa": "СНС"},
+                               {"ime": "Нико Нико", "adresa": "http://evil/x"}]}}
+    evs = days()["2026-11-30"]
+    a = next(e for e in evs if e["id"] == "2026-11-30-a")
+    a = {**a, "dnevni_red": ["Избор председника Одбора", "Разно"]}
+    w = {**what(), "danas": [a if e["id"] == a["id"] else e for e in evs], "tela": tela}
+    html = page(_snap(False), cyr=False, site="https://zailiprotiv.rs/", tz=TZ, skupstina=w)
+    r = html[html.index('id="sz-2026-11-30-a"') - 40:]
+    r = r[:r.index("</details>")]
+    assert "<summary>još</summary>" in r  # before it begins: nothing stands, all under "još"
+    assert '<span class="dsk-inf-h">Dnevni red</span><ol><li>Izbor predsednika Odbora</li><li>Razno</li></ol>' in r
+    assert ('<span class="dsk-inf-h">Predsednik</span><span class="dsk-inf-p"><a href="https://zailiprotiv.rs/poslanik/'
+            'sanja-savcic">Sanja Savčić</a> <span class="g">Studentska lista</span>') in r
+    assert "Zamenik predsednika" not in r  # not elected yet: not said
+    assert '<li><a href="https://zailiprotiv.rs/poslanik/ana-babic">Ana Babić</a>' in r and "<li>Niko Niko</li>" in r
+    assert "evil" not in html and "prisut" not in html.lower()  # membership only, never presence
+    cyr = page(_snap(False), cyr=True, site="https://zailiprotiv.rs/", tz=TZ, skupstina=w)
+    assert "https://zailiprotiv.rs/cir/poslanik/sanja-savcic\">Сања Савчић</a>" in cyr and "Чланови" in cyr and "Дневни ред" in cyr
+    # live and over: the same fold; over, with the summary's first sentence standing above it
+    sz = [{"t": "Izabran je predsednik.", "izvor": "objava"}, {"t": "Glasalo se bez rasprave.", "izvor": "prepis"}]
+    over = odbori.row({**a, "_telo": tela[body], "sazetak": sz}, "zavrsena", cyr=False, site="/")
+    assert over.index("Izabran je predsednik.") < over.index("<summary>još</summary>") < over.index("Glasalo se bez rasprave.")
+    assert over.index("Glasalo se bez rasprave.") < over.index("Dnevni red") < over.index("Predsednik") < over.index("Članovi")
+    assert "<summary>još</summary>" in odbori.row({**a, "_telo": tela[body]}, "uzivo", cyr=False, site="/")
+    # a conference: no members; a row with nothing known: no fold, as before
+    conf = next(e for e in evs if e["vrsta"] == "konferencija")
+    assert "dsk-inf" not in odbori.row(conf, "zakazana", cyr=False, site="/")
+    assert "<details" not in odbori.row(evs[1], "zakazana", cyr=False, site="/")
+    # the service takes "tela" from the site's file and keeps the last good copy
+    site_ = {"dani": {"2026-12-02": [{"id": "x", "vrsta": "odbor", "sat": "09:00", "naslov": "y"}]}, "tela": tela}
+    t = skupstina.Today(fetch_site=lambda: json.dumps(site_), fetch_channels=lambda: "{}", check_stream=lambda n: "")
+    t.read_events()
+    assert t.tela == tela
+    site_.pop("tela")
+    t.read_events()
+    assert t.tela == tela
+    monkeypatch.setattr(config, "SHOW_ASSEMBLY", True)
+    assert t.what({}, now=datetime(2026, 12, 2, 10, 0, tzinfo=TZ).timestamp())["tela"] == tela

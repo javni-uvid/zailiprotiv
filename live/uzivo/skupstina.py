@@ -126,6 +126,7 @@ class Today:
     def __init__(self, tz: str = config.TZ, fetch_site=None, fetch_channels=None, check_stream=None) -> None:
         self.tz = ZoneInfo(tz)
         self.days: dict[str, list[dict]] = {}
+        self.tela: dict[str, dict] = {}  # the committees' chairs and members, by the body's full name (the site's file)
         self.fresh_days: dict[str, list[dict]] = {}  # today's and tomorrow's from the logging's state (`feed`)
         self.fresh_at = 0.0  # when the runner read the calendar for them
         self.titles: dict[str, str] = {}
@@ -145,6 +146,8 @@ class Today:
             if isinstance(days, dict):
                 self.days = {d: [e for e in evs if isinstance(e, dict) and e.get("id")] for d, evs in days.items()
                              if isinstance(evs, list)}
+            if isinstance(got, dict) and isinstance(got.get("tela"), dict):
+                self.tela = got["tela"]
         except Exception as exc:  # the last good copy stays
             log.warning("events not fetched (%s)", exc)
 
@@ -245,7 +248,7 @@ class Today:
         today = self.day(day)
         on_air = snap.get("stanje") not in (None, "nema_prenosa", "nepoznato")
         return {"dan": day, "sada": at.timestamp(), "danas": today, "dalje": odbori.next_day(self.all_days(), day),
-                "uzivo": self.live(at, today), "video": video if on_air else "", "kanali": self.going()}
+                "uzivo": self.live(at, today), "video": video if on_air else "", "kanali": self.going(), "tela": self.tela}
 
     def mark(self, what: dict | None) -> str:
         """What the part depends on besides the snapshot, short: the drawn part is kept while this stays (main._part)."""
