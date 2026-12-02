@@ -140,10 +140,16 @@ def test_an_open_row_carries_the_full_name_and_the_links_without_a_player():
     for href in ("https://x/poziv.pdf", "https://x/54125", "https://x/z.pdf"):
         assert href not in row
     assert "poziv" not in row and "zapisnik" not in row and "obaveštenje" not in row
-    assert odbori.BROADCASTS not in row and "<video" not in row and "<iframe" not in row  # over: no broadcast
+    assert "/prenosi/" not in row and "<video" not in row and "<iframe" not in row  # over: no broadcast
     live = odbori.row(days()["2026-11-30"][1], "uzivo", cyr=False, site="https://zailiprotiv.rs/")
-    assert odbori.BROADCASTS in live  # no "Gledaj" here: the broadcaster's channels in its place
-    assert odbori.BROADCASTS not in odbori.row(days()["2026-11-30"][1], "uzivo", cyr=False, site="/", stream="nsOdbor4")
+    # no "Gledaj" here: no link to a broadcast elsewhere in its place (2 Dec 2026, the maintainer: "linkovi isto ne
+    # rade"; "nema potrebe da stavljamo prenos na sajtu skupstine ako imamo plejer kod nas")
+    conf_ = next(e for e in days()["2026-11-30"] if e["vrsta"] == "konferencija")
+    for r in (live, odbori.row(conf_, "zakazana", cyr=False, site="/"), odbori.row(days()["2026-11-30"][1], "uzivo", cyr=True, site="/")):
+        assert "videonet.co.rs" not in r and "/prenosi/" not in r and "xlcdn" not in r and "↗" not in r
+    assert "Videonet" not in "".join(odbori.WORDS.values()) and "open_there" not in odbori.WORDS
+    js = (Path(__file__).resolve().parents[1] / "live" / "uzivo" / "static" / "odbori.js").read_text(encoding="utf-8")
+    assert "open_there" not in js  # the browser that plays no stream: the short line alone
     conf = next(e for e in days()["2026-11-30"] if e["vrsta"] == "konferencija")
     assert "najava" not in odbori.row(conf, "zakazana", cyr=False, site="/")
     arch = {**days()["2026-11-30"][2], "snimak": odbori.ARCHIVE + "filesnsrs/odbor/o.mp4", "youtube": "abcdefghijk"}

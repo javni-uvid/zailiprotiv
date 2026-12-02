@@ -48,7 +48,7 @@
     else { go = el("a", "dsk-next", word("schedule")); go.href = "#danas-u-skupstini"; }
     say([el("p", "dsk-stop", word("stopped")), hallOn() ? backButton() : null, go]);
   }
-  function live(name, label, link) {
+  function live(name, label) {
     var url = streamOf(name);
     if (!url) return;
     stopHls();
@@ -65,12 +65,12 @@
     }
     // hls.js, from this host, once, only now
     load(function () {
-      if (!window.Hls || !window.Hls.isSupported()) { cannot(link); return; }
+      if (!window.Hls || !window.Hls.isSupported()) { cannot(); return; }
       hls = new window.Hls();
       hls.on(window.Hls.Events.ERROR, function (_, d) { if (d && d.fatal) { stopHls(); stopped(); } });
       hls.loadSource(url); hls.attachMedia(v);
       var p = v.play(); if (p && p.catch) p.catch(function () {});
-    }, function () { cannot(link); });
+    }, cannot);
   }
   var loading = null;
   function load(ok, fail) {
@@ -83,9 +83,8 @@
     s.onerror = function () { loading.forEach(function (f) { f[1](); }); loading = null; };
     document.head.appendChild(s);
   }
-  function cannot(link) {
+  function cannot() {  // a short line, no link elsewhere (2 Dec 2026, the maintainer)
     var box = el("div", "dsk-cant"); box.appendChild(el("p", "", word("no_hls")));
-    var a = el("a", "", word("open_there")); a.href = link; box.appendChild(a);
     screen.textContent = ""; screen.appendChild(box);
   }
   document.addEventListener("click", function (e) {
@@ -102,7 +101,7 @@
     say([watching(a.getAttribute("data-naziv") || ""), hallOn() ? backButton() : null]);
     if (a.hasAttribute("data-hls")) {
       e.preventDefault();
-      live(a.getAttribute("data-hls"), a.getAttribute("data-naziv"), a.getAttribute("href"));
+      live(a.getAttribute("data-hls"), a.getAttribute("data-naziv"));
       screen.scrollIntoView({ behavior: "smooth", block: "center" });
     } else stopHls();  // a recording (data-file): mikrofon.js plays it in the same player
   });

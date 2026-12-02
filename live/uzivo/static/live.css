@@ -582,7 +582,7 @@ main:has(#deo:not([data-stanje="nema_prenosa"])) > .ml, main:has(#deo:not([data-
 .dsk-of-t { font-family: var(--serif); font-size: var(--t-4); line-height: 1.25; }
 .dsk-of-p { background: #fff; color: #111; border-radius: 999px; padding: .55rem 1.2rem; font-weight: 700; }
 .dsk-wait { color: #f1f1ee; font-weight: 700; margin: 1rem; padding: .7rem 1.3rem; text-align: center; text-decoration: none; border: 1.5px solid rgba(241, 241, 238, .55); border-radius: 999px; }
-.dsk-cant { color: #f1f1ee; padding: 1rem; text-align: center; } .dsk-cant a { color: #9cc9ff; font-weight: 700; }
+.dsk-cant { color: #f1f1ee; padding: 1rem; text-align: center; }
 /* On a day the hall is not on air, the player that offers what is on air or waits for a choice, or the one held for the
    list's first press, stands on top, above the day's list (the same order, and before it in the page). */
 main:has(#deo) > .player:has(.dsk-offer, .dsk-wait), main:has(#deo) > .player.dsk-held { order: 2; }

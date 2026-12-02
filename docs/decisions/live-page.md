@@ -670,3 +670,17 @@ in the whole page and in the part asked for again (`/deo`) alike; no new words. 
 script only counts a press on its line (`live.js`, `#dnevni-red`), the folds keep what is open by id, and `dnevni-red`
 in `steps.py` is the site's anchor of the Rules, not this card. A day with the hall, and a day with nothing announced,
 keep the card. "Kept as they were" above no longer holds for it.
+
+**No link to a broadcast elsewhere (2 Dec 2026).** The maintainer, 2 Dec 2026, of the rows' "Prenosi uživo (Videonet) ↗":
+"linkovi isto ne rade" (it led to www.videonet.co.rs/nsrsSvi.htm, which takes no connection from his network, nor from
+the live service's: `live-service.md`, the same day); offered the Assembly's own pages of broadcasts in its place ("Prenos
+na sajtu Skupštine ↗"), "nema potrebe da stavljamo prenos na sajtu skupstine ako imamo plejer kod nas koji radi kao i
+switcher izmedju kanala". What holds (`odbori._links`, `odbori.js`):
+- A row has no link to a broadcast elsewhere: no "Prenosi uživo (Videonet) ↗", no Assembly's page; the words and
+  `BROADCASTS` are gone. The link to a recording elsewhere, where our player cannot play it, stays as it was.
+- Where the browser cannot play a stream, not even with hls.js, the player says its one short line ("Ovaj pregledač ne
+  pušta prenos na našoj strani.") and nothing more: "Otvori prenos kod emitera ↗" is gone. "▶ Gledaj" keeps the stream's
+  own player as its address, for a page without the script.
+- Measured the same day, for the record: the Assembly's pages of broadcasts (committees `prenosi/sednice-odbora-i-ostalih-
+  radnih-tela.2094.html`, hearings `javna-slusanja.2084.html`, conferences `konferencije-za-novinare.2086.html`) answer
+  from here, but each plays in a frame from www.videonet.co.rs, which does not.
