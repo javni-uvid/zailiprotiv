@@ -215,7 +215,7 @@ def committee(conv: str, bodies: list[str]) -> dict[str, str]:
 # affairs committee not once while it sat). Whole words, with the variants Whisper writes; a body only when it fits
 # exactly one of the list, else "nepoznato", never a guess.
 # "otvaram", "otvoram", "otvarам" (Whisper), then within a few words "sednicu" / "sjednicu" / "srednicu"
-_OPEN = re.compile(r"\b(?:otv[ao]r\s?a\s?m|otvorim|otvorio\s+sam)\b(?:\W+\w+){0,4}?\W+(?:s[rj]?ednic[ua]|sjednic[ua]|sedmic[ua])\b", re.I)
+_OPEN = re.compile(r"\b(?:ot\s?v[ao]r\s?a\s?m|otvorim|otvorio\s+sam)\b(?:\W+\w+){0,4}?\W+(?:s[rj]?ednic[ua]|sjednic[ua]|sedmic[ua])\b", re.I)
 _CLOSE = re.compile(r"\b(?:zaključ\s?uj\s?em[o]?|zatvar\s?am|završav\s?am)\b(?:\W+\w+){0,5}?\W+(?:s[rj]?ednic[ua]|sjednic[ua]|sedmic[ua])\b",
                     re.I)
 _BODY_AFTER = re.compile(r"\b(?:odbora?|pododbora?|komisij[ae])\s+za\s+((?:\w+[\s,\-]*){1,14})", re.I)
@@ -262,7 +262,8 @@ def boundaries(lines: list[dict], bodies: list[str]) -> list[dict]:
         own = ln["tekst"]
         if (m := _OPEN.search(own)) or (m := _OPEN.search(text)):
             if m.start() < len(own):
-                body = body_named(text[m.start():], bodies) or "nepoznato"
+                wide = text + " " + (lines[i + 2]["tekst"] if i + 2 < len(lines) else "")  # a long name runs on
+                body = body_named(wide[m.start():], bodies) or "nepoznato"
                 if not out or out[-1]["vrsta"] != "otvaranje" or out[-1]["telo"] != body:
                     out.append({"od": ln["od"], "vrsta": "otvaranje", "telo": body})
                 continue

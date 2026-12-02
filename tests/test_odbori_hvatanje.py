@@ -144,3 +144,12 @@ def test_a_runs_pieces_follow_on_the_sounds_clock(tmp_path):
     ps = c.pieces()
     assert c.at(ps[1]) - c.at(ps[0]) == 120  # named 110 s later
     assert c.at(ps[2]) == cap.piece_start(ps[2])  # a new ffmpeg after a break: by its name
+
+
+def test_an_opening_whisper_split_in_two():
+    """Odbori 2, 2 Dec, the economy committee in the archive: "ot voram prvu sednicu"."""
+    said = [{"od": 0, "do": 4, "tekst": "Dobar dan, vreme da krenemo. Poštovani članovi odbora, ot"},
+            {"od": 4, "do": 9, "tekst": "voram prvu sednicu odbora za privredu, regionalni razvoj, tr"},
+            {"od": 9, "do": 13, "tekst": "govinu, turizam i energetiku Narodne skupštine Republike Sr"}]  # the name on three
+    got = tool.boundaries(said, BODIES)
+    assert [(b["vrsta"], b["telo"][:21]) for b in got] == [("otvaranje", "Odbor za privredu, re")]

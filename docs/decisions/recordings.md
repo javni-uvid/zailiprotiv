@@ -539,7 +539,10 @@ records and recordings stays here:
     zaključujemo), "zaključujem glasanje" or "diskusiju" closing nothing; a body is named only when the words after
     "Odbora za" fit exactly one committee (a word Whisper split, "zd ravlje", read joined), else "nepoznato", never a
     guess. On 2 Dec's 17 transcripts: 12 of 13 openings found (Whisper dropped one at a piece's start, hence the
-    overlap below), 10 of 12 bodies right, 2 "nepoznato" ("informiranje", "povlova"), none wrong. A sitting runs to the
+    overlap below), 10 of 12 bodies right, 2 "nepoznato" ("informiranje", "povlova"), none wrong. The archive's
+    three later recordings that day added "ot voram", and a committee's long name read over three lines (economy:
+    "… regionalni razvoj, tr" | "govinu, turizam …"); with them, 3 of 3 openings found, 2 bodies right, 1 "nepoznato"
+    (labour: "odbora, rad, socijalna pitanja", no "za"). A sitting runs to the
     last closing before the next opening, as a chair handing over says "ovim zaključujem" first. A closing that names the
     body names it where no opening was heard (the children's rights committee, caught after its opening).
   - **Speech and pause by the sound's loudness, at once, with no model**: a second is speech when half its tenths are
