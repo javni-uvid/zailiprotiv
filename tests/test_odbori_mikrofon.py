@@ -121,7 +121,10 @@ def test_a_day_without_the_hall_says_what_is_on_air_or_next_on_top():
     two = page(_snap(False), cyr=False, site="https://zailiprotiv.rs/", tz=TZ, skupstina=what({"2026-11-30-c", "2026-11-30-a"}))
     assert "2 odbora uživo" in two
     none = page(_snap(False), cyr=True, site="https://zailiprotiv.rs/", tz=TZ, skupstina=what())
-    assert "Данас следеће" in none and "сала 2" in none
+    # what comes next is marked in the list itself, not said again in a box above it (2 Dec 2026)
+    assert "Данас следеће" not in none and '<div class="dsk-top' not in none and "сала 2" in none
+    nx = none[none.index('class="dsk-g dsk-g-nx"'):]
+    assert nx.index("14.00") < nx.index("dsk-e dsk-zakazana dsk-nx") < nx.index("</li>")
     later = {**what(), "sada": datetime(2026, 11, 30, 18, 0, tzinfo=TZ).timestamp()}
     html = page(_snap(False), cyr=False, site="https://zailiprotiv.rs/", tz=TZ, skupstina=later)
     assert "Sreda, 2. decembar: 1 sednica odbora, od 9.30" in html
@@ -208,7 +211,7 @@ def test_a_past_hour_without_a_recording_shows_no_state():
     st = odbori.state_of(d["2026-11-30-c"], day="2026-11-30", now=at(16, 0), tz=TZ, live=set(), hall="zakazana")
     assert st == "prosla"  # 12.15, no recording, nothing on air: not "zakazana" all afternoon
     row = odbori.row(d["2026-11-30-c"], st, cyr=False, site="/")
-    assert '<span class="dsk-s dsk-prosla"></span>' in row and "dsk-zakazana" not in row and "dsk-uzivo" not in row
+    assert 'class="dsk-e dsk-prosla"' in row and "zakazana" not in row and 'class="k"><b' not in row  # no word of a state
 
 
 def test_the_part_carries_the_players_offer_for_the_script():
@@ -326,3 +329,35 @@ def test_the_hall_in_the_calendar_or_nothing_today_keeps_the_last_day():
         assert not odbori.quiet(snap, w)
         html = page(snap, cyr=False, site="/", tz=TZ, skupstina=w)
         assert 'class="day-card"' in html and "Pusti snimak dana" in html and 'id="dan-sale"' not in html
+
+
+def test_the_list_is_one_card_by_the_hour_and_says_only_what_is_news():
+    # 2 Dec 2026, the maintainer: "Ulepšaj kalendar"; "Mislio sam i na karticu, velicinu, dizajn"; of the two looks, "B"
+    evs = days()["2026-11-30"]
+    a = next(e for e in evs if e["id"] == "2026-11-30-a")
+    twin = {**a, "id": "twin", "kratko": "Права детета", "telo": "Одбор за права детета"}  # the same hour as a
+    w = {**what({"2026-11-30-c"}), "danas": evs[:evs.index(a) + 1] + [twin] + evs[evs.index(a) + 1:]}
+    html = page(_snap(False), cyr=False, site="/", tz=TZ, skupstina=w)
+    lst = html[html.index('id="danas-u-skupstini"'):html.index('id="dsk-w"')]
+    assert '<p class="dsk-c">4 sednice odbora, 1 konferencija za novinare</p>' in html  # the kind most are of, said once
+    assert "Odbor ·" not in lst and "Odbor</span>" not in lst and ">Konferencija</span>" in lst  # the other kind in its row
+    assert ">zakazana" not in lst and "zakazana za" not in lst  # an hour to come is enough
+    assert lst.count('<span class="h">13.00</span>') == 1  # one hour for two rows
+    on = lst[lst.index('class="dsk-g dsk-g-on"'):]
+    assert on.index('<b class="dsk-uzivo">uživo</b>') < on.index("</ol>")
+    assert lst.index('class="dsk-g dsk-g-on"') < lst.index('class="dsk-g dsk-g-nx"')  # by the hour: 12.15, then 13.00
+    one = odbori.row(a, "zakazana", cyr=False, site="/")
+    assert "<details>" in one and "<summary>" in one  # opens: the full name and the room
+
+
+def test_a_committees_day_has_no_line_on_top_that_the_hall_does_not_sit():
+    # 2 Dec 2026, the maintainer, of "NE ZASEDA" and the hall's next item on such a day: "Oba nek se sklone"
+    snap = _last_day()
+    snap = {**snap, "dnevni_red": {"tacke": [{"n": 5, "tekst": "Izbor članova radnih tela", "stanje": "na_redu"}]}}
+    html = page(snap, cyr=False, site="/", tz=TZ, skupstina=what())
+    assert "Ne zaseda" not in html and "na redu: 5." not in html.lower() and 'class="status"' not in html
+    assert 'data-stanje="nema_prenosa"' in html and "<h1>" in html and "Danas u Skupštini" in html
+    hall = {"id": "sala-1", "vrsta": "sala", "sat": "15:00", "naslov": "седница Народне скупштине"}
+    for w in (None, {**what(), "danas": days()["2026-11-30"] + [hall]}):  # a hall day, or no list: as before
+        html = page(snap, cyr=False, site="/", tz=TZ, skupstina=w)
+        assert '<span class="pill off">Ne zaseda</span>' in html

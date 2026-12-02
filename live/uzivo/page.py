@@ -165,7 +165,11 @@ def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = Fal
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(snap.get("dan", ""))):  # the day of the list, for the card of a recording
         y_, m_, d_ = (int(x) for x in snap["dan"].split("-"))
         shown_day = f' data-dan-ime="{escape(_name(f"{d_}. {MONTHS_OF[m_ - 1]}", cyr))}"'
-    out = [f'<div id="deo"{lc} data-checked="{snap["provereno"]}" data-stanje="{escape(snap.get("stanje", ""))}"{shown_day}{_mail_attrs(snap, sent, tz)}>', _status(snap, cyr=cyr, off=off)]
+    aside = False
+    if skupstina is not None:
+        from . import odbori
+        aside = odbori.quiet(snap, skupstina)  # the hall's last day steps aside for today's committees (below)
+    out = [f'<div id="deo"{lc} data-checked="{snap["provereno"]}" data-stanje="{escape(snap.get("stanje", ""))}"{shown_day}{_mail_attrs(snap, sent, tz)}>', _status(snap, cyr=cyr, off=off, aside=aside)]
     # On the page in this order (the styles' `order`): who is on, the broadcast, the box about the speaker, what is
     # being said, the day. The name and the picture come first on a phone, 86% of the visits (19 Nov 2026).
     for n in sorted(snap.get("obavestenja") or [], key=lambda n: str(n.get("od", "")))[-1:]:
@@ -179,11 +183,8 @@ def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = Fal
         if n.get("adresa") and str(n["adresa"]).replace("-", "").isalnum():
             more += f' · <a href="{escape(site + ("cir/" if cyr else "") + "poslanik/" + n["adresa"])}">{t("news_page")}</a>'
         out.append(f'<p class="news"><b>{t("news")}</b> {text}{more}</p>')
-    aside = False
     if skupstina is not None:  # ordered by the styles: under the player, below the agenda, or on top (odbori.py)
-        from . import odbori
         out.append(odbori.parts(snap, skupstina, cyr=cyr, site=site, tz=tz))
-        aside = odbori.quiet(snap, skupstina)  # the hall's last day steps aside for today's committees (below)
     out.append(_agenda(snap, cyr=cyr))
     card = "" if aside else _day_card(snap, cyr=cyr, site=site)
     out.append(card)
@@ -267,7 +268,7 @@ def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = Fal
 
 
 
-def _status(snap: dict, *, cyr: bool, off: bool = False) -> str:
+def _status(snap: dict, *, cyr: bool, off: bool = False, aside: bool = False) -> str:
     """The first line of the page (22 Nov 2026, the maintainer's choice: the first screen says what is now): whether
     the Assembly sits ("Uživo", while the broadcast is on) or not, and the agenda's item under way or next."""
     t = lambda k: escape(_t(k, cyr))
@@ -307,6 +308,8 @@ def _status(snap: dict, *, cyr: bool, off: bool = False) -> str:
         chair_ = what[what.index('<span class="status-chair">'):] if "status-chair" in what else ""
         return (f'<div class="status st-card st-live"><p class="st-tile"><i aria-hidden="true"></i><span>{word}</span></p>'
                 f'<div class="st-in"><p class="st-when"><span class="st-h">{head}</span> {escape(_short_item(on, cyr))}</p>{chair_}</div></div>')
+    if aside:  # a day of committees without the hall: neither "Ne zaseda" nor the hall's next item (2 Dec 2026, the
+        return ""  # maintainer: "Oba nek se sklone"); the day's list says what is on
     return f'<div class="status"><p>{pill}{what}</p></div>'
 
 
@@ -1670,50 +1673,6 @@ def _shared_words(snap: dict, *, cyr: bool, live: bool) -> str:
             f'<span data-w="s">{t("sp_where")}</span><span data-w="c">{t("sp_copied")}</span><span data-w="n">{t("sp_none")}</span>{back}</div>')
 
 
-def waiting_part(w: dict | None, *, cyr: bool, site: str) -> str:
-    """"Dok čekate": the site's quiz, one question at a time like the site's own quiz, and facts (pages_mikrofon),
-    shown between sittings; the markup as the site's mikrofon page has it, for the same script and styles."""
-    w = w or {}
-    quiz, facts = [], w.get("cinjenice") or []  # the quiz no longer shown (22 Nov 2026, the maintainer)
-    if not facts:
-        return ""
-    t = lambda k: escape(_t(k, cyr))
-    s = lambda text: escape(cyrillic(text) if cyr else text)
-    home = site + ("cir/" if cyr else "")
-    href = lambda h: escape(h if h.startswith("http") else home + h)
-    n = len(quiz)
-    out = []
-    if quiz:
-        marks = "".join(f'<button type="button" aria-label="{t("question")} {i}">{i}</button>' for i in range(1, n + 1))
-        out.append(f'<p>{s(_t("quiz_lead", False).format(n=n))}</p><div class="mq" id="mq">'
-                   f'<nav class="mq-strip" hidden aria-label="{t("questions")}">{marks}</nav><ol class="mq-list">')
-        for i, q in enumerate(quiz, 1):
-            opts = "".join(f'<button type="button" class="mq-o" data-i="{k}">{s(o)}</button>'
-                           for k, o in enumerate(q["options"]))
-            more = s(q["more"]) if q.get("more") else t("how_counted")
-            out.append(f'<li class="mq-q" data-a="{int(q["answer"])}"><p class="mq-n">{t("question")} {i} {t("of")} {n}</p>'
-                       f'<h3 class="mq-ask">{s(q["q"])}</h3><div class="mq-opts" role="group">{opts}</div>'
-                       f'<details class="mq-why"><summary>{t("answer")}</summary>'
-                       f'<p class="mq-verdict"><span class="mq-yes">{t("yes")}</span><span class="mq-no"><b>{t("no")} </b>'
-                       f'{t("right_is")} {s(q["options"][int(q["answer"])])}.</span></p>'
-                       f'<p>{s(q["why"])} <a href="{href(q["href"])}">{more}</a></p>'
-                       f'<p class="mq-next"><span class="mq-auto"></span><button type="button" class="mq-go">'
-                       f'{t("see_result" if i == n else "next_q")}</button></p></details></li>')
-        out.append('</ol><section class="mq-end" hidden aria-live="polite">'
-                   f'<p class="mq-n">{t("result")}</p><p class="mq-big"><span class="mq-got">0</span> {t("of")} {n}</p>'
-                   + "".join(f'<p data-k="{k}" hidden>{t("q_" + k)}</p>' for k in ("all", "some", "none"))
-                   + f'<p class="mq-acts"><button type="button" class="mq-share">{t("share")}</button> '
-                     f'<button type="button" class="mq-again">{t("again")}</button></p>'
-                     f'<p class="meta mq-shared" hidden>{t("copied")}</p>'
-                     f'<p class="mq-share-text" hidden>{t("share_text")} <span class="mq-got">0</span> {t("of")} {n}. '
-                     f'{t("share_end")}</p></section></div>')
-    if facts:
-        out.append(f'<h2>{t("know")}</h2><ul class="facts">')
-        out += [f'<li><a href="{href(f["href"])}">{s(f["text"])}</a></li>' for f in facts]
-        out.append(f'</ul><p class="meta">{t("facts_note")}</p>')
-    return "\n".join(out)
-
-
 def _site_name(url: str) -> str:
     """The page's name for a search engine (schema.org WebSite, on the address's home only): as people search for it."""
     data = {"@context": "https://schema.org", "@type": "WebSite", "name": "Mikrofon Za ili Protiv",
@@ -1740,7 +1699,7 @@ def mail_card(api: str, *, cyr: bool, site: str, now_: str = "svake", see: str =
 """
 
 
-def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiting: dict | None = None,
+def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiting: dict | None = None,  # unused since 2 Dec 2026
          live: str = "", analytics: str = "", api: str = "", push_key: str = "", version: str = "",
          sample: bool = False, speech: int | None = None, sent: bool = False, off: bool | str = False,
          skupstina: dict | None = None) -> str:
@@ -1832,7 +1791,6 @@ def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiti
 {(add + day) if snap["stanje"] == "nema_prenosa" else (day + add)}
 <p class="rules-cta"><a href="{escape(home + "podrzi")}"><b>{t("support_cta")} →</b><span>{t("support_sub")}</span></a></p>
 <p class="site-cta"><a href="{escape(home)}">{t("site_cta")}: zailiprotiv.rs →</a></p>
-{waiting_part(waiting, cyr=cyr, site=site) if snap["stanje"] == "nema_prenosa" else ""}
 {mail_back}<details class="how"><summary>{t("how_title")}</summary><p>{t("how")}</p><p>{t("yt_live_note")} {t("archive_how")} {t("sp_how")} {t("listen_live_note")}</p>{f'<p>{t("dsk_how")}</p>' if skupstina is not None else ""}<p>{t("nt_how")}</p><p>{t("pr_how")}</p><p>{t("rk_how")}</p><p>{t("why_how")}</p>{how_time}</details>
 </main>
 <dialog class="og" id="og" aria-labelledby="og-h"><div class="og-in"><button type="button" class="og-x" aria-label="{t("og_close")}">×</button><div class="og-b"></div></div></dialog>

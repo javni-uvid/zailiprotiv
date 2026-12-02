@@ -492,26 +492,23 @@ def test_between_sittings_the_day_read_from_the_recording_takes_the_place_of_the
     assert t.recording["dan"] == "2026-11-16"
 
 
-def test_between_sittings_the_page_has_the_sites_facts_and_no_quiz(tmp_path):
-    from uzivo.page import waiting_part
+def test_between_sittings_the_page_has_neither_facts_nor_quiz(tmp_path):
     path = tmp_path / "stanje.json"
     t = Tracker(str(path), tz="Europe/Belgrade")
     w = {"kviz": [{"q": "Koliko?", "options": ["10", "21", "34"], "answer": 1, "why": "21 dan.", "href": "brojke"}],
          "cinjenice": [{"text": "Na sajtu je 2097 zakona.", "href": "zakoni"}]}
     t.use_waiting(w)
     t.use_waiting({"kviz": "x"})  # not shaped like it: ignored
-    assert Tracker(str(path), tz="Europe/Belgrade").waiting == w  # kept across restarts
+    assert Tracker(str(path), tz="Europe/Belgrade").waiting == w  # kept across restarts (its other parts are used)
     snap = t.snapshot()
+    # 22 Nov 2026, the maintainer: the quiz off the foot; 2 Dec 2026, "Da li ste znali" too (the maintainer: "ili sklonio
+    # ili znantno unapredio da li ste znali na dnu"; the conductor chose to take it off)
+    for cyr in (False, True):
+        html = page(snap, cyr=cyr, site="https://zailiprotiv.rs/", tz=TZ, waiting=w)
+        assert "Da li ste znali" not in html and "Да ли сте знали" not in html and "2097" not in html and 'id="mq"' not in html
     lat = page(snap, cyr=False, site="https://zailiprotiv.rs/", tz=TZ, waiting=w)
-    # 22 Nov 2026, the maintainer: the quiz off the foot; the facts stay
-    assert snap["stanje"] == NO_STREAM and "Da li ste znali" in lat and 'data-a="1"' not in lat and 'id="mq"' not in lat
-    assert '<span class="pill off">Ne zaseda</span>' in lat
-    cyr = waiting_part(w, cyr=True, site="https://zailiprotiv.rs/")
-    assert "Да ли сте знали" in cyr and 'href="https://zailiprotiv.rs/cir/zakoni"' in cyr
-    snap["stanje"] = SPEAKING
-    assert "Da li ste znali" not in page(snap, cyr=False, site="", tz=TZ, waiting=w)  # not while someone speaks
+    assert snap["stanje"] == NO_STREAM and '<span class="pill off">Ne zaseda</span>' in lat
     assert "parlament.gov.rs/prenosi" not in lat  # no link to the Assembly's own broadcast (22 Nov 2026)
-    assert waiting_part({}, cyr=False, site="") == ""
 
 
 def test_the_player_is_a_button_until_clicked():
