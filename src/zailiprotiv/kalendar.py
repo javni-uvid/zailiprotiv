@@ -24,6 +24,7 @@ import html as htmllib
 import re
 import urllib.request
 
+from zailiprotiv import skupstina
 from zailiprotiv.config import BASE
 from zailiprotiv.translit import latin
 
@@ -38,17 +39,26 @@ def url(start: str, end: str) -> str:
     return f"{AJAX}?display=list&startDate={start}&endDate={end}&cats1=0&title1=Сви догађаји"
 
 
+# A plenary sitting of the Assembly, as the calendar writes one (2 Dec 2026): the title begins with the sitting itself,
+# its continuation or its day for voting ("наставак Прве седнице …", "Девето ванредно заседање …", "Дан за гласање о …
+# дневног реда Друге седнице …"), the sitting named by ordinals and kinds only. "Sednic" alone stood in "потпредседнице"
+# and "председнице", so every meeting of the Speaker or a Deputy Speaker was a sitting in the hall.
+_ORD = (r"(?:\w*(?:prv|drug|treć|četvrt|pet|šest|sedm|osm|devet|deset|naest)\w*"
+        r"|posebn\w*|vanredn\w*|redovn\w*|konstitutivn\w*|svečan\w*)")
+_SALA = re.compile(rf"(?:nastavak\s+|dan za glasanje\b[^()]*?\bdnevnog reda\s+)?(?:{_ORD}\s+){{0,2}}"
+                   r"(?:sednic|zasedanj)\w*\b[^()]*\bnarodne skupštine\b")
+
+
 def kind(title: str) -> str:
     t = latin(title).lower()
     if "konferencij" in t and "novinar" in t:
         return "konferencija"
     if "javno slušanje" in t or "javnog slušanja" in t:
         return "slusanje"
-    if re.search(r"sednic|zasedanj", t):
-        if re.search(r"odbor|komisij|radn\w* grup", t):
-            return "odbor"
-        if "narodne skupštine" in t:
-            return "sala"
+    if re.search(r"sednic|zasedanj", t) and re.search(r"odbor|komisij|radn\w* grup", t):
+        return "odbor"
+    if _SALA.match(t) and skupstina.plenary(title):
+        return "sala"
     return "ostalo"
 
 
