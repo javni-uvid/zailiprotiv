@@ -1289,8 +1289,14 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
     # The days' committees, hearings and press conferences for the live service (2 Dec 2026; live/uzivo/skupstina.py)
     from zailiprotiv import dan_skupstine
     from zoneinfo import ZoneInfo
+    # each committee's members with their names and pages as the site writes them; a name two MPs share: no page
+    tela_names = {r["slug"]: re.sub(r"\s*\(\d{4}\)$", "", latin(r.get("name") or "")).strip() for r in member_rows}
+    named = Counter(offices_mod.mp_key(n) for n in tela_names.values())
+    tela_people = {offices_mod.mp_key(n): {"ime": cyr(given_first(n)), "adresa": f"poslanik/{slug}"}
+                   for slug, n in tela_names.items() if n and named[offices_mod.mp_key(n)] == 1}
     (out / dan_skupstine.LIVE_FILE).write_text(json.dumps(dan_skupstine.publish(
-        root, NEWEST_, dt.datetime.now(ZoneInfo("Europe/Belgrade")).date()), ensure_ascii=False, separators=(",", ":")),
+        root, NEWEST_, dt.datetime.now(ZoneInfo("Europe/Belgrade")).date(), people=tela_people,
+        order=lambda n: collate(n)), ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8")
     from zailiprotiv import pages_lists
     by_area, lead = pages_lists.render(area_slug=area_slug, common=common, conv_list=conv_list, env=env,

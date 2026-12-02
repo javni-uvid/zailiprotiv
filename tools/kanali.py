@@ -285,8 +285,9 @@ def archive(rows: list[dict], titles: dict[str, str], now: dt.datetime, found: d
 def _recordings(state: dict, days: dict[str, list[dict]], titles: dict[str, str], now: dt.datetime, get,
                 archive_=None, start_odbori=None) -> None:
     """Today's finished events' archive files into the feed's rows (`snimak`), kept in the state (`snimci`) for the days
-    of the feed; a committee's new file starts **odbori** (its page at the Assembly: the notice, the minutes), at most
-    once an hour, later where an hour has not passed."""
+    of the feed; a committee's new file starts **odbori** (its page at the Assembly: the notice, the minutes; who sits
+    on each committee; the notices' agendas), at most once an hour, later where an hour has not passed; and the first
+    reading of a day starts it too."""
     found = {k: v for k, v in (state.get("snimci") or {}).items() if k[:10] in days}
     today = min(days) if days else ""
     try:
@@ -296,6 +297,8 @@ def _recordings(state: dict, days: dict[str, list[dict]], titles: dict[str, str]
         new = {}
     if any(e["id"] in new and e.get("telo") for e in days.get(today, [])):
         state["odbori_pending"] = True
+    if state.get("odbori_dan") != today:  # once a day too: the committees' members and the notices (2 Dec 2026)
+        state["odbori_pending"], state["odbori_dan"] = True, today
     found.update(new)
     state["snimci"] = found
     for evs in days.values():

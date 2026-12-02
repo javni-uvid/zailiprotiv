@@ -12,7 +12,7 @@ from zailiprotiv.cli import common
 from zailiprotiv.cli.common import _pending, _shrunk, file_name  # noqa: F401 (the tests use them)
 from zailiprotiv.cli.assembly import (
     adopted, download, in_procedure, index, linked, members_cmd, memoranda, mp_years_cmd, notes_of_debate,
-    kalendar_cmd, odbori_cmd, offices_cmd, photos_cmd, poslovnik_cmd, unread, votes,
+    kalendar_cmd, odbori_cmd, pozivi_cmd, offices_cmd, photos_cmd, poslovnik_cmd, unread, votes,
 )
 from zailiprotiv.cli.recordings import (
     arhiva_cmd, glas_dan_cmd, govor_cmd, prepis_cmd, tacnost_cmd, uzivo_pull, videos_cmd,
@@ -204,12 +204,17 @@ def main(argv: list[str] | None = None) -> int:
     p = commands.add_parser("offices", help="offices in the Assembly (Speaker, deputies, committees, delegations) "
                                             "→ data/<N>/offices.json, and its news → data/vesti.json")
     p.add_argument("--unread", action="store_true", help="only say which bodies' members were not read; nothing is asked")
+    p.add_argument("--tela", action="store_true", help="read the committees' and delegations' pages now")
     p.set_defaults(run=offices_cmd)
     p = commands.add_parser("kalendar", help="the Assembly's calendar of events → data/<N>/kalendar.json")
     p.add_argument("--from", dest="start", default="", help="first day (YYYY-MM-DD; a week back by default)")
     p.add_argument("--to", dest="end", default="", help="last day (three weeks ahead by default)")
     p.add_argument("--count", action="store_true", help="only say how many answers the span would ask")
     p.set_defaults(run=kalendar_cmd)
+    p = commands.add_parser("pozivi", help="the agenda of each committee sitting's notice → data/<N>/pozivi.json")
+    p.add_argument("--most", type=int, default=40, help="read at most this many notices in a run")
+    p.add_argument("--todo", action="store_true", help="only say how many notices are not read yet")
+    p.set_defaults(run=pozivi_cmd)
     p = commands.add_parser("odbori", help="the committees' sittings of a convocation → data/<N>/odbori.json")
     p.add_argument("--recent", type=int, default=14, help="read again the sittings of the last N days")
     p.add_argument("--count", action="store_true", help="only read the listing and say how many sittings would be read")

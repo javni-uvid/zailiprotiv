@@ -2,6 +2,8 @@
 # the newest convocation (committees sit by day; minutes and reports come later, so the last two weeks are read again);
 # by hand for another one, or with "count" to learn how many pages a first reading would ask before asking them.
 # The live page's list of the day takes each sitting's page, recording and minutes from it (mikrofon-skupstina.json; 2 Dec 2026).
+# Each run also reads who sits on each committee (offices --tela) and the agendas of the notices not read yet (pozivi);
+# the logging (tools/kanali.py) starts it when a committee's sitting is over, and once a day (2 Dec 2026).
 name: odbori
 
 on:
@@ -49,6 +51,19 @@ jobs:
           case "${IN_CONVOCATION}" in 14|15) ;; *) echo "::error::odbori: no listing for convocation ${IN_CONVOCATION}"; exit 1 ;; esac
           pip install uv==0.13.9 && uv sync --frozen
           uv run zailiprotiv --convocation "${IN_CONVOCATION}" odbori ${IN_COUNT} --again "${IN_AGAIN}"
+      - name: Who sits on each committee, read now (offices.py; 2 Dec 2026, the Fifteenth's committees elect their chairs)
+        if: ${{ !inputs.count }}
+        run: uv run zailiprotiv offices --tela || echo "::warning::offices gave an error: nothing of this reading is kept"
+      - name: The agendas of the notices not read yet (pozivi.py; scanned ones by OCR)
+        if: ${{ !inputs.count }}
+        env:
+          IN_CONVOCATION: ${{ inputs.convocation || '15' }}
+        run: |
+          case "${IN_CONVOCATION}" in 14|15) ;; *) exit 1 ;; esac
+          if [ "$(uv run zailiprotiv --convocation "${IN_CONVOCATION}" pozivi --todo)" != "0" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-srp >/dev/null
+            uv run zailiprotiv --convocation "${IN_CONVOCATION}" pozivi || echo "::warning::pozivi gave an error"
+          fi
       - name: Commit
         if: ${{ !inputs.count }}
         env:
@@ -57,6 +72,17 @@ jobs:
         run: |
           case "${IN_CONVOCATION}" in 14|15) ;; *) exit 1 ;; esac
           git add "data/${IN_CONVOCATION}/odbori.json"
-          git diff --cached --quiet && exit 0
-          sh tools/predaj.sh "The committees' sittings as the Assembly lists them (convocation ${IN_CONVOCATION})"
+          [ ! -f "data/${IN_CONVOCATION}/pozivi.json" ] || git add "data/${IN_CONVOCATION}/pozivi.json"
+          sent=0
+          if ! git diff --cached --quiet; then
+            sh tools/predaj.sh "The committees' sittings and their notices' agendas (convocation ${IN_CONVOCATION})"
+            sent=1
+          fi
+          # The members apart: the hourly **votes** writes the same files, and a conflict loses only this reading
+          git add data/15/offices.json data/vesti.json
+          if ! git diff --cached --quiet; then
+            if sh tools/predaj.sh "Who sits on each committee, read after a sitting"; then sent=1
+            else echo "::warning::the committees' members not sent: read again by the next run"; fi
+          fi
+          [ "$sent" = 1 ] || exit 0
           gh workflow run pages.yml --ref main || true  # sent: the site anew (bash -e stops above when not)
