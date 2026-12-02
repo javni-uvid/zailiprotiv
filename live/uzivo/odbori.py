@@ -52,7 +52,6 @@ WORDS = {
     "st_uzivo": "uživo", "st_zavrsena": "završena", "st_zakazana": "zakazana",
     "at": "zakazana za {}",
     "sitting": "sednica",
-    "hall_here": "↑ sala",
     "recording": "snimak ↗", "youtube": "YouTube ↗",
     "bills": "Na dnevnom redu:",
     "other": "Ostalo u kalendaru",
@@ -247,7 +246,7 @@ def _links(ev: dict, st: str, *, cyr: bool, site: str, played: bool = False) -> 
     a = lambda href, key: f'<a href="{escape(href)}">{_w(key, cyr)}</a>'
     out = []
     if ev.get("vrsta") == "sala":
-        return f'<a href="#sadrzaj">{_w("hall_here", cyr)}</a>'
+        return ""
     if not played and st == "zavrsena":
         if ev.get("snimak") and not ev["snimak"].startswith(ARCHIVE):
             out.append(a(ev["snimak"], "recording"))
@@ -302,12 +301,14 @@ def _next_hour(rows: list[tuple[dict, str]]) -> str:
 def row(ev: dict, st: str, *, cyr: bool, site: str, stream: str = "", video: str = "", plain: str = "",
         nx: bool = False, with_hour: bool = True) -> str:
     """One event: its hour, above its short name what is news of it ("uživo", "završena") and its kind where the list
-    does not say it (`plain`, the kind said once), the player's button where there is one (`go`); opened, the full
-    name, which sitting, the room, and the links that stand in for the player. `nx`: what comes next."""
-    x = [_src(ev["mesto"], cyr)] if ev.get("mesto") else []
-    if not ev.get("sat") and ev.get("kada"):
-        x.append(_src(ev["kada"], cyr))
+    does not say it (`plain`, the kind said once), the player's button where there is one (`go`), and under the name,
+    quiet, our pages of the bills on its agenda or its recording elsewhere. It does not open (2 Dec 2026, the maintainer:
+    "nema potrebe da mozemo otvorati odbore samo da bi videli ime i salu, skloni tu opciju"): the full name and which
+    sitting only for screen readers, in place of the short name; no room. `nx`: what comes next."""
     button = go(ev, st, cyr=cyr, stream=stream, video=video)
+    short, full = _name(ev, cyr), _full(ev, cyr)
+    name = short if full == short else f'<span aria-hidden="true">{short}</span><span class="sr">{full}</span>'
+    links = _links(ev, st, cyr=cyr, site=site, played=bool(button))
     k = []
     if st in ("uzivo", "zavrsena"):
         k.append(f'<b class="dsk-{st}">{_w("st_" + st, cyr)}</b>')
@@ -315,14 +316,9 @@ def row(ev: dict, st: str, *, cyr: bool, site: str, stream: str = "", video: str
         k.append(_w("kind_" + ev["vrsta"], cyr))
     head = ((f'<span class="h">{hour(ev)}</span>' if with_hour else "")
             + f'<span class="n">' + (f'<span class="k">{" · ".join(k)}</span>' if k else "")
-            + f'<b>{_name(ev, cyr)}</b></span>{button}')
+            + f'<b>{name}</b>' + (f'<span class="dsk-z">{links}</span>' if links else "") + f'</span>{button}')
     cls = f"dsk-e dsk-{st}" + (" dsk-nx" if nx else "")
-    links, full = _links(ev, st, cyr=cyr, site=site, played=bool(button)), _full(ev, cyr)
-    if not links and not x and full == _name(ev, cyr):  # nothing more to open: no sign that it opens (2 Dec 2026)
-        return f'<li class="{cls}"><div class="dsk-r">{head}</div></li>'
-    return (f'<li class="{cls}"><details><summary>{head}</summary><div class="dsk-o"><p class="t">{full}</p>'
-            + (f'<p class="x">{" · ".join(x)}</p>' if x else "") + (f'<p class="l">{links}</p>' if links else "")
-            + '</div></details></li>')
+    return f'<li class="{cls}"><div class="dsk-r">{head}</div></li>'
 
 
 def _other(events: list[dict], cyr: bool) -> str:
@@ -411,8 +407,6 @@ def top(today: list[tuple[dict, str]], later: tuple[str, list[dict]] | None, *, 
         x = [_w("kind_" + e["vrsta"], cyr)]
         if e.get("sat"):
             x.append(_w("at", cyr, hour(e)))
-        if e.get("mesto"):
-            x.append(_src(e["mesto"], cyr))
         return (f'<div class="dsk-top dsk-live"><p class="k">{_w("live_now", cyr)}</p><p class="nm">{_full(e, cyr)}</p>'
                 f'<p class="x">{" · ".join(x)}</p>{go(e, "uzivo", cyr=cyr, stream=(live or {}).get(e["id"], ""))}'
                 f'<p class="l">{_links(e, "uzivo", cyr=cyr, site=site, played=bool(go(e, "uzivo", cyr=cyr, stream=(live or {}).get(e["id"], ""))))}</p></div>')
