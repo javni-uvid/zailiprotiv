@@ -151,8 +151,9 @@ def _sitting(s: dict, bill_pages: dict[str, str]) -> dict:
     return {k: v for k, v in out.items() if v}
 
 
-def load(data: Path, conv: str) -> dict[str, list[dict]]:
-    """`day_events` from a convocation's files under data/ (kalendar.json, odbori.json, procedure.json)."""
+def load(data: Path, conv: str, calendar: dict | None = None) -> dict[str, list[dict]]:
+    """`day_events` from a convocation's files under data/ (kalendar.json, odbori.json, procedure.json); `calendar`, the
+    events as kalendar.json keeps them, in place of the file's (tools/kanali.py, a fresher reading)."""
     def read(name: str) -> dict:
         try:
             return json.loads((data / conv / name).read_text(encoding="utf-8"))
@@ -161,7 +162,9 @@ def load(data: Path, conv: str) -> dict[str, list[dict]]:
     proc = read("procedure.json").get("bills") or {}
     slugs = bill_slugs(proc)
     pages = {b["bill_file"]: f"predlog/{slugs[pdf]}" for pdf, b in proc.items() if b.get("bill_file")}
-    return day_events(read("kalendar.json").get("events") or {}, read("odbori.json").get("sittings") or {},
+    if calendar is None:
+        calendar = read("kalendar.json").get("events") or {}
+    return day_events(calendar, read("odbori.json").get("sittings") or {},
                       short=short_names(data), bill_pages=pages)
 
 

@@ -299,3 +299,27 @@ rrr.sz.xlcdn.com answers); GitHub's runner reads it as before (the branch `belez
   small workflow of its own that only reads the channels and writes the state (the logging's loop without the CSV),
   or the edge worker (`live/edge/`) reading the broadcaster's page, which Cloudflare reaches; the second needs no
   branch and no GitHub limit, and is the one proposed.
+- **Today's and tomorrow's events from the logging's state too, read every ten minutes** (2 Dec 2026, the maintainer, at
+  10.20 on the live page: "zasto nemamo konferencije za novinare tu?", and then: "moramo praviti redovna citanja da bi
+  uhvatili konferencije"; the conductor chose the way among the worker's proposals). Measured: the calendar had last
+  been read on 1 Dec at 09:07 UTC (GitHub's schedule hours late or skipped, 1 and 2 Dec), so a press conference
+  announced after it (2 Dec, 12.00) and a committee's new sitting at 15.00 were not on the page. The way through main is
+  too long even when on time: **pages** takes 7 to 12 minutes and the service asks the site's file every half hour, 25 to
+  55 minutes. So the logging's run reads the calendar every ten minutes and puts today's and tomorrow's events into
+  `stanje.json` (`kalendar`: {"read", "dani"}, built as the site's file is, `dan_skupstine.load` over main's files), which
+  the service reads every two minutes anyway for the channels: an event announced comes to the page in at most some
+  twelve minutes. While that reading is under 20 minutes old (STATE_FRESH) its list of a day is the day's (`Today.day`):
+  an event the site's file has too is taken as the site's file has it (its sitting's page, recording, minutes), a
+  sitting the site's file has without a calendar entry is kept after them, an event gone from the calendar goes; older,
+  or not there, the site's file alone, as before. The state is read from 7 to 22 o'clock on every day now, not only on
+  a day the site's file has something on (its two days are what may bring the day's first event); still 30 requests an
+  hour at most.
+- **The logging's state has no stop day** (2 Dec 2026, the conductor, under the same word of the maintainer's, who is
+  told the chain is now lasting). The lines (`kanali.csv`, `kalendar.csv`) stop after 14 Dec as before; the state, the
+  service's source for the channels and the calendar, goes on, and the point above on a lasting source is settled so
+  (the edge worker stays the way should GitHub's runner ever not do). It costs one of GitHub's runners all the time
+  (the repository is public: no minutes are paid), a commit to `belezenje` some every ten minutes in the window
+  (07:00–20:50 in Belgrade, weekdays; it opened at 08:00 until now), and the Assembly one small answer (today and 14 days
+  on) every ten minutes. When it stops, the page falls back to the site's file within 20 minutes and stays right; the
+  hourly **health** opens an issue when, on a weekday in the window, the state's calendar reading is over half an hour
+  old. `gh workflow disable kanali` stops it all.

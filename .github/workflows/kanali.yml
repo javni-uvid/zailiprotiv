@@ -1,6 +1,9 @@
 # Logging what the broadcaster's channels show and what the Assembly's calendar announces (tools/kanali.py), every five
-# minutes on weekdays, onto the branch `belezenje` only (never main, never merged). It stops by itself after STOP
-# (14 Dec 2026), here and in tools/kanali.py: renewing it is changing both. A line is written only on a change.
+# minutes on weekdays, onto the branch `belezenje` only (never main, never merged). A line is written only on a change,
+# and none after STOP (14 Dec 2026, in tools/kanali.py). The state (`stanje.json`) is the live page's feed, with no stop
+# day (2 Dec 2026, the maintainer: "moramo praviti redovna citanja da bi uhvatili konferencije"): the channels' titles
+# and today's and tomorrow's events from the calendar, read every ten minutes; on a change in the calendar the run
+# starts **kalendar**, which writes main and builds the site.
 # One run reads for up to five and a half hours and then starts the next itself (1 Dec 2026: GitHub's ten-minute
 # schedule ran once that day, ten hours late), so one start, by hand or by the schedule, keeps it going; the schedule
 # is only there to start it again should the chain break. `gh workflow disable kanali` stops it at once.
@@ -19,35 +22,26 @@ concurrency:
   group: kanali
   cancel-in-progress: false
 
-env:
-  STOP: "2026-12-14"
-
 jobs:
   log:
     runs-on: ubuntu-latest
     timeout-minutes: 350  # the loop's LONGEST (330) and the setting up
     steps:
-      - name: Past the stop day?
-        id: when
-        run: |
-          if [ "$(date -u +%F)" \> "${STOP}" ]; then echo "::notice::kanali: past ${STOP}, nothing logged"; echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        if: steps.when.outputs.go == 'yes'
         with:
           ref: main
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        if: steps.when.outputs.go == 'yes'
         with:
           ref: belezenje
           path: b
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
-        if: steps.when.outputs.go == 'yes'
         with:
           python-version: "3.12"
       - name: Log, every five minutes while the window is open, each change sent
         id: loop
-        if: steps.when.outputs.go == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}  # only to start kalendar on a change in the calendar (gh workflow run)
         run: |
           pip install uv==0.13.9 && uv sync --frozen
           uv run python tools/kanali.py petlja b

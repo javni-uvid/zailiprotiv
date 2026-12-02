@@ -459,3 +459,41 @@ def test_a_stream_is_on_by_the_answer_after_its_redirect():
                       ("https://w1.cdn.jetstre.am/s/vod/_definst_/sz/VDO-X-404.mp4/playlist.m3u8", "404"), (None, "")):
         assert skupstina.stream_on("nsOdbor4", opener=Opener(end)) == said
     assert skupstina.stream_on("nsZasedanje1") == ""  # a name not among the known ones is never asked
+
+
+def test_todays_events_from_the_loggings_fresher_reading_of_the_calendar(monkeypatch):
+    # 2 Dec 2026, the maintainer: "moramo praviti redovna citanja da bi uhvatili konferencije"; a conference announced
+    # in the morning came to the site's file hours later, the runner reads the calendar every ten minutes
+    import json
+    import time as _t
+
+    from uzivo import config, skupstina
+    site = {"2026-12-02": [{"id": "a", "vrsta": "odbor", "sat": "09:30", "telo": "Одбор за финансије", "naslov": "x",
+                            "stranica": "https://www.parlament.gov.rs/s1"},
+                           {"id": "odbor-7", "vrsta": "odbor", "naslov": "z", "stranica": "https://www.parlament.gov.rs/s7"},
+                           {"id": "gone", "vrsta": "odbor", "sat": "15:00", "naslov": "w"}],
+            "2026-12-07": [{"id": "n", "vrsta": "odbor", "sat": "10:00", "naslov": "n"}]}
+    read = [_t.time() - 300]
+    state = lambda: json.dumps({"channels": {"Konferencije1": ["конференција за новинаре народне посланице Нине Кубуровић", "200"]},
+                                "read": datetime.fromtimestamp(_t.time(), TZ).isoformat(),
+                                "kalendar": {"read": datetime.fromtimestamp(read[0], TZ).isoformat(), "dani": {
+                                    "2026-12-02": [{"id": "a", "vrsta": "odbor", "sat": "09:30", "naslov": "x"},
+                                                   {"id": "k", "vrsta": "konferencija", "sat": "12:00",
+                                                    "naslov": "конференција за новинаре народне посланице Нине Кубуровић"}],
+                                    "2026-12-03": []}}})
+    t = skupstina.Today(fetch_site=lambda: json.dumps({"dani": site}), fetch_channels=state, check_stream=lambda n: "200")
+    monkeypatch.setattr(config, "SHOW_ASSEMBLY", True)
+    t.read_events()
+    at = datetime(2026, 12, 2, 12, 5, tzinfo=TZ)
+    assert t.wanted(datetime(2026, 12, 3, 10, 0, tzinfo=TZ))  # the state is read on a day with nothing too: it brings days
+    t.read_channels(at)
+    w = t.what({"stanje": "nema_prenosa"}, now=at.timestamp())
+    # the site's row where it has the event (its sitting's page), the new conference, the site's sitting the calendar
+    # lacks; the event gone from the calendar is gone
+    assert [e["id"] for e in w["danas"]] == ["a", "k", "odbor-7"] and w["danas"][0]["stranica"].endswith("/s1")
+    assert w["uzivo"] == {"k": "nsKonf"}  # its channel joined by the title
+    assert w["dalje"][0] == "2026-12-07"  # tomorrow is empty by the fresher word
+    read[0] = _t.time() - 1300  # the runner's reading of the calendar older than 20 minutes: the site's file alone
+    t.asked_at = 0
+    t.read_channels(at)
+    assert [e["id"] for e in t.what({}, now=at.timestamp())["danas"]] == ["a", "odbor-7", "gone"]

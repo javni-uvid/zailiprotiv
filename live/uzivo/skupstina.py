@@ -4,7 +4,11 @@ nothing of it is written under /data.
 
 Two things are kept, each by a thread of its own, so that neither ever holds a page up:
 - the days' events, from the site's file (config.ASSEMBLY_URL, zailiprotiv.dan_skupstine.publish), asked for at the
-  start and every half hour; the last good copy stays when it does not come;
+  start and every half hour; the last good copy stays when it does not come. Today's and tomorrow's, fresher, from the
+  logging's state too (2 Dec 2026, the maintainer: "moramo praviti redovna citanja da bi uhvatili konferencije"): the
+  runner reads the calendar every ten minutes and puts the two days there as the site's file has them (`kalendar`);
+  while that reading is under STATE_FRESH old its list of a day is the day's (`day`), each event the site's file has
+  too as the site's file has it, and a sitting the calendar lacks from the site's file; older, the site's file alone;
 - the titles the broadcaster's channels show (config.CHANNELS_URL), only on a day with a committee, a hearing or a
   conference, from 7 to 22 o'clock. By default the logging's state on the branch `belezenje` (2 Dec 2026: from this
   computer www.videonet.co.rs takes no connection; GitHub's runner reads it every five minutes, tools/kanali.py), asked
@@ -51,6 +55,20 @@ def channels(page: str) -> dict[str, str]:
     for name, title in re.findall(r"<br>\s*([^<]+?)\s*<br>\s*<div[^>]*class=\"style\w+\"[^>]*>(.*?)</div>", page, re.S):
         out[" ".join(name.split())] = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", title)).split())
     return out
+
+
+def feed(body: str) -> tuple[dict[str, list[dict]], float] | None:
+    """The logging's state's `kalendar`: today's and tomorrow's events by day, and when the runner read the calendar;
+    None where the body has none (the broadcaster's page, or a state before 2 Dec 2026)."""
+    if not body.lstrip().startswith("{"):
+        return None
+    got = json.loads(body)
+    cal = got.get("kalendar") if isinstance(got, dict) else None
+    if not isinstance(cal, dict) or not isinstance(cal.get("dani"), dict):
+        return None
+    days = {d: [e for e in evs if isinstance(e, dict) and e.get("id")] for d, evs in cal["dani"].items()
+            if isinstance(evs, list)}
+    return days, datetime.fromisoformat(str(cal.get("read", ""))).timestamp()
 
 
 def parse(body: str) -> tuple[dict[str, tuple[str, str]], float | None]:
@@ -107,6 +125,8 @@ class Today:
     def __init__(self, tz: str = config.TZ, fetch_site=None, fetch_channels=None, check_stream=None) -> None:
         self.tz = ZoneInfo(tz)
         self.days: dict[str, list[dict]] = {}
+        self.fresh_days: dict[str, list[dict]] = {}  # today's and tomorrow's from the logging's state (`feed`)
+        self.fresh_at = 0.0  # when the runner read the calendar for them
         self.titles: dict[str, str] = {}
         self.answers: dict[str, str] = {}  # each channel's stream's answer: the logging's, then our own (stream_on)
         self.read_at = 0.0  # when the channels were read well: by the runner (the state) or here (the page)
@@ -127,9 +147,28 @@ class Today:
         except Exception as exc:  # the last good copy stays
             log.warning("events not fetched (%s)", exc)
 
+    def day(self, day: str) -> list[dict]:
+        """A day's events: the logging's fresh reading of the calendar where it has the day, each event the site's file
+        has too as the site's file has it (with its sitting's page, recording, minutes), and the site's sittings the
+        calendar does not list after them; otherwise the site's file."""
+        site = self.days.get(day, [])
+        if time.time() - self.fresh_at > STATE_FRESH or day not in self.fresh_days:
+            return site
+        by_id = {e["id"]: e for e in site}
+        rows = [by_id.get(e["id"], e) for e in self.fresh_days[day]]
+        pages = {e.get("stranica") for e in rows if e.get("stranica")}
+        ids = {e["id"] for e in rows}
+        return rows + [e for e in site if e["id"].startswith("odbor-") and e["id"] not in ids
+                       and e.get("stranica") not in pages]
+
+    def all_days(self) -> dict[str, list[dict]]:
+        return {**self.days, **{d: self.day(d) for d in self.fresh_days}}
+
     def wanted(self, now: datetime) -> bool:
-        """Whether the channels are worth reading now: a day with any event, in the day's hours."""
-        return HOURS[0] <= now.hour < HOURS[1] and has_events(self.days.get(now.date().isoformat(), []))
+        """Whether the channels are worth reading now: in the day's hours, a day with any event, or always where the
+        source is the logging's state (it carries the day's events too: a conference announced in the day comes so)."""
+        return HOURS[0] <= now.hour < HOURS[1] and (
+            config.CHANNELS_URL.startswith("https://api.github.com/") or has_events(self.day(now.date().isoformat())))
 
     def read_channels(self, now: datetime | None = None) -> None:
         now = now or datetime.now(self.tz)
@@ -140,7 +179,15 @@ class Today:
         if clock - self.asked_at >= every - 5:
             self.asked_at = clock
             try:
-                got, read = parse(self._channels())
+                body = self._channels()
+                got, read = parse(body)
+                try:
+                    fresh = feed(body)
+                except (ValueError, TypeError) as exc:
+                    log.warning("the state's calendar not read (%s)", exc)
+                    fresh = None
+                if fresh:
+                    self.fresh_days, self.fresh_at = fresh
                 self.titles = {k: v[0] for k, v in got.items()}
                 self.answers = {k: v[1] for k, v in got.items()}
                 self.read_at, self.fresh = (read, STATE_FRESH) if read is not None else (clock, CHANNELS_FRESH)
@@ -153,7 +200,7 @@ class Today:
         none."""
         if time.time() - self.read_at > self.fresh:
             return
-        events = self.days.get(now.date().isoformat(), [])
+        events = self.day(now.date().isoformat())
         named = odbori.from_channels([(now, ch, t, "") for ch, t in self.titles.items()], now, events)
         channel = {v: k for k, v in odbori.STREAMS.items()}
         for name in sorted({s for s in named.values() if s}):
@@ -187,9 +234,9 @@ class Today:
             return None
         at = datetime.fromtimestamp(now or time.time(), self.tz)
         day = at.date().isoformat()
-        today = self.days.get(day, [])
+        today = self.day(day)
         on_air = snap.get("stanje") not in (None, "nema_prenosa", "nepoznato")
-        return {"dan": day, "sada": at.timestamp(), "danas": today, "dalje": odbori.next_day(self.days, day),
+        return {"dan": day, "sada": at.timestamp(), "danas": today, "dalje": odbori.next_day(self.all_days(), day),
                 "uzivo": self.live(at, today), "video": video if on_air else ""}
 
     def mark(self, what: dict | None) -> str:

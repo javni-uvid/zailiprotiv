@@ -1,11 +1,19 @@
 """Logging what the broadcaster's channels show and what the Assembly's calendar announces, to learn how far either
 can be trusted before anything is built on them (30 Nov 2026, the maintainer: "uradi bilo koji posao koji nam
-postavlja temelj (informacije, belezenje itd) ali nista na interfejsu"). Run by the **kanali** workflow every ten
-minutes on weekdays, until 14 Dec 2026 (STOP below) unless renewed; it writes on the branch `belezenje` only.
+postavlja temelj (informacije, belezenje itd) ali nista na interfejsu"). Run by the **kanali** workflow every five
+minutes on weekdays; the lines until 14 Dec 2026 (STOP below) unless renewed; it writes on the branch `belezenje` only.
 
     uv run python tools/kanali.py beleži <folder>     # one reading: lines appended only where something changed
     uv run python tools/kanali.py petlja <folder>     # readings every five minutes, sent to the branch (the workflow)
     uv run python tools/kanali.py sažetak <folder>    # what a week of lines says
+    uv run python tools/kanali.py dovod <folder>      # one reading of the calendar's feed alone, to look at
+
+The same run is the live page's feed (2 Dec 2026, the maintainer: "moramo praviti redovna citanja da bi uhvatili
+konferencije"): the calendar for today and the next 14 days is read every ten minutes (one answer), and `stanje.json`
+carries today's and tomorrow's events as the site's `mikrofon-skupstina.json` gives them (`kalendar`: {"read", "dani"}),
+read by the live service every two minutes (live/uzivo/skupstina.py); on a change in the calendar the **kalendar**
+workflow is started, which writes main and builds the site. The feed has no stop day; the lines (`kanali.csv`,
+`kalendar.csv`) stop after STOP as they always did.
 
 The folder holds `kanali.csv` (time in UTC, channel, title the channel shows, the stream's answer: 200, 404 or empty
 when no title) and `kalendar.csv` (time, day, hour as written, kind, title, "added" or "removed"), and `stanje.json`,
@@ -26,12 +34,14 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-STOP = "2026-12-14"  # the last day it logs, unless renewed (here and in the workflow)
+STOP = "2026-12-14"  # the last day the lines are written, unless renewed; the state (the live page's feed) goes on
 # One run of the workflow reads every STEP seconds while the window is open on a weekday (1 Dec 2026: GitHub started the
 # ten-minute schedule once in a day, and that one ten hours late; its hourly ones ran two or three times a day). A run
 # lasts at most LONGEST (a job ends at six hours) and then starts the next one itself, overnight too, so one start keeps
-# it going until STOP. The branch gets the state at least every SEND_EVERY seconds, so that a quiet day is seen read.
-WINDOW = (dt.time(7, 0), dt.time(19, 50))  # UTC: 08:00–20:50 in Belgrade (winter)
+# it going (no stop day since 2 Dec 2026: it is the live page's feed). The branch gets the state at least every SEND_EVERY seconds, so that a quiet day is seen read.
+WINDOW = (dt.time(6, 0), dt.time(19, 50))  # UTC: 07:00–20:50 in Belgrade (winter)
+CAL_EVERY = 600  # the calendar read every ten minutes (2 Dec 2026; until then once a day)
+TZ = "Europe/Belgrade"
 STEP = 300
 LONGEST = 5 * 3600 + 30 * 60
 SEND_EVERY = 600  # the live page counts a state older than 20 minutes for nothing (live/uzivo/skupstina.py)
@@ -77,13 +87,11 @@ def _append(path: Path, head: list[str], rows: list[list[str]]) -> None:
         w.writerows(rows)
 
 
-def log(folder: Path, now: dt.datetime | None = None, get=_get, calendar=None) -> int:
-    """One reading. Returns the number of lines written."""
+def log(folder: Path, now: dt.datetime | None = None, get=_get, calendar=None, feed=None, changed=None) -> int:
+    """One reading. Returns the number of lines written, and one more where the live page's feed changed."""
     import time
     now = now or dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
-    if now.date().isoformat() > STOP:
-        print(f"kanali: past {STOP}, nothing logged (renew STOP here and in the workflow)")
-        return 0
+    lines_too = now.date().isoformat() <= STOP
     folder.mkdir(parents=True, exist_ok=True)
     state_path = folder / "stanje.json"
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
@@ -100,31 +108,50 @@ def log(folder: Path, now: dt.datetime | None = None, get=_get, calendar=None) -
         if old.get(name) != [title, answer]:
             lines.append([t, name, title, answer])
         old[name] = [title, answer]
-    _append(folder / "kanali.csv", ["vreme", "kanal", "naslov", "prenos"], lines)
+    if lines_too:
+        _append(folder / "kanali.csv", ["vreme", "kanal", "naslov", "prenos"], lines)
     state["channels"] = old
     state["read"] = t  # the last reading, changed or not
-    written = len(lines)
+    written = len(lines) if lines_too else 0
     today = now.date().isoformat()
-    if state.get("calendar_day") != today:  # once a day
-        events = (calendar or _calendar)(now.date())
-        keys = {f"{e['day']}|{e['when']}|{e['kind']}|{e['title']}" for e in events}
-        before = set(state.get("events", []))
-        rows = [[t, *k.split("|", 3), "added"] for k in sorted(keys - before)]
-        rows += [[t, *k.split("|", 3), "removed"] for k in sorted(before - keys) if k.split("|", 1)[0] >= today]
-        _append(folder / "kalendar.csv", ["vreme", "dan", "sat", "vrsta", "naslov", "promena"], rows)
-        state["events"], state["calendar_day"] = sorted(keys), today
-        written += len(rows)
+    last = state.get("calendar_read", "")
+    if not last or (now - dt.datetime.fromisoformat(last)).total_seconds() >= CAL_EVERY - 5:
+        try:
+            events = (calendar or _calendar)(now.date())
+        except Exception as e:  # the feed ages and the live page goes back to the site's file (live/uzivo/skupstina.py)
+            print(f"::warning::kanali: the calendar not read ({e})", flush=True)
+            events = None
+        if events is not None:
+            keys = {f"{e['day']}|{e['when']}|{e['kind']}|{e['title']}" for e in events}
+            before = {k for k in state.get("events", []) if k.split("|", 1)[0] >= today}
+            keys_ahead = {k for k in keys if k.split("|", 1)[0] >= today}
+            rows = [[t, *k.split("|", 3), "added"] for k in sorted(keys_ahead - before)]
+            rows += [[t, *k.split("|", 3), "removed"] for k in sorted(before - keys_ahead)]
+            if lines_too:
+                _append(folder / "kalendar.csv", ["vreme", "dan", "sat", "vrsta", "naslov", "promena"], rows)
+                written += len(rows)
+            if rows and "events" in state:  # not on the very first reading: main is written and the site built anew
+                (changed or _start_kalendar)()
+            state["events"], state["calendar_day"], state["calendar_read"] = sorted(keys), today, t
+            try:
+                days = (feed or _feed)(events, now)
+            except Exception as e:  # the feed's old reading stays and ages
+                print(f"::warning::kanali: the feed not made ({e})", flush=True)
+                days = None
+            if days is not None:
+                if days != (state.get("kalendar") or {}).get("dani"):
+                    written += 1
+                state["kalendar"] = {"read": t, "dani": days}
     state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(f"kanali: {written} lines")
     return written
 
 
 def opens(now: dt.datetime) -> dt.datetime | None:
-    """When the window is next open from `now` (`now` itself while it is open); None past STOP."""
+    """When the window is next open from `now` (`now` itself while it is open). No stop day: the run is the live page's
+    feed too (2 Dec 2026); `gh workflow disable kanali` stops it."""
     day = now.date()
     for _ in range(8):
-        if day.isoformat() > STOP:
-            return None
         start = dt.datetime.combine(day, WINDOW[0], dt.timezone.utc)
         end = dt.datetime.combine(day, WINDOW[1], dt.timezone.utc)
         if day.weekday() < 5 and now < end:
@@ -135,8 +162,7 @@ def opens(now: dt.datetime) -> dt.datetime | None:
 
 def loop(folder: Path, send, clock=None, sleep=None, read=None) -> bool:
     """One run: wait for the window, read every STEP seconds while it is open, send what changed (and the state at least
-    every SEND_EVERY), for at most LONGEST. Returns whether a next run is needed (the window, or the next one, is still
-    ahead before STOP)."""
+    every SEND_EVERY), for at most LONGEST. Returns whether a next run is needed (always, as the feed has no stop day)."""
     import time
     clock = clock or (lambda: dt.datetime.now(dt.timezone.utc).replace(microsecond=0))
     sleep = sleep or time.sleep
@@ -176,6 +202,55 @@ def _send(folder: Path):
         if r.returncode:
             print("::warning::kanali: not sent this time; the next send tries again", flush=True)
     return send
+
+
+def _start_kalendar() -> None:
+    """The **kalendar** workflow started, which writes main and builds the site (where a token is given: the workflow)."""
+    import subprocess
+    if not os.environ.get("GH_TOKEN"):
+        print("kanali: the calendar changed (no token here: kalendar not started)", flush=True)
+        return
+    r = subprocess.run(["gh", "workflow", "run", "kalendar.yml", "--ref", "main"], check=False)
+    print(f"kanali: the calendar changed, kalendar {'started' if r.returncode == 0 else 'NOT started'}", flush=True)
+
+
+def feed(events: list[dict], now: dt.datetime, data: Path | None = None) -> dict[str, list[dict]]:
+    """Today's and tomorrow's events (Belgrade's days) as the site's `mikrofon-skupstina.json` gives them
+    (dan_skupstine.load), from this reading of the calendar over the newest convocation's files of main: an event keeps
+    the archive file and video the kept one of the same key has, a conference its groups named word for word. A day with
+    nothing is there too, empty: for the live page this word is the newer one."""
+    from zoneinfo import ZoneInfo
+
+    from zailiprotiv import dan_skupstine, kalendar
+    from zailiprotiv.config import NEWEST
+    data = data or Path(__file__).resolve().parents[1] / "data"
+    conv = str(NEWEST)
+    local = now.astimezone(ZoneInfo(TZ)).date()
+    want = [local.isoformat(), (local + dt.timedelta(days=1)).isoformat()]
+    try:
+        kept = json.loads((data / conv / "kalendar.json").read_text(encoding="utf-8")).get("events") or {}
+    except (OSError, ValueError):
+        kept = {}
+    try:
+        members = json.loads((data / conv / "members.json").read_text(encoding="utf-8")).get("members") or []
+    except (OSError, ValueError):
+        members = []
+    groups = sorted({m.get("group", "") for m in members if m.get("group")})
+    cal = {k: v for k, v in kept.items() if v.get("day") not in want}
+    for e in events:
+        if e.get("day") not in want:
+            continue
+        k = kalendar.key(e)
+        row = {**{f: kept[k][f] for f in ("recording", "youtube") if kept.get(k, {}).get(f)}, **e}
+        if e["kind"] == "konferencija":
+            row["groups"] = kalendar.groups_named(e["title"], groups)
+        cal[k] = row
+    days = dan_skupstine.load(data, conv, calendar=cal)
+    return {d: days.get(d, []) for d in want}
+
+
+def _feed(events: list[dict], now: dt.datetime) -> dict[str, list[dict]]:
+    return feed(events, now)
 
 
 def _calendar(day: dt.date) -> list[dict]:
@@ -251,5 +326,8 @@ if __name__ == "__main__":
                 f.write(f"dalje={'da' if again else 'ne'}" + chr(10))
     elif what == "sažetak":
         print("\n".join(summary(where)))
+    elif what == "dovod":
+        at = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+        print(json.dumps(feed(_calendar(at.date()), at), ensure_ascii=False, indent=1))
     else:
         sys.exit(f"kanali: unknown command {what}")
