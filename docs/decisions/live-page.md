@@ -662,3 +662,11 @@ the facts at the foot, "Linkovi ka zakonima ostaju ali bih ili sklonio ili znant
   makes the facts in `mikrofon-cekanje.json`, whose other parts the page uses (the next sitting, notices, the agenda,
   corrections). The links to our pages of laws in a row stay.
 - On a phone the list of 16 sittings is about 1.75 screens (it was one at the small size).
+
+**A committees' day without the card of the hall's agenda (2 Dec 2026).** The maintainer, 2 Dec 2026, looking at the live
+page on a day of committees: "Dnevni red nema smisla ovde". On a day the hall is not in the calendar and something else
+is (`odbori.quiet`), the card "Dnevni red" (the hall's sitting, "4 od 6 tačaka gotovo") is not drawn (`page.fragment`),
+in the whole page and in the part asked for again (`/deo`) alike; no new words. Nothing hangs on it on such a day: the
+script only counts a press on its line (`live.js`, `#dnevni-red`), the folds keep what is open by id, and `dnevni-red`
+in `steps.py` is the site's anchor of the Rules, not this card. A day with the hall, and a day with nothing announced,
+keep the card. "Kept as they were" above no longer holds for it.

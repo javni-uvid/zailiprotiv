@@ -361,3 +361,20 @@ def test_a_committees_day_has_no_line_on_top_that_the_hall_does_not_sit():
     for w in (None, {**what(), "danas": days()["2026-11-30"] + [hall]}):  # a hall day, or no list: as before
         html = page(snap, cyr=False, site="/", tz=TZ, skupstina=w)
         assert '<span class="pill off">Ne zaseda</span>' in html
+
+
+def test_a_committees_day_has_no_card_of_the_halls_agenda():
+    # 2 Dec 2026, the maintainer, of the hall's agenda on a day of committees: "Dnevni red nema smisla ovde"
+    snap = _last_day()
+    items = [{"n": 1, "tekst": "Izbor", "stanje": "gotova", "izvor": "sajt"},
+             {"n": 2, "tekst": "Predlog zakona o nečemu", "stanje": "na_redu", "izvor": "sajt"}]
+    snap = {**snap, "dnevni_red": {"naslov": "Druga sednica", "tacke": items}}
+    for cyr, word in ((False, "Dnevni red"), (True, "Дневни ред")):
+        html = page(snap, cyr=cyr, site="/", tz=TZ, skupstina=what())
+        assert 'id="dnevni-red"' not in html and f"<b>{word}</b>" not in html
+        assert 'id="deo"' in html and 'id="danas-u-skupstini"' in html  # the part the page asks for again is there
+    hall = {"id": "sala-1", "vrsta": "sala", "sat": "15:00", "naslov": "седница Народне скупштине"}
+    for w in (None, {**what(), "danas": days()["2026-11-30"] + [hall]},  # no list, a hall day, nothing announced: as before
+              {**what(), "danas": [e for e in days()["2026-11-30"] if e["vrsta"] == "ostalo"]}):
+        html = page(snap, cyr=False, site="/", tz=TZ, skupstina=w)
+        assert '<details class="agenda" id="dnevni-red"><summary><b>Dnevni red</b> <span>1 od 2 tačaka gotovo</span>' in html

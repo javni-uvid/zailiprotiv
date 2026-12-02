@@ -243,5 +243,5 @@ the broadcaster silent for three minutes, the list keeps its links and has no "u
 A row's links are only those that stand in for the page's player (the broadcaster's channels where there is no "Gledaj", a
 recording elsewhere where there is no "Snimak") and our pages of the bills on its agenda. On a day the hall does not sit
 and something else is announced, the hall's last day is one line that leads to it, and the line on top that the hall
-does not sit is not shown (`odbori.quiet`). The list is one card, the events grouped by the hour.
+does not sit is not shown, nor the hall's agenda (`odbori.quiet`). The list is one card, the events grouped by the hour.
 Locally, without Docker: `uv run python tools/mikrofon_lokalno.py --port 8097` (`?skripta=1`).
