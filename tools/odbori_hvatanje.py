@@ -390,7 +390,7 @@ def prune(c: Catch) -> None:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--izlaz", required=True)
-    ap.add_argument("--do", default="22:00", help="no new stream after this hour; the ones caught finish")
+    ap.add_argument("--do", default="22:00", help="no new stream after this hour; a stream caught is stopped once it is in a pause")
     ap.add_argument("--saziv", default="15")
     ap.add_argument("--glasovi")
     ap.add_argument("--model")
@@ -429,6 +429,10 @@ def main():
                 c.closed_by_chair = s["kraj"] == "zatvaranje"
             c.pending += c.sit.ended
             c.sit.ended = []
+            if time.time() >= end and c.sit.start is None and c.proc.poll() is None:
+                c.closed_by_chair = True  # past the hour and in a pause: no more of this stream, and no tries
+                c.proc.terminate()
+                c.proc.wait(30)
             stopped = c.proc.poll() is not None
             if stopped and c.retry_at and time.time() >= c.retry_at:
                 c.tries, c.retry_at = c.tries + 1, 0.0
