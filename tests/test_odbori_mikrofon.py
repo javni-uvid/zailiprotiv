@@ -130,11 +130,26 @@ def test_a_day_without_the_hall_says_what_is_on_air_or_next_on_top():
 def test_an_open_row_carries_the_full_name_and_the_links_without_a_player():
     row = odbori.row(days()["2026-11-30"][2], "zavrsena", cyr=False, site="https://zailiprotiv.rs/")
     assert "Odbor za ustavna pitanja i zakonodavstvo, Prva sednica" in row and "<details>" in row
-    for href in ("https://x/odbor2026113013.mp4", "https://x/54125", "https://x/z.pdf", "https://zailiprotiv.rs/predlog/zakon-o-necemu"):
+    for href in ("https://x/odbor2026113013.mp4", "https://zailiprotiv.rs/predlog/zakon-o-necemu"):
         assert f'href="{href}"' in row
+    # only the links that stand in for our player (2 Dec 2026, the maintainer: "Skloni link ka pozivima"; "trebaju
+    # ostati samo linkovi koji zamene plejer kod nas"): no notice, page, minutes or announcement of the Assembly's
+    for href in ("https://x/poziv.pdf", "https://x/54125", "https://x/z.pdf"):
+        assert href not in row
+    assert "poziv" not in row and "zapisnik" not in row and "obaveštenje" not in row
     assert odbori.BROADCASTS not in row and "<video" not in row and "<iframe" not in row  # over: no broadcast
     live = odbori.row(days()["2026-11-30"][1], "uzivo", cyr=False, site="https://zailiprotiv.rs/")
-    assert odbori.BROADCASTS in live
+    assert odbori.BROADCASTS in live  # no "Gledaj" here: the broadcaster's channels in its place
+    assert odbori.BROADCASTS not in odbori.row(days()["2026-11-30"][1], "uzivo", cyr=False, site="/", stream="nsOdbor4")
+    conf = next(e for e in days()["2026-11-30"] if e["vrsta"] == "konferencija")
+    assert "najava" not in odbori.row(conf, "zakazana", cyr=False, site="/")
+    arch = {**days()["2026-11-30"][2], "snimak": odbori.ARCHIVE + "filesnsrs/odbor/o.mp4", "youtube": "abcdefghijk"}
+    played = odbori.row(arch, "zavrsena", cyr=False, site="/")
+    assert "dsk-rec" in played and "youtube.com" not in played and "snimak ↗" not in played  # our "Snimak" plays it
+    yt = odbori.row({**days()["2026-11-30"][2], "snimak": "", "youtube": "abcdefghijk"}, "zavrsena", cyr=False, site="/")
+    assert "youtube.com/watch?v=abcdefghijk" in yt
+    words = " ".join(odbori.WORDS)
+    assert not any(k in odbori.WORDS for k in ("notice", "announce", "page", "minutes", "report", "document")), words
 
 
 def test_no_part_without_the_calendar():
@@ -264,3 +279,50 @@ def test_the_local_tool_strips_every_script():
     import mikrofon_lokalno
     html = '<p>a</p><SCRIPT>x()</SCRIPT ><script data-izbor>y()</script\n><Script src="z.js"></sCrIpT foo><p>b</p>'
     assert mikrofon_lokalno.strip_scripts(html) == "<p>a</p><p>b</p>"
+
+
+def _last_day():
+    """Between sittings, the hall's last day (25 Nov) shown: two who spoke."""
+    t = Tracker(None, "Europe/Belgrade")
+    at = datetime(2026, 11, 25, 10, 0, tzinfo=TZ).timestamp()
+    turns = [{"ime": n, "adresa": a, "grupa": "", "uloga": "", "od": int(at + 600 * i), "do": int(at + 600 * i + 500),
+              "okvira": 100, "video": "", "datoteka": "https://arhiva.videonet.co.rs/filesnsrs/sala/s.mp4", "snimak": 600 * i}
+             for i, (n, a) in enumerate((("Petrović Jelena", "petrovic-jelena"), ("Nikolić Nina", "nikolic-nina")))]
+    t.use_recording({"dan": "2026-11-25", "izvor": "snimak", "govori": turns})
+    return t.snapshot(datetime(2026, 11, 30, 13, 10, tzinfo=TZ).timestamp())
+
+
+def test_a_day_with_committees_and_no_hall_puts_the_halls_last_day_aside():
+    # 2 Dec 2026, the maintainer: "Kada imamo najavljen odbor za danas možemo skloniti pregled dana bivše sednice"
+    snap = _last_day()
+    assert snap["ranije"] and snap["dan"] == "2026-11-25" and snap["snimak"]
+    before = page(snap, cyr=False, site="https://zailiprotiv.rs/", tz=TZ)  # without the list: as it was
+    assert 'class="day-card"' in before and "arhiva.videonet.co.rs" in before
+    html = page(snap, cyr=False, site="https://zailiprotiv.rs/", tz=TZ, skupstina=what())
+    assert odbori.quiet(snap, what())
+    assert 'class="day-card"' not in html and "Svi govori" not in html and "Ko je koliko govorio" not in html
+    assert "Pusti snimak dana" not in html and 'data-file="https://arhiva.videonet.co.rs/filesnsrs/sala' not in html
+    assert '<section class="player dsk-held" hidden>' in html  # the one player is still there for the list's presses
+    assert ('<a href="https://zailiprotiv.rs/govornici/2026-11-25">Sala: poslednji dan sednice, 25. novembar →</a>'
+            in html)  # one line to the day's page
+    cyr = page(snap, cyr=True, site="https://zailiprotiv.rs/", tz=TZ, skupstina=what())
+    assert "https://zailiprotiv.rs/cir/govornici/2026-11-25" in cyr and "Сала: последњи дан седнице, 25. новембар →" in cyr
+    # one on air with a sure channel: offered in the player, which goes with it when it goes off air
+    on = page(snap, cyr=False, site="/", tz=TZ, skupstina=what({"2026-11-30-c": "nsOdbor2"}))
+    assert '<section class="player dsk-held"><div class="stage">' in on and 'class="play dsk-offer"' in on
+    # no page of the day on the site yet: the review folded under the same line
+    folded = page({**snap, "snimak": False}, cyr=False, site="/", tz=TZ, skupstina=what())
+    box = folded[folded.index('<details class="dsk-sala dsk-dan" id="dan-sale"><summary>Sala: poslednji dan sednice, 25. novembar</summary>'):]
+    assert box.index("Svi govori") < box.index("</details>") and 'class="day-card"' not in folded
+    # a shared speech of that day still plays it
+    assert "arhiva.videonet.co.rs/filesnsrs/sala" in page(snap, cyr=False, site="/", tz=TZ, skupstina=what(), speech=int(datetime(2026, 11, 25, 10, 0, tzinfo=TZ).timestamp()))
+
+
+def test_the_hall_in_the_calendar_or_nothing_today_keeps_the_last_day():
+    snap = _last_day()
+    hall = {"id": "sala-1", "vrsta": "sala", "sat": "15:00", "naslov": "седница Народне скупштине"}
+    for w in ({**what(), "danas": days()["2026-11-30"] + [hall]},  # the hall's day is not changed
+              {**what(), "danas": [e for e in days()["2026-11-30"] if e["vrsta"] == "ostalo"]}):  # nothing announced
+        assert not odbori.quiet(snap, w)
+        html = page(snap, cyr=False, site="/", tz=TZ, skupstina=w)
+        assert 'class="day-card"' in html and "Pusti snimak dana" in html and 'id="dan-sale"' not in html
