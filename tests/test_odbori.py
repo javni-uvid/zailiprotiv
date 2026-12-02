@@ -41,7 +41,9 @@ def test_nothing_of_who_came_is_kept():
     s = odbori.read(html, BASE + "/Прва_седница_Одбора_за_административно-буџетска.54110.43.html")
     kept = repr(s)
     assert "Ристић" not in kept and "Ristić" not in kept and "присуств" not in kept
-    assert set(s) == {"id", "url", "day", "title", "number", "bodies", "documents", "recordings", "named", "bills"}
+    assert set(s) == {"id", "url", "day", "title", "number", "bodies", "documents", "recordings", "named", "bills", "izabran"}
+    # who was elected chair and deputy chair is an office, kept as the notice writes it (2 Dec 2026)
+    assert set(s["izabran"]) == {"председник", "заменик председника"} and "Фуштара" in s["izabran"]["председник"]
     assert (s["number"], s["day"]) == ("Прва", "2026-11-26")
 
 

@@ -422,3 +422,72 @@ def load(root) -> dict[str, list[dict]]:
 __all__ = ["SPEAKER", "VICE", "GROUP_CHAIRS", "COMMITTEES", "DELEGATIONS", "NEWS", "ARCHIVE", "person", "blocks",
            "parts", "numbers", "members", "committee", "delegation", "unread", "news", "merge_news", "offices_of", "keep_since", "say",
            "order", "load"]
+
+
+# How the Assembly's notices of the Fifteenth's first sittings say it (2 Dec 2026): "Чланови Одбора су за председника
+# Одбора изабрали др Имреа Кризманића из Посланичке групе …, док је за заменика председника Одбора изабрана др Гордана
+# Стефановић …"; "изабрали су за председницу Одбора народну посланицу др Сању Савчић, …, а за заменика председнице
+# Одбора изабран је Мирза Рамусовић …"; "за заменицу председника Одбора изабрана доц. др …". The role, a form of
+# "изабрати" before or after it, then the name, up to the group or the clause's end.
+_TITLE = r"(?:(?:проф|др|мр|доц|прим)\.?\s+)"
+_ROLE = (r"[Зз]а\s+(?:(?P<dep{n}>заменика|заменицу|заменик)\s+(?:председника|председнице)|председника|председницу)"
+         r"(?:\s+(?:Одбора|Комисије))?")
+_NAME = (r"(?:народн\w+\s+посла\w+\s+)?(?P<name{n}>" + _TITLE + r"*[^,.;:„“\"()]+?)"
+         r"(?=\s+из\s|\s*[,.;]|\s+док\b|\s+а\s|$)")
+_ELECTED = re.compile(_ROLE.format(n=1) + r"\s+(?:је\s+|су\s+)?изабра(?:н|на|ни|не|ли|ле|ла|о)\b\s+(?:је\s+|су\s+)?"
+                      + _NAME.format(n=1) + "|"
+                      + r"\bизабра(?:ли|ле|ла|о)\s+(?:су\s+|је\s+)?" + _ROLE.format(n=2) + r"\s+" + _NAME.format(n=2))
+
+
+def _forms(word: str) -> set[str]:
+    """The stems a name's word may have in a sentence: "Кризманић" → "Кризманића", "Марко" → "Марка", "Петар" →
+    "Петра"; a form is the stem and at most two letters more."""
+    out = {word}
+    if word[-1:] in "аоеи":
+        out.add(word[:-1])
+    if re.search(r"[аео][рлнк]$", word):
+        out.add(word[:-2] + word[-1])
+    return out
+
+
+def _says(form: str, word: str) -> bool:
+    return any(form.startswith(stem) and len(form) - len(stem) <= 2 for stem in _forms(word))
+
+
+def _named(fragment: str, rows: list[dict]) -> dict | None:
+    """The one row of `rows` whose name the fragment says (each word, in any grammatical case, nothing else but
+    titles); None where none or more than one."""
+    said = [w for w in re.sub(_TITLE, " ", fragment.lower() + " ").split() if w]
+    found = []
+    for o in rows:
+        words = [w for w in re.sub(r"[^а-яђјљњћџ\- ]", " ", o["name"].lower()).split()
+                 if w.strip(".") not in ("проф", "др", "мр", "доц", "прим")]
+        if len(words) == len(said) and all(any(_says(f, w) for f in said) for w in words) \
+                and all(any(_says(f, w) for w in words) for f in said):
+            found.append(o)
+    names = {o["name"] for o in found}
+    return found[0] if len(names) == 1 else None
+
+
+def elected_names(text: str) -> dict[str, str]:
+    """The names the Assembly's notice of a committee's sitting (its page's text, or HTML) says were elected its chair
+    ("председник") and deputy chair ("заменик председника"), as written ("др Имреа Кризманића"): a role only where the
+    notice says it once. {role: words}."""
+    text = " ".join(htmllib.unescape(re.sub(r"<[^>]+>", " ", text)).split())
+    found: dict[str, list[str]] = {}
+    for m in _ELECTED.finditer(text):
+        n = "1" if m.group("name1") else "2"
+        found.setdefault("заменик председника" if m.group("dep" + n) else "председник", []).append(m.group("name" + n).strip())
+    return {role: names[0] for role, names in found.items() if len(names) == 1}
+
+
+def elected(text: str | dict[str, str], rows: list[dict]) -> dict[str, dict]:
+    """Who was elected (`elected_names`, or its words already read), each the row of the committee's members (`rows`,
+    offices.json) the name is: only where the name is exactly one member's. {role: row}."""
+    names = text if isinstance(text, dict) else elected_names(text)
+    out = {}
+    for role, words in names.items():
+        row = _named(words, rows)
+        if row:
+            out[role] = row
+    return out

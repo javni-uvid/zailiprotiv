@@ -211,14 +211,18 @@ def load(data: Path, conv: str, calendar: dict | None = None) -> dict[str, list[
                       short=short_names(data), bill_pages=pages, summed=summaries(data, conv), agendas=agendas)
 
 
-def bodies(offices_: list[dict], people: dict[str, dict] | None = None, order=None) -> dict[str, dict]:
+def bodies(offices_: list[dict], people: dict[str, dict] | None = None, order=None,
+           chosen: dict[str, dict] | None = None) -> dict[str, dict]:
     """Each committee's members as the Assembly's page of its composition lists them (offices.json, kind "committee"),
     for the live page's row of a sitting (2 Dec 2026, the maintainer: "ko su clanovi, ko je predsednik"): {full name:
     {"predsednik": {"ime", "adresa", "grupa"}, "zamenik": {…}, "clanovi": [{…}]}}. The chair and the deputy chair only
     where the page names them; "clanovi" the members ("члан"), not the chair, the deputy nor the deputy members, by
     surname in the Latin alphabet (`order`). `people`: offices.mp_key of a name → {"ime" (given name first, as the site
     writes it), "adresa" ("poslanik/<slug>")}, for an MP whose name only one MP has; another keeps the page's name
-    and no address. Membership, never who came to a sitting."""
+    and no address. Membership, never who came to a sitting. A chair and a deputy chair say where from: "izvor"
+    "sastav" (the page of the composition) with "dan" (since when it lists them), or "obavestenje" (the Assembly's notice
+    of the sitting that elected them, `chosen`: {committee: {"dan", role: a row of its members}}, offices.elected) where
+    the page names no one yet; the page comes first, and one elected is no longer among the members."""
     from zailiprotiv import offices
     people = people or {}
     out: dict[str, dict] = {}
@@ -229,17 +233,26 @@ def bodies(offices_: list[dict], people: dict[str, dict] | None = None, order=No
         if o.get("group"):
             row["grupa"] = o["group"]
         return row
+    chosen = chosen or {}
     for o in offices_:
         if o.get("kind") != "committee" or not o.get("body"):
             continue
         body = out.setdefault(o["body"], {"clanovi": []})
         role = o.get("role", "")
-        if role == "председник":
-            body["predsednik"] = person(o)
-        elif role == "заменик председника":
-            body["zamenik"] = person(o)
+        if role in ("председник", "заменик председника"):
+            body["predsednik" if role == "председник" else "zamenik"] = {**person(o), "izvor": "sastav",
+                                                                           **({"dan": o["since"]} if o.get("since") else {})}
         elif role == "члан":
             body["clanovi"].append((o["name"], person(o)))
+    for name, said in chosen.items():
+        body = out.get(name)
+        if not body:
+            continue
+        for role, key in (("председник", "predsednik"), ("заменик председника", "zamenik")):
+            row = said.get(role)
+            if row and key not in body:
+                body[key] = {**person(row), "izvor": "obavestenje", **({"dan": said["dan"]} if said.get("dan") else {})}
+                body["clanovi"] = [(n, p) for n, p in body["clanovi"] if offices.mp_key(n) != offices.mp_key(row["name"])]
     for body in out.values():
         body["clanovi"] = [p for _, p in sorted(body["clanovi"], key=lambda np: (order or _plain_order)(np[0]))]
     return out
@@ -263,9 +276,30 @@ def publish(data: Path, conv: str, today: dt.date, before: int = 1, after: int =
     committees' members (`bodies`, "tela"), each event naming its committee by "telo"."""
     lo, hi = (today - dt.timedelta(days=before)).isoformat(), (today + dt.timedelta(days=after)).isoformat()
     days = load(data, conv)
-    try:
-        offices_ = json.loads((data / conv / "offices.json").read_text(encoding="utf-8")).get("offices") or []
-    except (OSError, ValueError):
-        offices_ = []
+    offices_ = _read(data / conv / "offices.json").get("offices") or []
+    sittings = _read(data / conv / "odbori.json").get("sittings") or {}
     return {"saziv": conv, "dani": {d: evs for d, evs in sorted(days.items()) if lo <= d <= hi},
-            "tela": bodies(offices_, people, order)}
+            "tela": bodies(offices_, people, order, chosen(sittings, offices_))}
+
+
+def _read(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def chosen(sittings: dict, offices_: list[dict]) -> dict[str, dict]:
+    """Who each committee's latest notice that says so names elected chair and deputy chair (odbori.json "izabran", the
+    notice's words), each joined to one member of that committee (offices.elected): {committee: {"dan", role: row}}."""
+    from zailiprotiv import offices
+    out: dict[str, dict] = {}
+    for s in sorted(sittings.values(), key=lambda s: (s.get("day", ""), int(s.get("id") or 0))):
+        if not s.get("izabran") or len(s.get("bodies") or []) != 1:
+            continue
+        body = s["bodies"][0].get("name", "")
+        rows = [o for o in offices_ if o.get("kind") == "committee" and o.get("body") == body]
+        got = offices.elected(s["izabran"], rows)
+        if got:
+            out[body] = {**out.get(body, {}), **got, "dan": s.get("day", "")}
+    return out

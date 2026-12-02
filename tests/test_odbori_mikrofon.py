@@ -296,7 +296,7 @@ def test_a_sittings_agenda_from_its_notice_and_each_committees_members(tmp_path)
     assert first["dnevni_red"] == ["Избор председника Одбора;", "Разно."]
     assert all("dnevni_red" not in e for d in got["dani"].values() for e in d if e["id"] != "2026-11-30-a")
     assert got["tela"] == {body: {
-        "predsednik": {"ime": "Ана Чупић", "adresa": "poslanik/cupic-ana", "grupa": "Група"},
+        "predsednik": {"ime": "Ана Чупић", "adresa": "poslanik/cupic-ana", "grupa": "Група", "izvor": "sastav"},
         # by surname in the Latin alphabet: Antić, Đurić, Marković, Šunjić; no deputy chair yet, no deputy member
         "clanovi": [{"ime": "Вера Антић", "adresa": "poslanik/antic-vera", "grupa": "Група"},
                     {"ime": "Ива Ђурић", "grupa": "Група"}, {"ime": "Марко Марковић", "grupa": "Група"},
@@ -746,3 +746,18 @@ def test_a_committee_from_the_loggings_fresh_state_takes_the_sites_place(monkeyp
     t.read_channels(at)
     assert t.what({}, now=at.timestamp())["tela"] == site["tela"]
     assert skupstina.feed_bodies('<br>Odbori 3<br>') == {} and skupstina.feed_bodies('{"kalendar": {"tela": []}}') == {}
+
+
+def test_a_chair_from_the_notice_where_the_page_of_the_composition_names_none_yet():
+    rows = [{"kind": "committee", "body": "О", "name": n, "role": r, "group": "Г", "since": "2026-11-25"}
+            for n, r in (("КРИЗМАНИЋ ИМРЕ", "члан"), ("СТЕФАНОВИЋ ГОРДАНА", "члан"), ("АНТИЋ ВЕРА", "члан"))]
+    sittings = {"54134": {"id": "54134", "day": "2026-12-02", "bodies": [{"name": "О"}],
+                          "izabran": {"председник": "др Имреа Кризманића", "заменик председника": "др Гордана Стефановић"}}}
+    got = dan_skupstine.bodies(rows, chosen=dan_skupstine.chosen(sittings, rows))["О"]
+    assert got["predsednik"] == {"ime": "Имре Кризманић", "grupa": "Г", "izvor": "obavestenje", "dan": "2026-12-02"}
+    assert got["zamenik"]["izvor"] == "obavestenje" and [p["ime"] for p in got["clanovi"]] == ["Вера Антић"]
+    # the page of the composition comes first
+    rows[1] = {**rows[1], "role": "заменик председника", "since": "2026-12-03"}
+    got = dan_skupstine.bodies(rows, chosen=dan_skupstine.chosen(sittings, rows))["О"]
+    assert got["zamenik"] == {"ime": "Гордана Стефановић", "grupa": "Г", "izvor": "sastav", "dan": "2026-12-03"}
+    assert got["predsednik"]["izvor"] == "obavestenje"

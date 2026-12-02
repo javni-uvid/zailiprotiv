@@ -302,15 +302,40 @@ as the change. The principles and the rules of work are in AGENTS.md.
   and delegations' pages were read once a week (and on a relevant news item, or a list's change); the Fifteenth's
   committees elect their chairs these days and the page of a committee's composition changes after its first sitting.
   Now `zailiprotiv offices` (in **votes**, every hour) reads them once a day, and every three hours while a committee's
-  page names no chair (`offices.CHAIRLESS`, `offices.chairless`); and `offices --tela` reads them at once, in each
-  **odbori** run, which the logging (`tools/kanali.py`) starts when a committee's sitting is over (its recording in the
-  archive, at most once an hour) and at its first reading of a day. Some 35 pages a reading, a second apart. **odbori**
-  commits the members apart from the sittings, after them: **votes** writes the same file, and a conflict loses only the
-  members' reading, which the next run makes again. A run says how many committees have a chair and which have none.
+  page names no chair (`offices.CHAIRLESS`, `offices.chairless`); `offices --tela` reads them at once (by hand; each
+  **odbori** run did so until the entry below). Some 35 pages a reading, a second apart. A run says how many committees
+  have a chair and which have none.
   The first reading by these rules (2 Dec, 13:08): **8 of 20** with a chair (in the data before it: 3); none yet: Kosovo
   and Metohija, the diaspora, European integration, the security services, culture, education, defence, the economy,
   labour, foreign affairs, finance, human and minority rights (several of them sat for the first time that day). A chair
-  is taken from the page of the composition only; the notice or the Assembly's news of a sitting is not read for it.
+  is taken from the page of the composition only; the notice or the Assembly's news of a sitting was not read for it (until the entry below).
+- **On a committee's day, its members every quarter of an hour, and a chair from the Assembly's notice** (2 Dec 2026,
+  the maintainer, looking at the live page: "Ne vidim info o predsednicima itd / Proveravaj automatski cesto za odbore kad
+  je dan zakazanih odbora"; and "ne samo predsednika, nego i potpredsednika treba zabeleziti"). At 13.28 the live page
+  had three chairs and no agenda: the site built with main's ten chairs and the agendas (12.23 UTC) was not out yet, and
+  the site's file is read every 30 minutes. Now: **the logging** (`tools/kanali.py`, every ten minutes) brings main's
+  data of the newest convocation into its checkout before each feed (`_fresh`: a run lasts five hours), so an agenda, a
+  sitting's page or a member written to main is in the feed some ten minutes later; and it gives the feed
+  `kalendar.tela` (`kanali.bodies`), the site's `tela` for the committees of today's and tomorrow's events and those it
+  read itself, which the live page takes in place of the site's while the feed is fresh (`live/uzivo/skupstina.py`,
+  #452). On a committee's day, once its sitting began 20 minutes ago, while the page of its composition names no chair
+  or no deputy chair, the logging asks that page and the sitting's page every 15 minutes (`BODY_EVERY`, one request each,
+  a second apart, the project named), until the day ends; what it read stays in its state until main has caught up.
+  **The Assembly's notice of a sitting** (its page, `.43.html`) is a source of a chair and a deputy chair where the page
+  of the composition names none yet: `offices.elected_names` takes the name only where the notice says the role once,
+  in the wordings of the Fifteenth's first sittings ("… су за председника Одбора изабрали др Имреа Кризманића из …, док
+  је за заменика председника Одбора изабрана др Гордана Стефановић …", "изабрали су за председницу Одбора народну
+  посланицу …", "за заменицу председника …"), and `offices.elected` joins it to a member of that committee only where
+  every word of the name is that one member's (in any grammatical case) and no other's. **odbori** keeps the words in
+  `odbori.json` ("izabran"; an office, not who came), and `dan_skupstine.chosen` joins them for the site. A chair and a
+  deputy chair say where from: "izvor" "sastav" or "obavestenje", and "dan"; the page of the composition comes first.
+  Never from our summary or a transcript. Measured on the ten sittings' pages of the Fifteenth from 26 Nov to 2 Dec:
+  the nine that elected say both roles, and all 18 names read join the member the page of the composition names
+  (where it names one; for 54157's deputy it named none yet). **odbori** is started every 20 minutes (it was an hour)
+  while a sitting of the day has begun and has no page yet, and no longer reads `offices --tela` (some 35 pages a run);
+  every committee is still read once a day by **votes**. On main at 13.34 (cabe6586), with the notices read as **odbori** will:
+  a chair for 10 of the 20 committees (all from the page of the composition), a deputy chair for 9 (8 from it, one,
+  culture's, from the notice); of the day's 17 sittings, 10 with an agenda and 6 with their page in the listing yet.
 
 ## Laws
 
