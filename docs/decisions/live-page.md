@@ -770,3 +770,30 @@ Daj opciju da se kartice sklope nazad isto". What holds (`odbori.MEMBERS_FOLDED`
   "obavestenje" and "dan"), so a chair newly elected reaches the page within ten minutes. While that state's calendar is
   fresh (20 minutes, as its days), each committee it carries takes the site's entry's place whole; the others stay the
   site's (`skupstina.Today.bodies`). The page draws "izvor" and "dan" nowhere.
+
+**"Danas u Skupštini" as three wholes (2 Dec 2026).** The maintainer, looking at the live schedule: "ulepsaj malo
+trenutni kalendar / ne svidja mi se kako je podeseno da se kartice otvaraju pa onda ima jos jedno otvaranje / dodatno
+sve izgleda mnogo bazicno"; of the three looks the conductor drew (A a line of time, B three wholes, C cards with faces):
+"B". What holds (`odbori.day_list`, `card`, `info`; live.css; odbori.js):
+- Three wholes, each by the hour: "Uživo sada" (a dark card for each broadcast going, the name large, "od HH.MM",
+  "▶ Gledaj"; from the second on a size smaller), "Sledeće" (close rows of the hour and the name, the next marked),
+  "Završene" (cards with the hour, "završena", the name, the summary's first sentence with its source, and in one row
+  "▶ Snimak" and the chair's and the deputy's faces; one with neither summary nor recording a small card, its name
+  alone). The hall first and on its own while it sits; "Ostalo u kalendaru" one grey line at the end. The one new word:
+  "Završene" / "Завршене".
+- A sitting whose hour has passed and is neither on air nor over stays among "Sledeće", quiet, for an hour after its
+  own (it may be late, or on air on no channel we know); then it stands among "Završene" with no state said (`LATE_WAIT`).
+- Every card opens once, where there is anything to show: its line is the control (a round sign, turned up once open);
+  inside, all at once: the rest of the summary, the agenda with our bills, the chair and the deputy as a face with the
+  name and the role, the members as a grid of faces with the given name and surname, each linked to our MP's page. No
+  "još" pills, no fold in a fold ("Članovi (N)" is gone). The faces are the portraits the site serves (`foto` in `tela`,
+  the calendar's worker, #455), round, in a ring of the list's colour (`lista`, as `page.LIST_COLOURS`), of a fixed size
+  and loaded only once a card is opened; the initials where there is none. Membership only. `MEMBERS_SHOWN` leaves the
+  members out by one switch, should the data prove wrong (all of today's are of one group: the Assembly's page says so).
+- The player and "Uživo sada" say nothing twice: the chooser under the player is gone, its buttons are the cards (a
+  channel joined to no card for sure is a card of its own, by its title); where the player offers the one broadcast on
+  air, its card has no "Gledaj"; the card that plays is marked (`dsk-gleda`).
+- An opened card stays open over a refresh by its id, in whichever whole it then stands; a long one closes at its foot
+  too, the page moved by what went.
+- At 390 px, with today's 18 events and all closed: 2.0 screens before they begin, 2.8 at noon with four on air, 2.5 in
+  the evening.

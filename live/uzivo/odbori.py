@@ -64,7 +64,9 @@ WORDS = {
     "more_rows": "još {}",
     "hall_last": "Sala: poslednji dan sednice, {}",
     # where a finished sitting's summary says each thing from (2 Dec 2026, the maintainer: "moze na stranu - nek stoji")
-    "src_objava": "objava Skupštine", "src_prepis": "automatski prepis", "sz_more": "još",
+    "src_objava": "objava Skupštine", "src_prepis": "automatski prepis",
+    # the day's wholes (2 Dec 2026, the maintainer: "B"): "Uživo sada" is live_now; "Završene" the one new word
+    "b_next": "Sledeće", "b_done": "Završene",
     # what opens under it: the agenda, and the committee's chair, deputy and members, the Assembly's own words
     "inf_agenda": "Dnevni red", "inf_chair": "Predsednik", "inf_deputy": "Zamenik predsednika", "inf_members": "Članovi",
     # one player, the day's list its chooser (1 Dec 2026, the maintainer: "ljudi dodju - mogu da vide raspored za dan -
@@ -307,7 +309,7 @@ def _next_hour(rows: list[tuple[dict, str]]) -> str:
     return min((e.get("sat") for e, st in rows if st == "zakazana" and e.get("sat")), default="")
 
 
-SUMMARY_SHOWN = 1  # a summary's sentences shown, the rest under "još" (the one place a row opens): 17 in full were 10.5 screens
+SUMMARY_SHOWN = 1  # a summary's sentences on its card, the rest once opened: 17 in full were 10.5 screens
 
 
 def _said(ev: dict) -> list[tuple[str, str]]:
@@ -330,153 +332,230 @@ def _runs(part: list[tuple[str, str]], cyr: bool) -> str:
                    f'<span class="dsk-izv">{_w("src_" + src, cyr)}</span></span>' for src, ts in out)
 
 
-# The members inside the fold folded once more into one line, "Članovi (17)" (2 Dec 2026, the maintainer: "nek stoji
-# sklopljen"); False lists them open in the fold.
-MEMBERS_FOLDED = True
-# The same fold's closing at its foot, for a long one (2 Dec 2026, the maintainer: "Daj opciju da se kartice sklope nazad
-# isto"): the arrow of its own line turned up, no word; for touch and the mouse only (odbori.js shows it when the open part
-# is long), as the line on top, a disclosure with its state, closes it for the keyboard and screen readers.
+# The day as three wholes (2 Dec 2026, the maintainer, of the three looks: "B"; asked of: "ulepsaj malo trenutni kalendar
+# / ne svidja mi se kako je podeseno da se kartice otvaraju pa onda ima jos jedno otvaranje / dodatno sve izgleda mnogo
+# bazicno"): what is on air now (dark cards, "Gledaj"), what comes next (close rows, the hour and the name), what is over
+# (cards with the summary's first sentence and "Snimak"). Every card opens once, where there is anything to show, and
+# shows it all at once: no fold in a fold. The hall first and on its own while it sits.
+
+# The members as a grid of faces in an opened card; False leaves them out, the chair and the deputy staying (2 Dec 2026,
+# the conductor: one switch, should the data of who sits on a committee prove wrong).
+MEMBERS_SHOWN = True
+# The lists' colours of the faces' rings, as page.LIST_COLOURS (a test keeps the two the same): the rest grey.
+RING = {"Aleksandar Vučić - Srbija pobeđuje": "c-av", "Studentska lista": "c-sl"}
+# An opened card's closing at its foot, for a long one (2 Dec 2026, the maintainer: "Daj opciju da se kartice sklope nazad
+# isto"): the arrow of its line turned up, no word; for touch and the mouse only (odbori.js shows it when the open part is
+# long), as the card's own line, a disclosure with its state, closes it for the keyboard and screen readers.
 FOOT = '<button type="button" class="dsk-zatvori" hidden tabindex="-1" aria-hidden="true"><i></i></button>'
+_PHOTO = re.compile(r"[0-9A-Za-z-]+\.(jpg|jpeg|png|webp)")
+_MP = re.compile(r"poslanik/[a-z0-9-]+")
 
 
-def _person(p: dict, *, cyr: bool, site: str) -> str:
-    """A member: the name (Cyrillic in the data) linked to our MP's page where it is known, and the group, quiet."""
-    name = _src(str(p.get("ime", "")), cyr)
+def _face(p: dict, *, cyr: bool, site: str, role: str = "") -> str:
+    """A member's face, linked to our MP's page where the address is one: the portrait the site serves (`foto`), round,
+    in a ring of the list's colour (`lista`), of a fixed size so nothing moves as it loads, and loaded only once shown
+    (an opened card); the initials where there is no portrait. With `role` (the chair, the deputy) larger, the name and
+    the role beside it; else the given name and the surname under it."""
+    raw = " ".join(str(p.get("ime", "")).split())
+    words = (raw if cyr else latin(raw)).split(" ")
+    first, last = words[0], " ".join(words[1:])
+    foto = str(p.get("foto") or "")
+    px = 56 if role else 48
+    img = (f'<img src="{escape(site)}foto/{escape(foto)}" width="{px}" height="{px}" alt="" loading="lazy">' if _PHOTO.fullmatch(foto)
+           else f'<i aria-hidden="true">{escape(first[:1] + last[:1])}</i>')
+    body = (f'{img}<span><b>{escape(" ".join(words))}</b><small>{role}</small></span>' if role
+            else f'{img}<small>{escape(first)}</small><b>{escape(last)}</b>')
+    cls = f'{"dsk-fb" if role else "dsk-fc"} r-{RING.get(str(p.get("lista") or ""), "lx")}'
     href = str(p.get("adresa", ""))
-    if re.fullmatch(r"poslanik/[a-z0-9-]+", href):
-        name = f'<a href="{escape(site + ("cir/" if cyr else "") + href)}">{name}</a>'
-    group = f' <span class="g">{_src(str(p["grupa"]), cyr)}</span>' if p.get("grupa") else ""
-    return name + group
+    if _MP.fullmatch(href):
+        return f'<a class="{cls}" href="{escape(site + ("cir/" if cyr else "") + href)}">{body}</a>'
+    return f'<span class="{cls}">{body}</span>'
+
+
+def _faces_small(body: dict, *, site: str) -> str:
+    """The chair's and the deputy's faces beside a finished card's "Snimak", small, for the eye only (the card names them
+    once opened); "" where neither is known."""
+    out = []
+    for key in ("predsednik", "zamenik"):
+        p = body.get(key)
+        if isinstance(p, dict) and p.get("ime"):
+            raw = latin(" ".join(str(p["ime"]).split())).split(" ")
+            foto = str(p.get("foto") or "")
+            img = (f'<img src="{escape(site)}foto/{escape(foto)}" width="36" height="36" alt="" loading="lazy">' if _PHOTO.fullmatch(foto)
+                   else f'<i>{escape(raw[0][:1] + raw[-1][:1])}</i>')
+            out.append(f'<span class="r-{RING.get(str(p.get("lista") or ""), "lx")}">{img}</span>')
+    return f'<span class="dsk-st" aria-hidden="true">{"".join(out)}</span>' if out else ""
 
 
 def info(ev: dict, st: str, *, cyr: bool, site: str) -> tuple[str, str]:
     """What is known of a sitting, before it begins too (2 Dec 2026, the maintainer: "mozda pod time da se rasiri info o
     sednici cak i pre nego sto pocne mozemo staviti na primer ko su clanovi, ko je predsednik ako znamo koja je tema
-    itd"): (what stands under its name, what opens under "još"). Standing: once it is over, its summary's first sentence.
-    Under "još", in short blocks with quiet headings: the rest of the summary; its agenda as the notice gives it
-    (`dnevni_red`); who chairs the committee, its deputy and its members (`_telo`: the site's `tela`, by the body's
-    name), each linked to our MP's page. Membership only, never who was at the sitting."""
+    itd"): (what stands on the card, what its one opening shows). Standing: once it is over, its summary's first
+    sentence. Opened, in short blocks with quiet headings: the rest of the summary; its agenda as the notice gives it
+    (`dnevni_red`), our bills right under it; who chairs the committee and its deputy, a face with the name and the role;
+    its members as a grid of faces (`_telo`: the site's `tela`, by the body's name), each linked to our MP's page.
+    Membership only, never who was at the sitting."""
     said = _said(ev) if st in ("zavrsena", "prosla") else []
     head = _runs(said[:SUMMARY_SHOWN], cyr)
     blocks = []
     if said[SUMMARY_SHOWN:]:
-        blocks.append(_runs(said[SUMMARY_SHOWN:], cyr))
+        blocks.append(f'<p class="dsk-sz">{_runs(said[SUMMARY_SHOWN:], cyr)}</p>')
     items = [x for x in ev.get("dnevni_red") or [] if isinstance(x, str) and x.strip()]
     # Our bills right under the agenda (2 Dec 2026, the conductor, of the first look): an item that names one word for
     # word is itself the link, and the separate line goes for that one.
     bills, named = _bills(ev, cyr=cyr, site=site), set()
     lis = []
     for x in items:
-        said = " ".join(latin(x).lower().split())
+        plain = " ".join(latin(x).lower().split())
         b = next(((i, (bill, a)) for i, (bill, a) in enumerate(bills)
-                  if i not in named and " ".join(bill["naslov"].lower().split()) in said), None)
+                  if i not in named and " ".join(bill["naslov"].lower().split()) in plain), None)
         text = _src(x.strip(), cyr)
         if b:
             named.add(b[0])
             text = f'<a href="{escape(site + ("cir/" if cyr else "") + b[1][0]["adresa"])}">{text}</a>'
         lis.append(f"<li>{text}</li>")
     rest = [a for i, (_, a) in enumerate(bills) if i not in named]
-    line = f'<span class="dsk-inf-p dsk-zak">{_w("bills", cyr)} {"; ".join(rest)}</span>' if rest else ""
+    line = f'<p class="dsk-zak">{_w("bills", cyr)} {"; ".join(rest)}</p>' if rest else ""
     if items:
-        blocks.append(f'<span class="dsk-inf"><span class="dsk-inf-h">{_w("inf_agenda", cyr)}</span><ol>'
-                      + "".join(lis) + f"</ol>{line}</span>")
+        blocks.append(f'<div class="dsk-inf"><p class="dsk-inf-h">{_w("inf_agenda", cyr)}</p><ol>{"".join(lis)}</ol>{line}</div>')
     elif line:
-        blocks.append(f'<span class="dsk-inf">{line}</span>')
+        blocks.append(f'<div class="dsk-inf">{line}</div>')
     body = ev.get("_telo") if isinstance(ev.get("_telo"), dict) else {}
-    for key, word in (("predsednik", "inf_chair"), ("zamenik", "inf_deputy")):
-        if isinstance(body.get(key), dict) and body[key].get("ime"):
-            blocks.append(f'<span class="dsk-inf"><span class="dsk-inf-h">{_w(word, cyr)}</span>'
-                          f'<span class="dsk-inf-p">{_person(body[key], cyr=cyr, site=site)}</span></span>')
-    members = [m for m in body.get("clanovi") or [] if isinstance(m, dict) and m.get("ime")]
+    top = "".join(_face(body[k], cyr=cyr, site=site, role=_w(w, cyr)) for k, w in (("predsednik", "inf_chair"), ("zamenik", "inf_deputy"))
+                  if isinstance(body.get(k), dict) and body[k].get("ime"))
+    if top:
+        blocks.append(f'<div class="dsk-pp">{top}</div>')
+    members = [m for m in body.get("clanovi") or [] if isinstance(m, dict) and m.get("ime")] if MEMBERS_SHOWN else []
     if members:
-        listed = "<ul>" + "".join(f"<li>{_person(m, cyr=cyr, site=site)}</li>" for m in members) + "</ul>"
-        if MEMBERS_FOLDED:  # kept open over a refresh by its id (live.js)
-            mid = "cl-" + re.sub(r"[^A-Za-z0-9-]", "", str(ev.get("id", "")))
-            blocks.append(f'<details class="dsk-inf dsk-cl" id="{mid}"><summary>{_w("inf_members", cyr)} ({len(members)})'
-                          f'</summary>{listed}{FOOT}</details>')
-        else:
-            blocks.append(f'<span class="dsk-inf"><span class="dsk-inf-h">{_w("inf_members", cyr)}</span>{listed}</span>')
-    if not blocks or blocks == [f'<span class="dsk-inf">{line}</span>']:  # the bills alone open nothing: under the name
+        blocks.append(f'<div class="dsk-inf"><p class="dsk-inf-h">{_w("inf_members", cyr)}</p><div class="dsk-mr">'
+                      + "".join(_face(m, cyr=cyr, site=site) for m in members) + "</div></div>")
+    if not blocks or blocks == [f'<div class="dsk-inf">{line}</div>']:  # the bills alone open nothing: under the name
         return head, ""
-    fold = "sz-" + re.sub(r"[^A-Za-z0-9-]", "", str(ev.get("id", "")))  # kept open over a refresh by its id (live.js)
-    return head, (f'<details class="dsk-sz-vise" id="{fold}"><summary>{_w("sz_more", cyr)}</summary>'
-                  f'{"".join(blocks)}{FOOT}</details>')
+    return head, "".join(blocks)
 
 
-def row(ev: dict, st: str, *, cyr: bool, site: str, stream: str = "", video: str = "", plain: str = "",
-        nx: bool = False, with_hour: bool = True) -> str:
-    """One event: its hour, above its short name what is news of it ("uživo", "završena") and its kind where the list
-    does not say it (`plain`, the kind said once), the player's button where there is one (`go`), and under the name,
-    quiet, our pages of the bills on its agenda or its recording elsewhere. It does not open (2 Dec 2026, the maintainer:
-    "nema potrebe da mozemo otvorati odbore samo da bi videli ime i salu, skloni tu opciju"): the full name and which
-    sitting only for screen readers, in place of the short name; no room. `nx`: what comes next."""
-    button = go(ev, st, cyr=cyr, stream=stream, video=video)
+def card(ev: dict, st: str, *, cyr: bool, site: str, whole: str, stream: str = "", video: str = "", plain: str = "",
+         nx: bool = False, offered: bool = False) -> str:
+    """One event as a card of its whole (`whole`): "on" on air, "sl" what comes next (a close row: the hour, the name),
+    "gt" over. The card's line is its one control where it opens (<details>, kept open over a refresh by its id); the
+    buttons in one row under it: the player's ("▶ Gledaj", "▶ Snimak"; none where the player on top already offers this
+    one, `offered`), beside a finished one's the chair's and the deputy's faces, then the links that stand in for the
+    player. Above the name what is news of it and its kind where the list does not say it (`plain`); the full name and
+    which sitting only for screen readers. `nx`: what comes next."""
+    button = "" if offered else go(ev, st, cyr=cyr, stream=stream, video=video)
     short, full = _name(ev, cyr), _full(ev, cyr)
     name = short if full == short else f'<span aria-hidden="true">{short}</span><span class="sr">{full}</span>'
     first, more = info(ev, st, cyr=cyr, site=site)
-    links = _links(ev, st, cyr=cyr, site=site, played=bool(button), bills=not more)
-    told = f'<span class="dsk-sz">{first}{more}</span>' if first or more else ""
-    k = []
-    if st in ("uzivo", "zavrsena"):
-        k.append(f'<b class="dsk-{st}">{_w("st_" + st, cyr)}</b>')
-    if ev.get("vrsta") != plain:
-        k.append(_w("kind_" + ev["vrsta"], cyr))
-    head = ((f'<span class="h">{hour(ev)}</span>' if with_hour else "")
-            + f'<span class="n">' + (f'<span class="k">{" · ".join(k)}</span>' if k else "")
-            + f'<b>{name}</b>' + told + (f'<span class="dsk-z">{links}</span>' if links else "") + f'</span>{button}')
-    cls = f"dsk-e dsk-{st}" + (" dsk-nx" if nx else "") + (" dsk-ima-sz" if first else "")
-    return f'<li class="{cls}"><div class="dsk-r">{head}</div></li>'
+    links = _links(ev, st, cyr=cyr, site=site, played=bool(go(ev, st, cyr=cyr, stream=stream, video=video)), bills=not more)
+    kind = _w("kind_" + ev["vrsta"], cyr) if ev.get("vrsta") != plain else ""
+    if whole == "sl":
+        head = (f'<span class="h">{hour(ev)}</span><span class="dsk-nm">{name}</span>'
+                + (f'<span class="dsk-m">{kind}</span>' if kind else ""))
+    else:
+        bits = []
+        if st == "uzivo":
+            bits.append(f'<b class="dsk-uzivo">{_w("st_uzivo", cyr)}</b>')
+            if ev.get("sat"):
+                bits.append(_w("next_from", cyr, hour(ev)))
+        else:
+            bits.append(f'<span class="h">{hour(ev)}</span>')
+            if st == "zavrsena":
+                bits.append(f'<b class="dsk-zavrsena">{_w("st_zavrsena", cyr)}</b>')
+        if kind:
+            bits.append(kind)
+        head = (f'<span class="dsk-m">{" · ".join(bits)}</span><span class="dsk-nm">{name}</span>'
+                + (f'<span class="dsk-sz">{first}</span>' if first else ""))
+    fid = "o-" + re.sub(r"[^A-Za-z0-9-]", "", str(ev.get("id", "")))
+    top = (f'<details class="dsk-o" id="{fid}"><summary>{head}</summary><div class="dsk-in">{more}</div></details>' if more
+           else f'<div class="dsk-o">{head}</div>')
+    small = whole == "gt" and not first and not button  # over, with neither summary nor recording: its name alone
+    faces = _faces_small(ev.get("_telo") or {}, site=site) if whole == "gt" and not small else ""
+    acts = button + faces + (f'<span class="dsk-z">{links}</span>' if links else "")
+    cls = f"dsk-e dsk-{st} dsk-k-{whole}" + (" dsk-nx" if nx else "") + (" dsk-mala" if small else "") + (" dsk-ima" if more else "")
+    return (f'<li class="{cls}">{top}' + (f'<div class="dsk-a">{acts}{FOOT if more else ""}</div>' if acts or more else "")
+            + "</li>")
 
 
 def _other(events: list[dict], cyr: bool) -> str:
-    """The calendar's other events (the Speaker's meetings, visits) as one grey row, opened on a tap."""
+    """The calendar's other events (the Speaker's meetings, visits) as one grey line at the end, opened on a tap."""
     if not events:
         return ""
     items = "".join(f'<li><span class="h">{hour(e)}</span> {_src(_cap(e.get("naslov", "")), cyr)}</li>' for e in events)
-    return (f'<li class="dsk-e dsk-ost"><details><summary><span class="n"><b>{_w("other", cyr)}: {len(events)}</b></span>'
-            f'</summary><ul>{items}</ul></details></li>')
+    return (f'<details class="dsk-ost" id="dsk-ost"><summary>{_w("other", cyr)}: {len(events)}</summary>'
+            f'<ul>{items}</ul></details>')
 
 
-def _rows(evs: list[tuple[dict, str]], *, cyr: bool, site: str, live: dict | None = None, video: str = "",
-          plain: str | None = None, nx: str = "") -> str:
-    """The rows grouped under their hour, the hour said once (2 Dec 2026, the maintainer, of the two looks: "B"); the
-    hall's row a group of its own. `plain`: the kind not said in a row (by default the one most of these rows are of);
-    `nx`: the next hour."""
+def _cards(evs: list[tuple[dict, str]], whole: str, *, cyr: bool, site: str, live: dict | None = None, video: str = "",
+           plain: str = "", nx: str = "", offered: str = "") -> str:
     live = live or {}
-    plain = _quiet_kind([e for e, _ in evs]) if plain is None else plain
-    one = lambda e, st, h=True: row(e, st, cyr=cyr, site=site, stream=live.get(e["id"], ""), video=video, plain=plain,
-                                    nx=bool(nx) and st == "zakazana" and e.get("sat") == nx, with_hour=h)
-    groups: list[list[tuple[dict, str]]] = []
-    for e, st in evs:
-        if groups and e.get("vrsta") != "sala" and groups[-1][0][0].get("vrsta") != "sala" and groups[-1][0][0].get("sat") == e.get("sat"):
-            groups[-1].append((e, st))
-        else:
-            groups.append([(e, st)])
+    return "".join(card(e, st, cyr=cyr, site=site, whole=whole, stream=live.get(e["id"], ""), video=video, plain=plain,
+                        nx=bool(nx) and st == "zakazana" and e.get("sat") == nx, offered=e["id"] == offered) for e, st in evs)
+
+
+def _unjoined(what: dict, *, cyr: bool) -> str:
+    """The broadcaster's channels on air that no card is joined to for sure, each a card of its own in "Uživo sada" by
+    the channel's title without its date and hour (the player's chooser of 2 Dec 2026, in the list now: nothing twice)."""
+    joined: dict[str, list[str]] = {}
+    for i, s in _live(what).items():
+        if s:
+            joined.setdefault(s, []).append(i)
+    by_id = {e["id"] for e in what.get("danas") or []}
     out = []
-    for g in groups:
-        sts = {st for _, st in g}
-        cls = ("dsk-g-on" if "uzivo" in sts else "dsk-g-nx" if nx and g[0][0].get("sat") == nx and "zakazana" in sts
-               else "dsk-g-past" if sts <= {"zavrsena", "prosla"} else "")
-        out.append(f'<li class="dsk-g {cls}"><span class="h">{hour(g[0][0])}</span><ol>'
-                   + "".join(one(e, st, False) for e, st in g) + "</ol></li>")
+    for k in what.get("kanali") or []:
+        s = k.get("tok", "")
+        ids = joined.get(s, [])
+        if not STREAM_NAME.match(s) or (len(ids) == 1 and ids[0] in by_id):
+            continue
+        name = _src(channel_name(k.get("naslov", "")), cyr)
+        if name:
+            out.append(f'<li class="dsk-e dsk-uzivo dsk-k-on"><div class="dsk-o"><span class="dsk-m"><b class="dsk-uzivo">'
+                       f'{_w("st_uzivo", cyr)}</b></span><span class="dsk-nm">{name}</span></div><div class="dsk-a">'
+                       f'<a class="dsk-go" href="{escape(player_url(s))}" data-hls="{escape(s)}" data-izbor="{escape(s)}" '
+                       f'data-naziv="{name}">{_w("watch", cyr)}</a></div></li>')
     return "".join(out)
 
 
+# How long after its hour a sitting neither on air nor over stays among what comes next (it may be late, or on air on
+# no channel we know), quiet; after that it stands among the finished ones, with no state said (2 Dec 2026).
+LATE_WAIT = 60 * 60
+
+
 def day_list(today: list[tuple[dict, str]], others: list[dict], *, cyr: bool, site: str, top: bool,
-             live: dict | None = None, video: str = "") -> str:
-    """"Danas u Skupštini": every event of the day by the hour, the others in one grey row; under the heading how many
-    of each kind, so that a row need not say the kind most are of. What is past is quieter, what comes next marked,
-    what is on air red, as the hall's. No sentence of explanation under it (1 Dec 2026, the maintainer: "ovo brisi i
-    ovakva objasnjenja")."""
+             live: dict | None = None, video: str = "", what: dict | None = None, offered: str = "",
+             now: datetime | None = None, tz: ZoneInfo | None = None) -> str:
+    """"Danas u Skupštini" as three wholes, each by the hour: "Uživo sada", "Sledeće" (with what has passed its hour
+    and is neither on air nor over, quiet), "Završene"; the hall first and on its own; the others in one grey line at
+    the end. Under the heading how many of each kind, so that a card need not say the kind most are of. No sentence of
+    explanation (1 Dec 2026, the maintainer: "ovo brisi i ovakva objasnjenja")."""
     if not today and not others:
         return ""
     evs = [e for e, _ in today]
     plain = _quiet_kind(evs)
     count = _count(evs, cyr)
+    hall = [(e, st) for e, st in today if e["vrsta"] == "sala"]
+    rest = [(e, st) for e, st in today if e["vrsta"] != "sala"]
+    kw = dict(cyr=cyr, site=site, live=live, video=video, plain=plain)
+    on = _cards([r for r in rest if r[1] == "uzivo"], "on", offered=offered, **kw) + (_unjoined(what, cyr=cyr) if what else "")
+    day = (what or {}).get("dan", "")
+
+    def late(e: dict) -> bool:
+        at = starts(e, day, tz) if day and tz else None
+        return bool(at and now and (now - at).total_seconds() > LATE_WAIT)
+    nxt = [r for r in rest if r[1] == "zakazana" or (r[1] == "prosla" and not late(r[0]))]
+    done = [r for r in rest if r[1] == "zavrsena" or (r[1] == "prosla" and late(r[0]))]
+    out = []
+    if hall:
+        out.append(f'<ul class="dsk-kt dsk-b-sala">{_cards(hall, "on" if hall[0][1] == "uzivo" else "gt", **kw)}</ul>')
+    if on:
+        out.append(f'<div class="dsk-b dsk-b-on"><h3 class="dsk-bh">{_w("live_now", cyr)}</h3><ul class="dsk-kt">{on}</ul></div>')
+    if nxt:
+        out.append(f'<div class="dsk-b dsk-b-sl"><h3 class="dsk-bh">{_w("b_next", cyr)}</h3><ol class="dsk-sl">'
+                   f'{_cards(nxt, "sl", nx=_next_hour(today), **kw)}</ol></div>')
+    if done:
+        out.append(f'<div class="dsk-b dsk-b-gt"><h3 class="dsk-bh">{_w("b_done", cyr)}</h3><ul class="dsk-kt">'
+                   f'{_cards(done, "gt", **kw)}</ul></div>')
     return (f'<section class="dsk{" dsk-up" if top else ""}" id="danas-u-skupstini"><h2>{_w("head", cyr)}</h2>'
-            + (f'<p class="dsk-c">{count}</p>' if count else "")
-            + f'<ol class="dsk-l">{_rows(today, cyr=cyr, site=site, live=live, video=video, plain=plain, nx=_next_hour(today))}'
-            f'{_other(others, cyr)}</ol>{_words(cyr)}</section>')
+            + (f'<p class="dsk-c">{count}</p>' if count else "") + "".join(out) + _other(others, cyr) + f"{_words(cyr)}</section>")
 
 
 def _words(cyr: bool) -> str:
@@ -520,7 +599,7 @@ def top(today: list[tuple[dict, str]], later: tuple[str, list[dict]] | None, *, 
     if on:
         name = _form(len(on), "odbor_live") if all(e["vrsta"] == "odbor" for e, _ in on) else str(len(on))
         return (f'<div class="dsk-top dsk-live"><p class="k">{_w("live_now", cyr)}</p><p class="nm">{_w("n_live", cyr, name)}</p>'
-                f'<ol class="dsk-l">{_rows(on, cyr=cyr, site=site, live=live)}</ol></div>')
+                f'<ul class="dsk-kt">{_cards(on, "on", cyr=cyr, site=site, live=live)}</ul></div>')
     coming = [(e, st) for e, st in today if st == "zakazana" and e["vrsta"] != "sala"
               and (at := starts(e, day, tz)) is not None and at >= now]  # one without an hour can't be said next
     if coming:  # marked in the list below (`dsk-nx`), not said twice in a row
@@ -535,11 +614,11 @@ def top(today: list[tuple[dict, str]], later: tuple[str, list[dict]] | None, *, 
     said = ", ".join(kinds) + (", " + WORDS["next_from"].format(first) if first else "")
     rows = [(e, "zakazana") for e in evs]
     shown, rest = rows[:3], rows[3:]
-    more = (f'<details class="dsk-more"><summary>{_w("more_rows", cyr, len(rest))}</summary><ol class="dsk-l">'
-            f'{_rows(rest, cyr=cyr, site=site)}</ol></details>') if rest else ""
+    more = (f'<details class="dsk-more" id="dsk-more"><summary>{_w("more_rows", cyr, len(rest))}</summary><ol class="dsk-sl">'
+            f'{_cards(rest, "sl", cyr=cyr, site=site)}</ol></details>') if rest else ""
     head = "next_none_left" if any(e["vrsta"] in SHOWN for e, _ in today) else "next_none"
     return (f'<div class="dsk-top"><p class="k">{_w(head, cyr)}</p><p class="nm">{_date(when, cyr)}: {escape(cyrillic(said) if cyr else said)}</p>'
-            f'<ol class="dsk-l">{_rows(shown, cyr=cyr, site=site)}</ol>{more}</div>')
+            f'<ol class="dsk-sl">{_cards(shown, "sl", cyr=cyr, site=site)}</ol>{more}</div>')
 
 
 def _live(what: dict) -> dict[str, str]:
@@ -588,39 +667,6 @@ def channel_name(title: str) -> str:
     return " ".join(_WHEN.sub(" ", title).split()).strip(" ,.-")
 
 
-def chooser(what: dict, *, cyr: bool, video: str = "") -> str:
-    """The player's chooser (2 Dec 2026, the maintainer: "imamo plejer kod nas koji radi kao i switcher izmedju
-    kanala"): with more than one broadcast going, a button for each, the hall first while it sits (`video`), then every
-    channel whose stream goes (`what["kanali"]`, asked from here), named by our short name where the channel is joined to
-    one row for sure, else by the broadcaster's title without its date and hour. Its buttons are the list's: the one
-    player plays the one pressed (odbori.js), which is marked. "" with one or none."""
-    joined: dict[str, list[str]] = {}
-    for i, s in _live(what).items():
-        if s:
-            joined.setdefault(s, []).append(i)
-    by_id = {e["id"]: e for e in what.get("danas") or []}
-    items = []
-    if video:
-        items.append(f'<button type="button" class="dsk-k" data-yt="{escape(video)}" data-t="0" data-izbor="sala" '
-                     f'data-naziv="{_w("kind_sala", cyr)}" aria-pressed="false">{_w("kind_sala", cyr)}</button>')
-    for k in what.get("kanali") or []:
-        s = k.get("tok", "")
-        if not STREAM_NAME.match(s):
-            continue
-        ids = joined.get(s, [])
-        if len(ids) == 1 and ids[0] in by_id:
-            izbor, name = ids[0], _name(by_id[ids[0]], cyr)
-        else:
-            izbor, name = s, _src(channel_name(k.get("naslov", "")), cyr)
-        if not name:
-            continue
-        items.append(f'<button type="button" class="dsk-k" data-hls="{escape(s)}" data-izbor="{escape(izbor)}" '
-                     f'data-naziv="{name}" aria-pressed="false">{name}</button>')
-    if len(items) < 2:
-        return ""
-    return f'<div class="dsk-kan" role="group" aria-label="{_w("live_now", cyr)}">{"".join(items)}</div>'
-
-
 def parts(snap: dict, what: dict, *, cyr: bool, site: str, tz: ZoneInfo) -> str:
     """The page's new parts for `snap`, ordered by the styles: `what` is {"dan": the day, "sada": the moment (seconds),
     "danas": the day's events, "dalje": (the next day with any, its events) or None, "uzivo": the ids on air (a set, or
@@ -636,13 +682,15 @@ def parts(snap: dict, what: dict, *, cyr: bool, site: str, tz: ZoneInfo) -> str:
     later = what.get("dalje")
     later = (later[0], [e for e in later[1] if e.get("vrsta") in SHOWN]) if later else None
     if hall == "uzivo":
-        return (chooser(what, cyr=cyr, video=what.get("video") or "") + jump(today, cyr=cyr)
-                + day_list(today, others, cyr=cyr, site=site, top=False, live=live, video=what.get("video") or ""))
-    # with anything on air the player on top offers it or waits for a choice (`screen`): no box of its own above the list
-    on = any(st == "uzivo" and e["vrsta"] != "sala" for e, st in today)
-    out = chooser(what, cyr=cyr)
-    out += "" if on else top(today, later if later and later[1] else None, now=now, day=day, tz=tz, cyr=cyr, site=site, live=live)
-    out += day_list(today, others, cyr=cyr, site=site, top=True, live=live)
+        return (jump(today, cyr=cyr)
+                + day_list(today, others, cyr=cyr, site=site, top=False, live=live, video=what.get("video") or "", what=what,
+                           now=now, tz=tz))
+    # with anything on air the player on top offers it or waits for a choice (`screen`): no box of its own above the
+    # list, and the one it offers has no button of its own in "Uživo sada" (nothing twice)
+    on = [e for e, st in today if st == "uzivo" and e["vrsta"] != "sala"]
+    offered = on[0]["id"] if len(on) == 1 and STREAM_NAME.match(live.get(on[0]["id"], "")) else ""
+    out = "" if on else top(today, later if later and later[1] else None, now=now, day=day, tz=tz, cyr=cyr, site=site, live=live)
+    out += day_list(today, others, cyr=cyr, site=site, top=True, live=live, what=what, offered=offered, now=now, tz=tz)
     if snap.get("ranije") and snap.get("dan") and snap.get("danas") and not quiet(snap, what):  # else page.fragment
         out += f'<p class="dsk-sala meta">{hall_last(snap["dan"], cyr)} ↓</p>'
     return out + _offer_now(snap, what, cyr=cyr, tz=tz)
