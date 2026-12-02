@@ -612,3 +612,25 @@ ovo radi", "O projektu" and "Politika o privatnosti", the short names): "Da za s
 - hls.js 1.7.4 (light build, Apache-2.0, 389 KB, byte for byte the npm tarball's), served by the service at
   `/hls-1.7.4.light.min.js`, loaded on a press and only where the browser does not play HLS itself; where neither can,
   "Ovaj pregledač ne pušta prenos na našoj strani." and the broadcaster's player as a link.
+
+**A day of committees without the hall: its last day as one line; no links to the Assembly's papers (2 Dec 2026).** The
+maintainer, 2 Dec 2026: "Kada imamo najavljen odbor za danas možemo skloniti pregled dana bivše sednice"; of the links,
+"Skloni link ka pozivima", and asked of a conference's announcement, "Može, trebaju ostati samo linkovi koji zamene
+plejer kod nas". What holds (`odbori.quiet`, `page.fragment`, `odbori._links`):
+- On a day the hall is not in the calendar and a committee, a hearing or a conference is (all day, also once they are
+  over), the hall's last day steps aside: no day's card with faces, no recording of it in the player, no "Šta se desilo",
+  "Svi govori" or "Ko je koliko govorio". One line stays, "Sala: poslednji dan sednice, 25. novembar →", to the day's page
+  on the site where there is one (a day read from the recording); else the same line folds the review (`<details
+  id="dan-sale">`). No sentence of why. A day with the hall in the calendar, or with nothing else announced, is as before;
+  a link to a speech of that day still plays it.
+- The one player stays for the list's "Gledaj" and "Snimak": the one held (`dsk-held`), shown when something on air is
+  offered in it, and hidden again with the offer (odbori.js); as before, the page moves then, which happens when a sitting
+  goes on or off air, never on a refresh that changes nothing.
+- Kept as they were, as they are not the past day's: "Sažetak dana na mejl" (the hall's days go on; it is the page's one
+  ask after the list), "Dnevni red" (the sitting that goes on, folded to one line), "Podrži". The line on top ("Ne
+  zaseda", the hall's next item) is not changed here: the conductor asks the maintainer.
+- A row's links are only those that stand in for our player: the broadcaster's channels while the row has no "▶ Gledaj"
+  (its channel not sure or not on air yet), the recording elsewhere (a file not in the archive, else YouTube) while it has
+  no "▶ Snimak". No notice, announcement, page, minutes, report or document of the Assembly's; `odbori.json` and the
+  site's file keep them (for the sitting's processing and committees' pages later). Our own pages of the bills on its
+  agenda ("Na dnevnom redu:") stay until the maintainer says otherwise. A row with nothing more to open has no fold.

@@ -241,4 +241,7 @@ air whose channel is sure gets "▶ Gledaj" (the broadcaster's HLS, `rrr.sz.xlcd
 "▶ Snimak" (its archive file); the page's one player plays the choice. hls.js is at `/hls-1.7.4.light.min.js`, loaded only
 on a press, only where the browser lacks HLS. Without the variable, or without the site's file, the page is as before; with
 the broadcaster silent for three minutes, the list keeps its links and has no "uživo".
+A row's links are only those that stand in for the page's player (the broadcaster's channels where there is no "Gledaj", a
+recording elsewhere where there is no "Snimak") and our pages of the bills on its agenda. On a day the hall does not sit
+and something else is announced, the hall's last day is one line that leads to it (`odbori.quiet`).
 Locally, without Docker: `uv run python tools/mikrofon_lokalno.py --port 8097` (`?skripta=1`).

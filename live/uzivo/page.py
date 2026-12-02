@@ -179,11 +179,13 @@ def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = Fal
         if n.get("adresa") and str(n["adresa"]).replace("-", "").isalnum():
             more += f' · <a href="{escape(site + ("cir/" if cyr else "") + "poslanik/" + n["adresa"])}">{t("news_page")}</a>'
         out.append(f'<p class="news"><b>{t("news")}</b> {text}{more}</p>')
+    aside = False
     if skupstina is not None:  # ordered by the styles: under the player, below the agenda, or on top (odbori.py)
         from . import odbori
         out.append(odbori.parts(snap, skupstina, cyr=cyr, site=site, tz=tz))
+        aside = odbori.quiet(snap, skupstina)  # the hall's last day steps aside for today's committees (below)
     out.append(_agenda(snap, cyr=cyr))
-    card = _day_card(snap, cyr=cyr, site=site)
+    card = "" if aside else _day_card(snap, cyr=cyr, site=site)
     out.append(card)
     out.append('<section class="sp-top">')
     said = ""
@@ -217,8 +219,12 @@ def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = Fal
             f'<li data-od="{c["od"]}"{f' data-pt="{c["pt"]}"' if c.get("pt") else ""}>{escape(_name(c["tekst"], cyr))}</li>'
             for c in snap["titl"]) + "</ol>")
     out.append("</section>" + (_group_time(snap, cyr=cyr, tz=tz) if config.SHOW_GROUP_TIME else ""))
-    out.append(f'<section class="said-sec">{said}</section>{_steps(snap, cyr=cyr, tz=tz, site=site)}<section class="day">')
-    if snap.get("ranije") and snap["danas"] and not card:
+    out.append(f'<section class="said-sec">{said}</section>')
+    review = len(out)  # from here on, the last day's review: what happened, every turn, who spoke how long
+    out.append(f'{_steps(snap, cyr=cyr, tz=tz, site=site)}<section class="day">')
+    if aside:
+        pass  # its heading is the line that leads to it (below)
+    elif snap.get("ranije") and snap["danas"] and not card:
         when = _date(snap["dan"])
         chip = _chip(t("dl_recording"), t("from_recording")) if snap.get("snimak") else ""
         out.append(f'<div class="sec-h"><h2>{t("last_day")}, {escape(cyrillic(when) if cyr else when)}</h2>{chip}</div>')
@@ -245,7 +251,18 @@ def fragment(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, sent: bool = Fal
         out.append('<p class="more">' + " · ".join(more) + "</p>")
     else:
         out.append(f'<p class="meta">{t("today_none")}</p>')
-    out.append("</section></div>")
+    out.append("</section>")
+    if aside:
+        # One line to the hall's last day in place of its review (2 Dec 2026, the maintainer: "Kada imamo najavljen
+        # odbor za danas možemo skloniti pregled dana bivše sednice"): its page on the site where there is one, else the
+        # review folded under the same line. No sentence of why.
+        line = odbori.hall_last(snap["dan"], cyr)
+        if snap.get("snimak"):
+            href = site + ("cir/" if cyr else "") + "govornici/" + snap["dan"]
+            out[review:] = [f'<p class="dsk-sala meta"><a href="{escape(href)}">{line} →</a></p>']
+        else:
+            out[review:] = [f'<details class="dsk-sala dsk-dan" id="dan-sale"><summary>{line}</summary>', *out[review:], "</details>"]
+    out.append("</div>")
     return "\n".join(out)
 
 
@@ -1614,6 +1631,17 @@ def _offer(snap: dict, skupstina: dict | None, *, cyr: bool, tz: ZoneInfo) -> st
     return odbori.screen(snap, skupstina, cyr=cyr, tz=tz)
 
 
+def _player_or_held(snap: dict, skupstina: dict | None, *, cyr: bool, live: str, tz: ZoneInfo, speech: int | None) -> str:
+    """The player; on a day the hall's last day steps aside (odbori.quiet), not its recording but the one held for the
+    list's presses (odbori.js shows it), unless a speech of that day was opened by its link."""
+    offer = _offer(snap, skupstina, cyr=cyr, tz=tz)
+    if skupstina is not None and not speech:
+        from . import odbori
+        if odbori.quiet(snap, skupstina):  # what is offered goes off air: the player goes with it, as the held one
+            return f'<section class="player dsk-held"{"" if offer else " hidden"}>{_stage(offer, "", cyr)}</section>'
+    return player(snap, cyr=cyr, live=live, tz=tz, speech=speech, offer=offer) or _held(skupstina, cyr)
+
+
 def _held(skupstina: dict | None, cyr: bool) -> str:
     """With the day's list and no player of the hall's (no recording of its last day): the one player, hidden until the
     list's first press (odbori.js shows it), so that a recording or a stream still plays on the page."""
@@ -1797,7 +1825,7 @@ def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiti
 <main id="sadrzaj">
 <p class="sr" id="ko" aria-live="polite"></p>
 <section class="hero"><h1>{t("h1")}</h1></section>
-{player(snap, cyr=cyr, live=live, tz=tz, speech=speech, offer=_offer(snap, skupstina, cyr=cyr, tz=tz)) or _held(skupstina, cyr)}
+{_player_or_held(snap, skupstina, cyr=cyr, live=live, tz=tz, speech=speech)}
 {rec_card(cyr=cyr, site=site)}
 {_shared_words(snap, cyr=cyr, live=bool(live) and snap["stanje"] != "nema_prenosa")}
 {pills}

@@ -6,8 +6,9 @@ Direction A of the sketches, by their recommendation: on a day the hall sits, it
 the player ("Još danas: …  ↓", in the page from its first load, of a fixed height) and the day's list below the agenda;
 on a day it does not, what is live now on top (one, or "N odbora uživo" with their rows), else what comes next, and the
 hall's last day below. One row's shape for every event, by the hour, opened on a tap (<details>, without the script):
-the full name, which sitting, the room, and the links the Assembly gives. No "who speaks", no transcript, no summary,
-nobody's attendance, and no sentence of explanation under the list.
+the full name, which sitting, the room, and only the links that stand in for the page's player (2 Dec 2026). No "who
+speaks", no transcript, no summary, nobody's attendance, and no sentence of explanation under the list. On a day only
+they sit, the hall's last day is one line (`quiet`).
 
 One player on the page, the day's list its chooser (1 Dec 2026, the maintainer: "ljudi dodju - mogu da vide raspored
 za dan - izaberu koji prenos zele da gledaju i da pustimo taj prenos"; "svakako bih uvek prioritizovao skupstinu"; and
@@ -56,8 +57,7 @@ WORDS = {
     "sitting": "sednica",
     "hall_here": "↑ sala",
     "broadcasts": "Prenosi uživo (Videonet) ↗",
-    "notice": "poziv ↗", "announce": "najava ↗", "recording": "snimak ↗", "page": "obaveštenje Skupštine ↗",
-    "minutes": "zapisnik ↗", "report": "izveštaj ↗", "youtube": "YouTube ↗", "document": "dokument ↗",
+    "recording": "snimak ↗", "youtube": "YouTube ↗",
     "bills": "Na dnevnom redu:",
     "other": "Ostalo u kalendaru",
     "live_now": "Uživo sada",
@@ -68,7 +68,7 @@ WORDS = {
     "next_from": "od {}",
     "nothing": "U kalendaru Skupštine za sledeće dve nedelje nema sednice ni konferencije.",
     "more_rows": "još {}",
-    "hall_last": "Sala: poslednji dan sednice, {} ↓",
+    "hall_last": "Sala: poslednji dan sednice, {}",
     # one player, the day's list its chooser (1 Dec 2026, the maintainer: "ljudi dodju - mogu da vide raspored za dan -
     # izaberu koji prenos zele da gledaju i da pustimo taj prenos"; "svakako bih uvek prioritizovao skupstinu")
     "watch": "▶ Gledaj", "rec": "▶ Snimak",
@@ -243,35 +243,28 @@ def _full(ev: dict, cyr: bool) -> str:
     return _src(_cap(ev.get("naslov", "")), cyr)
 
 
-def _links(ev: dict, st: str, *, cyr: bool, site: str) -> str:
+def _links(ev: dict, st: str, *, cyr: bool, site: str, played: bool = False) -> str:
+    """Only the links that stand in for the page's own player (2 Dec 2026, the maintainer: "Skloni link ka pozivima";
+    "trebaju ostati samo linkovi koji zamene plejer kod nas"): the broadcaster's channels while there is no "Gledaj" here,
+    the recording elsewhere (a file not in the archive, YouTube) while there is no "Snimak" here (`played`: the row has
+    either). No notice, announcement, page, minutes or report of the Assembly's; the data keeps them. Our own pages of
+    the bills on the agenda stay."""
     a = lambda href, key: f'<a href="{escape(href)}">{_w(key, cyr)}</a>'
     out = []
     if ev.get("vrsta") == "sala":
         return f'<a href="#sadrzaj">{_w("hall_here", cyr)}</a>'
-    if st != "zavrsena":
+    if not played and st != "zavrsena":
         out.append(a(BROADCASTS, "broadcasts"))
-    if ev.get("poziv"):
-        out.append(a(ev["poziv"], "notice"))
-    if ev.get("najava"):
-        out.append(a(ev["najava"], "announce"))
-    if ev.get("dokument"):
-        out.append(a(ev["dokument"], "document"))
-    if st == "zavrsena":
-        if ev.get("snimak") and not ev["snimak"].startswith(ARCHIVE):  # one of the archive's plays in the row's button
+    if not played and st == "zavrsena":
+        if ev.get("snimak") and not ev["snimak"].startswith(ARCHIVE):
             out.append(a(ev["snimak"], "recording"))
-        if ev.get("youtube"):
+        elif ev.get("youtube"):
             out.append(a("https://www.youtube.com/watch?v=" + ev["youtube"], "youtube"))
-        if ev.get("stranica"):
-            out.append(a(ev["stranica"], "page"))
-    if ev.get("izvestaj"):
-        out.append(a(ev["izvestaj"], "report"))
-    if ev.get("zapisnik"):
-        out.append(a(ev["zapisnik"], "minutes"))
     links = " · ".join(out)
     bills = [f'<a href="{escape(site + ("cir/" if cyr else "") + b["adresa"])}">{escape(cyrillic(b["naslov"]) if cyr else b["naslov"])}</a>'
              for b in ev.get("predlozi") or [] if b.get("adresa")]
     if bills:  # the bill's title as matched is Latin (odbori.join_bills)
-        links += f'<br>{_w("bills", cyr)} ' + "; ".join(bills)
+        links += (f'<br>' if links else "") + f'{_w("bills", cyr)} ' + "; ".join(bills)
     return links
 
 
@@ -308,9 +301,15 @@ def row(ev: dict, st: str, *, cyr: bool, site: str, stream: str = "", video: str
         x.append(_w("at", cyr, hour(ev)))
     elif not ev.get("sat") and ev.get("kada"):
         x.append(_src(ev["kada"], cyr))
-    return (f'<li class="dsk-{st}"><details><summary><span class="h">{hour(ev)}</span><span class="n"><i>{_w("kind_" + ev["vrsta"], cyr)} · </i>'
-            f'<b>{_name(ev, cyr)}</b></span>{_state(st, cyr)}{go(ev, st, cyr=cyr, stream=stream, video=video)}</summary><div class="dsk-o"><p class="t">{_full(ev, cyr)}</p>'
-            + (f'<p class="x">{" · ".join(x)}</p>' if x else "") + f'<p class="l">{_links(ev, st, cyr=cyr, site=site)}</p></div></details></li>')
+    button = go(ev, st, cyr=cyr, stream=stream, video=video)
+    head = (f'<span class="h">{hour(ev)}</span><span class="n"><i>{_w("kind_" + ev["vrsta"], cyr)} · </i>'
+            f'<b>{_name(ev, cyr)}</b></span>{_state(st, cyr)}{button}')
+    links, full = _links(ev, st, cyr=cyr, site=site, played=bool(button)), _full(ev, cyr)
+    if not links and not x and full == _name(ev, cyr):  # nothing more to open: no sign that it opens (2 Dec 2026)
+        return f'<li class="dsk-{st}"><div class="dsk-r">{head}</div></li>'
+    return (f'<li class="dsk-{st}"><details><summary>{head}</summary><div class="dsk-o"><p class="t">{full}</p>'
+            + (f'<p class="x">{" · ".join(x)}</p>' if x else "") + (f'<p class="l">{links}</p>' if links else "")
+            + '</div></details></li>')
 
 
 def _other(events: list[dict], cyr: bool) -> str:
@@ -376,7 +375,7 @@ def top(today: list[tuple[dict, str]], later: tuple[str, list[dict]] | None, *, 
             x.append(_src(e["mesto"], cyr))
         return (f'<div class="dsk-top dsk-live"><p class="k">{_w("live_now", cyr)}</p><p class="nm">{_full(e, cyr)}</p>'
                 f'<p class="x">{" · ".join(x)}</p>{go(e, "uzivo", cyr=cyr, stream=(live or {}).get(e["id"], ""))}'
-                f'<p class="l">{_links(e, "uzivo", cyr=cyr, site=site)}</p></div>')
+                f'<p class="l">{_links(e, "uzivo", cyr=cyr, site=site, played=bool(go(e, "uzivo", cyr=cyr, stream=(live or {}).get(e["id"], ""))))}</p></div>')
     if on:
         name = _form(len(on), "odbor_live") if all(e["vrsta"] == "odbor" for e, _ in on) else str(len(on))
         return (f'<div class="dsk-top dsk-live"><p class="k">{_w("live_now", cyr)}</p><p class="nm">{_w("n_live", cyr, name)}</p>'
@@ -461,11 +460,27 @@ def parts(snap: dict, what: dict, *, cyr: bool, site: str, tz: ZoneInfo) -> str:
     on = any(st == "uzivo" and e["vrsta"] != "sala" for e, st in today)
     out = "" if on else top(today, later if later and later[1] else None, now=now, day=day, tz=tz, cyr=cyr, site=site, live=live)
     out += day_list(today, others, cyr=cyr, site=site, top=True, live=live)
-    if snap.get("ranije") and snap.get("dan") and snap.get("danas"):
-        d = datetime.fromisoformat(snap["dan"])
-        when = f"{d.day}. {MONTHS[d.month - 1]}"
-        out += f'<p class="dsk-sala meta">{_w("hall_last", cyr, when)}</p>'
+    if snap.get("ranije") and snap.get("dan") and snap.get("danas") and not quiet(snap, what):  # else page.fragment
+        out += f'<p class="dsk-sala meta">{hall_last(snap["dan"], cyr)} ↓</p>'
     return out + _offer_now(snap, what, cyr=cyr, tz=tz)
+
+
+def hall_last(day: str, cyr: bool) -> str:
+    """"Sala: poslednji dan sednice, 25. novembar", escaped."""
+    d = datetime.fromisoformat(day)
+    return _w("hall_last", cyr, f"{d.day}. {MONTHS[d.month - 1]}")
+
+
+def quiet(snap: dict, what: dict | None) -> bool:
+    """A day the hall does not sit and something else is announced for today (a committee, a hearing, a conference):
+    the hall's last day steps aside, down to one line that leads to it (2 Dec 2026, the maintainer: "Kada imamo
+    najavljen odbor za danas možemo skloniti pregled dana bivše sednice"). A day with the hall in the calendar, or the
+    hall's own day shown, stays as it was."""
+    if not what or snap.get("stanje") != "nema_prenosa" or not snap.get("ranije"):
+        return False
+    evs = what.get("danas") or []
+    return (not any(e.get("vrsta") == "sala" for e in evs)
+            and any(e.get("vrsta") in ("odbor", "slusanje", "konferencija") for e in evs))
 
 
 def _offer_now(snap: dict, what: dict, *, cyr: bool, tz: ZoneInfo) -> str:
