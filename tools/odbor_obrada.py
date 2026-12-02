@@ -6,6 +6,7 @@ whispera"). The same steps for every committee and every event, run on the maint
     PYTHONUTF8=1 python tools/odbor_obrada.py obradi <sitting id> --izlaz <folder> [--saziv 15] [--glasovi <npz>]
     PYTHONUTF8=1 python tools/odbor_obrada.py obradi --snimak <mp4 url> --naslov <title> --dan <day> --izlaz <folder>
     PYTHONUTF8=1 python tools/odbor_obrada.py proveri <folder>/<id>
+    PYTHONUTF8=1 python tools/odbor_obrada.py upisi <folder>/<id> --id odbor-<id> [--snimak <mp4>]
     PYTHONUTF8=1 python tools/odbor_obrada.py danas <day> --izlaz <folder> [--saziv 15]
 
 `obradi`, for each recording of the sitting (the broadcaster's archive, `odbori.json`):
@@ -547,7 +548,7 @@ def obradi(args) -> None:
         meta = sitting(args.saziv, args.id)
     else:
         meta = {"id": Path(urllib.parse.urlsplit(args.snimak).path).stem, "naslov": args.naslov, "dan": args.dan,
-                "snimci": [args.snimak], "url": "", "tela": [], "strane": [], "dokumenta": [], "zakoni": []}
+                "snimci": [args.snimak], "url": "", "tela": args.telo or [], "strane": [], "dokumenta": [], "zakoni": []}
     out = Path(args.izlaz) / meta["id"]
     out.mkdir(parents=True, exist_ok=True)
     logf = open(out / "dnevnik.txt", "a", encoding="utf-8")
@@ -632,8 +633,8 @@ def obradi(args) -> None:
         log("obrisani zvuk i prozori glasa")
 
 
-def proveri(args) -> None:
-    folder = Path(args.folder)
+def faults_of(folder: Path) -> list[str]:
+    """What the summary in a sitting's folder breaks of its rule (`check`), its sources read from the folder."""
     ko = json.loads((folder / "ko.json").read_text(encoding="utf-8"))
     summary = json.loads((folder / "sazetak.json").read_text(encoding="utf-8"))
     objava = (folder / "objava.txt").read_text(encoding="utf-8") if (folder / "objava.txt").exists() else ""
@@ -642,9 +643,39 @@ def proveri(args) -> None:
         said += " ".join(json.loads(x)["tekst"] for x in f.read_text(encoding="utf-8").splitlines() if x.strip())
     named = {p["ko"]["ime"] for x in ko["snimci"] for p in x["govori"] if "ime" in p["ko"]}
     named_words = {w for s in named for w in s.split("-")}
-    faults = check(summary, published(objava) + " " + ko["sednica"]["naslov"], said, named_words)
+    return check(summary, published(objava) + " " + ko["sednica"]["naslov"], said, named_words)
+
+
+def proveri(args) -> None:
+    faults = faults_of(Path(args.folder))
     print("\n".join(faults) if faults else "u redu")
     sys.exit(1 if faults else 0)
+
+
+def kept(folder: Path, sid: str, snimak: str = "", today: str = "") -> dict:
+    """A summary as the site keeps it (data/<N>/odbori-sazeci/<id>.json; dan_skupstine reads it): the sentences and their
+    sources only, never the transcript, who spoke or who came. `snimak`: the recording, when the sitting's page does
+    not list it yet."""
+    ko = json.loads((folder / "ko.json").read_text(encoding="utf-8"))
+    summary = json.loads((folder / "sazetak.json").read_text(encoding="utf-8"))
+    out = {"id": sid, "dan": ko["sednica"]["dan"], "napisano": today or time.strftime("%Y-%m-%d"), "automatski": True,
+           "recenice": [{"t": x["tekst"], "izvor": x["izvor"]} for x in summary["recenice"]]}
+    if snimak:
+        out["linkovi"] = {"snimak": snimak}
+    return out
+
+
+def upisi(args) -> None:
+    """A checked summary into the site's data: odbor-<the Assembly's sitting id> for a committee's sitting."""
+    folder = Path(args.folder)
+    faults = faults_of(folder)
+    if faults:
+        sys.exit("ne upisujem, sažetak krši pravilo:\n" + "\n".join(faults))
+    dest = REPO / "data" / args.saziv / "odbori-sazeci" / f"{args.id}.json"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(kept(folder, args.id, args.snimak or ""), ensure_ascii=False, indent=1) + "\n",
+                    encoding="utf-8")
+    print(dest)
 
 
 def hour_of(s: dict, kal: dict) -> str:
@@ -707,6 +738,7 @@ def main() -> None:
     o.add_argument("--snimak")
     o.add_argument("--dogadjaj", help="a calendar event's id (kalendar.json): a press conference")
     o.add_argument("--naslov", default="")
+    o.add_argument("--telo", action="append", help="the body as the Assembly names it, for its members (before odbori.json has the sitting)")
     o.add_argument("--dan", default="")
     o.add_argument("--izlaz", required=True)
     o.add_argument("--saziv", default="15")
@@ -715,12 +747,17 @@ def main() -> None:
     o.add_argument("--zadrzi", action="store_true")
     p = sub.add_parser("proveri")
     p.add_argument("folder")
+    u = sub.add_parser("upisi")
+    u.add_argument("folder")
+    u.add_argument("--id", required=True, help="odbor-<the Assembly's sitting id>")
+    u.add_argument("--saziv", default="15")
+    u.add_argument("--snimak", help="the recording, when the sitting's page does not list it yet")
     d = sub.add_parser("danas")
     d.add_argument("dan")
     d.add_argument("--izlaz", required=True)
     d.add_argument("--saziv", default="15")
     args = ap.parse_args()
-    {"obradi": obradi, "proveri": proveri, "danas": danas}[args.cmd](args)
+    {"obradi": obradi, "proveri": proveri, "upisi": upisi, "danas": danas}[args.cmd](args)
 
 
 if __name__ == "__main__":

@@ -147,3 +147,31 @@ def test_a_conferences_speaker_named_from_the_announcement_unless_the_voice_says
     # her known voice is not the one heard: nobody is named
     other = tool.conference_speakers(t, f, {"brnabic-ana": C, "mirkovic-aleksandar": A}, ana, "poslanica")
     assert other[0]["ko"] == {"uloga": "govornik", "po": "glas nije najavljenog"}
+
+
+def test_a_summary_is_kept_with_its_sources_only(tmp_path):
+    folder = tmp_path / "54134"
+    folder.mkdir()
+    (folder / "ko.json").write_text(json.dumps({"sednica": {"dan": "2026-12-02", "naslov": "Prva sednica Odbora"},
+                                                "snimci": [{"govori": [{"ko": {"uloga": "predsedavajući"}}]}]}), encoding="utf-8")
+    (folder / "sazetak.json").write_text(json.dumps({"recenice": [{"tekst": "Odbor je izabrao predsednika.", "izvor": "objava"},
+                                                                  {"tekst": "Rasprave nije bilo.", "izvor": "prepis"}]}),
+                                         encoding="utf-8")
+    got = tool.kept(folder, "odbor-54134", "https://x/odbor2026120209.mp4", today="2026-12-02")
+    assert got == {"id": "odbor-54134", "dan": "2026-12-02", "napisano": "2026-12-02", "automatski": True,
+                   "recenice": [{"t": "Odbor je izabrao predsednika.", "izvor": "objava"},
+                                {"t": "Rasprave nije bilo.", "izvor": "prepis"}],
+                   "linkovi": {"snimak": "https://x/odbor2026120209.mp4"}}
+
+
+def test_the_kept_summaries_keep_the_rule():
+    """Every summary in the site's data is the kept shape and its sentences keep the rule's form (2-4, sources, no
+    quotation marks, no judging words, at most 500 characters)."""
+    for f in sorted((REPO / "data").glob("*/odbori-sazeci/*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        assert d["id"] == f.stem and d["automatski"] is True
+        assert set(d) <= {"id", "dan", "napisano", "automatski", "recenice", "linkovi"}
+        assert 2 <= len(d["recenice"]) <= 4 and len(" ".join(x["t"] for x in d["recenice"])) <= 500
+        for x in d["recenice"]:
+            assert set(x) == {"t", "izvor"} and x["izvor"] in ("objava", "prepis")
+            assert not tool._QUOTES.search(x["t"])
