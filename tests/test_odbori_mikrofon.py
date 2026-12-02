@@ -231,11 +231,13 @@ def test_the_service_reads_the_sites_days_and_the_channels_in_memory(monkeypatch
     page_ = ('<br>Odbori 3<br><div class="style5">Седница Одбора за заштиту животне средине</div>'
              '<br>Odbori 4<br><div class="style5"></div>')
     evs = [{"id": "a", "vrsta": "odbor", "sat": "09:30", "telo": "Одбор за заштиту животне средине", "naslov": "x"}]
-    t = skupstina.Today(fetch_site=lambda: json.dumps({"dani": {"2026-12-02": evs}}), fetch_channels=lambda: page_)
+    t = skupstina.Today(fetch_site=lambda: json.dumps({"dani": {"2026-12-02": evs}}), fetch_channels=lambda: page_,
+                        check_stream=lambda name: "")
     monkeypatch.setattr(config, "SHOW_ASSEMBLY", True)
     assert t.what({}, now=0) is None  # nothing read yet: the page as it was
     t.read_events()
     at = datetime(2026, 12, 2, 10, 0, tzinfo=TZ)
+    monkeypatch.setattr(config, "CHANNELS_URL", "https://www.videonet.co.rs/nsrsSvi.htm")
     t.read_channels(at)
     assert t.titles["Odbori 3"].startswith("Седница") and t.titles["Odbori 4"] == ""
     w = t.what({"stanje": "nema_prenosa"}, "vid", now=at.timestamp())
@@ -378,3 +380,76 @@ def test_a_committees_day_has_no_card_of_the_halls_agenda():
               {**what(), "danas": [e for e in days()["2026-11-30"] if e["vrsta"] == "ostalo"]}):
         html = page(snap, cyr=False, site="/", tz=TZ, skupstina=w)
         assert '<details class="agenda" id="dnevni-red"><summary><b>Dnevni red</b> <span>1 od 2 tačaka gotovo</span>' in html
+
+
+def test_the_channels_from_the_loggings_state_with_each_stream_asked_here(monkeypatch):
+    # 2 Dec 2026: from the live service's computer www.videonet.co.rs takes no connection; the runner's logging reads it
+    import json
+    import time as _t
+
+    from uzivo import config, skupstina
+    evs = [{"id": "a", "vrsta": "odbor", "sat": "09:30", "telo": "Одбор за заштиту животне средине", "naslov": "x"},
+           {"id": "b", "vrsta": "odbor", "sat": "12:00", "telo": "Одбор за Косово и Метохију", "naslov": "y"}]
+    read = [_t.time() - 300]
+    state = lambda: json.dumps({"channels": {
+        "Odbori 1": ["Прва седница Одбора за заштиту животне средине 02.12.2026. у 09.30 часова", "404"],
+        "Odbori 2": ["Седница Одбора за Косово и Метохију", "200"], "Odbori 3": ["", ""]},
+        "read": datetime.fromtimestamp(read[0], TZ).isoformat(), "events": []})
+    asked, answers = [], {"nsOdbor1": "200", "nsOdbor2": "404"}
+    t = skupstina.Today(fetch_site=lambda: json.dumps({"dani": {"2026-12-02": evs}}), fetch_channels=state,
+                        check_stream=lambda name: asked.append(name) or answers[name])
+    monkeypatch.setattr(config, "SHOW_ASSEMBLY", True)
+    assert config.CHANNELS_URL == "https://api.github.com/repos/javni-uvid/zailiprotiv/contents/stanje.json?ref=belezenje"
+    t.read_events()
+    at = datetime(2026, 12, 2, 12, 10, tzinfo=TZ)
+    t.read_channels(at)
+    assert sorted(asked) == ["nsOdbor1", "nsOdbor2"]  # only channels whose title names today's event
+    # our own answers over the logging's: the runner's 404 for a stream that has since started, its 200 for one stopped
+    assert t.what({"stanje": "nema_prenosa"}, now=at.timestamp())["uzivo"] == {"a": "nsOdbor1"}
+    answers["nsOdbor1"] = ""  # nothing came: the last answer stands, ours until the state is read again
+    t.read_channels(at)  # asked again within two minutes: the state is not, the streams are
+    assert len(asked) == 4 and t.what({}, now=at.timestamp())["uzivo"] == {"a": "nsOdbor1"}
+    t.asked_at = 0
+    t.read_channels(at)  # the state read again: the logging's 404 stands
+    assert len(asked) == 6 and t.what({}, now=at.timestamp())["uzivo"] == {}
+    # a state whose own reading is older than 20 minutes says nothing, and its streams are not asked
+    read[0] = _t.time() - 1300
+    t.asked_at = 0
+    answers["nsOdbor1"] = "200"
+    t.read_channels(at)
+    assert t.what({}, now=at.timestamp())["uzivo"] == {} and len(asked) == 6
+    # the broadcaster's page, where KANALI_URL names it, is told by its form
+    got, when = skupstina.parse('<br>Odbori 3<br><div class="style5">Седница</div>')
+    assert got == {"Odbori 3": ("Седница", "")} and when is None
+
+
+def test_a_stream_is_on_by_the_answer_after_its_redirect():
+    # 2 Dec 2026, measured: the first answer is 307 whether the stream goes or not; after it, 404 where it does not
+    import io
+    import urllib.error
+
+    from uzivo import skupstina
+
+    class Answer(io.BytesIO):
+        def __init__(self, url):
+            super().__init__(b"#EXTM3U")
+            self.status, self.url = 200, url
+
+        def geturl(self):
+            return self.url
+
+    class Opener:
+        def __init__(self, end):
+            self.end = end
+
+        def open(self, req, timeout):
+            assert req.full_url.startswith("https://rrr.sz.xlcdn.com/") and "file=nsOdbor4" in req.full_url
+            if isinstance(self.end, int):
+                raise urllib.error.HTTPError(req.full_url, self.end, "", {}, None)
+            if self.end is None:
+                raise TimeoutError
+            return Answer(self.end)
+    for end, said in (("https://n1.cdn.jetstre.am/s/live/nsOdbor4/playlist.m3u8", "200"), (404, "404"),
+                      ("https://w1.cdn.jetstre.am/s/vod/_definst_/sz/VDO-X-404.mp4/playlist.m3u8", "404"), (None, "")):
+        assert skupstina.stream_on("nsOdbor4", opener=Opener(end)) == said
+    assert skupstina.stream_on("nsZasedanje1") == ""  # a name not among the known ones is never asked

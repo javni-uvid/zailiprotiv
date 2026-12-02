@@ -235,7 +235,9 @@ the environment to leave it out. Opened anywhere but at the project's own hosts 
 
 The day's committees, public hearings and press conferences beside the hall (`skupstina.py`, `odbori.py`,
 `static/odbori.js`; 2 Dec 2026). The page's process reads the site's `mikrofon-skupstina.json` every half hour and, on a
-day with any of them, the broadcaster's `nsrsSvi.htm` once a minute from 7 to 22 o'clock, both in memory only. A row on
+day with any of them, the channels' titles from 7 to 22 o'clock (by default the logging's `stanje.json` on the branch `belezenje`, through
+GitHub's API every two minutes, as this computer gets no connection to the broadcaster's page; `KANALI_URL` may name
+`nsrsSvi.htm` itself), each stream named by a title asked once a minute, both in memory only. A row on
 air whose channel is sure gets "▶ Gledaj" (the broadcaster's HLS, `rrr.sz.xlcdn.com/?…&file=nsOdborN`), a finished one
 "▶ Snimak" (its archive file); the page's one player plays the choice. hls.js is at `/hls-1.7.4.light.min.js`, loaded only
 on a press, only where the browser lacks HLS. Without the variable, or without the site's file, the page is as before; with

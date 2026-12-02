@@ -34,7 +34,7 @@ STOP = "2026-12-14"  # the last day it logs, unless renewed (here and in the wor
 WINDOW = (dt.time(7, 0), dt.time(19, 50))  # UTC: 08:00–20:50 in Belgrade (winter)
 STEP = 300
 LONGEST = 5 * 3600 + 30 * 60
-SEND_EVERY = 1800
+SEND_EVERY = 600  # the live page counts a state older than 20 minutes for nothing (live/uzivo/skupstina.py)
 SVI = "https://www.videonet.co.rs/nsrsSvi.htm"
 STREAM = "https://rrr.sz.xlcdn.com/?account=frametv&file={}&type=live&service=wowza&protocol=https&output=playlist.m3u8"
 AGENT = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"

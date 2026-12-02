@@ -274,3 +274,28 @@ nothing new under /data, nothing in the measuring. Off unless `SKUPSTINA=1` in `
   nothing: with the broadcaster silent, the list has no "uživo" and no "Gledaj", only the links; the page is otherwise as
   without it.
 The part is drawn again when the minute, what is on air or the hall's video changes (`Today.mark`, in `main._part`'s key).
+
+**The channels' titles from the logging's state, each stream asked from here (2 Dec 2026).** Measured by the conductor at
+10.05 on 2 Dec 2026, the first day of "Danas u Skupštini" live: since 7 o'clock the service wrote "skupstina channels not
+read (<urlopen error timed out>)" every minute, and no committee got "uživo" or "Gledaj". From the maintainer's computer
+www.videonet.co.rs takes no TCP connection on 443 or 80 (ping goes; arhiva.videonet.co.rs answers 200; the streams'
+rrr.sz.xlcdn.com answers); GitHub's runner reads it as before (the branch `belezenje`, `tools/kanali.py`). What holds
+(`skupstina.py`, `config.CHANNELS_URL`):
+- The titles come by default from the logging's `stanje.json` on `belezenje`, through GitHub's API (contents, `Accept:
+  application/vnd.github.raw`; raw.githubusercontent.com keeps a copy about five minutes), at most once in two minutes,
+  as 60 requests an hour is the limit without a token; no token, no secret. `KANALI_URL` still names another source;
+  which form came (the state's JSON or the broadcaster's page) is told by the body itself (`parse`). With the state as
+  the source, www.videonet.co.rs is not asked from here at all.
+- A state whose own reading ("read") is older than 20 minutes counts for nothing: no "uživo", the list with its
+  schedule and links. The logging now sends its state at least every ten minutes (`kanali.SEND_EVERY`, was 30: a quiet
+  half hour would have taken "uživo" off a sitting under way); a run started before this keeps the old value until it
+  hands over to the next (every five and a half hours).
+- As the title comes up to some seven minutes late, whether a stream goes is asked from here, at most once a minute,
+  only for a channel whose title names one of today's events alone (`stream_on`): its first answer is a 307 whether it
+  goes or not (measured the same day), so the redirect is followed, as `kanali.py` does: the playlist (200) goes, 404
+  does not, and the server's film for an unknown name (`VDO-X-404`) does not. Nothing coming, the last answer stands.
+  "Uživo" goes the minute the stream stops, not when the logging writes it.
+- The logging stops on 14 Dec 2026 (`kanali.STOP`), and with it this source. Before then a lasting one is needed: a
+  small workflow of its own that only reads the channels and writes the state (the logging's loop without the CSV),
+  or the edge worker (`live/edge/`) reading the broadcaster's page, which Cloudflare reaches; the second needs no
+  branch and no GitHub limit, and is the one proposed.

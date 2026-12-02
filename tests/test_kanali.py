@@ -70,7 +70,7 @@ def test_one_run_reads_every_five_minutes_while_open_and_hands_over_to_the_next(
     assert c.now - dt.datetime(2026, 12, 2, 6, 8, tzinfo=utc) <= dt.timedelta(seconds=kanali.LONGEST + kanali.STEP)
     gaps = [(dt.datetime.fromisoformat(b[-16:] + "+00:00") - dt.datetime.fromisoformat(a[-16:] + "+00:00")).total_seconds()
             for a, b in zip(sent, sent[1:])]
-    assert len(sent) > 2 and all(g <= kanali.SEND_EVERY for g in gaps)  # a quiet stretch still sent every half hour
+    assert len(sent) > 2 and all(g <= kanali.SEND_EVERY for g in gaps)  # a quiet stretch still sent every ten minutes
     assert sent[0].endswith("07:00") and sent[1].endswith("07:10")  # the first state, then the third reading's change at once
 
 
