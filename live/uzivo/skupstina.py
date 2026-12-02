@@ -72,6 +72,15 @@ def feed(body: str) -> tuple[dict[str, list[dict]], float] | None:
     return days, datetime.fromisoformat(str(cal.get("read", ""))).timestamp()
 
 
+def feed_bodies(body: str) -> dict[str, dict]:
+    """The logging's state's `kalendar.tela`: the committees with an event today or tomorrow, each as the site's file
+    gives one (`tela`), a chair newly elected there within ten minutes (2 Dec 2026, the calendar's worker); {} without."""
+    got = json.loads(body) if body.lstrip().startswith("{") else None
+    cal = got.get("kalendar") if isinstance(got, dict) else None
+    tela = cal.get("tela") if isinstance(cal, dict) else None
+    return {k: v for k, v in tela.items() if isinstance(v, dict)} if isinstance(tela, dict) else {}
+
+
 def parse(body: str) -> tuple[dict[str, tuple[str, str]], float | None]:
     """Either source, told by its form: the logging's `stanje.json` ({"channels": {name: [title, the stream's answer]},
     "read": an ISO time}) gives each channel's title and answer and when the runner read them; the broadcaster's page
@@ -128,6 +137,7 @@ class Today:
         self.days: dict[str, list[dict]] = {}
         self.tela: dict[str, dict] = {}  # the committees' chairs and members, by the body's full name (the site's file)
         self.fresh_days: dict[str, list[dict]] = {}  # today's and tomorrow's from the logging's state (`feed`)
+        self.fresh_tela: dict[str, dict] = {}  # their committees from the same (`feed_bodies`)
         self.fresh_at = 0.0  # when the runner read the calendar for them
         self.titles: dict[str, str] = {}
         self.answers: dict[str, str] = {}  # each channel's stream's answer: the logging's, then our own (stream_on)
@@ -167,6 +177,13 @@ class Today:
         return rows + [e for e in site if e["id"].startswith("odbor-") and e["id"] not in ids
                        and e.get("stranica") not in pages]
 
+    def bodies(self) -> dict[str, dict]:
+        """The committees: the site's file's, each one the logging's fresh state has taken whole from there (its entry
+        is the newer, read from a fresh main and its own readings), while that state is fresh as its days are."""
+        if time.time() - self.fresh_at > STATE_FRESH:
+            return self.tela
+        return {**self.tela, **self.fresh_tela}
+
     def all_days(self) -> dict[str, list[dict]]:
         return {**self.days, **{d: self.day(d) for d in self.fresh_days}}
 
@@ -194,6 +211,10 @@ class Today:
                     fresh = None
                 if fresh:
                     self.fresh_days, self.fresh_at = fresh
+                    try:
+                        self.fresh_tela = feed_bodies(body)
+                    except (ValueError, TypeError) as exc:
+                        log.warning("the state's committees not read (%s)", exc)
                 self.titles = {k: v[0] for k, v in got.items()}
                 self.answers = {k: v[1] for k, v in got.items()}
                 self.read_at, self.fresh = (read, STATE_FRESH) if read is not None else (clock, CHANNELS_FRESH)
@@ -248,7 +269,7 @@ class Today:
         today = self.day(day)
         on_air = snap.get("stanje") not in (None, "nema_prenosa", "nepoznato")
         return {"dan": day, "sada": at.timestamp(), "danas": today, "dalje": odbori.next_day(self.all_days(), day),
-                "uzivo": self.live(at, today), "video": video if on_air else "", "kanali": self.going(), "tela": self.tela}
+                "uzivo": self.live(at, today), "video": video if on_air else "", "kanali": self.going(), "tela": self.bodies()}
 
     def mark(self, what: dict | None) -> str:
         """What the part depends on besides the snapshot, short: the drawn part is kept while this stays (main._part)."""

@@ -765,3 +765,8 @@ Daj opciju da se kartice sklope nazad isto". What holds (`odbori.MEMBERS_FOLDED`
   them). Closed from there, the page is moved by what went, so the fold's line stands where the button was: nothing
   jumps and the row stays in view.
 - The folds keep their state over a refresh of the part (live.js, by their ids), and so does the button at the foot.
+- The committees from the logging's state too (2 Dec 2026, agreed with the calendar's worker): its `kalendar.tela` carries
+  the committees with an event today or tomorrow, in the site's form (a chair and deputy also with "izvor": "sastav" or
+  "obavestenje" and "dan"), so a chair newly elected reaches the page within ten minutes. While that state's calendar is
+  fresh (20 minutes, as its days), each committee it carries takes the site's entry's place whole; the others stay the
+  site's (`skupstina.Today.bodies`). The page draws "izvor" and "dan" nowhere.
