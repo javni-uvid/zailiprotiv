@@ -516,3 +516,53 @@ records and recordings stays here:
   min, 0.32 GB; transcript 85 s on the card, voice 44 s): the whole of it was spoken in a man's voice 0.81-0.88 alike
   another MP's sample and 0.2 alike hers, so it went as "govornik"; the journalist's question (0.60 to the nearest) as
   nobody's.
+- **A committee's sitting caught off the live stream, read where it opens and closes** (2 Dec 2026; the maintainer, of
+  catching it live so the summary is ready when a sitting ends: "Može"; earlier, of the writing: "za odbore ne bih radio
+  preko placenog modela konstantu analizu nego samo na kraju rada odbora bi napravili summary iz whispera"; of the
+  traffic: "imamo neogranicen protok tako da moze maks slobodno"). `tools/odbori_hvatanje.py`; nothing of it runs live
+  until the conductor puts it there, and not in the measuring container.
+  - **Measured on 2 Dec, 13.34-15.46** (Odbori 1 and 2, nine sittings): the stream has one variant, 1080p at 2.96
+    Mbit/s, so the whole is fetched and the sound kept (1.3 GB an hour a stream; 1.9 MB a minute of sound on disk,
+    deleted once read). ffmpeg 30-37 MB and next to no processor a stream; the card's Whisper 30 times faster than the
+    sound (180 s in 6.1 s), about 3 % of the card a stream; a piece of two minutes written down 5-10 s after it ended
+    (median; at most 47 s, two pieces at once). At most two streams at once that day; free memory stayed over 5 GB.
+    The hall did not sit, so waiting for it was not tried live; a piece goes to the card only when `stanje.json` says
+    "nema_prenosa".
+  - **The channel's title says neither when a sitting ends nor always which it is.** It came before each opening in the
+    morning (bez-dnevnog-reda measured 13.45.00, 13.58.40, 14.17.13 against openings at 13.45.11, 14.03.11, 14.23.15),
+    but stayed on a finished sitting through the pause (finance over at 14.12.30, the title changed at 14.18; foreign
+    affairs over at 15.37.45, the title changed at 15.43.29), and the foreign affairs committee sat from 15.25.27 on
+    Odbori 2 under the title of the European integration committee, whose sitting had closed at 15.08.01; its own title
+    was never shown. So the transcript gives where a sitting opens and closes and which body it is
+    (`odbor_obrada.boundaries`, `body_named`), and the title only confirms. The chair's words are read whole, with the
+    variants Whisper writes (otvaram, otvoram, otvar am, otvorim; sednicu, sjednicu, srednicu, sedmicu; zaključujem,
+    zaključujemo), "zaključujem glasanje" or "diskusiju" closing nothing; a body is named only when the words after
+    "Odbora za" fit exactly one committee (a word Whisper split, "zd ravlje", read joined), else "nepoznato", never a
+    guess. On 2 Dec's 17 transcripts: 12 of 13 openings found (Whisper dropped one at a piece's start, hence the
+    overlap below), 10 of 12 bodies right, 2 "nepoznato" ("informiranje", "povlova"), none wrong. A sitting runs to the
+    last closing before the next opening, as a chair handing over says "ovim zaključujem" first. A closing that names the
+    body names it where no opening was heard (the children's rights committee, caught after its opening).
+  - **Speech and pause by the sound's loudness, at once, with no model**: a second is speech when half its tenths are
+    12 dB over the quiet (the tenth percentile of the last ten minutes). On 2 Dec's eleven recordings the longest quiet
+    inside a sitting was 106 s (a vote and a chair handing over), seven of 292 quiets were 45 s or longer, and the
+    pauses between sittings 569 and 600 s: so a channel is "pauza" after 180 s with no speech, or a minute after the
+    chair's closing (speech going on after a closing undoes it), and "sednica" at the chair's opening, or after 20
+    seconds of speech in half a minute when no opening was heard ("zvuk").
+  - **The process**: one ffmpeg a channel with a title, sound only, in pieces of two minutes; a run's first piece is
+    placed by the clock in its name and the rest follow on from the sound before them, as the stream at first comes
+    faster than real time (the second piece of 2 Dec's first run was named 110 s after the first, which held 120 s); a piece
+    is sent with the last 10 s of the one before; after a break, three tries 30 s apart, none after the chair's closing,
+    and a channel whose stream stopped or never came is not asked again under the same title for ten minutes (no loop
+    of requests at the broadcaster). When a sitting is over and its last piece written down, its sound is cut out, the
+    packet made by `odbor_obrada.obradi` (who speaks by the three steps, the transcript), the sound deleted, and the
+    packet marked ready (`SPREMNO`, `spremno.jsonl`), with what makes it incomplete: no opening heard, the body not
+    confirmed by the transcript, the catching begun after the sitting, a gap, a break. **Who writes the summary is not
+    decided** (the maintainer chooses: a small paid model once a sitting, or not): the process stops at the packet and
+    calls no paid service; `--pisac` names a command run with the packet's folder. Until the Assembly's text comes, the
+    first sentence may be the agenda from the convening notice; an election or an outcome never from the transcript
+    (`PRAVILO` 5). When the archive has the recording, its link is added; the summary is written again from the archive
+    only when the packet was incomplete.
+  - **For the live page**, `odbori-uzivo.json` beside the packets, rewritten every 10 s: by channel, "stanje"
+    ("sednica" or "pauza") and since when, "telo" once the transcript confirms it ("nepoznato" when it fits none),
+    "potvrda" ("prepis" or "zvuk"), "poslednji_govor_pre" in seconds, and the title. The page does not read it yet; on 2
+    Dec the "uživo" mark stood 36 of 62 minutes over pauses.

@@ -210,6 +210,73 @@ def committee(conv: str, bodies: list[str]) -> dict[str, str]:
             if o.get("kind") == "committee" and latin(o["body"]) in want}
 
 
+# Where a sitting opens and closes in a transcript, and which body it is (2 Dec 2026, the conductor: the transcript
+# gives the boundary and the body, the channel's title and the calendar only confirm; the title named the foreign
+# affairs committee not once while it sat). Whole words, with the variants Whisper writes; a body only when it fits
+# exactly one of the list, else "nepoznato", never a guess.
+# "otvaram", "otvoram", "otvarам" (Whisper), then within a few words "sednicu" / "sjednicu" / "srednicu"
+_OPEN = re.compile(r"\b(?:otv[ao]r\s?a\s?m|otvorim|otvorio\s+sam)\b(?:\W+\w+){0,4}?\W+(?:s[rj]?ednic[ua]|sjednic[ua]|sedmic[ua])\b", re.I)
+_CLOSE = re.compile(r"\b(?:zaključ\s?uj\s?em[o]?|zatvar\s?am|završav\s?am)\b(?:\W+\w+){0,5}?\W+(?:s[rj]?ednic[ua]|sjednic[ua]|sedmic[ua])\b",
+                    re.I)
+_BODY_AFTER = re.compile(r"\b(?:odbora?|pododbora?|komisij[ae])\s+za\s+((?:\w+[\s,\-]*){1,14})", re.I)
+
+
+def _body_words(s: str) -> list[str]:
+    return [w for w in re.findall(r"[^\W\d_]+", s.lower()) if len(w) > 2]
+
+
+def _body_stem(w: str) -> str:
+    return w[:max(4, len(w) - 2)]
+
+
+def body_named(said: str, bodies: list[str]) -> str:
+    """The one body of `bodies` (Latin names, "Odbor za ...") whose words after "za" the phrase names; "" for none or
+    for more than one. Words compared by stem (Whisper: "infrastrukturu", "telekomunikaciju")."""
+    m = _BODY_AFTER.search(said)
+    if not m:
+        return ""
+    heard = re.sub(r"[\W\d_]+", "", m.group(1).lower())  # Whisper splits a word ("zd ravlje"): read it joined
+    fits = []
+    for b in bodies:
+        own = _body_words(b.split(" za ", 1)[-1])
+        if not own:
+            continue
+        hit = sum(1 for w in own if _body_stem(w) in heard)  # a stem inside the joined words
+        if hit == len(own) or (hit >= 2 and hit >= 0.75 * len(own)):  # every word, or nearly with long names
+            fits.append((hit / len(own), b))
+    if not fits:
+        return ""
+    fits.sort(reverse=True)
+    if len(fits) > 1 and fits[0][0] == fits[1][0]:
+        return ""
+    return fits[0][1]
+
+
+def boundaries(lines: list[dict], bodies: list[str]) -> list[dict]:
+    """[{"od", "vrsta": "otvaranje" | "zatvaranje", "telo"}] in order: an opening's body or "nepoznato", a closing's body
+    or "" (a closing names it only to help where no opening was heard). A line and
+    the next are read together, as Whisper cuts a sentence across lines."""
+    out = []
+    for i, ln in enumerate(lines):
+        text = ln["tekst"] + " " + (lines[i + 1]["tekst"] if i + 1 < len(lines) else "")
+        own = ln["tekst"]
+        if (m := _OPEN.search(own)) or (m := _OPEN.search(text)):
+            if m.start() < len(own):
+                body = body_named(text[m.start():], bodies) or "nepoznato"
+                if not out or out[-1]["vrsta"] != "otvaranje" or out[-1]["telo"] != body:
+                    out.append({"od": ln["od"], "vrsta": "otvaranje", "telo": body})
+                continue
+        if (m := _CLOSE.search(text)) and m.start() < len(own):
+            out.append({"od": ln["od"], "vrsta": "zatvaranje", "telo": body_named(text[m.start():], bodies)})
+    return out
+
+
+def bodies(conv: str) -> list[str]:
+    """The convocation's committees, Latin, as offices.json names them."""
+    offices = json.loads((REPO / "data" / conv / "offices.json").read_text(encoding="utf-8"))["offices"]
+    return sorted({latin(o["body"]) for o in offices if o.get("kind") == "committee" and o.get("body")})
+
+
 def text_between(lines: list[dict], a: float, b: float) -> str:
     return " ".join(x["tekst"] for x in lines if x["do"] > a and x["od"] < b)
 
