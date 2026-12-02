@@ -409,7 +409,7 @@ def test_the_channels_from_the_loggings_state_with_each_stream_asked_here(monkey
     t.read_events()
     at = datetime(2026, 12, 2, 12, 10, tzinfo=TZ)
     t.read_channels(at)
-    assert sorted(asked) == ["nsOdbor1", "nsOdbor2"]  # only channels whose title names today's event
+    assert sorted(asked) == ["nsOdbor1", "nsOdbor2"]  # only the known channels that show a title
     # our own answers over the logging's: the runner's 404 for a stream that has since started, its 200 for one stopped
     assert t.what({"stanje": "nema_prenosa"}, now=at.timestamp())["uzivo"] == {"a": "nsOdbor1"}
     answers["nsOdbor1"] = ""  # nothing came: the last answer stands, ours until the state is read again
@@ -497,3 +497,54 @@ def test_todays_events_from_the_loggings_fresher_reading_of_the_calendar(monkeyp
     t.asked_at = 0
     t.read_channels(at)
     assert [e["id"] for e in t.what({}, now=at.timestamp())["danas"]] == ["a", "odbor-7", "gone"]
+
+
+def test_the_player_chooses_among_every_channel_that_goes():
+    # 2 Dec 2026, the maintainer: "nema potrebe da stavljamo prenos na sajtu skupstine ako imamo plejer kod nas koji
+    # radi kao i switcher izmedju kanala"
+    assert odbori.channel_name("Прва седница Одбора за заштиту животне средине 02.12.2026. у 09.30 часова") == \
+        "Прва седница Одбора за заштиту животне средине"
+    going = [{"kanal": "Odbori 2", "tok": "nsOdbor2", "naslov": "Седница Одбора за уставна питања и законодавство"},
+             {"kanal": "Odbori 7", "tok": "nsOdbor7", "naslov": "Друга седница Одбора за здравље 30.11.2026. у 13.00 часова"},
+             {"kanal": "Odbori 9", "tok": "evil\"><script>", "naslov": "x"}]
+    w = {**what({"2026-11-30-a": "nsOdbor2"}), "kanali": going}
+    html = page(_snap(False), cyr=False, site="/", tz=TZ, skupstina=w)
+    box = html[html.index('<div class="dsk-kan"'):]
+    box = box[:box.index("</div>")]
+    assert 'role="group" aria-label="Uživo sada"' in box
+    # joined to one row for sure: its row's id and our short name; not joined: the broadcaster's title, without the hour
+    assert 'data-hls="nsOdbor2" data-izbor="2026-11-30-a" data-naziv="Ustav" aria-pressed="false">Ustav</button>' in box
+    assert 'data-hls="nsOdbor7" data-izbor="nsOdbor7" data-naziv="Druga sednica Odbora za zdravlje"' in box
+    assert "13.00" not in box and "evil" not in box and "<script" not in box and box.count("<button") == 2
+    assert "Друга седница Одбора за здравље" in page(_snap(False), cyr=True, site="/", tz=TZ, skupstina=w)
+    assert all(len(b) for b in box.split("<button")[1:])
+    # the hall first while it sits
+    hall = page(_snap(True), cyr=False, site="/", tz=TZ, skupstina={**w, "video": "abcdefghijk", "kanali": going[:1]})
+    k = hall[hall.index('<div class="dsk-kan"'):]
+    assert k.index('data-izbor="sala"') < k.index('data-hls="nsOdbor2"') and 'data-yt="abcdefghijk" data-t="0"' in k
+    # one broadcast going, or none: no chooser
+    assert 'class="dsk-kan"' not in page(_snap(False), cyr=False, site="/", tz=TZ, skupstina={**w, "kanali": going[:1]})
+    assert 'class="dsk-kan"' not in page(_snap(True), cyr=False, site="/", tz=TZ, skupstina={**w, "video": "abcdefghijk", "kanali": []})
+
+
+def test_the_service_offers_only_the_channels_whose_stream_goes(monkeypatch):
+    import json
+    import time as _t
+
+    from uzivo import config, skupstina
+    state = json.dumps({"channels": {"Odbori 1": ["Седница Одбора за здравље", "404"], "Odbori 2": ["Нешто друго", ""],
+                                     "Odbori 3": ["", ""], "Ostalo1": ["Састанак", ""]},
+                        "read": datetime.fromtimestamp(_t.time() - 60, TZ).isoformat()})
+    asked = []
+    t = skupstina.Today(fetch_site=lambda: json.dumps({"dani": {"2026-12-02": []}}), fetch_channels=lambda: state,
+                        check_stream=lambda n: asked.append(n) or {"nsOdbor1": "200", "nsOdbor2": "404"}[n])
+    monkeypatch.setattr(config, "SHOW_ASSEMBLY", True)
+    t.read_events()
+    t.days = {"2026-12-02": [{"id": "x", "vrsta": "odbor", "sat": "09:00", "naslov": "y"}]}
+    at = datetime(2026, 12, 2, 12, 0, tzinfo=TZ)
+    t.read_channels(at)
+    assert asked == ["nsOdbor1", "nsOdbor2"]  # every known channel with a title, none without one or not known
+    assert t.going() == [{"kanal": "Odbori 1", "tok": "nsOdbor1", "naslov": "Седница Одбора за здравље"}]
+    assert t.what({}, now=at.timestamp())["kanali"] == t.going()
+    t.read_at = _t.time() - 3600  # nothing fresh: none offered
+    assert t.going() == []
