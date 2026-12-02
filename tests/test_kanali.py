@@ -168,3 +168,72 @@ def test_odbori_started_once_a_day_for_the_committees_members_and_the_notices():
     kanali._recordings(state, days, {}, at, None, lambda *a: {}, lambda: started.append(1))
     kanali._recordings(state, days, {}, at + dt.timedelta(hours=2), None, lambda *a: {}, lambda: started.append(2))
     assert started == [1] and state["odbori_dan"] == "2026-12-03"
+
+
+def test_a_committees_members_read_on_its_day_until_its_chair_and_deputy_are_known(tmp_path):
+    """2 Dec 2026, the maintainer: "Proveravaj automatski cesto za odbore kad je dan zakazanih odbora"; "ne samo
+    predsednika, nego i potpredsednika treba zabeleziti"."""
+    import json
+    from zailiprotiv import offices
+    from zailiprotiv.config import NEWEST
+    pages = Path(__file__).parent / "fixtures" / "pages"
+    page = (pages / "odbor-spoljni.176.13.html").read_text(encoding="utf-8")  # names no chair
+    members = offices.members(page)
+    a, b = [m for m in members if m["role"] == "члан"][:2]
+    body, src = "Одбор за спољне послове", "https://www.parlament.gov.rs/x/одбори.176.13.html"
+    (tmp_path / str(NEWEST)).mkdir()
+    (tmp_path / str(NEWEST) / "offices.json").write_text(json.dumps({"parts_read": "2026-12-02T06:00:00+00:00", "offices": [
+        {"kind": "committee", "body": body, "source": src, **m} for m in members]}, ensure_ascii=False), encoding="utf-8")
+    def given(n):
+        return " ".join(w.capitalize() for w in n.split()[::-1])
+    notice = (f"<p>Чланови Одбора су за председника Одбора изабрали {given(a['name'])}а, док је за заменика председника "
+              f"Одбора изабран {given(b['name'])}.</p>")
+    served = {src: page, "https://x/54200.43.html": notice}
+    asked = []
+    ask = lambda u: asked.append(u) or served[u]
+    row = {"id": "k", "vrsta": "odbor", "sat": "11:00", "telo": body, "stranica": "https://x/54200.43.html"}
+    days = {"2026-12-02": [row], "2026-12-03": []}
+    state = {}
+    at = dt.datetime(2026, 12, 2, 9, 30, tzinfo=dt.timezone.utc)  # 10:30 in Belgrade: not begun
+    assert kanali.bodies(state, days, at, data=tmp_path, ask=ask, people={})[body].get("predsednik") is None and asked == []
+    at += dt.timedelta(minutes=50)  # 11:20: begun 20 minutes ago
+    got = kanali.bodies(state, days, at, data=tmp_path, ask=ask, people={})[body]
+    assert asked == [src, "https://x/54200.43.html"]
+    assert got["predsednik"]["izvor"] == "obavestenje" and got["zamenik"]["izvor"] == "obavestenje"
+    assert got["predsednik"]["dan"] == "2026-12-02" and set(state["izbor"][body]) == {"dan", "председник", "заменик председника"}
+    asked.clear()
+    kanali.bodies(state, days, at + dt.timedelta(minutes=10), data=tmp_path, ask=ask, people={})
+    assert asked == []  # within BODY_EVERY
+    kanali.bodies(state, days, at + dt.timedelta(minutes=20), data=tmp_path, ask=ask, people={})
+    assert asked == [src]  # the page of the composition again; the notice is known
+    # the page names both (as the logging read it): read no more, and it comes first
+    state["sastav"] = {body: {"read": "2026-12-02T10:50:00+00:00", "rows": [
+        {"kind": "committee", "body": body, "name": m["name"], "group": m.get("group", ""), "since": "2026-12-02",
+         "role": {a["name"]: "председник", b["name"]: "заменик председника"}.get(m["name"], m["role"])} for m in members]}}
+    asked.clear()
+    got = kanali.bodies(state, days, at + dt.timedelta(minutes=60), data=tmp_path, ask=ask, people={})[body]
+    assert asked == [] and got["predsednik"]["izvor"] == "sastav" and state["izbor"] == {}
+    # tomorrow: nothing asked
+    assert kanali.bodies(state, {"2026-12-03": [], "2026-12-04": []}, at + dt.timedelta(days=1), data=tmp_path, ask=ask,
+                         people={}) is not None and asked == []
+
+
+def test_the_feed_has_the_members_and_mains_data_is_brought_first(tmp_path, monkeypatch):
+    import json
+    import time
+    monkeypatch.setattr(time, "sleep", lambda s: None)
+    get = lambda url: (200, SVI) if url == kanali.SVI else (200, b"")
+    events = [{"day": "2026-12-02", "when": "11.00", "kind": "odbor", "title": "седница Одбора"}]
+    order = []
+    feed = lambda evs, now: order.append("feed") or {"2026-12-02": [{"id": "k", "vrsta": "odbor"}], "2026-12-03": []}
+    members = {"О": {"clanovi": []}}
+    tela = lambda state, days, now: order.append("tela") or members
+    at = dt.datetime(2026, 12, 2, 10, 0, tzinfo=dt.timezone.utc)
+    kanali.log(tmp_path, at, get, lambda d: events, feed, lambda: None, lambda *a: {}, lambda: None,
+               fresh=lambda: order.append("fresh"), tela=tela)
+    assert order == ["fresh", "feed", "tela"]
+    state = json.loads((tmp_path / "stanje.json").read_text(encoding="utf-8"))
+    assert state["kalendar"]["tela"] == members
+    members = {"О": {"clanovi": [], "predsednik": {"ime": "А"}}}  # only the members changed: the feed is sent
+    assert kanali.log(tmp_path, at + dt.timedelta(minutes=10), get, lambda d: events, feed, lambda: None, lambda *a: {},
+                      lambda: None, fresh=lambda: None, tela=tela) >= 1

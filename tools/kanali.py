@@ -88,8 +88,10 @@ def _append(path: Path, head: list[str], rows: list[list[str]]) -> None:
 
 
 def log(folder: Path, now: dt.datetime | None = None, get=_get, calendar=None, feed=None, changed=None,
-        archive=None, start_odbori=None) -> int:
-    """One reading. Returns the number of lines written, and one more where the live page's feed changed."""
+        archive=None, start_odbori=None, fresh=None, tela=None) -> int:
+    """One reading. Returns the number of lines written, and one more where the live page's feed changed. `fresh`:
+    main's data brought into the checkout before the feed is made (`_fresh`, in the workflow); `tela`: the committees'
+    members for the feed (`bodies`, in the workflow)."""
     import time
     now = now or dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     lines_too = now.date().isoformat() <= STOP
@@ -134,6 +136,11 @@ def log(folder: Path, now: dt.datetime | None = None, get=_get, calendar=None, f
             if rows and "events" in state:  # not on the very first reading: main is written and the site built anew
                 (changed or _start_kalendar)()
             state["events"], state["calendar_day"], state["calendar_read"] = sorted(keys), today, t
+            if fresh:
+                try:
+                    fresh()
+                except Exception as e:  # the checkout's data stays as it was
+                    print(f"::warning::kanali: main's data not brought ({e})", flush=True)
             try:
                 days = (feed or _feed)(events, now)
             except Exception as e:  # the feed's old reading stays and ages
@@ -141,9 +148,16 @@ def log(folder: Path, now: dt.datetime | None = None, get=_get, calendar=None, f
                 days = None
             if days is not None:
                 _recordings(state, days, seen, now, get, archive, start_odbori)
-                if days != (state.get("kalendar") or {}).get("dani"):
+                kept = state.get("kalendar") or {}
+                new = {"read": t, "dani": days}
+                if tela:
+                    try:
+                        new["tela"] = tela(state, days, now)
+                    except Exception as e:  # the members stay as the site gives them
+                        print(f"::warning::kanali: the committees' members not made ({e})", flush=True)
+                if days != kept.get("dani") or new.get("tela") != kept.get("tela"):
                     written += 1
-                state["kalendar"] = {"read": t, "dani": days}
+                state["kalendar"] = new
     state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(f"kanali: {written} lines")
     return written
@@ -206,7 +220,7 @@ def _send(folder: Path):
     return send
 
 
-ODBORI_EVERY = 3600  # the **odbori** workflow started at most once an hour (the Assembly's pages of the sittings)
+ODBORI_EVERY = 1200  # the **odbori** workflow started at most every 20 minutes (2 Dec 2026; it was an hour)
 ARCHIVE_FROM, ARCHIVE_UNTIL = dt.timedelta(minutes=20), dt.timedelta(hours=8)  # after an event's hour, asked for its file
 
 
@@ -297,6 +311,11 @@ def _recordings(state: dict, days: dict[str, list[dict]], titles: dict[str, str]
         new = {}
     if any(e["id"] in new and e.get("telo") for e in days.get(today, [])):
         state["odbori_pending"] = True
+    # a sitting of today begun 20 minutes ago or more whose page (the notice: who was elected, the recording) the
+    # Assembly's listing has not given yet (2 Dec 2026, the maintainer: "Proveravaj automatski cesto za odbore kad je
+    # dan zakazanih odbora")
+    if any(e.get("telo") and not e.get("stranica") and _begun(e, now) for e in days.get(today, [])):
+        state["odbori_pending"] = True
     if state.get("odbori_dan") != today:  # once a day too: the committees' members and the notices (2 Dec 2026)
         state["odbori_pending"], state["odbori_dan"] = True, today
     found.update(new)
@@ -310,6 +329,134 @@ def _recordings(state: dict, days: dict[str, list[dict]], titles: dict[str, str]
         (start_odbori or _start_odbori)()
         state["odbori_pending"], state["odbori_started"] = False, now.isoformat()
 
+
+def _begun(e: dict, now: dt.datetime, after: dt.timedelta = ARCHIVE_FROM) -> bool:
+    """An event of today whose hour was `after` ago or more (Belgrade's time), or with its recording already."""
+    from zoneinfo import ZoneInfo
+    if e.get("snimak"):
+        return True
+    if not re.fullmatch(r"\d{2}:\d{2}", e.get("sat", "")):
+        return False
+    local = now.astimezone(ZoneInfo(TZ))
+    return local - dt.datetime.combine(local.date(), dt.time.fromisoformat(e["sat"]), local.tzinfo) >= after
+
+
+BODY_EVERY = 900  # a committee's page of its composition and its sitting's page, asked again this often on its day
+SITE_FILE = "https://zailiprotiv.rs/mikrofon-skupstina.json"  # the site's own: names and pages as it writes them
+_people_cache: dict = {}
+
+
+def _assembly(url: str) -> str:
+    from zailiprotiv import pozivi, skupstina
+    return skupstina.fetch(pozivi.address(url)).decode("utf-8", "replace")  # the project named, a second apart
+
+
+def _site_people(get=_get, now: dt.datetime | None = None) -> dict[str, dict]:
+    """offices.mp_key of a name → {"ime", "adresa"} as the site's last mikrofon-skupstina.json writes them; once an hour."""
+    from zailiprotiv import offices
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if _people_cache.get("at") and (now - _people_cache["at"]).total_seconds() < 3600:
+        return _people_cache["people"]
+    status, body = get(SITE_FILE)
+    people = dict(_people_cache.get("people") or {})
+    if status == 200:
+        try:
+            tela = json.loads(body.decode("utf-8")).get("tela") or {}
+        except ValueError:
+            tela = {}
+        for b in tela.values():
+            for p in [b.get("predsednik"), b.get("zamenik"), *(b.get("clanovi") or [])]:
+                if p and p.get("adresa") and p.get("ime"):
+                    people[offices.mp_key(p["ime"])] = {"ime": p["ime"], "adresa": p["adresa"]}
+    _people_cache.update(at=now, people=people)
+    return people
+
+
+def bodies(state: dict, days: dict[str, list[dict]], now: dt.datetime, data: Path | None = None, ask=None,
+           people=None) -> dict[str, dict]:
+    """The committees' members for the feed (`kalendar.tela`), in the shape of the site's `tela` (dan_skupstine.bodies),
+    for the committees of the feed's days and those read here: from main's offices.json and odbori.json, and from what
+    this logging read itself (2 Dec 2026, the maintainer: "Proveravaj automatski cesto za odbore kad je dan zakazanih
+    odbora"). On a committee's day, once its sitting has begun 20 minutes ago, while the page of its composition names
+    no chair or no deputy chair: that page, and the sitting's page (the Assembly's notice: who was elected, offices.elected), every
+    BODY_EVERY, until the day ends. What was read is kept in the state ("sastav", "izbor") until main has caught up."""
+    from zoneinfo import ZoneInfo
+
+    from zailiprotiv import dan_skupstine, offices, site
+    from zailiprotiv.config import NEWEST
+    data = data or Path(__file__).resolve().parents[1] / "data"
+    ask = ask or _assembly
+    kept = dan_skupstine._read(data / str(NEWEST) / "offices.json")
+    rows_main = [o for o in kept.get("offices") or [] if o.get("kind") == "committee"]
+    sittings = dan_skupstine._read(data / str(NEWEST) / "odbori.json").get("sittings") or {}
+    read_main = kept.get("parts_read", "")
+    today = now.astimezone(ZoneInfo(TZ)).date().isoformat()
+    t = now.isoformat()
+    sastav = {b: v for b, v in (state.get("sastav") or {}).items() if v.get("read", "") > read_main}
+    izbor = dict(state.get("izbor") or {})
+    asked = {b: v for b, v in (state.get("tela_citano") or {}).items() if v[:10] == t[:10]}
+    by_body: dict[str, list[dict]] = {}
+    for o in rows_main:
+        by_body.setdefault(o["body"], []).append(o)
+
+    def rows_of(b: str) -> list[dict]:
+        return sastav[b]["rows"] if b in sastav else by_body.get(b, [])
+
+    def has(b: str, role: str) -> bool:
+        return any(o.get("role") == role for o in rows_of(b))
+
+    def whole(b: str) -> bool:  # the chair and the deputy chair (2 Dec 2026, the maintainer: "ne samo predsednika,
+        return has(b, "председник") and has(b, "заменик председника")  # nego i potpredsednika treba zabeleziti")
+    for e in days.get(today, []):
+        b = e.get("telo", "")
+        if not b or not _begun(e, now) or whole(b):
+            continue
+        if b in asked and (now - dt.datetime.fromisoformat(asked[b])).total_seconds() < BODY_EVERY - 5:
+            continue
+        asked[b] = t
+        page = next((o.get("source") for o in by_body.get(b, []) if o.get("source")), "")
+        if page:
+            try:
+                got = offices.members(ask(page))
+            except Exception as ex:
+                print(f"::warning::kanali: {b}'s page not read ({ex})", flush=True)
+                got = []
+            if got:
+                since = {(o["name"], o["role"]): o.get("since", "") for o in by_body.get(b, [])}
+                sastav[b] = {"read": t, "rows": [
+                    {"kind": "committee", "body": b, "name": m["name"], "role": m["role"], "source": page,
+                     **({"group": m["group"]} if m.get("group") else {}),
+                     "since": since.get((m["name"], m["role"])) or today} for m in got]}
+        if e.get("stranica") and not whole(b) and not all(r in izbor.get(b, {}) or has(b, r)
+                                                          for r in ("председник", "заменик председника")):
+            try:
+                got = offices.elected(ask(e["stranica"]), rows_of(b))
+            except Exception as ex:
+                print(f"::warning::kanali: {b}'s sitting's page not read ({ex})", flush=True)
+                got = {}
+            if got:
+                izbor[b] = {"dan": today, **{r: {k: o[k] for k in ("name", "group") if k in o} for r, o in got.items()}}
+    izbor = {b: v for b, v in izbor.items() if not whole(b)}
+    state["sastav"], state["izbor"], state["tela_citano"] = sastav, izbor, asked
+    chosen = dan_skupstine.chosen(sittings, rows_main)
+    for b, v in izbor.items():
+        chosen[b] = {**chosen.get(b, {}), **v}
+    want = {e["telo"] for evs in days.values() for e in evs if e.get("telo")} | set(sastav) | set(izbor)
+    rows = [o for b in sorted(want) for o in rows_of(b)]
+    got = dan_skupstine.bodies(rows, _site_people() if people is None else people, site.collate, chosen)
+    return {b: got[b] for b in sorted(want) if b in got}
+
+
+def _fresh(root: Path | None = None) -> None:
+    """main's data of the newest convocation, as it is now, into this checkout (a run lasts five hours; the **kalendar**
+    and **odbori** runs write main meanwhile: the notices' agendas, the sittings' pages, the members)."""
+    import subprocess
+
+    from zailiprotiv.config import NEWEST
+    root = root or Path(__file__).resolve().parents[1]
+    subprocess.run(["git", "-C", str(root), "fetch", "-q", "--depth=1", "origin", "main"], check=True, timeout=120)
+    subprocess.run(["git", "-C", str(root), "checkout", "FETCH_HEAD", "--", f"data/{NEWEST}", "data/odbori-kratko.json"],
+                   check=True, timeout=120)
 
 def _start_odbori() -> None:
     """The **odbori** workflow started: the sittings' pages at the Assembly read, main written, the site built."""
@@ -436,7 +583,7 @@ if __name__ == "__main__":
     if what == "beleži":
         log(where)
     elif what == "petlja":
-        again = loop(where, _send(where))
+        again = loop(where, _send(where), read=lambda now: log(where, now, fresh=_fresh, tela=bodies))
         print(f"kanali: {'the next run is needed' if again else 'nothing more to log'}", flush=True)
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:

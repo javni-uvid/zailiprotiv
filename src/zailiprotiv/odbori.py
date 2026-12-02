@@ -189,9 +189,14 @@ def read(html: str, url: str, bills: dict | None = None) -> dict:
             docs.append({"kind": kind, "name": _text(label), "url": u})
     found = named(_text(text_part))
     day = _day(_text(posted.group(1))) if posted else ""
-    return {"id": page_id(url), "url": url, "day": day, "title": title,
-            "number": number(title), "bodies": bodies, "documents": docs, "recordings": recordings, "named": found,
-            "bills": join_bills("; ".join(found), bills or {}, day)}
+    from zailiprotiv.offices import elected_names
+    out = {"id": page_id(url), "url": url, "day": day, "title": title,
+           "number": number(title), "bodies": bodies, "documents": docs, "recordings": recordings, "named": found,
+           "bills": join_bills("; ".join(found), bills or {}, day)}
+    chosen = elected_names(_text(text_part))  # who the notice says was elected chair and deputy, as written (2 Dec 2026)
+    if chosen:
+        out["izabran"] = chosen
+    return out
 
 
 def bills_of(data_dir) -> dict[str, dict]:
