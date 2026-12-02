@@ -274,6 +274,10 @@ as the change. The principles and the rules of work are in AGENTS.md.
   (for, against, abstaining) or "jednoglasno"; it may say there was no debate, what the proposers said of a candidate,
   what the elected chair said. `PRAVILO` 5 says so and `check` refuses such a sentence (`_TALLY`); the six summaries
   kept until then were written again by it (54125, 54131, 54146, 54148, 54152; 54134 had none).
+- **A speaker named by no step carries no affiliation either** (2 Dec 2026, the conductor, reading #468: "identitet
+  bez stepena 1 ne nosi ni ime ni pripadnost"). A transcript's sentence about a speaker the three steps did not name
+  gives no group, list, party or side, but as the speaker's own words ("jedan poslanik je rekao da je izabran sa druge
+  izborne liste"). `PRAVILO` 3 says so and `check` refuses it otherwise (`_AFFILIATION`, `_OWN_WORDS`).
 - **A committee sitting's agenda from its notice, and each committee's members** (2 Dec 2026, the maintainer, of the
   live page's rows, through the conductor: "mozda pod time da se rasiri info o sednici cak i pre nego sto pocne mozemo
   staviti na primer ko su clanovi, ko je predsednik ako znamo koja je tema itd"). **The agenda:** the notice that
