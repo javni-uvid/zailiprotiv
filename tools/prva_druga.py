@@ -2,8 +2,8 @@
 maintainer: "koliko dugo u proseku se ceka od prve konstituivne sednice do druge sednice, istorijski gledano? … obradi
 ranije sazive"). From `data/<N>/odbori.json` only, by the Assembly's titles: a sitting is a body's first or second
 when its title's number is that word or figure, whole ("Прва", "Prva", "1."; "Друга", "Другa" with a Latin "a", "2."),
-and the body is the rest of the title after "седница" ("Одбора за финансије …"), in Latin, letter case and spaces
-aside. A joint sitting of several bodies ("Прва заједничка седница …") is no body's own. Nothing on the site reads
+and the body is the rest of the title after "седница" ("Одбора за финансије …"), in Latin, letter case, spaces,
+dashes and commas aside. A joint sitting of several bodies ("Прва заједничка седница …") is no body's own. Nothing on the site reads
 this; it prints what a report takes.
 
     uv run python tools/prva_druga.py 11 12 13 14 15 [--json]
@@ -29,7 +29,7 @@ SECOND = {"druga", "2."}
 
 def body(title: str) -> str:
     """The body a sitting's title names, in Latin and lower case: "odbora za finansije, …"; "" when it names none."""
-    t = " ".join(latin(title).replace("\t", " ").split()).lower()
+    t = " ".join(re.sub(r"[–—,-]", " ", latin(title)).split()).lower()  # dashes and commas written in many ways
     m = re.search(r"\bsednic[aei]\s+(.+)$", t)
     return m.group(1).strip(" .") if m else ""
 
