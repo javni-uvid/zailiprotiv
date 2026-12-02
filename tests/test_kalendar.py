@@ -87,3 +87,24 @@ def test_the_hall_is_only_a_plenary_sitting():
     assert [kalendar.kind(t) for t in hall] == ["sala"] * len(hall)
     assert [kalendar.kind(t) for t in not_hall] == ["ostalo"] * len(not_hall)
     assert kalendar.kind("Двадесета седница Одбора за финансије") == "odbor"
+
+
+def test_a_committees_file_in_the_archive_only_where_it_is_sure():
+    """2 Dec 2026: the broadcaster's archive of the committees (cut from its pages of that day), a page per committee."""
+    pages = kalendar.committee_pages(read("videonet-nsrsArhiva15O.htm"))
+    assert pages["Одбор за заштиту животне средине"] == "https://www.videonet.co.rs/nsrsArhiva15O-Zivotna.htm"
+    assert len(pages) == 3
+    asked = []
+    fetch = lambda u: asked.append(u) or read("videonet-nsrsArhiva15O-Zivotna.htm")
+    files = kalendar.committee_recording(pages, "Одбор за заштиту  животне средине", fetch)  # word for word, any spacing
+    mp4 = "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120209.mp4"
+    assert files == [("01", "2026-12-02", mp4)] and asked == [pages["Одбор за заштиту животне средине"]]
+    assert kalendar.committee_recording(pages, "Одбор за здравље и породицу", fetch) == [] and len(asked) == 1
+    assert kalendar.committee_file(files, "2026-12-02", "09:30", ["09:30"]) == mp4
+    assert kalendar.committee_file(files, "2026-12-03", "09:30", ["09:30"]) == ""  # another day
+    # two sittings of it that day: only the file with the sitting's hour in its name, the other none
+    assert kalendar.committee_file(files, "2026-12-02", "09:30", ["09:30", "14:00"]) == mp4
+    assert kalendar.committee_file(files, "2026-12-02", "14:00", ["09:30", "14:00"]) == ""
+    two = files + [("02", "2026-12-02", mp4.replace("09.mp4", "09b.mp4"))]
+    assert kalendar.committee_file(two, "2026-12-02", "09:30", ["09:30"]) == ""  # one sitting, two files: not sure
+    assert kalendar.committee_file(two, "2026-12-02", "09:30", ["09:30", "09:30"]) == ""  # the same hour twice

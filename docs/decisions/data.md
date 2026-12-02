@@ -238,6 +238,24 @@ as the change. The principles and the rules of work are in AGENTS.md.
   with no change, nothing is committed to main. The first reading of a run that finds the state empty starts nothing.
   **kalendar**'s own schedule stays (evening and morning) for the days further on. The lines of the logging stop after
   14 Dec as before; the reading and the state have no stop day (`kanali.STOP` is the lines' only).
+- **A finished sitting's or conference's recording from the broadcaster's archive, within the logging's reading** (2 Dec
+  2026, the maintainer at 12.08: "da li je izasao snimak za zastitnu zivotne sredine?", and "konferencije su nam isto dosta
+  bitne da ih obradjujemo"). The file was in the archive at 12.10 (`odbor2026120209.mp4`), but `odbori.json`, which gives
+  a sitting its recording from the Assembly's page, is read by **odbori** once in the evening. Measured on that day's
+  pages: the archive of a convocation's committees (`nsrsArhiva<N>O.htm`, 9 KB) names each committee in full and links
+  its own page (`nsrsArhiva<N>O-Zivotna.htm`, 2 KB), whose lines are "01.  02.12.2026. (MP4 … / MPEG …)"; the
+  conferences' (`nsrsArhiva<N>K.htm`) a title and a day, as `kalendar.tie` already reads it. So at each reading of the
+  calendar (every ten minutes) the logging asks the archive for today's committee sittings and press conferences from
+  20 minutes after their hour, while no channel shows their name, for eight hours, until found (`kanali.archive`): a
+  committee's page by its full name word for word (`kalendar.committee_pages`, `committee_recording`), and on it the
+  day's one file; with more sittings of that committee that day (by the calendar), the one file whose name has the hour
+  the sitting began ("odbor2026120209" for 9.30), and none where the hour is shared or two files fit
+  (`kalendar.committee_file`); a conference by its title and day. Where it is not sure, no file and no button. The file
+  goes into the live page's feed as the row's `snimak`, kept in the state for the feed's days (`snimci`). A committee's
+  new file starts **odbori** (the sitting's page at the Assembly: the notice, the minutes), at most once an hour and
+  later when an hour has not passed. The broadcaster is asked as a browser asks, a second between pages: the index and
+  one page per committee due, every ten minutes, only while one is due. The same functions find a file for
+  `tools/odbor_obrada.py`.
 
 ## Laws
 

@@ -148,6 +148,52 @@ def archive_files(page: str) -> list[tuple[str, str, str]]:
     return out
 
 
+def committee_pages(page: str) -> dict[str, str]:
+    """The broadcaster's archive of a convocation's committees (`nsrsArhiva<N>O.htm`): each committee's full name, as
+    the page writes it, and the address of its own page (2 Dec 2026)."""
+    out = {}
+    for href, text in re.findall(r'<a href="([^"]*nsrsArhiva\d+O-[^"]+\.htm)"[^>]*>(.*?)</a>', page, re.S):
+        name = _clean(text)
+        if name:
+            out[name] = htmllib.unescape(href)
+    return out
+
+
+def committee_files(page: str) -> list[tuple[str, str, str]]:
+    """A committee's page in the broadcaster's archive: (the sitting's number as written, "01"; day; MP4 address), one
+    per line "01.  02.12.2026. (MP4 … / MPEG …)"."""
+    out = []
+    for m in re.finditer(r"(\d{1,3})\.\s+(\d{1,2})\.(\d{1,2})\.(\d{4})\.?\s*\(\s*<a[^>]+href=\"([^\"]+\.mp4)\"",
+                         htmllib.unescape(page).replace("\xa0", " ")):
+        out.append((m.group(1), f"{m.group(4)}-{int(m.group(3)):02d}-{int(m.group(2)):02d}", m.group(5)))
+    return out
+
+
+def _same_body(a: str, b: str) -> bool:
+    return " ".join(latin(a).lower().split()) == " ".join(latin(b).lower().split())
+
+
+def committee_recording(pages: dict[str, str], body: str, fetch) -> list[tuple[str, str, str]]:
+    """The files of a committee's page in the archive, its page found by the committee's full name word for word
+    (`committee_pages`); `fetch(address) -> str`. [] where the archive has no page of that name."""
+    page = next((u for name, u in pages.items() if _same_body(name, body)), "")
+    return committee_files(fetch(page)) if page else []
+
+
+def committee_file(files: list[tuple[str, str, str]], day: str, hour: str, hours: list[str]) -> str:
+    """The one archive file of a committee's sitting on `day` at `hour` ("09:30"), `hours` all that committee's sittings
+    that day by the calendar: with one sitting, the day's one file; with more, the one file whose name has the hour
+    the sitting began ("odbor2026120209" for 9.30). Where it is not sure, ""."""
+    that_day = sorted({f for _, d, f in files if d == day})
+    if len(hours) <= 1:
+        return that_day[0] if len(that_day) == 1 else ""
+    if not hour or hours.count(hour) > 1:
+        return ""
+    stamp = day.replace("-", "") + hour[:2]
+    named = [f for f in that_day if re.search(rf"{stamp}[a-z]?\.mp4$", f)]
+    return named[0] if len(named) == 1 else ""
+
+
 def feed_videos(xml: str) -> list[tuple[str, str]]:
     """The channel's feed: (title, video id)."""
     return [(htmllib.unescape(t), v) for v, t in

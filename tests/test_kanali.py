@@ -108,3 +108,53 @@ def test_the_window_overnight_on_a_weekend_and_past_the_lines_stop_day():
     assert c.slept == kanali.LONGEST  # idle for its share, then the next run waits for the rest
     late = Clock(dt.datetime.fromisoformat(kanali.STOP + "T12:00:00+00:00") + dt.timedelta(days=3))
     assert kanali.loop(Path("."), lambda m: None, clock=late, sleep=late.sleep, read=lambda now: 0) is True  # no stop day
+
+
+def test_a_finished_events_archive_file_and_odbori_started_once_an_hour(monkeypatch):
+    import time
+    monkeypatch.setattr(time, "sleep", lambda s: None)
+    pages = Path(__file__).parent / "fixtures" / "pages"
+    served = {"https://www.videonet.co.rs/nsrsArhiva15O.htm": "videonet-nsrsArhiva15O.htm",
+              "https://www.videonet.co.rs/nsrsArhiva15O-Zivotna.htm": "videonet-nsrsArhiva15O-Zivotna.htm",
+              "https://www.videonet.co.rs/nsrsArhiva15K.htm": "videonet-nsrsArhiva15K.htm"}
+    asked = []
+    get = lambda u: asked.append(u) or ((200, (pages / served[u]).read_bytes()) if u in served else (404, b""))
+    rows = [{"id": "2026-12-02-z", "vrsta": "odbor", "sat": "09:30", "telo": "Одбор за заштиту животне средине", "naslov": "z"},
+            {"id": "2026-12-02-u", "vrsta": "odbor", "sat": "10:00", "telo": "Одбор за уставна питања и законодавство", "naslov": "u"},
+            {"id": "2026-12-02-f", "vrsta": "odbor", "sat": "11:00", "telo": "Одбор за финансије, републички буџет и контролу трошења јавних средстава", "naslov": "f"},
+            {"id": "2026-12-02-l", "vrsta": "odbor", "sat": "11:50", "telo": "Одбор за здравље и породицу", "naslov": "l"},
+            {"id": "2026-12-02-o", "vrsta": "ostalo", "sat": "09:00", "naslov": "посета"}]
+    titles = {"Odbori 5": "Друга седница Одбора за финансије, републички буџет и контролу трошења јавних средстава 02.12.2026."}
+    now = dt.datetime(2026, 12, 2, 11, 5, tzinfo=dt.timezone.utc)  # 12:05 in Belgrade
+    got = kanali.archive(rows, titles, now, {}, get, conv="15")
+    assert got == {"2026-12-02-z": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120209.mp4"}
+    # the finance committee is still on a channel and the health one began 15 minutes ago: neither asked for; the
+    # constitutional one's page is asked and has no file of the day
+    assert asked == ["https://www.videonet.co.rs/nsrsArhiva15O.htm", "https://www.videonet.co.rs/nsrsArhiva15O-Zivotna.htm",
+                     "https://www.videonet.co.rs/nsrsArhiva15O-Ustavna.htm"]
+    asked.clear()
+    assert kanali.archive(rows, titles, now, got, get, conv="15") == {} and len(asked) == 2  # found: not asked again
+    asked.clear()
+    assert kanali.archive(rows, {}, now + dt.timedelta(hours=9), {}, get, conv="15") == {} and asked == []  # too late: none
+    # a conference by its title and day (the archive's page of conferences as on 30 Nov)
+    conf = [{"id": "2026-11-25-k", "vrsta": "konferencija", "sat": "12:00",
+             "naslov": "конференција за новинаре Посланичке групе „Студентска листа“"}]
+    at = dt.datetime(2026, 11, 25, 12, 30, tzinfo=dt.timezone.utc)
+    assert kanali.archive(conf, {}, at, {}, get, conv="15") == {
+        "2026-11-25-k": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026112512.mp4"}
+    # into the feed's rows and the state; odbori started once, the next an hour later
+    started = []
+    state: dict = {}
+    days = {"2026-12-02": [dict(r) for r in rows], "2026-12-03": []}
+    kanali._recordings(state, days, titles, now, get, lambda *a: {"2026-12-02-z": "f.mp4"}, lambda: started.append(1))
+    assert days["2026-12-02"][0]["snimak"] == "f.mp4" and state["snimci"] == {"2026-12-02-z": "f.mp4"} and started == [1]
+    days = {"2026-12-02": [dict(r) for r in rows], "2026-12-03": []}
+    kanali._recordings(state, days, titles, now + dt.timedelta(minutes=10), get, lambda *a: {"2026-12-02-u": "u.mp4"},
+                       lambda: started.append(2))
+    assert days["2026-12-02"][0]["snimak"] == "f.mp4" and days["2026-12-02"][1]["snimak"] == "u.mp4"  # kept
+    assert started == [1] and state["odbori_pending"]  # within the hour: waits
+    kanali._recordings(state, {"2026-12-02": [], "2026-12-03": []}, titles, now + dt.timedelta(minutes=61), get,
+                       lambda *a: {}, lambda: started.append(3))
+    assert started == [1, 3] and not state["odbori_pending"]
+    kanali._recordings(state, {"2026-12-03": [], "2026-12-04": []}, {}, now + dt.timedelta(days=1), get, lambda *a: {}, lambda: None)
+    assert state["snimci"] == {}  # yesterday's let go
