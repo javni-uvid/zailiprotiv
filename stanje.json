@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-02",
- "calendar_read": "2026-12-02T13:17:13+00:00",
+ "calendar_read": "2026-12-02T13:27:43+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -222,7 +222,9 @@
      "naslov": "седницa Одбора за Косово и Метохију",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Odbor za KIM 021226.PDF",
      "sat": "12:00",
+     "sednica": "Прва",
      "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120212a.mp4",
+     "stranica": "https://www.parlament.gov.rs/Прва_седница_Одбора_за_Косово.54167.43.html",
      "telo": "Одбор за Косово и Метохију",
      "vrsta": "odbor"
     },
@@ -316,6 +318,7 @@
       "Избор председника Одбора;",
       "Избор заменика председника Одбора."
      ],
+     "dokument": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Odbor za kontrolu sluzbi bezbednosti 021226.pdf",
      "id": "2026-12-02-0b6647e398",
      "kada": "12.40",
      "kratko": "Контрола служби безбедности",
@@ -323,7 +326,22 @@
      "naslov": "седницa Одбора за контролу служби безбедности",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/saziv_odbori/15_saziv/Odbor za kontrolu sluzbi bezbednosti.pdf",
      "sat": "12:40",
+     "sazetak": [
+      {
+       "izvor": "objava",
+       "t": "Odbor za kontrolu službi bezbednosti je na prvoj sednici izabrao za predsednika Odbora Mitra Krstića, a za zamenika predsednika Mikicu Sibinovića, obojicu iz Poslaničke grupe Studentska lista."
+      },
+      {
+       "izvor": "prepis",
+       "t": "Za oba mesta po jedan član Odbora je predložio kandidata, drugih predloga nije bilo, a Odbor je glasao bez rasprave."
+      },
+      {
+       "izvor": "prepis",
+       "t": "Izabrani predsednik je rekao da je ovo tematski jedan od najkomplikovanijih odbora Narodne skupštine i predložio da se odmah pređe na rad."
+      }
+     ],
      "sednica": "Прва",
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120212d.mp4",
      "stranica": "https://www.parlament.gov.rs/Прва_седница_Одбора_за_контролу.54155.43.html",
      "telo": "Одбор за контролу служби безбедности",
      "vrsta": "odbor"
@@ -395,6 +413,8 @@
      "naslov": "седница Одбора за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv 1. ODB rad.pdf",
      "sat": "13:20",
+     "sednica": "Прва",
+     "stranica": "https://www.parlament.gov.rs/Прва_седница_Одбора_за_рад,_социјална.54165.43.html",
      "telo": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
      "vrsta": "odbor"
     },
@@ -410,6 +430,8 @@
      "naslov": "седница Одбора за привреду, регионални развој, трговину, туризам и енергетику",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Odbor za privredu 021226.pdf",
      "sat": "13:40",
+     "sednica": "Прва",
+     "stranica": "https://www.parlament.gov.rs/Прва_седница_Одбора_за_привреду,.54169.43.html",
      "telo": "Одбор за привреду, регионални развој, трговину, туризам и енергетику",
      "vrsta": "odbor"
     },
@@ -431,7 +453,7 @@
      "kratko": "Финансије, републички буџет и контрола трошења јавних средстава",
      "mesto": "сала 2",
      "naslov": "седницa Одбора за финансије, републички буџет и контролу трошења јавних средстава",
-     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Odbor za finansije 02.12.26..pdf",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Prva sednica Odbor za finansije.pdf",
      "sat": "14:00",
      "telo": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
      "vrsta": "odbor"
@@ -531,7 +553,7 @@
     }
    ]
   },
-  "read": "2026-12-02T13:17:13+00:00",
+  "read": "2026-12-02T13:27:43+00:00",
   "tela": {
    "Одбор за Косово и Метохију": {
     "clanovi": [
@@ -1650,13 +1672,6 @@
       "lista": "Studentska lista"
      },
      {
-      "adresa": "poslanik/jaksic-dejan",
-      "foto": "1537.jpg",
-      "grupa": "„Студентска листа“",
-      "ime": "Дејан Јакшић",
-      "lista": "Studentska lista"
-     },
-     {
       "adresa": "poslanik/jevtic-milos",
       "grupa": "„Студентска листа“",
       "ime": "Милош Јевтић",
@@ -1684,20 +1699,31 @@
       "lista": "Studentska lista"
      },
      {
-      "adresa": "poslanik/soskic-dejan",
-      "foto": "1463.jpg",
-      "grupa": "„Студентска листа“",
-      "ime": "Дејан Шошкић",
-      "lista": "Studentska lista"
-     },
-     {
       "adresa": "poslanik/todorovic-milos",
       "foto": "1518.jpg",
       "grupa": "„Студентска листа“",
       "ime": "Милош Тодоровић",
       "lista": "Studentska lista"
      }
-    ]
+    ],
+    "predsednik": {
+     "adresa": "poslanik/soskic-dejan",
+     "dan": "2026-12-02",
+     "foto": "1463.jpg",
+     "grupa": "„Студентска листа“",
+     "ime": "Дејан Шошкић",
+     "izvor": "sastav",
+     "lista": "Studentska lista"
+    },
+    "zamenik": {
+     "adresa": "poslanik/jaksic-dejan",
+     "dan": "2026-12-02",
+     "foto": "1537.jpg",
+     "grupa": "„Студентска листа“",
+     "ime": "Дејан Јакшић",
+     "izvor": "sastav",
+     "lista": "Studentska lista"
+    }
    },
    "Одбор за људска и мањинска права и равноправност полова": {
     "clanovi": [
@@ -1779,9 +1805,9 @@
   }
  },
  "odbori_dan": "2026-12-02",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-02T13:17:13+00:00",
- "read": "2026-12-02T13:17:13+00:00",
+ "read": "2026-12-02T13:27:43+00:00",
  "sastav": {
   "Одбор за Косово и Метохију": {
    "read": "2026-12-02T13:17:13+00:00",
@@ -2690,6 +2716,191 @@
     }
    ]
   },
+  "Одбор за финансије, републички буџет и контролу трошења јавних средстава": {
+   "read": "2026-12-02T13:27:43+00:00",
+   "rows": [
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "БЕСЕДЕШ НАЂ АНДРЕА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МАТИЋ МИЛАН",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЂУРЂЕВИЋ ДУШАН",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "РАМАДАНОВИЋ САНЕЛА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЈАКШИЋ ДЕЈАН",
+     "role": "заменик председника",
+     "since": "2026-12-02",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ПЕТРОВИЋ МИЛЕНА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЈЕВТИЋ МИЛОШ",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "КРИЗМАНИЋ ИМРЕ",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МИЛИЋЕВ ДРАГАН",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "МАРУНА МАРИЈА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "СТОЈИЋ ДРАГАН",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ИВАНИШЕВИЋ ДЕЈАН",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "СТОЈКОВИЋ ДРАГАН",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ВАСИЉЕВИЋ БЛАГОЈЕВИЋ МИЛИЦА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ТОДОРОВИЋ МИЛОШ",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "СТОШИЋ ПАНИЋ ДАНИЈЕЛА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЏУНИЋ МАРИЈА",
+     "role": "члан",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ЈОВАНОВИЋ МИЛИЦА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ШОШКИЋ ДЕЈАН",
+     "role": "председник",
+     "since": "2026-12-02",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    },
+    {
+     "body": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
+     "group": "„Студентска листа“",
+     "kind": "committee",
+     "name": "ДЕВЕТАКОВИЋ ЈОВАНА",
+     "role": "заменик члана",
+     "since": "2026-11-25",
+     "source": "https://www.parlament.gov.rs/народна-скупштина/састав/радна-тела/одбори.171.13.html"
+    }
+   ]
+  },
   "Одбор за људска и мањинска права и равноправност полова": {
    "read": "2026-12-02T12:53:06+00:00",
    "rows": [
@@ -2890,6 +3101,7 @@
   "Одбор за одбрану и унутрашње послове": "2026-12-02T12:53:06+00:00",
   "Одбор за привреду, регионални развој, трговину, туризам и енергетику": "2026-12-02T13:03:45+00:00",
   "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва": "2026-12-02T13:17:13+00:00",
+  "Одбор за финансије, републички буџет и контролу трошења јавних средстава": "2026-12-02T13:27:43+00:00",
   "Одбор за људска и мањинска права и равноправност полова": "2026-12-02T12:53:06+00:00"
  }
 }
