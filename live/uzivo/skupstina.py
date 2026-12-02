@@ -16,8 +16,9 @@ Two things are kept, each by a thread of its own, so that neither ever holds a p
   KANALI_URL names it, once a minute. Which of the two came is told by its form (`parse`). A state whose own reading
   ("read") is older than STATE_FRESH, or a page older than three minutes, counts for nothing: the list is then as with
   no channels at all (no "uživo", the links), never stale.
-- whether a channel's stream is on, asked of the stream itself (`stream_on`) at most once a minute, only for a channel
-  whose title names one of today's events, its redirect followed: "uživo" goes the minute the stream stops.
+- whether a channel's stream is on, asked of the stream itself (`stream_on`) at most once a minute, for each known
+  channel (odbori.STREAMS) that shows a title, its redirect followed: "uživo" goes the minute the stream stops, and the
+  player's chooser offers every channel that goes (`what["kanali"]`), whether or not its title names a row.
 
 `what(snap, video)` gives the page odbori.parts' `what`, or None when off (config.SHOW_ASSEMBLY) or without the site's
 file: the page is then as it was. Only the standard library, as page.py."""
@@ -196,17 +197,22 @@ class Today:
         self.check_streams(now)
 
     def check_streams(self, now: datetime) -> None:
-        """Each stream whose channel's title names one of today's events, asked once (stream_on); with nothing fresh,
-        none."""
+        """Each known channel's stream whose channel shows a title, asked once (stream_on); with nothing fresh, none."""
         if time.time() - self.read_at > self.fresh:
             return
-        events = self.day(now.date().isoformat())
-        named = odbori.from_channels([(now, ch, t, "") for ch, t in self.titles.items()], now, events)
-        channel = {v: k for k, v in odbori.STREAMS.items()}
-        for name in sorted({s for s in named.values() if s}):
-            answer = self._stream(name)
-            if answer and name in channel:
-                self.answers[channel[name]] = answer
+        for ch in sorted(c for c, t in self.titles.items() if t and c in odbori.STREAMS):
+            answer = self._stream(odbori.STREAMS[ch])
+            if answer:
+                self.answers[ch] = answer
+
+    def going(self) -> list[dict]:
+        """The known channels whose stream goes, from a fresh reading only, in the channels' order: {"kanal", "tok",
+        "naslov"} (the title as the broadcaster writes it)."""
+        if time.time() - self.read_at > self.fresh:
+            return []
+        out = [{"kanal": ch, "tok": odbori.STREAMS[ch], "naslov": t} for ch, t in self.titles.items()
+               if t and ch in odbori.STREAMS and self.answers.get(ch) == "200"]
+        return sorted(out, key=lambda k: list(odbori.STREAMS).index(k["kanal"]))
 
     def start(self, stop: threading.Event) -> None:
         def events():
@@ -237,13 +243,14 @@ class Today:
         today = self.day(day)
         on_air = snap.get("stanje") not in (None, "nema_prenosa", "nepoznato")
         return {"dan": day, "sada": at.timestamp(), "danas": today, "dalje": odbori.next_day(self.all_days(), day),
-                "uzivo": self.live(at, today), "video": video if on_air else ""}
+                "uzivo": self.live(at, today), "video": video if on_air else "", "kanali": self.going()}
 
     def mark(self, what: dict | None) -> str:
         """What the part depends on besides the snapshot, short: the drawn part is kept while this stays (main._part)."""
         if what is None:
             return ""
         minute = int(what["sada"] // 60)
-        return hashlib.blake2s(json.dumps([minute, sorted(what["uzivo"].items()), what["video"], len(what["danas"])],
+        return hashlib.blake2s(json.dumps([minute, sorted(what["uzivo"].items()), what["video"], len(what["danas"]),
+                                           [k["tok"] + k["naslov"] for k in what.get("kanali") or []]],
                                           ensure_ascii=False).encode(), digest_size=6).hexdigest()
 

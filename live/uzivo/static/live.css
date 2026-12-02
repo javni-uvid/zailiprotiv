@@ -574,7 +574,14 @@ main:has(#deo:not([data-stanje="nema_prenosa"])) > .ml, main:has(#deo:not([data-
 .dsk-go.dsk-rec { background: transparent; color: var(--fg); border: 1.5px solid var(--fg); font-size: var(--t-2); }
 .dsk-top .dsk-go { display: inline-block; margin: .4rem 0 .1rem; }
 .dsk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: 0 0 .5rem; font-size: var(--t-2); }
-.dsk-bar[hidden] { display: none; } .dsk-bar p { margin: 0; flex: 1 1 14rem; }
+.dsk-bar[hidden] { display: none; }
+/* The player's chooser (odbori.chooser; 2 Dec 2026): under the player, the one that plays filled. */
+#deo > .dsk-kan { order: 10; } #deo[data-stanje="nema_prenosa"] > .dsk-kan { order: 3; }  /* right under the player, whose order it follows */
+main:has(> .player:is(.dsk-held, :has(.dsk-offer, .dsk-wait))) > #deo[data-stanje="nema_prenosa"] > .dsk-kan { order: 2; }
+.dsk-kan { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0 0; }
+.dsk-k { font: 600 var(--t-2)/1.25 system-ui, sans-serif; min-height: 2.75rem; padding: .45rem .95rem; border: 1.5px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg); cursor: pointer; text-align: left; max-width: 100%; }
+.dsk-k[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+@media (hover: hover) { .dsk-k:hover { border-color: var(--fg); } } .dsk-k:focus-visible { outline: 3px solid var(--za); outline-offset: 2px; } .dsk-bar p { margin: 0; flex: 1 1 14rem; }
 .dsk-now .k { display: block; font-size: var(--t-1); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; }
 .dsk-back, .dsk-next { font: inherit; font-weight: 700; padding: .4rem .9rem; border-radius: 999px; border: 1.5px solid var(--fg); background: var(--bg); color: var(--fg); cursor: pointer; text-decoration: none; }
 .play.dsk-offer { position: absolute; font-size: var(--t-3); inset: 0; width: 100%; height: 100%; border-radius: 0; display: grid; align-content: center; justify-items: center; gap: .5rem; padding: 5% 7%; text-align: center; text-decoration: none; background: radial-gradient(120% 130% at 60% 100%, #1b212c, #0c0e12); color: #f1f1ee; }

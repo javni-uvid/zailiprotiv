@@ -684,3 +684,17 @@ switcher izmedju kanala". What holds (`odbori._links`, `odbori.js`):
 - Measured the same day, for the record: the Assembly's pages of broadcasts (committees `prenosi/sednice-odbora-i-ostalih-
   radnih-tela.2094.html`, hearings `javna-slusanja.2084.html`, conferences `konferencije-za-novinare.2086.html`) answer
   from here, but each plays in a frame from www.videonet.co.rs, which does not.
+
+**The player chooses among every channel that goes (2 Dec 2026).** The maintainer, 2 Dec 2026: "nema potrebe da stavljamo
+prenos na sajtu skupstine ako imamo plejer kod nas koji radi kao i switcher izmedju kanala". What holds (`odbori.chooser`,
+`skupstina.Today.going`, `odbori.js`):
+- With more than one broadcast going, a button for each right under the player (the styles' `order` follows the
+  player's): the hall first while it sits, then each known channel (`odbori.STREAMS`) whose stream goes, asked from
+  here once a minute for every channel that shows a title (`check_streams`), from a fresh reading only.
+- A button is named by our short name where the channel is joined to one row for sure (then it is that row's choice, as
+  its "▶ Gledaj"), else by the broadcaster's title without its date and hour (`channel_name`), in the page's script. So
+  a broadcast not surely joined to a row can be watched too, its name taken from the channel itself, never guessed;
+  "▶ Gledaj" in a row stays only where the join is sure.
+- One player, never two sounds; the one that plays is marked (`aria-pressed`, filled); buttons at least 44 px, by
+  keyboard and touch; a press does not scroll the page. The group's name for screen readers is the page's "Uživo
+  sada"; no new words. One broadcast or none: no chooser.

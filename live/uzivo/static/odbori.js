@@ -40,6 +40,13 @@
     return p;
   }
   function stopHls() { if (hls) { try { hls.destroy(); } catch (e) {} hls = null; } }
+  // The chooser under the player (odbori.chooser): the one that plays is marked; drawn again with the part.
+  function mark() {
+    [].forEach.call(document.querySelectorAll(".dsk-kan [data-izbor]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-izbor") === current && (current !== "sala" || playing()) ? "true" : "false");
+    });
+  }
+  function playing() { return !!screen.querySelector("video, iframe"); }
   // When the chosen stream stops: back to the hall, or the next on the list that can be played.
   function stopped() {
     var next = [].filter.call(document.querySelectorAll("#danas-u-skupstini [data-hls]"), function (a) { return a.getAttribute("data-izbor") !== current; })[0];
@@ -93,16 +100,18 @@
     var id = a.getAttribute("data-izbor") || "sala";
     if (id === "sala" || !a.hasAttribute("data-izbor")) {  // the hall, or the page's own buttons: no line above
       stopHls(); current = "sala"; say([]);
+      setTimeout(mark, 0);  // once the hall's player is in
       if (a.classList.contains("dsk-back") || a.classList.contains("dsk-go")) screen.scrollIntoView({ behavior: "smooth", block: "center" });
       return;  // mikrofon.js plays it
     }
     current = id;
+    mark();
     if (player.hidden) { player.hidden = false; setTimeout(function () { screen.scrollIntoView({ behavior: "smooth", block: "center" }); }, 0); }
     say([watching(a.getAttribute("data-naziv") || ""), hallOn() ? backButton() : null]);
     if (a.hasAttribute("data-hls")) {
       e.preventDefault();
       live(a.getAttribute("data-hls"), a.getAttribute("data-naziv"));
-      screen.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (!a.classList.contains("dsk-k")) screen.scrollIntoView({ behavior: "smooth", block: "center" });  // the chooser is beside it
     } else stopHls();  // a recording (data-file): mikrofon.js plays it in the same player
   });
   // What the player offers follows the part (its <template id="dsk-ponuda">, odbori._offer_now) while nothing plays in
@@ -123,7 +132,7 @@
   if (offered) { var t0 = document.getElementById("dsk-ponuda"); put = t0 ? t0.innerHTML.trim() : ""; }
   // The hall goes on after a break while the reader watches something else: not switched for them, a line offers it.
   document.addEventListener("deo", function () {
-    follow();
+    follow(); mark();
     var was = stanje; stanje = state();
     if (current !== "sala" && was === "nema_prenosa" && stanje !== "nema_prenosa") {
       var b = backButton("resumed");

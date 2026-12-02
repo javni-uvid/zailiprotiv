@@ -478,6 +478,48 @@ def screen(snap: dict, what: dict, *, cyr: bool, tz: ZoneInfo) -> str:
     return f'<a class="dsk-wait" href="#danas-u-skupstini">{_w("wait", cyr, n)}</a>'
 
 
+# A date and an hour in a channel's title ("… 02.12.2026. у 09.30 часова"): the chooser names the channel without them.
+_WHEN = re.compile(r"\s*\b\d{1,2}\.\s?\d{1,2}\.\s?\d{4}\.?|\s*\b[уu]\s+\d{1,2}[.:]\d{2}(?:\s*(?:часова|časova|h)\b)?", re.I)
+
+
+def channel_name(title: str) -> str:
+    """The broadcaster's title of a channel without its date and hour."""
+    return " ".join(_WHEN.sub(" ", title).split()).strip(" ,.-")
+
+
+def chooser(what: dict, *, cyr: bool, video: str = "") -> str:
+    """The player's chooser (2 Dec 2026, the maintainer: "imamo plejer kod nas koji radi kao i switcher izmedju
+    kanala"): with more than one broadcast going, a button for each, the hall first while it sits (`video`), then every
+    channel whose stream goes (`what["kanali"]`, asked from here), named by our short name where the channel is joined to
+    one row for sure, else by the broadcaster's title without its date and hour. Its buttons are the list's: the one
+    player plays the one pressed (odbori.js), which is marked. "" with one or none."""
+    joined: dict[str, list[str]] = {}
+    for i, s in _live(what).items():
+        if s:
+            joined.setdefault(s, []).append(i)
+    by_id = {e["id"]: e for e in what.get("danas") or []}
+    items = []
+    if video:
+        items.append(f'<button type="button" class="dsk-k" data-yt="{escape(video)}" data-t="0" data-izbor="sala" '
+                     f'data-naziv="{_w("kind_sala", cyr)}" aria-pressed="false">{_w("kind_sala", cyr)}</button>')
+    for k in what.get("kanali") or []:
+        s = k.get("tok", "")
+        if not STREAM_NAME.match(s):
+            continue
+        ids = joined.get(s, [])
+        if len(ids) == 1 and ids[0] in by_id:
+            izbor, name = ids[0], _name(by_id[ids[0]], cyr)
+        else:
+            izbor, name = s, _src(channel_name(k.get("naslov", "")), cyr)
+        if not name:
+            continue
+        items.append(f'<button type="button" class="dsk-k" data-hls="{escape(s)}" data-izbor="{escape(izbor)}" '
+                     f'data-naziv="{name}" aria-pressed="false">{name}</button>')
+    if len(items) < 2:
+        return ""
+    return f'<div class="dsk-kan" role="group" aria-label="{_w("live_now", cyr)}">{"".join(items)}</div>'
+
+
 def parts(snap: dict, what: dict, *, cyr: bool, site: str, tz: ZoneInfo) -> str:
     """The page's new parts for `snap`, ordered by the styles: `what` is {"dan": the day, "sada": the moment (seconds),
     "danas": the day's events, "dalje": (the next day with any, its events) or None, "uzivo": the ids on air (a set, or
@@ -491,11 +533,12 @@ def parts(snap: dict, what: dict, *, cyr: bool, site: str, tz: ZoneInfo) -> str:
     later = what.get("dalje")
     later = (later[0], [e for e in later[1] if e.get("vrsta") in SHOWN]) if later else None
     if hall == "uzivo":
-        return jump(today, cyr=cyr) + day_list(today, others, cyr=cyr, site=site, top=False, live=live,
-                                               video=what.get("video") or "")
+        return (chooser(what, cyr=cyr, video=what.get("video") or "") + jump(today, cyr=cyr)
+                + day_list(today, others, cyr=cyr, site=site, top=False, live=live, video=what.get("video") or ""))
     # with anything on air the player on top offers it or waits for a choice (`screen`): no box of its own above the list
     on = any(st == "uzivo" and e["vrsta"] != "sala" for e, st in today)
-    out = "" if on else top(today, later if later and later[1] else None, now=now, day=day, tz=tz, cyr=cyr, site=site, live=live)
+    out = chooser(what, cyr=cyr)
+    out += "" if on else top(today, later if later and later[1] else None, now=now, day=day, tz=tz, cyr=cyr, site=site, live=live)
     out += day_list(today, others, cyr=cyr, site=site, top=True, live=live)
     if snap.get("ranije") and snap.get("dan") and snap.get("danas") and not quiet(snap, what):  # else page.fragment
         out += f'<p class="dsk-sala meta">{hall_last(snap["dan"], cyr)} ↓</p>'
