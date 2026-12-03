@@ -70,6 +70,20 @@ def test_the_summarys_rule_is_checked():
     assert tool.check(named, objava, said, {"mitov", "petar"}) == []
 
 
+def test_a_speaker_named_by_no_step_carries_no_group_but_as_his_own_words():
+    """PRAVILO 3 (2 Dec 2026, the conductor): who a speaker is without step 1 carries neither name nor affiliation."""
+    objava = "Članovi Odbora izabrali su za predsednika Odbora Adema Mavrića."
+    said = "kao neko ko je izabran sa neke druge izborne liste mimo studentske, glasaću za kandidata"
+    for bad in ("Jedan poslanik sa druge izborne liste rekao je da će glasati za kandidata.",
+                "Jedan poslanik opozicije je pitao za budžet.", "Član iz vladajuće većine je predložio sednicu."):
+        got = tool.check({"recenice": [{"tekst": "Odbor je izabrao predsednika.", "izvor": "objava"},
+                                       {"tekst": bad, "izvor": "prepis"}]}, objava, said + " opozicije vladajuće", set())
+        assert any("pripadnost" in g for g in got), bad
+    good = "Jedan poslanik je rekao da je izabran sa druge izborne liste i da će glasati za kandidata."
+    assert tool.check({"recenice": [{"tekst": "Odbor je izabrao predsednika.", "izvor": "objava"},
+                                    {"tekst": good, "izvor": "prepis"}]}, objava, said, set()) == []
+
+
 def test_a_votes_outcome_never_from_the_transcript():
     """PRAVILO 5 (2 Dec 2026): Whisper mishears figures and names; a count or "jednoglasno" only from the Assembly's text."""
     objava = "Članovi Odbora izabrali su jednoglasno za predsednicu Odbora Sanju Savčić."
@@ -194,3 +208,5 @@ def test_the_kept_summaries_keep_the_rule():
             assert set(x) == {"t", "izvor"} and x["izvor"] in ("objava", "prepis")
             assert not tool._QUOTES.search(x["t"])
             assert x["izvor"] == "objava" or not tool._TALLY.search(x["t"]), x["t"]
+            m = tool._AFFILIATION.search(x["t"])
+            assert x["izvor"] == "objava" or not m or tool._OWN_WORDS.search(x["t"][:m.start()]), x["t"]

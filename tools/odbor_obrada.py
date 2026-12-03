@@ -486,7 +486,9 @@ Pravila:
    konačno, uspešno...), bez pridevskih ocena i bez nagađanja o namerama.
 3. Imena: iz objave kako ih objava piše; iz prepisa samo govornik kome je u prepisu dato ime (stepen 1: najava
    predsedavajućeg i glas se slažu). Inače uloga: predsedavajući, član odbora, narodni poslanik, predstavnik Vlade,
-   ministar... Gosta nikad po imenu iz prepisa. Ko je bio prisutan ne pišeš (bez prisustva).
+   ministar... Gosta nikad po imenu iz prepisa. Ko je bio prisutan ne pišeš (bez prisustva). Govornik bez imena ne
+   nosi ni grupu, listu, stranku ili stranu (vlast, opozicija), osim kao svoje reči: "jedan poslanik je rekao da dolazi
+   sa druge izborne liste" (2. 12. 2026, dirigent: identitet bez stepena 1 ne nosi ni ime ni pripadnost).
 4. Broj, datum ili naziv zakona samo ako stoji u objavi ili u prepisu.
 5. Ishod glasanja i broj glasova samo iz objave (2. 12. 2026, dirigent: Whisper pogrešno čuje baš brojeve i
    imena). Iz prepisa nikad broj glasova (za, protiv, uzdržan) ni "jednoglasno"; sme "bez rasprave", "predlagači su
@@ -553,6 +555,8 @@ def check(summary: dict, objava: str, transcript_text: str, named: set[str]) -> 
         for k, w in enumerate(re.findall(r"[^\W\d_]+", t)):
             if k and w[:1].isupper() and w.lower()[:max(3, min(5, len(w) - 1))] not in base:  # the stem: names decline
                 out.append(f"{i}: „{w}“ nije u izvoru ({where})")
+        if where == "prepis" and (m := _AFFILIATION.search(t)) and not _OWN_WORDS.search(t[:m.start()]):
+            out.append(f"{i}: pripadnost govornika („{m.group(0)}“) iz prepisa samo kao njegove reči")
         if where == "prepis" and (m := _TALLY.search(t)):
             out.append(f"{i}: ishod ili broj glasova iz prepisa („{m.group(0)}“): samo iz objave")
         for d in re.findall(r"\d+", t):
@@ -565,6 +569,11 @@ def check(summary: dict, objava: str, transcript_text: str, named: set[str]) -> 
 # "protiv", "uzdržan" (a bare "za" only after digits: "predložio za predsednika" is no count)
 _NUMBER = (r"(?:\d+|jedan|jedna|dva|dve|tri|četiri|pet|šest|sedam|osam|devet|deset|jedanaest|dvanaest|trinaest|"
            r"četrnaest|petnaest|šesnaest|sedamnaest|osamnaest|devetnaest|dvadeset|svi|sva|nijedan|nijedna)")
+# a speaker named by no step carries no group, list, party or side, but as his own words ("rekao je da dolazi sa …")
+_AFFILIATION = re.compile(r"\b(?:poslaničk\w*\s+grup\w*|izborn\w*\s+list\w*|sa\s+(?:\w+\s+)?list\w*|iz\s+(?:\w+\s+)?list\w*|"
+                          r"strank\w*|stranc\w*|opozicij\w*|opozicion\w*|vladajuć\w*)\b", re.I)
+_OWN_WORDS = re.compile(r"\b(?:rek(?:ao|la)|nave(?:o|la)|istak(?:ao|la)|predstavi(?:o|la))\s+(?:je\s+)?(?:se\s+)?"
+                        r"(?:da|kao)\b", re.I)
 _TALLY = re.compile(r"jednoglasn|bez\s+glasova|\b" + _NUMBER + r"\s+(?:\w+\s+){0,2}?(?:glas|protiv|uzdrž)|\b\d+\s+za\b|"
                     r"\b(?:glasal\w*|protiv|uzdrž\w*)\s+(?:je\s+)?(?:bilo\s+)?" + _NUMBER + r"\b", re.I)
 
