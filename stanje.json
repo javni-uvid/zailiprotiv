@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-04",
- "calendar_read": "2026-12-04T13:17:52+00:00",
+ "calendar_read": "2026-12-04T13:28:07+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -160,7 +160,8 @@
      "najava": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/4.12. Najava-KZN  Brnabic.doc",
      "naslov": "конференција за новинаре народне посланице Ане Брнабић",
      "sat": "12:00",
-     "vrsta": "konferencija"
+     "vrsta": "konferencija",
+     "youtube": "Q_hRnaYv49w"
     },
     {
      "id": "2026-12-04-5b48e5b36e",
@@ -211,7 +212,7 @@
     }
    ]
   },
-  "read": "2026-12-04T13:17:52+00:00",
+  "read": "2026-12-04T13:28:07+00:00",
   "tela": {
    "Одбор за културу и информисање": {
     "clanovi": [
@@ -302,9 +303,9 @@
  "odbori_dan": "2026-12-04",
  "odbori_pending": false,
  "odbori_started": "2026-12-04T06:29:38+00:00",
- "read": "2026-12-04T13:17:52+00:00",
+ "read": "2026-12-04T13:28:07+00:00",
  "sastav": {},
  "snimci": {},
- "streams_read": "2026-12-04T13:17:52+00:00",
+ "streams_read": "2026-12-04T13:28:07+00:00",
  "tela_citano": {}
 }
