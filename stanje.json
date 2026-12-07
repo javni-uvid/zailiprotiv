@@ -95,8 +95,8 @@
    ""
   ],
   "Zasedanja": [
-   "",
-   ""
+   "zasedanje proba",
+   "200"
   ]
  },
  "events": [
@@ -924,7 +924,7 @@
  "odbori_dan": "2026-12-07",
  "odbori_pending": true,
  "odbori_started": "2026-12-07T17:26:17+00:00",
- "read": "2026-12-07T17:38:47+00:00",
+ "read": "2026-12-07T17:43:58+00:00",
  "sastav": {
   "Одбор за културу и информисање": {
    "read": "2026-12-07T17:36:40+00:00",
@@ -1116,7 +1116,7 @@
   "2026-12-07-0de4850fca": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120712.mp4",
   "2026-12-07-e47ff3964d": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120711.mp4"
  },
- "streams_read": "2026-12-07T17:38:47+00:00",
+ "streams_read": "2026-12-07T17:43:58+00:00",
  "tela_citano": {
   "Одбор за културу и информисање": "2026-12-07T17:36:40+00:00"
  }
