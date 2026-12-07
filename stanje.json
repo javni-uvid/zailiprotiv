@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-07",
- "calendar_read": "2026-12-07T16:23:10+00:00",
+ "calendar_read": "2026-12-07T16:33:40+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -240,6 +240,8 @@
      "naslov": "седница Одбора за привреду, регионални развој, трговину, туризам и енергетику",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv Druge sednice Odbora za privredu, regionalni razvoj, trgovinu, turizam i energetiku.docx",
      "sat": "14:00",
+     "sednica": "Друга",
+     "stranica": "https://www.parlament.gov.rs/Друга_седница_Одбора_за_привреду,.54232.43.html",
      "telo": "Одбор за привреду, регионални развој, трговину, туризам и енергетику",
      "vrsta": "odbor"
     },
@@ -376,7 +378,7 @@
     }
    ]
   },
-  "read": "2026-12-07T16:23:10+00:00",
+  "read": "2026-12-07T16:33:40+00:00",
   "tela": {
    "Одбор за административно-буџетска и мандатно-имунитетска питања": {
     "clanovi": [
@@ -918,12 +920,12 @@
   }
  },
  "odbori_dan": "2026-12-07",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-07T16:23:10+00:00",
- "read": "2026-12-07T16:23:10+00:00",
+ "read": "2026-12-07T16:33:40+00:00",
  "sastav": {
   "Одбор за културу и информисање": {
-   "read": "2026-12-07T16:12:41+00:00",
+   "read": "2026-12-07T16:33:40+00:00",
    "rows": [
     {
      "body": "Одбор за културу и информисање",
@@ -1112,8 +1114,8 @@
   "2026-12-07-0de4850fca": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120712.mp4",
   "2026-12-07-e47ff3964d": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120711.mp4"
  },
- "streams_read": "2026-12-07T16:19:57+00:00",
+ "streams_read": "2026-12-07T16:30:26+00:00",
  "tela_citano": {
-  "Одбор за културу и информисање": "2026-12-07T16:12:41+00:00"
+  "Одбор за културу и информисање": "2026-12-07T16:33:40+00:00"
  }
 }
