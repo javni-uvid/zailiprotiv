@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-07",
- "calendar_read": "2026-12-07T17:05:05+00:00",
+ "calendar_read": "2026-12-07T17:15:49+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -267,7 +267,9 @@
      "najava": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Najava-KZN Odbora za kulturu.doc",
      "naslov": "конференцијa за новинаре Одборa за културу и информисање",
      "sat": "14:30",
-     "vrsta": "konferencija"
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026120716.mp4",
+     "vrsta": "konferencija",
+     "youtube": "AICdrdJ9tIU"
     },
     {
      "id": "2026-12-07-2a8778e37d",
@@ -378,7 +380,7 @@
     }
    ]
   },
-  "read": "2026-12-07T17:05:05+00:00",
+  "read": "2026-12-07T17:15:49+00:00",
   "tela": {
    "Одбор за административно-буџетска и мандатно-имунитетска питања": {
     "clanovi": [
@@ -920,12 +922,12 @@
   }
  },
  "odbori_dan": "2026-12-07",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-07T17:05:05+00:00",
- "read": "2026-12-07T17:05:05+00:00",
+ "read": "2026-12-07T17:15:49+00:00",
  "sastav": {
   "Одбор за културу и информисање": {
-   "read": "2026-12-07T16:54:37+00:00",
+   "read": "2026-12-07T17:15:49+00:00",
    "rows": [
     {
      "body": "Одбор за културу и информисање",
@@ -1114,8 +1116,8 @@
   "2026-12-07-0de4850fca": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120712.mp4",
   "2026-12-07-e47ff3964d": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026120711.mp4"
  },
- "streams_read": "2026-12-07T17:01:54+00:00",
+ "streams_read": "2026-12-07T17:12:41+00:00",
  "tela_citano": {
-  "Одбор за културу и информисање": "2026-12-07T16:54:37+00:00"
+  "Одбор за културу и информисање": "2026-12-07T17:15:49+00:00"
  }
 }
