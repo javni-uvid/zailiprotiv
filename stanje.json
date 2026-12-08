@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-08",
- "calendar_read": "2026-12-08T17:16:59+00:00",
+ "calendar_read": "2026-12-08T17:27:19+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -206,6 +206,8 @@
      "naslov": "седница Одбора за здравље и породицу",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/2. SAZIV ODB zdravlje.docx",
      "sat": "14:00",
+     "sednica": "Друга",
+     "stranica": "https://www.parlament.gov.rs/Друга_седница_Одбора_за_здравље.54252.43.html",
      "telo": "Одбор за здравље и породицу",
      "vrsta": "odbor"
     },
@@ -293,7 +295,7 @@
     }
    ]
   },
-  "read": "2026-12-08T17:16:59+00:00",
+  "read": "2026-12-08T17:27:19+00:00",
   "tela": {
    "Одбор за здравље и породицу": {
     "clanovi": [
@@ -610,9 +612,9 @@
  "odbori_dan": "2026-12-08",
  "odbori_pending": false,
  "odbori_started": "2026-12-08T17:16:59+00:00",
- "read": "2026-12-08T17:21:07+00:00",
+ "read": "2026-12-08T17:27:19+00:00",
  "sastav": {},
  "snimci": {},
- "streams_read": "2026-12-08T17:21:07+00:00",
+ "streams_read": "2026-12-08T17:26:15+00:00",
  "tela_citano": {}
 }
