@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-09",
- "calendar_read": "2026-12-09T13:23:37+00:00",
+ "calendar_read": "2026-12-09T13:33:58+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -165,6 +165,7 @@
      "najava": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/najava KZN  Ana Brnabic za 091226.docx",
      "naslov": "конференција за новинаре народне посланице Ане Брнабић",
      "sat": "13:30",
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026120913.mp4",
      "vrsta": "konferencija"
     },
     {
@@ -221,7 +222,7 @@
     }
    ]
   },
-  "read": "2026-12-09T13:23:37+00:00",
+  "read": "2026-12-09T13:33:58+00:00",
   "tela": {
    "Одбор за контролу служби безбедности": {
     "clanovi": [
@@ -511,9 +512,11 @@
  "odbori_dan": "2026-12-09",
  "odbori_pending": false,
  "odbori_started": "2026-12-09T06:00:00+00:00",
- "read": "2026-12-09T13:28:44+00:00",
+ "read": "2026-12-09T13:33:58+00:00",
  "sastav": {},
- "snimci": {},
- "streams_read": "2026-12-09T13:27:39+00:00",
+ "snimci": {
+  "2026-12-09-814c6b2544": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026120913.mp4"
+ },
+ "streams_read": "2026-12-09T13:32:53+00:00",
  "tela_citano": {}
 }
