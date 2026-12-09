@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-09",
- "calendar_read": "2026-12-09T18:52:47+00:00",
+ "calendar_read": "2026-12-09T19:03:05+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -204,6 +204,7 @@
      "najava": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Najava-KZN K.Scepanovic.doc",
      "naslov": "конференција за новинаре председнице Одбора за образовање, науку, технолошки развој и информатичко друштво",
      "sat": "17:00",
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026120918.mp4",
      "vrsta": "konferencija"
     }
    ],
@@ -256,7 +257,7 @@
     }
    ]
   },
-  "read": "2026-12-09T18:52:47+00:00",
+  "read": "2026-12-09T19:03:05+00:00",
   "tela": {
    "Одбор за контролу служби безбедности": {
     "clanovi": [
@@ -546,11 +547,11 @@
  "odbori_dan": "2026-12-09",
  "odbori_pending": false,
  "odbori_started": "2026-12-09T18:11:18+00:00",
- "read": "2026-12-09T18:53:49+00:00",
+ "read": "2026-12-09T19:03:05+00:00",
  "sastav": {},
  "snimci": {
   "2026-12-09-814c6b2544": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026120913.mp4"
  },
- "streams_read": "2026-12-09T18:51:41+00:00",
+ "streams_read": "2026-12-09T19:02:00+00:00",
  "tela_citano": {}
 }
