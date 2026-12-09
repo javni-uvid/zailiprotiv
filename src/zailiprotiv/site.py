@@ -630,6 +630,7 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
             items.append({"key": key, "slug": s, "law": law, "final": votes.get(law.get("final_vote") or ""),
                           "aka": aliases.get(key, {}).get("names", []), "aka_source": aliases.get(key, {}).get("source", ""),
                           "summary": bill.get("summary"), "notes": bill.get("notes"),
+                          "representatives": bill.get("representatives") or [],
                           "said": bill.get("debate"), "wrong_bill": bill.get("wrong"), "conv": conv,
                           "conv_name": ORDINAL_NAME.get(conv, conv), "conv_page": laws_page(conv, current),
                           "kind": kinds.KINDS.get(law.get("kind", "other"), ""),
@@ -801,6 +802,21 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
                 close = [k for k, w in name_words.items() if k not in people and len(mine & w) >= 2 and (mine <= w or w <= mine)]
                 if len(close) == 1:
                     photo_of[key_] = photo_of[close[0]]
+    # The people tied to each law (lica.py, 9 Dec 2026): who proposed it, as its agenda item in the notes says, who
+    # represented the proposer (the bill's covering letter), and who spoke on it.
+    from zailiprotiv import lica
+    persons = lica.People(people, photo_of)
+    for conv_, its in items_by_conv.items():
+        for it in its:
+            notes_ = debates[conv_].get((it["final"] or {}).get("sitting", "")) if it["final"] else None
+            item_ = (it["debate"] or {}).get("item")
+            props = lica.from_agenda(notes_["agenda"].get(str(item_), "")) if notes_ and item_ else []
+            it["lica"] = {
+                "proposers": [persons.card(p["name"], kind="mp") if p["kind"] == "mp" else p for p in props],
+                "representatives": [persons.card(r["name"], post=r.get("post", "")) for r in it["representatives"]
+                                    if r["name"] != "svi članovi Vlade"],
+                "speakers": lica.speakers(notes_, item_, it["final"].get("rows", []), persons) if notes_ and item_
+                            else {"vlada": [], "za": [], "protiv": []}}
     notes_pages = set(src.notes_sent)  # what notes-upload has put in the bucket
     # The newest convocation's MPs before its first roll call (pages_members): matched to the site's MPs by name and
     # year of birth; their own pages say they sit in it.
@@ -1207,7 +1223,7 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
     active = quiz.active
     from zailiprotiv import pages_procedure
     coming, waiting, gone = pages_procedure.render(common=common, current=current, env=env,
-        items_by_conv=items_by_conv, loaded=loaded, out=out, root=root)
+        items_by_conv=items_by_conv, loaded=loaded, out=out, root=root, persons=persons)
     from zailiprotiv import pages_ballot
     pages_ballot.render(common=common, convs=convs, current=current, env=env, floor_of=floor_of,
         gone=gone, items_by_conv=items_by_conv, out=out, quiz_laws=quiz.laws, rows_mp=rows_mp, waiting=waiting,

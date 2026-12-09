@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set section = "zakoni" %}
-{% from "macros.html" import plural, how, votebox, area_follow, follow_part with context %}
+{% from "macros.html" import plural, how, votebox, area_follow, follow_part, lica_block with context %}
 {# A bill in procedure: what is known of it before the Assembly votes. Once passed, the page sends on to the law's. #}
 {% set name = b.title|latin %}
 {% block title %}{{ b.title|latin }}{% if shared and b.submitted %} (podnet {{ b.submitted|day }}){% endif %} — Za ili Protiv{% endblock %}
@@ -46,6 +46,8 @@
 {% elif not b.law %}
 <p class="meta">Sažetak obrazloženja još nije napisan.</p>
 {% endif %}
+
+{{ lica_block(b.lica, "../") }}
 
 <section>
   <h2>O predlogu</h2>

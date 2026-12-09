@@ -1698,3 +1698,20 @@ main:has(.bill-head) .facts dt { color: var(--money); }
   .bill-agenda.on { padding: .5rem .7rem; }
   .bill-money { padding: .8rem .9rem; }
 }
+/* The people tied to a law or a bill (9 Dec 2026). */
+.lica { margin: 2rem 0; }
+.lica-k { margin: 1.2rem 0 .5rem; font-size: var(--t-1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--warn); }
+.lica-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .6rem 1rem; }
+.lica-p { display: flex; gap: .7rem; align-items: center; min-width: 0; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.lica-p img { width: 3rem; height: 4rem; object-fit: cover; border-radius: 6px; flex-shrink: 0; background: var(--card); }
+.lica-mark { width: 3rem; height: 3rem; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-weight: 700; font-size: var(--t-2); background: var(--card); color: var(--fg); border: 2px solid var(--fg); }
+.lica-mark.lica-government { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+.lica-mark.lica-group { background: var(--agenda-soft); border-color: var(--agenda); color: var(--agenda); }
+.lica-who { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
+.lica-who a, .lica-who b { font-weight: 600; }
+.lica-role { font-size: var(--t-1); color: var(--muted); }
+.lica-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem 1.5rem; }
+.lica-side .lica-list { grid-template-columns: minmax(0, 1fr); }
+.lica-side-k { margin: 0 0 .4rem; font-weight: 700; font-size: var(--t-2); }
+.lica-vlada .lica-side-k { color: var(--warn); } .lica-za .lica-side-k { color: var(--za); } .lica-protiv .lica-side-k { color: var(--protiv); }
+.lica-za .lica-p { border-left: 4px solid var(--za); } .lica-protiv .lica-p { border-left: 4px solid var(--protiv); } .lica-vlada .lica-p { border-left: 4px solid var(--warn); }

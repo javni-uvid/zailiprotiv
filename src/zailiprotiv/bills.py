@@ -48,6 +48,7 @@ class Memorandum:
     sections: dict[str, str] = field(default_factory=dict)  # basis, reasons, urgency, explained, funds, effects
     articles: list[dict] = field(default_factory=list)  # [{"article": 97, "paragraph": None, "points": [6, 7]}]
     ocr: bool = False  # the text was recognised from scanned pages, so a letter or a digit may be wrong
+    representatives: list[dict] = field(default_factory=list)  # the covering letter's [{"name", "post"}] (lica.py)
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -208,12 +209,29 @@ def read(pdf: Path | str) -> Memorandum:
     section the older reader below found, and 43 more; the older one stays for a bill where it finds nothing."""
     try:
         from zailiprotiv import citac
-        sections, scanned = citac.obrazlozenje(pdf, OCR_PAGES)
+        sections, scanned, cover = citac.obrazlozenje(pdf, OCR_PAGES)
     except ImportError:  # PyMuPDF missing
-        sections, scanned = {}, False
+        sections, scanned, cover = {}, False, ""
+    from zailiprotiv import lica
     if sections:
-        return Memorandum(sections=sections, articles=articles(sections.get("basis", "")), ocr=scanned)
-    return read_text(pdf)
+        return Memorandum(sections=sections, articles=articles(sections.get("basis", "")), ocr=scanned,
+                          representatives=lica.representatives(cover))
+    memo = read_text(pdf)
+    memo.representatives = lica.representatives(cover or text_of(pdf)[:6000])
+    return memo
+
+
+def cover_of(pdf: Path | str) -> list[dict]:
+    """Who the covering letter names to represent the proposer, from the PDF's first pages' own text (no OCR): for a
+    bill read before the reader kept them."""
+    from zailiprotiv import lica
+    try:
+        import pymupdf
+        doc = pymupdf.open(str(pdf))
+        text = "\n".join(doc[i].get_text() for i in range(min(3, doc.page_count)))
+    except ImportError:
+        text = text_of(pdf)[:6000]
+    return lica.representatives(text)
 
 
 def read_text(pdf: Path | str) -> Memorandum:

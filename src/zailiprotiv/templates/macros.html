@@ -304,3 +304,28 @@
   {% if d.split %}<span class="sc-dw" style="width:{{ d.width }}%"><span class="sc-lb" role="img" aria-label="{% for x in d.split %}{{ x.name }} {{ x.pct|round|int }}%{{ ', ' if not loop.last }}{% endfor %}">{% for x in d.split %}<i class="{{ x.cls }}" style="width:{{ x.pct }}%"></i>{% endfor %}</span></span>{% endif %}
   <span class="sc-df"><span class="sc-fc">{% for f in d.top %}<span class="tf-w {{ f.cls or 'c-mn' }}">{% if f.foto %}<img class="tf" src="{{ root }}foto/{{ f.foto }}" width="44" height="44" alt="" loading="lazy">{% else %}<span class="tf" aria-hidden="true">{{ f.initials }}</span>{% endif %}</span>{% endfor %}</span><span class="meta" title="Vreme dok je ime govornika u potpisu prenosa.">{{ d.time }} · {{ d.people }} govornika<span class="sr"> (Vreme dok je ime govornika u potpisu prenosa.)</span></span></span></span>
 </a></li>{% endfor %}</ul>{% endmacro %}
+
+{# The people tied to a law or a bill (lica.py, 9 Dec 2026): who proposed it, who represents the proposer, who spoke.
+   `l` is it.lica / b.lica; `up` the way to the site's root from the page. #}
+{% macro person(p, up, note="") %}<li class="lica-p">
+  {% if p.kind in ("government", "group", "other") %}<span class="lica-mark lica-{{ p.kind }}" aria-hidden="true">{{ "V" if p.kind == "government" else ("PG" if p.kind == "group" else "#") }}</span>
+  {% else %}<img src="{{ up ~ "foto/" ~ p.photo if p.photo else up ~ "bez-slike.svg" }}" alt="" width="48" height="64" loading="lazy">{% endif %}
+  <span class="lica-who">{% if p.slug %}<a href="{{ up }}poslanik/{{ p.slug }}.html">{{ p.name }}</a>{% else %}<b>{{ p.name }}</b>{% endif %}
+  {% if p.post or p.group or note %}<span class="lica-role">{{ p.post or p.group }}{% if note %}{% if p.post or p.group %} · {% endif %}{{ note }}{% endif %}</span>{% endif %}</span>
+</li>{% endmacro %}
+{% macro lica_block(l, up, passed=false) %}{% if l and (l.proposers or l.representatives or (l.speakers and (l.speakers.vlada or l.speakers.za or l.speakers.protiv))) %}
+<section class="lica" aria-labelledby="lica-h">
+  <h2 id="lica-h">Ko stoji iza {{ "zakona" if passed else "predloga" }}</h2>
+  {% if l.proposers %}<h3 class="lica-k">{{ "Predložio" if passed else "Predlaže" }}{% if l.proposers|length > 1 %} ({{ l.proposers|length }}){% endif %}</h3>
+  <ul class="lica-list">{% for p in l.proposers %}{{ person(p, up) }}{% endfor %}</ul>{% endif %}
+  {% if l.representatives %}<h3 class="lica-k">Zastupa predlog u Skupštini</h3>
+  <ul class="lica-list">{% for p in l.representatives %}{{ person(p, up) }}{% endfor %}</ul>{% endif %}
+  {% if l.speakers and (l.speakers.vlada or l.speakers.za or l.speakers.protiv) %}
+  <h3 class="lica-k">Najviše govorili u raspravi</h3>
+  <div class="lica-sides">
+    {% for side, label in (("vlada", "Vlada"), ("za", "Glasali za"), ("protiv", "Glasali protiv")) %}{% if l.speakers[side] %}
+    <div class="lica-side lica-{{ side }}"><p class="lica-side-k">{{ label }}</p>
+    <ul class="lica-list">{% for p in l.speakers[side] %}{{ person(p, up, p.times ~ " " ~ ("put" if p.times % 10 == 1 and p.times % 100 != 11 else "puta")) }}{% endfor %}</ul></div>
+    {% endif %}{% endfor %}
+  </div>{% endif %}
+</section>{% endif %}{% endmacro %}

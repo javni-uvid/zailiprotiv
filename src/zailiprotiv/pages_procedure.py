@@ -11,7 +11,7 @@ from zailiprotiv.site import (  # noqa: F401
 )
 
 
-def render(*, common, current, env, items_by_conv, loaded, out, root):
+def render(*, common, current, env, items_by_conv, loaded, out, root, persons=None):
     # Bills in procedure (the current convocation): what waits now, what is no longer listed, and the sittings
     # convened whose votes are not out yet, with their agenda.
     from zailiprotiv import link as link_, procedure as procedure_
@@ -61,13 +61,22 @@ def render(*, common, current, env, items_by_conv, loaded, out, root):
     for row in waiting + gone:
         row["summary"] = bill_data.get(row.get("bill_file", ""), {}).get("summary")
         row["ocr"] = bool(bill_data.get(row.get("bill_file", ""), {}).get("ocr"))
+        if persons is not None:  # who proposed it and who represents the proposer (lica.py, 9 Dec 2026)
+            from zailiprotiv import lica
+            row["lica"] = {"proposers": [persons.card(p["name"], kind="mp") if p["kind"] == "mp" else p
+                                         for p in lica.proposers(row["proposer"])],
+                           "representatives": [persons.card(r["name"], post=r.get("post", "")) for r in
+                                               bill_data.get(row.get("bill_file", ""), {}).get("representatives") or []
+                                               if r["name"] != "svi članovi Vlade"]}
         if row in waiting:  # the picture shown when the bill's page is shared (card.dark, 9 Dec 2026)
             from zailiprotiv import card
             from zailiprotiv.months import day as day_
             from zailiprotiv.translit import latin as latin_
             kind = {"vlada": "Predlog Vlade", "poslanici": "Predlog poslanika"}.get(row["who"], "Predlog zakona")
             card.picture(out / "predlog" / f"{row['slug']}.png", kind + (f" · podnet {day_(row['submitted'])}" if row["submitted"] else ""),
-                         latin_(row["title"]), latin_(row["gist"] or ""), None, row["days"] is not None and row["days"] <= 7)
+                         latin_(row["title"]), latin_(row["gist"] or ""), None, row["days"] is not None and row["days"] <= 7,
+                         tuple((p["name"], str(root / "photos" / p["photo"]) if p.get("photo") else "")
+                               for p in (row.get("lica") or {}).get("proposers", []) if p.get("kind") == "mp"))
         (out / "predlog" / f"{row['slug']}.html").write_text(page.render(  # a title shared by several: with its day
             **common, b=row, waits=row in waiting, checked=proc["fetched"], root="../",
             shared=row["slug"] in shared), encoding="utf-8")
