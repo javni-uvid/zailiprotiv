@@ -313,6 +313,15 @@
     "replies": 106
    }
   },
+  "summaries-15": {
+   "claude-haiku-5-5": {
+    "cache_read": 0,
+    "cache_written": 626,
+    "input": 4343,
+    "output": 2602,
+    "replies": 1
+   }
+  },
   "summaries-9": {
    "claude-haiku-5-5": {
     "cache_read": 120558,
