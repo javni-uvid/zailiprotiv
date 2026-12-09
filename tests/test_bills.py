@@ -104,3 +104,57 @@ def test_ocr_numerals_before_an_underscore_and_a_memorandum_without_sections():
     memo = bills.memorandum(plain)
     assert list(memo.sections) == ["reasons"] and "табела" not in memo.sections["reasons"] and "Члан 1." not in memo.sections["reasons"]
     assert not bills.memorandum("ПРЕДЛОГ ЗАКОНА\nЧлан 1.\n").sections
+
+
+# A scanned MP's bill with the bill twice, in Cyrillic and then in Latin ijekavian (the amnesty bill, 9 Dec 2026), as
+# OCR wrote it: "1." and "П." for the numerals, headings in small letters, and "IZJAVA О" with a Cyrillic О.
+TWICE = """
+ПРЕДЛОГ
+Члан 1.
+Ослобађају се од кривичног гоњења лица ...
+I. ОБРАЗЛОЖЕЊЕ
+1. Уставни основ за доношење закона
+Уставни основ за доношење овог закона садржан је у члану 97. тачка 2. Устава Републике Србије.
+П. Разлози за доношење закона
+Предлагач сматра да даље кривично гоњење представља несразмеран одговор државе.
+Ш. Објашњење основних правних института и појединачних решења
+Чланом 1. одређује се круг лица.
+ТУ. Финансијска средства потребна за спровођење закона
+Није потребно запошљавање.
+ИЗЈАВА О УСКЛАЂЕНОСТИ ПРОПИСА СА ПРОПИСИМА ЕВРОПСКЕ УНИЈЕ
+г) Разлози за делимично испуњење: није примењиво.
+PRIJEDLOG
+Član 1.
+I. OBRAZLOŽENJE
+1. Ustavni osnov za donošenje zakona
+Ustavni osnov za donošenje ovog zakona sadržan je u članu 97. tačka 2. Ustava.
+TI. Razlozi za donošenje zakona
+Predlagač smatra da je to nesrazmjeran odgovor države.
+IZJAVA О USKLAĐENOSTI PROPISA SA PROPISIMA EVROPSKE
+"""
+
+
+def test_a_bill_scanned_twice_is_read_once_in_its_first_script():
+    m = bills.memorandum(bills.ocr_headings(TWICE))
+    assert set(m.sections) == {"basis", "reasons", "explained", "funds"}
+    assert m.articles == [{"article": 97, "paragraph": None, "points": [2]}]
+    assert m.sections["reasons"].endswith("несразмеран одговор државе.")  # not the Latin copy, not the title
+    assert "запошљавање" in m.sections["funds"] and "ИЗЈАВА" not in m.sections["funds"]
+
+
+def test_the_memorandum_title_is_not_the_reasons():
+    assert bills._kind("OBRAZLOŽENJE") is None and bills._kind("ОБРАЗЛОЖЕЊЕ") is None
+    assert bills._kind("Разлози за доношење закона") == "reasons"
+
+
+def test_a_statement_in_mixed_scripts_ends_the_memorandum_without_sections():
+    lines = ["ОБРАЗЛОЖЕЊЕ", "Разлог " * 60, "IZJAVA О USKLAĐENOSTI", "nije primjenjivo " * 30]
+    m = bills.whole(lines)
+    assert "primjenjivo" not in m.sections["reasons"]
+
+
+def test_a_cyrillic_i_before_a_section_heading_is_its_numeral():
+    text = ("1. Уставни основ за потврђивање споразума\nУставни основ је у члану 99. став 1 тачка 4. Устава.\n"
+            "И. Разлози за потврђивање споразума\nСпоразум је потписан у Београду.\n")
+    m = bills.memorandum(bills.ocr_headings(text))
+    assert m.sections["reasons"].endswith("потписан у Београду.") and "потписан" not in m.sections["basis"]

@@ -125,8 +125,10 @@ def memoranda(args) -> int:
         stale = False
         if target.exists() and not args.again:
             old = json.loads(target.read_text(encoding="utf-8"))
-            # read again by a newer reader: a bill with no section found, or with nothing but its basis
-            stale = set(old.get("sections") or {}) <= {"basis"} and old.get("reader", 1) < bills.READER
+            # read again by a newer reader: a bill with no section found, or with nothing but its basis; and a scan
+            # read as "reasons" alone, which reader 5 may part into its sections (9 Dec 2026)
+            found = set(old.get("sections") or {})
+            stale = old.get("reader", 1) < bills.READER and (found <= {"basis"} or (found == {"reasons"} and old.get("ocr")))
         if not target.exists() or args.again or stale:
             if args.limit and read >= args.limit:
                 continue

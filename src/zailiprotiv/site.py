@@ -279,6 +279,18 @@ def against_by_group(vote: dict) -> list[tuple[str, int]]:
 QUIET_DAYS = 14
 
 
+NEW_DAYS, NEW_SHOWN = 7, 2
+
+
+def new_bills(waiting: list[dict], today: dt.date) -> list[dict]:
+    """The bills that came into procedure in the last week, newest first, for the home page (9 Dec 2026, the
+    maintainer: "želim da izrazimo na homepage-u kada se ovako novi zakon ubaci u proceduru"). When the site first
+    saw them on the Assembly's list, not when they were signed: a bill is new to the reader when it appears."""
+    since = (today - dt.timedelta(days=NEW_DAYS)).isoformat()
+    fresh = [r for r in waiting if (r.get("first_seen") or "") >= since]
+    return sorted(fresh, key=lambda r: (r.get("first_seen") or "", r.get("submitted") or ""), reverse=True)[:NEW_SHOWN]
+
+
 def quiet(lead: dict | None, today, live: bool = False) -> bool:
     """Whether the home page is between sittings (28 Nov 2026): no sitting is on and the latest sitting's last day
     (its last day read from the recording, else the day it began) is more than QUIET_DAYS before today. Two weeks:
@@ -1321,7 +1333,8 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
                   "page": newer15["mps_page"] if newer15 else "poslanici.html"},
         home_floor=(newer15["notes"]["page"] if newer15 and newer15.get("notes") else
                     floor.top[active]["page"] if floor.top.get(active) else "replike.html"),
-        quiz_laws=quiz.laws, stats=stats, coming=coming, card_css=pages_govornici.card_css(), root=""), encoding="utf-8")
+        quiz_laws=quiz.laws, stats=stats, coming=coming, card_css=pages_govornici.card_css(), root="",
+        home_new=new_bills(waiting, dt.date.today())), encoding="utf-8")
     from zailiprotiv import downloads
     downloads.write(common=common, domain=domain, env=env, items_by_conv=items_by_conv, out=out, people=people)
     from zailiprotiv import feeds

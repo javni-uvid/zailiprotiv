@@ -18,7 +18,8 @@ from zailiprotiv.rollcall import PDFTOTEXT
 from zailiprotiv.translit import latin
 
 # The reader's version: a bill whose memorandum an older reader didn't find is read again by a newer one.
-READER = 4  # 3: scanned bills (most of the MPs' own) are read by OCR; 4: headings OCR bent, and memoranda without sections
+READER = 5  # 3: scanned bills (most of the MPs' own) are read by OCR; 4: headings OCR bent, and memoranda without sections
+# 5 (9 Dec 2026): OCR's numerals before headings in small letters, the statement in mixed scripts, a bill scanned twice
 
 # Section headings by their key word (in Latin, lowercased, after transliteration).
 SECTIONS = (("ustavni osnov", "basis"), ("hitn", "urgency"), ("razlo", "reasons"), ("objasnjenj", "explained"), ("objašnjenj", "explained"),
@@ -59,10 +60,16 @@ OCR_PAGES = 200  # a scanned bill longer than this is read to here (a whole labo
 
 # What OCR in Cyrillic makes of the Roman numerals that head the memorandum's sections: "П." for "II.", "Ш." for
 # "III.", "ІV"/"ТУ"/"IУ" for "IV", and so on. Only at the start of a line, before a heading in capitals.
-_OCR_NUMERAL = re.compile(r"^(\s*)([IІ1lLПШУVХXТTМ|\[]{1,4})(\s*[.,:]?[\s_–—-]+)(?=[A-ZА-ЯЂЈЉЊЋЏŠĐČĆŽ]{4,})", re.M)
+# A section's own words after the numeral count as well, in any case: a scan of an MP's bill wrote "П. Разлози за
+# доношење закона" and "1. Уставни основ" in small letters (the amnesty bill, 9 Dec 2026).
+_SECTION_WORDS = (r"(?i:уставни\s+основ|разлози\s+за|објашњење|финансијск|процена\s+финансијск|оцена\s+финансијск|"
+                  r"анализа\s+ефеката|ustavni\s+osnov|razlozi\s+za|objašnjenje|finansijsk|procena\s+finansijsk|"
+                  r"ocjena\s+finansijsk|ocena\s+finansijsk|analiza\s+efekata)")
+_OCR_NUMERAL = re.compile(r"^(\s*)([IІ1lLПШУVХXТTМИ|\[]{1,4})(\s*[.,:]?[\s_–—-]+)"
+                          rf"(?=[A-ZА-ЯЂЈЉЊЋЏŠĐČĆŽ]{{4,}}|{_SECTION_WORDS})", re.M)
 _OCR_AS = {"П": "II", "Ш": "III", "ІІ": "II", "ІІІ": "III", "ПІ": "III", "IП": "III", "ІП": "III", "ТУ": "IV", "ІУ": "IV", "IУ": "IV",
            "ІV": "IV", "1У": "IV", "ГУ": "IV", "У": "V", "УІ": "VI", "УI": "VI", "УП": "VII", "УШ": "VIII", "ІХ": "IX", "IХ": "IX",
-           "Х": "X", "І": "I", "1": "I", "l": "I", "|": "I", "[": "I", "М": "V"}
+           "Х": "X", "TI": "II", "TII": "III", "И": "II", "ТІ": "II", "І": "I", "1": "I", "l": "I", "|": "I", "[": "I", "М": "V"}
 
 
 _OCR_FIRST = re.compile(r"^[\s\W\d_IlLТП]{0,10}((?:УСТАВНИ|USTAVNI)\s+(?:ОСНОВ|OSNOV)\b.*)$", re.M)
@@ -95,6 +102,8 @@ def ocr_of(pdf: Path | str) -> str:
 
 def _kind(heading: str) -> str | None:
     h = latin(heading).lower()
+    if h.strip(" .:").startswith(("obrazlozenj", "obrazloženj")):  # the memorandum's own title, not "razlo(zi)"
+        return None
     for word, kind in SECTIONS:
         if word in h:
             return kind
@@ -116,8 +125,14 @@ def memorandum(text: str) -> Memorandum:
             out.sections[current] = (out.sections.get(current, "") + "\n" + body).strip()
 
     for line in lines[start:]:
+        if _AFTER.match(latin(line).upper()):  # the statement of compliance or the overview: the memorandum is over
+            flush()
+            current, buf = None, []
+            continue
         m = _heading(line)
         kind = _kind(m.group(2)) if m else None
+        if kind == "basis" and "basis" in out.sections:  # the bill a second time, in the other script: read once
+            break
         if kind:
             flush()
             current, buf = kind, [m.group(2).strip()]
@@ -132,7 +147,8 @@ def memorandum(text: str) -> Memorandum:
 
 
 _MEMO = re.compile(r"^[\sIVX.\d]*(?:О\s*Б\s*Р\s*А\s*З\s*Л\s*О\s*Ж\s*Е\s*Њ\s*Е|O\s*B\s*R\s*A\s*Z\s*L\s*O\s*Ž\s*E\s*NJ\s*E)\s*$")
-_AFTER = re.compile(r"^\s*(?:[IVX]+\.?[\s_–-]*)?(?:ИЗЈАВА О УСКЛАЂЕНОСТИ|IZJAVA O USKLAĐENOSTI|ПРЕГЛЕД ОДРЕД|PREGLED ODRED|ОБРАЗАЦ ИЗЈАВЕ)")
+# Matched on the line in Latin capitals, so a scan that mixed the scripts ("IZJAVA О" with a Cyrillic О) still ends it.
+_AFTER = re.compile(r"^\s*(?:[IVX]+\.?[\s_–-]*)?(?:IZJAVA O USKLA|PREGLED ODRED|OBRAZAC IZJAVE)")
 
 
 def whole(lines: list[str]) -> Memorandum:
@@ -144,7 +160,7 @@ def whole(lines: list[str]) -> Memorandum:
         return out
     body = []
     for line in lines[at[-1] + 1:]:
-        if _AFTER.match(line):
+        if _AFTER.match(latin(line).upper()):
             break
         body.append(line.strip())
     text = re.sub(r"[ \t]+", " ", "\n".join(body)).strip()

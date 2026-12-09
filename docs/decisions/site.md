@@ -893,3 +893,9 @@ show otherwise, unlike the six principles above). A change to a page is checked 
   (each bill's laws, its day passed) so that a bill's follower goes on with its law. An area's follower is told only the
   three kinds as before. On a year of the Fourteenth: 94 of 173 bills change a law their title names, 67 laws, at most 4 a
   law, at most 11 days with a mail for one law (`test_pracenje_zakona.py`).
+
+- **9 Dec 2026, "Novo u proceduri" on the home page** (the maintainer: "želim da izrazimo na homepage-u kada se ovako
+  novi zakon ubaci u proceduru"). A bill the site first saw on the Assembly's list in the last 7 days stands first on
+  the home page, after the introduction (at most 2, newest first): its title, the proposer and the day it was filed, the
+  short part of the memorandum's summary ("ukratko"), marked as such, and the way to its page (to vote before the MPs where the
+  counter runs). After a week it is only in "U proceduri" (`site.new_bills`).

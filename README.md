@@ -84,7 +84,8 @@ računamo", which says how it is written and by which model. Every page is also 
 - **The live page on every page**: "Uživo" in the menu (red while a sitting is on), a strip on the home page with
   who speaks now, the next sitting's day and hour (one convened, or one begun going on, as the Assembly's page of it says) or the last day with its recording, and an announcement on the
   other pages from the day before a sitting until it starts.
-- **The home page** puts what is new first: the live page's strip, the latest sitting as the card of "Sednice" (its
+- **The home page** puts what is new first: the live page's strip, a bill new in procedure this week ("Novo u
+  proceduri": title, proposer, the short part of its summary, the way to its page), the latest sitting as the card of "Sednice" (its
   numbers, its time by list and the longest speakers first, then its summary and days), what comes next (a sitting convened, the bills that wait,
   the quiz), the day's summary by mail (a link to the live page's form) and the site's parts as four doors (Poslanici,
   Zakoni, Varnice, Poslovnik). Two weeks after a sitting's last day, what comes next stands above a shorter card.
