@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-09",
- "calendar_read": "2026-12-09T13:44:15+00:00",
+ "calendar_read": "2026-12-09T13:54:31+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -169,7 +169,8 @@
      "naslov": "конференција за новинаре народне посланице Ане Брнабић",
      "sat": "13:30",
      "snimak": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026120913.mp4",
-     "vrsta": "konferencija"
+     "vrsta": "konferencija",
+     "youtube": "pZnJ4yoow8Q"
     },
     {
      "id": "2026-12-09-91cca5213c",
@@ -249,7 +250,7 @@
     }
    ]
   },
-  "read": "2026-12-09T13:44:15+00:00",
+  "read": "2026-12-09T13:54:31+00:00",
   "tela": {
    "Одбор за контролу служби безбедности": {
     "clanovi": [
@@ -539,11 +540,11 @@
  "odbori_dan": "2026-12-09",
  "odbori_pending": false,
  "odbori_started": "2026-12-09T06:00:00+00:00",
- "read": "2026-12-09T13:44:15+00:00",
+ "read": "2026-12-09T13:54:31+00:00",
  "sastav": {},
  "snimci": {
   "2026-12-09-814c6b2544": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026120913.mp4"
  },
- "streams_read": "2026-12-09T13:43:09+00:00",
+ "streams_read": "2026-12-09T13:53:27+00:00",
  "tela_citano": {}
 }
