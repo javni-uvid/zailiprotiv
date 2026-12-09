@@ -181,32 +181,6 @@
     "reply": "{\"mp\": \"плавшић снежана стојановић\", \"tacke\": [{\"tekst\": \"Наводи да су дугови у здравству настали у Републичком фонду здравства, чији су дугови 2010. године били око пет милијарди динара а сада су 25 милијарди, и да за то одговара онај ко је управљао Фондом.\", \"govori\": [\"9/16773/01551\", \"9/16773/01557\"], \"citat\": {\"tekst\": \"Врло јасно сам рекла колики су били дугови 2010. године, а колики су дугови данас. Значи, били су пет милијарди, данас су 25 милијарди.\", \"govor\": \"9/16773/01557\"}}, {\"tekst\": \"Подржава закон о јавним предузећима и тврди да треба спречити запошљавање страначких кадрова и неконтролисано запошљавање у јавним предузећима.\", \"govori\": [\"9/16773/01325\", \"9/16773/02212\"], \"citat\": {\"tekst\": \"Дакле, потпуно неконтролисано запошљавање у јавним предузећима или установама је нешто што заиста треба свести на разумну меру.\", \"govor\": \"9/16773/02212\"}}, {\"tekst\": \"Тврди да Скупштина мора јаче да врши своју надзорну улогу над институцијама које у довољној мери не примењују прописе, као што је РРА.\", \"govori\": [\"9/16773/00956\", \"9/16773/02436\", \"9/16773/02442\"], \"citat\": {\"tekst\": \"Скупштина има своју надзорну улогу. Скупштина треба да покрене своју надзорну улогу и она то не чини у довољној мери.\", \"govor\": \"9/20040/00956\"}}, {\"tekst\": \"Наводи да култура није само трошак државе већ и улагање, и подржава мере које подстичу улагање у културу.\", \"govori\": [\"9/18610/00608\", \"9/19061/00924\"], \"citat\": {\"tekst\": \"Ово је добар амандман, ово је добра прилика да се подсетимо да култура може да зарађује, а не само да буде трошак.\", \"govor\": \"9/19061/00924\"}}]}\n\nIspravka: u poljima „govori” i „govor” prve tri tačke id-jevi moraju biti tačni, pa evo konačne verzije.\n\n{\"mp\": \"плавшић снежана стојановић\", \"tacke\": [{\"tekst\": \"Наводи да су дугови у здравству настали у Републичком фонду здравства, чији су дугови 2010. године били око пет милијарди динара а сада су 25 милијарди, и да за то одговара онај ко је управљао Фондом.\", \"govori\": [\"9/16773/01551\", \"9/16773/01557\"], \"citat\": {\"tekst\": \"Врло јасно сам рекла колики су били дугови 2010. године, а колики су дугови данас. Значи, били су пет милијарди, данас су 25 милијарди.\", \"govor\": \"9/16773/01557\"}}, {\"tekst\": \"Подржава закон о јавним предузећима и тврди да треба спречити запошљавање страначких кадрова и неконтролисано запошљавање у јавним предузећима.\", \"govori\": [\"9/16773/01325\", \"9/16773/02212\"], \"citat\": {\"tekst\": \"Дакле, потпуно неконтролисано запошљавање у јавним предузећима или установама је нешто што заиста треба свести на разумну меру.\", \"govor\": \"9/16773/02212\"}}, {\"tekst\": \"Тврди да Скупштина мора јаче да врши своју надзорну улогу над институцијама које у довољној мери не примењују прописе, као што је РРА.\", \"govori\": [\"9/20040/00956\", \"9/16773/02436\", \"9/16773/02442\"], \"citat\": {\"tekst\": \"Скупштина има своју надзорну улогу. Скупштина треба да покрене своју надзорну улогу и она то не чини у довољној мери.\", \"govor\": \"9/20040/00956\"}}, {\"tekst\": \"Наводи да култура није само трошак државе већ и улагање, и подржава мере које подстичу улагање у културу.\", \"govori\": [\"9/18610/00608\", \"9/19061/00924\"], \"citat\": {\"tekst\": \"Ово је добар амандман, ово је добра прилика да се подсетимо да култура може да зарађује, а не само да буде трошак.\", \"govor\": \"9/19061/00924\"}}]}",
     "tries": 1
    }
-  },
-  "summaries-14": {
-   "14_saziv_273-26_-_lat..json": {
-    "errors": [
-     "писмо: реч „Predlagач“ меша ћирилицу и латиницу",
-     "писмо: латиница усред ћирилице: „navodi da zakon uređuje strateški okvir i postupak programir“",
-     "писмо: латиница усред ћирилице: „Cilj je usklađivanje sa pravilima kohezione politike pre pri“",
-     "писмо: латиница усред ћирилице: „Pravila Evropske unije zahtevaju uspostavljanje instituciona“",
-     "писмо: латиница усред ћирилице: „Predlagač navodi da uspostavljanje tog okvira pre pristupanj“",
-     "писмо: латиница усред ћирилице: „Prema navodima, Akcioni plan za Poglavlje“",
-     "писмо: латиница усред ћирилице: „usvojen je“",
-     "писмо: латиница усред ћирилице: „godine, a Evropska komisija u izveštaju za“",
-     "писмо: латиница усред ћирилице: „godinu navodi da Srbija još nema pravni okvir za kohezionu p“",
-     "писмо: латиница усред ћирилице: „Predlagač navodi da je za pripremu tela potrebno vreme, pa m“",
-     "писмо: латиница усред ћирилице: „Utvrđuje ciljeve i načela kohezione politike“",
-     "писмо: латиница усред ћирилице: „Utvrđuje fondove kohezione politike: Evropski fond za region“",
-     "писмо: латиница усред ћирилице: „Uspostavlja strateški okvir i postupak programiranja program“",
-     "писмо: латиница усред ћирилице: „Uređuje sistem upravljanja i kontrole, uključujući upravljač“",
-     "писмо: латиница усред ћирилице: „Poverava poslove koordinacije sistema upravljanja i kontrole“",
-     "писмо: латиница усред ћирилице: „Predlagač navodi da za sprovođenje ovog zakona nije potrebno“",
-     "dužina: rečenica ima 29 reči (najviše 25): „Prema navodima, Akcioni plan za Poglavlje 22 usvojen je 2019…“",
-     "dužina: rečenica ima 26 reči (najviše 25): „Predlagač navodi da je za pripremu tela potrebno vreme, pa m…“"
-    ],
-    "reply": "{\"ukratko\": \"Predlagач navodi da zakon uređuje strateški okvir i postupak programiranja podrške iz fondova kohezione politike Evropske unije i sistem za upravljanje i kontrolu njihovog sprovođenja. Cilj je usklađivanje sa pravilima kohezione politike pre pristupanja Evropskoj uniji.\",\n\"razlozi\": [\"Pravila Evropske unije zahtevaju uspostavljanje institucionalnog okvira za primenu kohezione politike, sa jasno određenim zadacima i nadležnostima tela.\", \"Predlagač navodi da uspostavljanje tog okvira pre pristupanja može biti merilo za zatvaranje Poglavlja 22.\", \"Prema navodima, Akcioni plan za Poglavlje 22 usvojen je 2019. godine, a Evropska komisija u izveštaju za 2023. godinu navodi da Srbija još nema pravni okvir za kohezionu politiku.\", \"Predlagač navodi da je za pripremu tela potrebno vreme, pa mora početi u pretpristupnoj fazi, a Nacionalni program za usvajanje pravnih tekovina predviđa donošenje ovog zakona.\"],\n\"promene\": [\"Utvrđuje ciljeve i načela kohezione politike.\", \"Utvrđuje fondove kohezione politike: Evropski fond za regionalni razvoj, Evropski socijalni fond plus, Kohezioni fond i Fond za pravednu tranziciju.\", \"Uspostavlja strateški okvir i postupak programiranja programa koji se finansiraju iz tih fondova.\", \"Uređuje sistem upravljanja i kontrole, uključujući upravljački, računovodstveni i revizorski organ, kao i posredničke organe.\", \"Poverava poslove koordinacije sistema upravljanja i kontrole Ministarstvu za evropske integracije.\"],\n\"sredstva\": \"Predlagač navodi da za sprovođenje ovog zakona nije potrebno obezbediti finansijska sredstva iz budžeta Republike Srbije.\"}",
-    "tries": 1
-   }
   }
  },
  "usage": {
@@ -333,10 +307,10 @@
   "summaries-14": {
    "claude-haiku-5-5": {
     "cache_read": 59610,
-    "cache_written": 2890,
-    "input": 372347,
-    "output": 190295,
-    "replies": 110
+    "cache_written": 3516,
+    "input": 389903,
+    "output": 192860,
+    "replies": 111
    }
   },
   "summaries-15": {
