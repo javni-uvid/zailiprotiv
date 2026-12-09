@@ -1,8 +1,21 @@
 {
  "bill": "https://www.parlament.gov.rs/upload/archive/files/lat/pdf/predlozi_zakona/14_saziv/283-25 - Lat..pdf",
  "sha256": "7e7d57760eb56a75eaf8b28a504cc7fed842f0bd83e0d9bb12b9c54d1ddd9298",
- "reader": 5,
- "sections": {},
- "articles": [],
+ "reader": 6,
+ "sections": {
+  "basis": "Ustavni osnov za donošenje Zakona o potvrđivanju Sporazuma između Vlade\nRepublike Srbije i Vlade Republike Kazahstan o saradnji u oblasti odbrane, koji je\npotpisan u Beogradu, 19. novembra 2024. godine, sadržan je u članu 99. stav 1.\ntačka 4. Ustava Republike Srbije, kojim je propisano da Narodna skupština potvrđuje\nmeđunarodne ugovore kad je zakonom predviđena obaveza njihovog potvrđivanja.",
+  "reasons": "Zaključkom Vlade 05 Broj: 018-5004/2024-1 od 13. juna 2024. godine,\nprihvaćen je Izveštaj o realizovanim pregovorima o usaglašavanju Sporazuma\nizmeđu Vlade Republike Srbije i Vlade Republike Kazahstan o saradnji u oblasti\nodbrane, prihvaćen usaglašeni tekst predmetnog sporazuma, te ovlašćen Bratislav\nGašić, ministar odbrane, da u ime Vlade, potpiše navedeni sporazum. Takođe,\ndanom donošenja ovog zaključka, stavljen je van snage Zaključak Vlade 05 Broj:\n018-11728/2021 od 23. decembra 2021. godine.\nSporazum između Vlade Republike Srbije i Vlade Republike Kazahstan o\nsaradnji u oblasti odbrane, potpisan je u Beogradu, 19. novembra 2024. godine.\nSporazumom između Vlade Republike Srbije i Vlade Republike Kazahstan o\nsaradnji u oblasti odbrane, čije se potvrđivanje predlaže ovim zakonom, opredeljuje\nse kao njegov osnovni cilj uspostavljanje i razvijanje saradnje između vlada\nRepublike Srbije i Republike Kazahstan u oblasti odbrane, na osnovu načela\njednakosti i reciprociteta i u skladu sa nacionalnim zakonodavstvom njihovih država.\nNavedenim se potvrđuje namera dve države, da u duhu partnerstva i saradnje,\nrazvijaju prijateljske odnose u oblasti odbrane, a radi daljeg jačanja uzajamnog\npoštovanja, poverenja i razumevanja.\nPredloženim zakonom, odnosno zaključenim sporazumom, proširuje se\npravni okvir uspostavljen Sporazumom između Vlade Republike Srbije i Vlade\nRepublike Kazahstan o vojnotehničkoj saradnji, koji je potpisan u Beogradu, 29.\nnovembra 2023. godine („Službeni glasnik RS – Međunarodni ugovori”, broj 7/24), te\nse omogućava saradnja u oblasti odbrane između ugovornih strana ili njihovih\nnadležnih organa, i to u sledećim taksativno navedenim oblastima: politike odbrane i\nbezbednosti, vojnog obrazovanja, obuke vojnog osoblja, logistike, vojne medicine,\nkonsultacija o pitanjima koja se odnose na operacije podrške miru, kao i u ostalim\noblastima ove saradnje o kojima se zajedno dogovore.\nSporazum između Vlade Republike Srbije i Vlade Republike Kazahstan o\nsaradnji u oblasti odbrane, će se sprovoditi saradnjom između ugovornih strana ili\nnjihovih nadležnih organa kroz sledeće oblike saradnje: zvaničnim posetama njihovih\npredstavnika, radnim sastancima njihovih delegacija, razmenom iskustava i\nkonsultacijama, učešćem u projektima obuke, na stažiranjima i kursevima za\nprofesionalno usavršavanje, učešćem na konferencijama i seminarima, razmenom\ndokumentacije i naučnih radova, izvođenjem vojnih vežbi, programima obuke i\nobrazovanja, učešćem na sajmovima naoružanja i vojne opreme, vojnim kulturnim i\nsportskim aktivnostima, kao i putem ostalih oblika saradnje o kojima se zajedno\ndogovore. Ovaj sporazum sadrži i odredbe o razmeni podataka, troškovima, pravnim\npitanjima koja se odnose na disciplinsku odgovornost i naknadu štete nanete imovini\n7\nvojnog ili civilnog osoblja jedne od ugovornih strana, zdravstvenoj zaštiti i\nusklađenosti sa drugim međunarodnim sporazumima. Takođe, predviđen je i način\nrešavanja sporova, izmene, kao i stupanje ovog sporazuma na snagu, njegovo\ntrajanje i otkazivanje.",
+  "funds": "Za realizaciju ovog zakona u 2025. godini, nisu potrebna finansijska sredstva.\nPotrebna finansijska sredstva za realizaciju ovog zakona u narednim\ngodinama, zavise od stepena i načina njegove realizacije i ista će biti planirana u\nokviru limita koje Ministarstvo finansija utvrdi za razdeo Ministarstva odbrane.",
+  "urgency": "Razlozi za donošenje ovog zakona po hitnom postupku, saglasno odredbi\nčlana 167. Poslovnika Narodne skupštine („Službeni glasnik RS”, broj 20/12),\nsadržani su u potrebi ispunjavanja ranije preuzetih međunarodnih obaveza, koje se\nposebno ogledaju u razvoju dalje saradnje sa Republikom Kazahstan u svim sferama\niz oblasti odbrane od obostranog interesa."
+ },
+ "articles": [
+  {
+   "article": 99,
+   "paragraph": 1,
+   "points": [
+    4
+   ]
+  }
+ ],
  "ocr": false
 }

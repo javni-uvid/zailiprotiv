@@ -1,8 +1,20 @@
 {
  "bill": "https://www.parlament.gov.rs/upload/archive/files/lat/pdf/predlozi_zakona/14_saziv/1628-24 - Lat..pdf",
  "sha256": "0c86d2eb4b5c5da1c1431e8ddd1c8d2b1dcc5707dd21beccfa10dd001d1cd5e6",
- "reader": 5,
- "sections": {},
- "articles": [],
+ "reader": 6,
+ "sections": {
+  "basis": "Ustavni osnov za donošenje Zakona o potvrđivanju Sporazuma između Vlade\nRepublike Srbije i Vlade Demokratske Republike Sao Tome i Prinsipe o saradnji u\noblasti odbrane, koji je potpisan u Beogradu, 26. septembra 2023. godine, sadržan\nje u članu 99. stav 1. tačka 4. Ustava Republike Srbije, kojim je propisano da\nNarodna skupština potvrđuje međunarodne ugovore kad je zakonom predviđena\nobaveza njihovog potvrđivanja.",
+  "reasons": "Zaključkom Vlade (05 Broj: 018-10781/2022 od 22. decembra 2022. godine),\nprihvaćen je Izveštaj o realizovanim pregovorima o usaglašavanju Sporazuma\nizmeđu Vlade Republike Srbije i Vlade Demokratske Republike Sao Tome i Prinsipe\no saradnji u oblasti odbrane, usvojen je tekst predmetnog sporazuma i ovlašćen\ntadašnji ministar odbrane za njegovo potpisivanje.\nSporazum između Vlade Republike Srbije i Vlade Demokratske Republike\nSao Tome i Prinsipe o saradnji u oblasti odbrane, potpisan je u Beogradu, 26.\nseptembra 2023. godine.\nPrvenstveni cilj predloženog zakona, odnosno zaključenog sporazuma, je\nuspostavljanje opštih principa i procedura za saradnju u oblasti odbrane, a naročito u\noblasti odbrambene i bezbednosne politike, vojnoekonomske saradnje, tehničke i\nmaterijalne podrške, naučnotehničke saradnje, vojnog obrazovanja i obuke, vojne\nmedicine i veterine itd. Saradnja između ugovornih strana ostvaruje se zvaničnim\nposetama, radnim sastancima, razmenom iskustava i konsultacijama, programima\nobuke i obrazovanja, učešćem na vežbovnim aktivnostima, konferencijama i\nseminarima, kao i na druge načine o kojima se ugovorne strane dogovore. Sporazum\nsadrži i odredbe o godišnjem planu saradnje, razmeni podataka, troškovima i\nmedicinskoj zaštiti. Takođe, predviđen je i način rešavanja sporova, otkazivanja\nSporazuma, kao i njegovog stupanja na snagu.",
+  "funds": "Za realizaciju ovog zakona u 2024. godini, nisu potrebna finansijska sredstva.\nPotrebna finansijska sredstva za realizaciju ovog zakona u narednim\ngodinama, zavise od stepena i načina njegove realizacije i ista će biti planirana u\nokviru limita koje Ministarstvo finansija utvrdi za razdeo Ministarstva odbrane."
+ },
+ "articles": [
+  {
+   "article": 99,
+   "paragraph": 1,
+   "points": [
+    4
+   ]
+  }
+ ],
  "ocr": false
 }
