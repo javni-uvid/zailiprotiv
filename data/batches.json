@@ -316,10 +316,10 @@
   "summaries-15": {
    "claude-haiku-5-5": {
     "cache_read": 0,
-    "cache_written": 626,
-    "input": 4343,
-    "output": 2602,
-    "replies": 1
+    "cache_written": 1252,
+    "input": 8686,
+    "output": 6109,
+    "replies": 2
    }
   },
   "summaries-9": {
