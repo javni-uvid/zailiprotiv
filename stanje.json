@@ -1,6 +1,6 @@
 {
- "calendar_day": "2026-12-08",
- "calendar_read": "2026-12-08T19:41:37+00:00",
+ "calendar_day": "2026-12-09",
+ "calendar_read": "2026-12-09T06:00:00+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -100,15 +100,6 @@
   ]
  },
  "events": [
-  "2026-12-08|10.30|ostalo|посета ученика Основне школе „Свети Сава“ из Аранђеловца са гостима из Добоја Дому Народне скупштине",
-  "2026-12-08|11.00|ostalo|састанак председника Народне скупштине са амбасадорком Краљевине Шведске",
-  "2026-12-08|12.00|ostalo|састанак председника Народне скупштине са амбасадорком Швајцарске Конфедерације",
-  "2026-12-08|13.00|ostalo|састанак председника Народне скупштине са амбасадором Украјине",
-  "2026-12-08|13.30|konferencija|конференција за новинаре заменика председника Посланичке групе Александар Вучић - Србија побеђује Миленка Јованова",
-  "2026-12-08|14.00|odbor|седница Одбора за здравље и породицу",
-  "2026-12-08|14.00|odbor|седница Одбора за финансије, републички буџет и контролу трошења јавних средстава",
-  "2026-12-08|14.00|ostalo|састанак председника Народне скупштине са амбасадором Исламске Републике Иран",
-  "2026-12-08|16.00|konferencija|конференција за новинаре народних посланика Катарине Станковић, Маје Крстић и Мирослава Андрића",
   "2026-12-09|11.30|ostalo|састанак потпредседника Народне скупштине Тибора Лазара са амбасадором Италије у Србији",
   "2026-12-09|11.30|ostalo|састанак председника Народне скупштине са амбасадором Турске у Србији",
   "2026-12-09|13.00|ostalo|састанак председника Народне скупштине са представником Високог комесара Уједињених нација за избеглице",
@@ -139,107 +130,6 @@
  },
  "kalendar": {
   "dani": {
-   "2026-12-08": [
-    {
-     "id": "2026-12-08-c6ad1976a7",
-     "kada": "10.30",
-     "naslov": "посета ученика Основне школе „Свети Сава“ из Аранђеловца са гостима из Добоја Дому Народне скупштине",
-     "sat": "10:30",
-     "vrsta": "ostalo"
-    },
-    {
-     "id": "2026-12-08-ccb60c88f2",
-     "kada": "11.00",
-     "mesto": "сала 1",
-     "naslov": "састанак председника Народне скупштине са амбасадорком Краљевине Шведске",
-     "sat": "11:00",
-     "vrsta": "ostalo"
-    },
-    {
-     "id": "2026-12-08-dbec73f6dc",
-     "kada": "12.00",
-     "mesto": "сала 1",
-     "naslov": "састанак председника Народне скупштине са амбасадорком Швајцарске Конфедерације",
-     "sat": "12:00",
-     "vrsta": "ostalo"
-    },
-    {
-     "id": "2026-12-08-72693eb92a",
-     "kada": "13.00",
-     "mesto": "сала 1",
-     "naslov": "састанак председника Народне скупштине са амбасадором Украјине",
-     "sat": "13:00",
-     "vrsta": "ostalo"
-    },
-    {
-     "grupe": [
-      "Александар Вучић - Србија побеђује"
-     ],
-     "id": "2026-12-08-905080a600",
-     "kada": "13.30",
-     "mesto": "централни хол",
-     "najava": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Najava-KZN Jovanov 081226.doc",
-     "naslov": "конференција за новинаре заменика председника Посланичке групе Александар Вучић - Србија побеђује Миленка Јованова",
-     "sat": "13:30",
-     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026120814.mp4",
-     "vrsta": "konferencija"
-    },
-    {
-     "id": "2026-12-08-c2ed5c5443",
-     "kada": "14.00",
-     "mesto": "сала 1",
-     "naslov": "састанак председника Народне скупштине са амбасадором Исламске Републике Иран",
-     "sat": "14:00",
-     "vrsta": "ostalo"
-    },
-    {
-     "dnevni_red": [
-      "Образовање Радне групе за разматрање представки и предлога грађана и организација;",
-      "Разматрање актуелне ситуације у Клиници за гинекологију и акушерство Универзитетског клиничког центра Србије -Вишеградска;",
-      "Разматрање налаза Државне ревизорске институције о раду Градског завода за хитну медицинску помоћ Београд, посебно о доступности прописане медицинске опреме и лекова;",
-      "Разно."
-     ],
-     "id": "2026-12-08-cf7925748b",
-     "kada": "14.00",
-     "kratko": "Здравље и породица",
-     "mesto": "сала 4",
-     "naslov": "седница Одбора за здравље и породицу",
-     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/2. SAZIV ODB zdravlje.docx",
-     "sat": "14:00",
-     "sednica": "Друга",
-     "stranica": "https://www.parlament.gov.rs/Друга_седница_Одбора_за_здравље.54252.43.html",
-     "telo": "Одбор за здравље и породицу",
-     "vrsta": "odbor"
-    },
-    {
-     "dnevni_red": [
-      "Информисање Одбора о могућој прeвременој отплати кредита који је Република Србија добила од Уједињених Арапских Емирата и ефектима могуће одлуке Владе на јавни дуг, финансијску стабилност и девизне резерве Републике Србије;",
-      "Покретање поступка за избор председника и чланова Комисије за хартије од вредности;",
-      "Доношење одлуке о покретању поступка за утврђивање предлога за избор два члана Републичке комисије за заштиту права у поступцима јавних набавки;",
-      "Разно."
-     ],
-     "id": "2026-12-08-f72a1c2069",
-     "kada": "14.00",
-     "kratko": "Финансије, републички буџет и контрола трошења јавних средстава",
-     "mesto": "сала 2",
-     "naslov": "седница Одбора за финансије, републички буџет и контролу трошења јавних средстава",
-     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv 2 sednice Odbora za finansije.docx",
-     "sat": "14:00",
-     "sednica": "Друга",
-     "stranica": "https://www.parlament.gov.rs/Друга_седница_Одбора_за_финасније,.54248.43.html",
-     "telo": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
-     "vrsta": "odbor"
-    },
-    {
-     "id": "2026-12-08-f534d9b460",
-     "kada": "16.00",
-     "mesto": "централни хол",
-     "najava": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/najava KZN u 16 caosca za 081226.doc",
-     "naslov": "конференција за новинаре народних посланика Катарине Станковић, Маје Крстић и Мирослава Андрића",
-     "sat": "16:00",
-     "vrsta": "konferencija"
-    }
-   ],
    "2026-12-09": [
     {
      "id": "2026-12-09-3ac6e240a3",
@@ -293,77 +183,73 @@
      "sat": "17:00",
      "vrsta": "konferencija"
     }
+   ],
+   "2026-12-10": [
+    {
+     "id": "2026-12-10-c484fe6ed2",
+     "kada": "12.00",
+     "kratko": "Одбрана и унутрашњи послови",
+     "mesto": "сала 2",
+     "naslov": "седница Одбора за одбрану и унутрашње послове",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv 2. sednice ODB odbrana.docx",
+     "sat": "12:00",
+     "telo": "Одбор за одбрану и унутрашње послове",
+     "vrsta": "odbor"
+    },
+    {
+     "id": "2026-12-10-a93d67941b",
+     "kada": "15.00",
+     "kratko": "Контрола служби безбедности",
+     "mesto": "сала 2",
+     "naslov": "седница Одбора за контролу служби безбедности",
+     "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv 2. sednica ODB KSB.doc",
+     "sat": "15:00",
+     "telo": "Одбор за контролу служби безбедности",
+     "vrsta": "odbor"
+    }
    ]
   },
-  "read": "2026-12-08T19:41:37+00:00",
+  "read": "2026-12-09T06:00:00+00:00",
   "tela": {
-   "Одбор за здравље и породицу": {
+   "Одбор за контролу служби безбедности": {
     "clanovi": [
      {
-      "adresa": "poslanik/bjelobrk-marija",
-      "foto": "1449.jpg",
+      "adresa": "poslanik/bakic-jovo",
+      "foto": "1512.jpg",
       "grupa": "„Студентска листа“",
-      "ime": "Марија Бјелобрк",
+      "ime": "Јово Бакић",
       "lista": "Studentska lista"
      },
      {
-      "adresa": "poslanik/cvetkovic-aleksandar",
-      "foto": "1440.jpg",
+      "adresa": "poslanik/ilic-aleksandra",
+      "foto": "1480.jpg",
       "grupa": "„Студентска листа“",
-      "ime": "Александар Цветковић",
+      "ime": "Александра Илић",
       "lista": "Studentska lista"
      },
      {
-      "adresa": "poslanik/dimitrijevic-lidija",
-      "foto": "1450.jpg",
+      "adresa": "poslanik/stanarevic-svetlana",
+      "foto": "1575.jpg",
       "grupa": "„Студентска листа“",
-      "ime": "Лидија Димитријевић",
-      "lista": "Studentska lista"
-     },
-     {
-      "adresa": "poslanik/krstic-maja",
-      "foto": "1461.jpg",
-      "grupa": "„Студентска листа“",
-      "ime": "Маја Крстић",
-      "lista": "Studentska lista"
-     },
-     {
-      "adresa": "poslanik/maric-milina",
-      "foto": "1446.jpg",
-      "grupa": "„Студентска листа“",
-      "ime": "Милина Марић",
-      "lista": "Studentska lista"
-     },
-     {
-      "adresa": "poslanik/savic-vladimir",
-      "foto": "1554.jpg",
-      "grupa": "„Студентска листа“",
-      "ime": "Владимир Савић",
-      "lista": "Studentska lista"
-     },
-     {
-      "adresa": "poslanik/stimac-aleksandra",
-      "foto": "1470.jpg",
-      "grupa": "„Студентска листа“",
-      "ime": "Александра Штимац",
+      "ime": "Светлана Станаревић",
       "lista": "Studentska lista"
      }
     ],
     "predsednik": {
-     "adresa": "poslanik/stankovic-katarina",
+     "adresa": "poslanik/krstic-mitar",
      "dan": "2026-12-02",
-     "foto": "1438.jpg",
+     "foto": "1458.jpg",
      "grupa": "„Студентска листа“",
-     "ime": "Катарина Станковић",
+     "ime": "Митар Крстић",
      "izvor": "sastav",
      "lista": "Studentska lista"
     },
     "zamenik": {
-     "adresa": "poslanik/andric-miroslav",
+     "adresa": "poslanik/sibinovic-mikica",
      "dan": "2026-12-02",
-     "foto": "1502.jpg",
+     "foto": "1513.jpg",
      "grupa": "„Студентска листа“",
-     "ime": "Мирослав Андрић",
+     "ime": "Микица Сибиновић",
      "izvor": "sastav",
      "lista": "Studentska lista"
     }
@@ -530,91 +416,92 @@
      "lista": "Studentska lista"
     }
    },
-   "Одбор за финансије, републички буџет и контролу трошења јавних средстава": {
+   "Одбор за одбрану и унутрашње послове": {
     "clanovi": [
      {
-      "adresa": "poslanik/besedes-nadj-andrea",
-      "foto": "1485.jpg",
+      "adresa": "poslanik/arsic-aleksandar",
+      "foto": "1519.jpg",
       "grupa": "„Студентска листа“",
-      "ime": "Андреа Беседеш Нађ",
+      "ime": "Александар Арсић",
       "lista": "Studentska lista"
      },
      {
-      "adresa": "poslanik/dzunic-marija",
-      "foto": "1555.jpg",
+      "adresa": "poslanik/bakic-jovo",
+      "foto": "1512.jpg",
       "grupa": "„Студентска листа“",
-      "ime": "Марија Џунић",
+      "ime": "Јово Бакић",
       "lista": "Studentska lista"
      },
      {
-      "adresa": "poslanik/djurdjevic-dusan",
-      "foto": "1472.jpg",
+      "adresa": "poslanik/dimovic-fedja",
+      "foto": "1484.jpg",
       "grupa": "„Студентска листа“",
-      "ime": "Душан Ђурђевић",
+      "ime": "Феђа Димовић",
       "lista": "Studentska lista"
      },
      {
-      "adresa": "poslanik/jevtic-milos",
+      "adresa": "poslanik/fustar-stanko",
+      "foto": "1493.jpg",
       "grupa": "„Студентска листа“",
-      "ime": "Милош Јевтић",
+      "ime": "Станко Фуштар",
       "lista": "Studentska lista"
      },
      {
-      "adresa": "poslanik/milicev-dragan",
-      "foto": "1556.jpg",
+      "adresa": "poslanik/ivanisevic-dejan",
+      "foto": "1468.jpg",
       "grupa": "„Студентска листа“",
-      "ime": "Драган Милићев",
+      "ime": "Дејан Иванишевић",
       "lista": "Studentska lista"
      },
      {
-      "adresa": "poslanik/stojic-dragan",
-      "foto": "1548.jpg",
+      "adresa": "poslanik/krstic-mitar",
+      "foto": "1458.jpg",
       "grupa": "„Студентска листа“",
-      "ime": "Драган Стојић",
+      "ime": "Митар Крстић",
       "lista": "Studentska lista"
      },
      {
-      "adresa": "poslanik/stojkovic-dragan",
-      "foto": "1471.jpg",
+      "adresa": "poslanik/oparnica-ljubica",
+      "foto": "1495.jpg",
       "grupa": "„Студентска листа“",
-      "ime": "Драган Стојковић",
+      "ime": "Љубица Опарница",
       "lista": "Studentska lista"
      },
      {
-      "adresa": "poslanik/todorovic-milos",
-      "foto": "1518.jpg",
+      "adresa": "poslanik/pisaric-milana",
+      "foto": "1459.jpg",
       "grupa": "„Студентска листа“",
-      "ime": "Милош Тодоровић",
+      "ime": "Милана Писарић",
       "lista": "Studentska lista"
      }
     ],
     "predsednik": {
-     "adresa": "poslanik/soskic-dejan",
+     "adresa": "poslanik/stanarevic-svetlana",
      "dan": "2026-12-02",
-     "foto": "1463.jpg",
+     "foto": "1575.jpg",
      "grupa": "„Студентска листа“",
-     "ime": "Дејан Шошкић",
+     "ime": "Светлана Станаревић",
      "izvor": "sastav",
      "lista": "Studentska lista"
     },
     "zamenik": {
-     "adresa": "poslanik/jaksic-dejan",
+     "adresa": "poslanik/mrdja-predrag",
      "dan": "2026-12-02",
-     "foto": "1537.jpg",
+     "foto": "1456.jpg",
      "grupa": "„Студентска листа“",
-     "ime": "Дејан Јакшић",
+     "ime": "Предраг Мрђа",
      "izvor": "sastav",
      "lista": "Studentska lista"
     }
    }
   }
  },
- "odbori_dan": "2026-12-08",
+ "odbori_dan": "2026-12-09",
  "odbori_pending": false,
- "odbori_started": "2026-12-08T17:16:59+00:00",
- "read": "2026-12-08T19:41:37+00:00",
+ "odbori_started": "2026-12-09T06:00:00+00:00",
+ "read": "2026-12-09T06:00:00+00:00",
  "sastav": {},
  "snimci": {},
- "streams_read": "2026-12-08T19:40:32+00:00",
+ "streams_read": "2026-12-09T06:00:00+00:00",
  "tela_citano": {}
 }
