@@ -331,7 +331,7 @@ td.lean { white-space: nowrap; }
 .coming ol { margin: .5rem 0 0; padding-left: 1.4rem; font-size: var(--t-2); }
 .coming li { margin: .25rem 0; }
 .conv-links { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0 0; }
-.proc .row-title { font-size: var(--t-3); line-height: 1.35; }
+.proc .row-title { font-size: var(--t-4); line-height: 1.3; }
 
 /* Glasaj i ti: one law at a time, as a ballot. The strip on top is the visitor's own ballot paper. */
 .q-h1 { font-size: var(--t-d1); line-height: 1.05; margin: 1.6rem 0 .5rem; }
@@ -1609,3 +1609,66 @@ details.year { margin: 0; } .year > summary { list-style: none; cursor: pointer;
 table.kljuc { border-collapse: collapse; margin: .2rem 0 1rem; }
 table.kljuc th, table.kljuc td { text-align: left; padding: .3rem 1rem .3rem 0; border-bottom: 1px solid var(--line, #ddd); font-weight: normal; vertical-align: top; }
 table.kljuc th { font-weight: 600; text-transform: none; letter-spacing: normal; font-size: inherit; color: inherit; }
+/* Bills in procedure as a news page (9 Dec 2026): the newest as the lead, two beside it, every bill by its day. */
+.proc-top { padding: 1.4rem 0 2rem; border-bottom: 1px solid var(--line); }
+.proc-top-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; margin-top: .8rem; }
+.proc-lead h3 { font-family: var(--serif); font-size: var(--t-d1); line-height: 1.08; letter-spacing: -.015em; margin: 0 0 .9rem; overflow-wrap: break-word; }
+.proc-lead h3 a, .proc-side h3 a { color: var(--fg); text-decoration: none; }
+@media (hover: hover) { .proc-lead h3 a:hover, .proc-side h3 a:hover { text-decoration: underline; } }
+.proc-lead .standfirst { margin-bottom: .3rem; }
+.proc-side { display: flex; flex-direction: column; gap: 1.3rem; border-left: 1px solid var(--line); padding-left: 2rem; }
+.proc-side article + article { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.proc-side .kicker { margin-bottom: .4rem; }
+.proc-side h3 { font-family: var(--serif); font-size: var(--t-5); line-height: 1.22; margin: 0 0 .5rem; overflow-wrap: break-word; }
+.proc-by { margin: .5rem 0 0; font-size: var(--t-2); color: var(--muted); }
+.proc-go { margin: 1rem 0 0; font-weight: 700; }
+.proc-mark { margin: .2rem 0 .6rem; font-size: var(--t-1); color: var(--muted); }
+.proc-flag { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--fg); border-radius: 999px; color: var(--fg); font-weight: 600; }
+.proc-nums { margin: 1.6rem 0 .4rem; }
+.proc-sittings { margin-top: 2rem; }
+.rows.proc .row { align-items: flex-start; flex-wrap: nowrap; gap: 1.2rem; }
+.proc-date { flex: 0 0 4.2rem; margin: .15rem 0 0; font-size: var(--t-1); color: var(--muted); line-height: 1.25; text-transform: uppercase; letter-spacing: .04em; }
+.proc-date b { display: block; font-family: var(--serif); font-size: var(--t-6); color: var(--fg); letter-spacing: 0; }
+.proc-date span { display: block; }
+.proc-kind { margin: 0 0 .2rem; font-size: var(--t-1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.proc-foot { margin-top: 2rem; }
+@media (max-width: 760px) {
+  .proc-top-grid { grid-template-columns: minmax(0, 1fr); }
+  .proc-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+  .proc-lead h3 { font-size: var(--t-7); }
+  .rows.proc .row:has(.proc-date) { grid-template-columns: 3rem minmax(0, 1fr); gap: .2rem .8rem; }
+}
+/* A bill as a news page (9 Dec 2026). */
+.bill-head { padding: .6rem 0 1.4rem; border-bottom: 1px solid var(--line); margin-bottom: 1.2rem; }
+.bill-head h1 { font-family: var(--serif); font-size: var(--t-d1); line-height: 1.08; letter-spacing: -.015em; margin: 0 0 1rem; max-width: 26em; overflow-wrap: break-word; }
+.bill-head .standfirst { margin: 0 0 .8rem; }
+.bill-by { margin: 0; font-size: var(--t-2); color: var(--muted); }
+.bill-wait { color: var(--fg); }
+.bill-state { margin: 1rem 0 1.4rem; max-width: 42rem; }
+.bill-agenda { margin: 0 0 .3rem; }
+.bill-body { max-width: 44rem; }
+.bill-points { padding-left: 1.2rem; }
+.bill-points li { margin: 0 0 .6rem; line-height: 1.5; }
+.bill-money { margin: 1.4rem 0 0; padding: .9rem 1.1rem; border-left: 4px solid var(--fg); background: var(--card); }
+.bill-money .kicker { margin-bottom: .3rem; }
+.bill-money p:last-child { margin: 0; }
+@media (max-width: 760px) { .bill-head h1 { font-size: var(--t-7); } }
+.proc-top-grid.alone { grid-template-columns: minmax(0, 1fr); } .proc-top-grid.alone .proc-lead h3 { max-width: 22em; }
+/* Colour on the bill pages (9 Dec 2026, the maintainer: "dodaj i boja malo i istakni najbitnije elemente"). Blue and
+   orange stay the votes'; what is new or on the agenda takes the amber of notices (--warn), never a vote's colour. */
+.kicker.news { color: var(--warn); }
+.badge-new { display: inline-block; padding: .1rem .45rem; margin-right: .2rem; background: var(--warn); color: var(--bg); border-radius: 4px; letter-spacing: .08em; }
+.proc-top { border-top: 4px solid var(--warn); margin-top: 1.4rem; }
+.proc-lead .standfirst { border-left: 4px solid var(--warn); padding-left: 1rem; }
+.proc-go .button { margin: 0; border-radius: 6px; }
+.proc-flag { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+.proc-days { color: var(--fg); font-size: var(--t-3); }
+.proc-date b { color: var(--warn); }
+.proc-nums b { color: var(--warn); }
+.bill-head { border-top: 4px solid var(--warn); padding-top: 1rem; }
+.bill-head .standfirst { border-left: 4px solid var(--warn); padding-left: 1rem; }
+.bill-wait { color: var(--warn); }
+.bill-agenda.on { padding: .6rem .9rem; background: var(--warn-soft); border-left: 4px solid var(--warn); }
+.bill-points li::marker { color: var(--warn); }
+.bill-money { border-left-color: var(--warn); background: var(--warn-soft); }
+.bill-money .kicker { color: var(--warn); }
