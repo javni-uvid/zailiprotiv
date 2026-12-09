@@ -1549,3 +1549,15 @@ def test_a_groups_full_name_from_the_assemblys_page():
     kept = json.loads((root / "group_names.json").read_text(encoding="utf-8"))
     for c, v in kept["conv"].items():
         assert v["source"].startswith("https://www.parlament.gov.rs/") and not set(v["names"]) & set(v["unread"]), c
+
+
+def test_the_home_page_shows_the_bills_new_in_procedure_this_week():
+    """The newest first by the day the site first saw them on the Assembly's list (site.new_bills, 9 Dec 2026)."""
+    import datetime as dt
+    rows = [{"slug": "stari", "first_seen": "2026-11-20", "submitted": "2026-11-19"},
+            {"slug": "amnestija", "first_seen": "2026-12-09", "submitted": "2026-12-07"},
+            {"slug": "drugi", "first_seen": "2026-12-04", "submitted": "2026-12-01"},
+            {"slug": "treci", "first_seen": "2026-12-03", "submitted": "2026-12-02"}]
+    got = [r["slug"] for r in site.new_bills(rows, dt.date(2026, 12, 9))]
+    assert got == ["amnestija", "drugi"]  # at most two; a bill seen three weeks ago is not new
+    assert site.new_bills(rows, dt.date(2026, 12, 20)) == []

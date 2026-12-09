@@ -819,3 +819,17 @@ issue #7 once the Fifteenth is current.
   strani sednice; glasanja o zakonima biće ovde od prvog zakona."), the sittings' list's description ("na kojima se
   glasalo") and a sitting's foot when it has such roll calls ("… o amandmanima Skupština ne objavljuje poimenična
   glasanja").
+
+- **9 Dec 2026, a bill scanned twice (the maintainer: "može A i B, i C kao sledeći korak").** The amnesty bill
+  (011-4634/26) was filed as one scan with the bill twice: in Cyrillic, then in Latin ijekavian. The reader took the
+  Latin memorandum whole as "reasons", with the statement of compliance, and found no constitutional basis; the batch's
+  summary then had Latin inside the Cyrillic ("Javni tužilac i sud primjenjuju zakon"), ijekavian words and the
+  students' call turned around. A: a summary in the wrong script or dialect is refused and asked again, then left for a
+  person after `batch.TRIES` (`summaries.script_errors`: a word in two scripts, a Latin run of our own language, an
+  ijekavian form; foreign names, Latin terms, quotes and "IУз"-like codes pass; 9 of 2,056 summaries had such a fault).
+  The refusals are now saved, so the second request carries them (they were lost before). B (`READER = 5`): OCR's
+  numerals are mended before a section's own words in small letters ("П. Разлози за доношење", "1. Уставни основ");
+  the memorandum ends at the statement of compliance even in mixed scripts; the bill read a second time in the other
+  script is not read again; "OBRAZLOŽENJE" is no longer taken for "razlozi". A scanned bill read as "reasons" alone
+  by an older reader is read again. C, next: the chain's own reader and map (`lancanje/citanje`, layout-aware) in place
+  of `pdftotext` and the rules over its text, once the map passes more scans.

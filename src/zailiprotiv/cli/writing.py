@@ -75,6 +75,10 @@ def summaries_cmd(args) -> int:
             if name not in todo:
                 law = next(l for l in everything if l.get("bill_file") == name)
                 todo[name] = (law, json.loads((Path(args.bills) / name).read_text(encoding="utf-8")), out_dir / name)
+        sent = set((pending or {}).get("names", []))
+        for name in [n for n in todo if n not in sent and state.gave_up(kind, n)]:  # refused twice: waits for a person
+            print(f"  {name}: refused {batch.TRIES} times, not sent again (written by hand in a session)")
+            del todo[name]
         requests = {name: {"model": summaries.MODEL, "max_tokens": batch.ROOM,
                            "system": batch.cached(summaries.SYSTEM + "\n\n" + duzina.RULE_CYR),
                            "messages": batch.messages(kind, name, summaries.material(law, memo), state)}
@@ -89,14 +93,17 @@ def summaries_cmd(args) -> int:
                 print(f"  failed {law['title'][:90]}: {e}")
                 continue
             long_ = duzina.judge(state, kind, name, duzina.fields(result["summary"], ("ukratko", "razlozi", "promene", "sredstva")))
-            if long_:  # asked once more next run, with what was too long (29 Nov 2026)
-                state.refuse(kind, name, text, long_)
+            # the script and dialect are never kept wrong (9 Dec 2026): asked again, and after TRIES left for a person
+            wrong = summaries.script_errors(result["summary"])
+            if long_ or wrong:  # asked once more next run, with what was wrong (29 Nov 2026)
+                state.refuse(kind, name, text, wrong + long_)
                 failed += 1
-                print(f"  asked again {law['title'][:90]}: " + "; ".join(long_)[:200])
+                print(f"  asked again {law['title'][:90]}: " + "; ".join(wrong + long_)[:200])
                 continue
             state.accept(kind, name)
             target.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             done += 1
+        state.save()  # the refusals, so the next run asks again with them (they were lost before 9 Dec 2026)
     print(f"summaries written: {done}, failed: {failed}, bills without a memorandum: {skipped}; "
           f"tokens in {tokens['input']:,}, out {tokens['output']:,}")
     return 1 if failed and not done else 0
@@ -146,6 +153,8 @@ def import_summaries(args) -> int:
             if law is None:
                 raise ValueError("no such bill")
             summary = summaries.parse(json.dumps(item["summary"], ensure_ascii=False))
+            if summaries.script_errors(summary):
+                raise ValueError("; ".join(summaries.script_errors(summary))[:300])
             duzina.judge(None, "summaries", name, duzina.fields(summary, ("ukratko", "razlozi", "promene", "sredstva")))
         except ValueError as e:
             refused += 1

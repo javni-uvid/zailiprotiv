@@ -80,3 +80,21 @@ def test_session_summaries_are_checked_and_kept(tmp_path):
     # the API run then leaves it alone
     assert cli._pending(type("A", (), {"laws": str(tmp_path / "laws.json"), "bills": str(tmp_path / "bills"),
                                        "out": str(tmp_path / "s")})) == []
+
+
+def test_latin_and_ijekavian_inside_a_cyrillic_summary_are_refused():
+    # the amnesty bill (9 Dec 2026): scanned in Cyrillic and in Latin ijekavian, the reply mixed both
+    bad = {"ukratko": "Јавни тужилац примењује закон.", "razlozi": ["Предлагач сматра да је то несразмјеран одговор."],
+           "promene": ["Javni tužilac i sud primjenjuju zakon по службеној дужности.", "Без захтјева окривљеног."],
+           "sredstva": ""}
+    found = " ".join(summaries.script_errors(bad))
+    assert "Javni tužilac i sud primjenjuju zakon" in found
+    assert "несразмјеран" in found and "захтјева" in found
+
+
+def test_foreign_names_codes_and_ekavian_words_are_not_refused():
+    good = {"ukratko": "Кредит даје Banca Intesa AD Beograd, у оквиру програма IPA III и „Draft Law on Amnesty“.",
+            "razlozi": ["Пацијенти и коефицијент се не мењају; одлука Уставног суда IУз-95/2013.",
+                        "Важи status quo на путевима IБ реда, по начелу lex specialis."],
+            "promene": ["Предлог закона се објављује у „Службеном гласнику“."], "sredstva": "Цена није позната."}
+    assert summaries.script_errors(good) == []

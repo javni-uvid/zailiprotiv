@@ -86,6 +86,49 @@ def parse(reply: str) -> dict:
     return out
 
 
+# The script and dialect of a summary (9 Dec 2026, after a bill scanned twice, in Cyrillic and in Latin ijekavian,
+# came back with "Javni tužilac i sud primjenjuju" inside the Cyrillic and "несразмјеран", "мјерила" beside ekavian).
+_MIXED = re.compile(r"\w*(?:[а-яђјљњћџ][a-zčćžšđ]|[a-zčćžšđ][а-яђјљњћџ])\w*", re.I)  # one word, two scripts
+_LATIN_RUN = re.compile(r"\b[a-zčćžšđ]+\b(?:[\s,;:]+\b[a-zčćžšđ]+\b){1,}", re.I)  # two Latin words in a row
+_SMALL = {"i", "u", "na", "za", "se", "je", "od", "do", "sa", "o", "ili", "koji", "koja", "koje", "su", "da"}
+
+
+def _SERBIAN_LATIN(run: str) -> bool:
+    """A Latin run that is our own language, not a foreign name: our letters, our small words, or all lower case."""
+    ws = re.findall(r"\w+", run)
+    return bool(re.search(r"[čćžšđ]", run, re.I) or any(w in _SMALL for w in ws)
+                or any(_ENDING.search(w) for w in ws))
+
+
+# Serbian endings, which Latin and English terms ("status quo", "price cap", "lex specialis") do not have
+_ENDING = re.compile(r"(?:ih|ima|ama|oga|ove|ova|nje|nja|osti|ske|skih|ski|ne|ni)$")
+_NUMBERED = re.compile(r"^[IVX]+[а-яђјљњћџ]+$", re.I)
+
+
+_IJE = re.compile(r"\b\w*(?:мјер|мјест|мјен|мјеш|дјел|дјеј|рјеш|вријем|пријед|ријеч|тијел|лијеп|бјеж|сјећ|"
+                  r"обезбјеђ|услјед|умјест|примијен|примјен|примијењ|примјењ|захтјев|несразмјер|свјет)\w*|\b(?:цијен\w*|двије|обје|гдје|овдје|прије)\b",
+                  re.I)
+
+
+def script_errors(summary: dict) -> list[str]:
+    """What is not in the site's script and dialect: Latin inside the Cyrillic and ijekavian forms, outside quotes
+    (a verbatim quote is never changed). Notes the model can act on."""
+    out = []
+    for text in duzina.fields(summary, FIELDS):
+        bare = duzina._QUOTE.sub(" ", text)
+        for m in _MIXED.finditer(bare):
+            if _NUMBERED.match(m.group(0)):  # a Roman numeral before Cyrillic: "IУз-95/2013", roads of "IБ" class
+                continue
+            out.append(f"писмо: реч „{m.group(0)}“ меша ћирилицу и латиницу")
+        for m in _LATIN_RUN.finditer(bare):
+            if not _SERBIAN_LATIN(m.group(0)):  # a foreign name ("Banca Intesa", "IPA III") stays as written
+                continue
+            out.append(f"писмо: латиница усред ћирилице: „{m.group(0)[:60]}“")
+        for m in _IJE.finditer(bare):
+            out.append(f"изговор: „{m.group(0)}“ је ијекавски, пиши екавски")
+    return out
+
+
 def summarize(law: dict, memo: dict, client=None) -> dict:
     """Ask the model for the summary of one bill's memorandum."""
     if client is None:

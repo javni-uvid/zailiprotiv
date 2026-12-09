@@ -38,12 +38,24 @@
   {% if stats.waiting %}<li><a href="{{ "glasaj.html" if votes_api else "u-proceduri.html" }}"><h2 class="home-k">U proceduri</h2><b>{{ stats.waiting }}</b><span>{{ plural(stats.waiting, "predlog zakona čeka", "predloga zakona čekaju", "predloga zakona čeka") }}{% if votes_api %}. Glasaj o njima pre poslanika{% endif %}</span></a></li>{% endif %}
   {% if quiz_laws %}<li><a href="glasaj.html"><h2 class="home-k">Kviz</h2><b>Kako ti glasaš?</b><span>{{ quiz_laws|length }} {{ plural(quiz_laws|length, "zakon", "zakona", "zakona") }}, tri dugmeta.</span></a></li>{% endif %}
 </ul>{% endif %}{% endmacro %}
+{# A bill new in procedure (9 Dec 2026): what came in this week, first, with the proposer's own reasons in one line
+   (marked as the summary of the memorandum) and the way to its page, where the reader can vote before the MPs. #}
+{% macro new_bills() %}{% if home_new %}
+<section class="home-new" aria-labelledby="home-novo"><h2 class="home-k" id="home-novo">Novo u proceduri</h2>
+ <ul>{% for r in home_new %}<li><a href="predlog/{{ r.slug }}.html">
+  <b>{{ r.title|latin }}</b>
+  <span class="home-new-who">{% set who = r.proposer|latin %}{{ who[:1]|upper }}{{ who[1:] }}{% if r.submitted %} · podnet {{ r.submitted|day }}{% endif %}</span>
+  {% if r.gist %}<span class="home-new-gist">{{ r.gist|latin }}</span><span class="home-new-mark">Sažetak predlagačevog obrazloženja.</span>{% endif %}
+  <span class="home-new-go">{{ "Pročitaj predlog i glasaj pre poslanika →" if votes_api else "Pročitaj predlog →" }}</span>
+ </a></li>{% endfor %}</ul>
+</section>{% endif %}{% endmacro %}
 {% block main %}
 {% if live_page %}{{ mic_strip() }}{% else %}{{ live_bar(false) }}{% endif %}
 <section class="home-intro">
   <h1>Za ili Protiv: Skupština Srbije iz prve ruke</h1>
   <p class="standfirst">Svaki zakon, svaki poslanik, svaki glas i svaki govor. Iz dokumenata same Skupštine.</p>
 </section>
+{{ new_bills() }}
 {% if home_quiet %}{{ next_tiles() }}{% endif %}
 {% if lead %}{{ sitting_card(lead, full=not home_quiet) }}{% endif %}
 {% if not home_quiet %}{{ next_tiles() }}{% endif %}
