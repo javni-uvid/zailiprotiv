@@ -26,7 +26,7 @@
       <h3><a href="predlog/{{ lead.slug }}.html">{{ lead.title|latin }}</a></h3>
       {% if lead.gist %}<p class="standfirst">{{ lead.gist|latin }}</p><p class="proc-mark">Sažetak predlagačevog obrazloženja (AI model)</p>{% endif %}
       <p class="proc-by">{{ by(lead) }} · {{ state(lead) }}</p>
-      <p class="proc-go"><a class="button" href="predlog/{{ lead.slug }}.html">{{ "Pročitaj predlog i glasaj pre poslanika →" if votes_api else "Pročitaj predlog →" }}</a></p>
+      <p class="proc-go"><a class="button" href="predlog/{{ lead.slug }}.html">{% if votes_api %}Pročitaj predlog i glasaj<span class="wide-only"> pre poslanika</span> →{% else %}Pročitaj predlog →{% endif %}</a></p>
     </article>
     {% if waiting|length > 1 %}<div class="proc-side">
     {% for r in waiting[1:3] %}
@@ -44,7 +44,7 @@
 <div class="lead-nums proc-nums">
   <p><b>{{ waiting|length }}</b><span>{{ plural(waiting|length, "predlog čeka", "predloga čekaju", "predloga čeka") }}</span></p>
   {% for k, label, n in who_counts if n %}<p><b>{{ n }}</b><span>{{ "od Vlade" if k == "vlada" else ("od poslanika" if k == "poslanici" else label|lower) }}</span></p>{% endfor %}
-  {% if longest %}<p><b>{{ longest[0].days }}</b><span>{{ plural(longest[0].days, "dan", "dana", "dana") }} čeka najstariji: <a href="predlog/{{ longest[0].slug }}.html">{{ longest[0].title|latin|truncate(70, killwords=False, end="…") }}</a></span></p>{% endif %}
+  {% if longest %}<p><b>{{ longest[0].days }}</b><span>{{ plural(longest[0].days, "dan", "dana", "dana") }} čeka najstariji<span class="wide-only">: </span><a class="wide-only" href="predlog/{{ longest[0].slug }}.html">{{ longest[0].title|latin|truncate(70, killwords=False, end="…") }}</a></span></p>{% endif %}
 </div>
 {% endif %}
 
