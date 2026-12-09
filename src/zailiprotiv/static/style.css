@@ -5,6 +5,8 @@
   --bg: var(--ju-bg); --fg: var(--ju-fg); --muted: var(--ju-muted); --line: var(--ju-line); --card: var(--ju-card); --accent: var(--ju-fg);
   --za: #1f5fa8; --protiv: #c2410c; --protiv-bar: #e0782f; --uzdrzan: #8a8f99; --nije_glasao: #c9ccd3; --nije_prisutan: #e8e8e8;
   --za-soft: #e6f0f6; --protiv-soft: #f8ece1; --warn: #9a5b00; --warn-soft: #fbf0dc;
+  /* The bill pages' highlights (9 Dec 2026): on the agenda, money. Never a vote's blue or orange. */
+  --agenda: #0f766e; --agenda-soft: #e2f3f0; --money: #7e3a8f; --money-soft: #f4eaf6;
   /* Under white text (the vote buttons, the chips of a vote cast): the same in both themes, dark enough for it. */
   --za-on: #1f5fa8; --protiv-on: #c2410c; --uzdrzan-on: #6b7079; --uzdrzan-text: #6b7079;
   --serif: var(--ju-serif);
@@ -17,11 +19,13 @@
   :root:not([data-theme="light"]) {
     --za: #7cc0f5; --protiv: #ff9a52; --protiv-bar: #ff9a52; --uzdrzan: #7d8390; --nije_glasao: #4a505c; --nije_prisutan: #2a2e36;
     --za-soft: #18293a; --protiv-soft: #33241a; --warn: #e3b25e; --warn-soft: #2f2716; --uzdrzan-text: #9aa0ab;
+    --agenda: #5fd3c0; --agenda-soft: #12302c; --money: #d6a5e6; --money-soft: #2c2031;
   }
 }
 :root[data-theme="dark"] {
     --za: #7cc0f5; --protiv: #ff9a52; --protiv-bar: #ff9a52; --uzdrzan: #7d8390; --nije_glasao: #4a505c; --nije_prisutan: #2a2e36;
     --za-soft: #18293a; --protiv-soft: #33241a; --warn: #e3b25e; --warn-soft: #2f2716; --uzdrzan-text: #9aa0ab;
+    --agenda: #5fd3c0; --agenda-soft: #12302c; --money: #d6a5e6; --money-soft: #2c2031;
 }
 /* The reader's own choice of theme (29 Nov 2026), kept in this browser only: forms and scrollbars follow it too. */
 :root[data-theme="dark"] { color-scheme: dark; } :root[data-theme="light"] { color-scheme: light; }
@@ -1661,14 +1665,36 @@ table.kljuc th { font-weight: 600; text-transform: none; letter-spacing: normal;
 .proc-top { border-top: 4px solid var(--warn); margin-top: 1.4rem; }
 .proc-lead .standfirst { border-left: 4px solid var(--warn); padding-left: 1rem; }
 .proc-go .button { margin: 0; border-radius: 6px; }
-.proc-flag { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+.proc-flag { background: var(--agenda-soft); border-color: var(--agenda); color: var(--agenda); }
 .proc-days { color: var(--fg); font-size: var(--t-3); }
 .proc-date b { color: var(--warn); }
-.proc-nums b { color: var(--warn); }
+.proc-nums p:nth-child(3n+1) b { color: var(--warn); } .proc-nums p:nth-child(3n+2) b { color: var(--agenda); } .proc-nums p:nth-child(3n) b { color: var(--money); }
 .bill-head { border-top: 4px solid var(--warn); padding-top: 1rem; }
 .bill-head .standfirst { border-left: 4px solid var(--warn); padding-left: 1rem; }
-.bill-wait { color: var(--warn); }
-.bill-agenda.on { padding: .6rem .9rem; background: var(--warn-soft); border-left: 4px solid var(--warn); }
-.bill-points li::marker { color: var(--warn); }
-.bill-money { border-left-color: var(--warn); background: var(--warn-soft); }
-.bill-money .kicker { color: var(--warn); }
+.bill-wait { display: inline-block; margin: -.3rem 0 .7rem; padding: .1rem .6rem; border: 1px solid var(--warn); border-radius: 999px; color: var(--warn); font-size: var(--t-1); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.bill-agenda.on { padding: .6rem .9rem; background: var(--agenda-soft); border-left: 4px solid var(--agenda); }
+.bill-points li::marker { color: var(--warn); } .bill-body h3 + .bill-points li::marker { color: var(--agenda); }
+.bill-body h3 { color: var(--agenda); }
+.bill-money { border-left-color: var(--money); background: var(--money-soft); }
+.bill-money .kicker { color: var(--money); }
+.proc-side .kicker.news { color: var(--agenda); }
+.proc-side article { border-left: 3px solid var(--agenda); padding-left: .9rem; }
+.proc-side article + article { border-left-color: var(--money); }
+.proc-side article + article .kicker.news { color: var(--money); }
+.proc-kind { color: var(--agenda); }
+main:has(.bill-head) .facts dt { color: var(--money); }
+/* The bill pages on a phone (9 Dec 2026, the maintainer: "prilagodi sve za mobilni"). */
+@media (max-width: 760px) {
+  .kicker.news, .proc-kind { letter-spacing: .05em; }
+  .proc-lead .standfirst, .bill-head .standfirst { font-size: var(--t-4); padding-left: .8rem; }
+  .proc-go .button { display: block; text-align: center; padding: .85rem 1rem; }
+  .lead-nums.proc-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.8rem, 1fr)); gap: .6rem; }
+  .lead-nums.proc-nums > :last-child:nth-child(odd) { grid-column: auto; }
+  .proc-nums p { margin: 0; }
+  .proc-nums b { font-size: var(--t-7); }
+  .proc-nums span { font-size: var(--t-1); line-height: 1.3; }
+  .proc-top { padding-bottom: 1.4rem; }
+  .rows.compact.proc .row-title { font-size: var(--t-3); }
+  .bill-agenda.on { padding: .5rem .7rem; }
+  .bill-money { padding: .8rem .9rem; }
+}

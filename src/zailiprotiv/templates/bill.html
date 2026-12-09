@@ -13,7 +13,8 @@
 {% set who = b.proposer|latin %}
 <p class="crumbs"><a href="../u-proceduri.html">Zakoni — u proceduri</a>{% if b.kind %} › {{ b.kind|latin }}{% endif %}</p>
 <header class="bill-head">
-  <p class="kicker news">{% if waits and not b.law and b.days is not none and b.days <= 7 %}<span class="badge-new">Novo</span> {% endif %}{{ {"vlada": "Predlog Vlade", "poslanici": "Predlog poslanika"}.get(b.who, "Predlog zakona") }}{% if b.submitted %} · podnet {{ b.submitted|day }}{% endif %}{% if waits and not b.law %} · <span class="bill-wait">poslanici još nisu glasali</span>{% endif %}</p>
+  <p class="kicker news">{% if waits and not b.law and b.days is not none and b.days <= 7 %}<span class="badge-new">Novo</span> {% endif %}{{ {"vlada": "Predlog Vlade", "poslanici": "Predlog poslanika"}.get(b.who, "Predlog zakona") }}{% if b.submitted %} · podnet {{ b.submitted|day }}{% endif %}</p>
+  {% if waits and not b.law %}<p class="bill-wait">Poslanici još nisu glasali</p>{% endif %}
   <h1>{{ name }}</h1>
   {% if sm %}<p class="standfirst">{{ sm.ukratko|latin }}</p><p class="proc-mark">Sažetak predlagačevog obrazloženja (AI model)</p>{% endif %}
   <p class="bill-by">{{ who[:1]|upper }}{{ who[1:] }}{% if waits and not b.law and b.days is not none %} · u proceduri {{ b.days }} {{ plural(b.days, "dan", "dana", "dana") }}{% endif %}{% if b.area_names %} · {% for a in b.area_names %}<a href="../oblast/{{ a|area_slug }}.html">{{ a|latin }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
