@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-09",
- "calendar_read": "2026-12-09T17:40:24+00:00",
+ "calendar_read": "2026-12-09T17:50:40+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -254,7 +254,7 @@
     }
    ]
   },
-  "read": "2026-12-09T17:40:24+00:00",
+  "read": "2026-12-09T17:50:40+00:00",
   "tela": {
    "Одбор за контролу служби безбедности": {
     "clanovi": [
@@ -542,13 +542,13 @@
   }
  },
  "odbori_dan": "2026-12-09",
- "odbori_pending": true,
- "odbori_started": "2026-12-09T17:30:04+00:00",
- "read": "2026-12-09T17:49:33+00:00",
+ "odbori_pending": false,
+ "odbori_started": "2026-12-09T17:50:40+00:00",
+ "read": "2026-12-09T17:59:50+00:00",
  "sastav": {},
  "snimci": {
   "2026-12-09-814c6b2544": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026120913.mp4"
  },
- "streams_read": "2026-12-09T17:49:33+00:00",
+ "streams_read": "2026-12-09T17:59:50+00:00",
  "tela_citano": {}
 }
