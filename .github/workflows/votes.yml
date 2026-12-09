@@ -88,6 +88,7 @@ jobs:
           IN_REREAD: ${{ inputs.reread }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn >/dev/null  # tesseract: scanned bills
+          ZAILIPROTIV_TESSDATA=$(sh tools/tessdata.sh "$RUNNER_TEMP/tessdata_best"); export ZAILIPROTIV_TESSDATA  # the more accurate models
           current=$(uv run python -c 'from zailiprotiv.config import CURRENT; print(CURRENT)')
           conv="${IN_CONVOCATION}"; { [ -z "$conv" ] || [ "$conv" = "tekući" ] || [ "$IN_SCHEDULED" = "true" ]; } && conv=$current
           newest=$(uv run python -c 'from zailiprotiv.config import NEWEST; print(NEWEST)')
