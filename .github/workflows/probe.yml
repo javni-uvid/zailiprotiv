@@ -21,6 +21,7 @@ jobs:
         with:
           persist-credentials: false
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn >/dev/null && pip install -q uv==0.13.9 && uv sync --frozen -q
+      - run: echo "ZAILIPROTIV_TESSDATA=$(sh tools/tessdata.sh "$RUNNER_TEMP/tessdata_best")" >> "$GITHUB_ENV"  # the more accurate models
       - name: Look
         env:
           IN_URLS: ${{ inputs.urls }}
@@ -53,6 +54,8 @@ jobs:
               text = bills.ocr_of(sys.argv[1])
           memo = bills.memorandum(text)
           print("scan" if scan else "text", len(text), "chars; sections:", {k: len(v) for k, v in memo.sections.items()}, "articles:", memo.articles)
+          new = bills.read(sys.argv[1])  # the site's reader (zailiprotiv.citac, the one above when it finds nothing)
+          print("reader", bills.READER, "sections:", {k: len(v) for k, v in new.sections.items()}, "articles:", new.articles, "ocr:", new.ocr)
           if not memo.sections:
               for l in text.splitlines():
                   t = l.strip()

@@ -133,7 +133,7 @@ uv run python tools/kanali.py dovod <folder>    # today's and tomorrow's events 
 python tools/odbor_obrada.py obradi <id> | --dogadjaj <calendar id> --izlaz <folder>  # a committee sitting or a press conference once over: transcript, who speaks, the summary's material (numpy, sherpa-onnx, the card's Whisper)
 python tools/odbori_hvatanje.py --izlaz <folder> [--do 22:00]  # the committees' live streams caught (sound only), where a sitting opens and closes by the chair's words, its packet ready when it ends; odbori-uzivo.json: sitting or pause by channel (a trial, not live)
 uv run python tools/mikrofon_lokalno.py --port 8097  # the live page with the day's list as its player's chooser, local only (?skripta=1)
-uv run zailiprotiv bills               # each bill's memorandum → bills/ (scans by OCR: tesseract, srp)
+uv run zailiprotiv bills               # each bill's memorandum → bills/ (scans by OCR: tesseract, srp; ZAILIPROTIV_TESSDATA=$(sh tools/tessdata.sh DIR) for the better models)
 uv run zailiprotiv link                # each law's kind, area, roll calls and final vote
 uv run zailiprotiv transcripts         # the stenographic notes → transcripts/
 uv run zailiprotiv uzivo-pull          # who spoke when, from the live page's day records → data/<N>/uzivo/
@@ -213,5 +213,5 @@ tests/
 
 ## License
 
-Code: MIT (`LICENSE`). Data the site publishes (pages and downloads): CC BY 4.0, naming the source as
+Code: MIT (`LICENSE`). The bills are read with PyMuPDF (`pymupdf`), a dependency under AGPL-3.0. Data the site publishes (pages and downloads): CC BY 4.0, naming the source as
 „Za ili Protiv (zailiprotiv.rs), prema podacima Narodne skupštine".

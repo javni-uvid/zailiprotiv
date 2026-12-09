@@ -14,6 +14,7 @@ dependencies = [
     # Windows has no time zone database of its own; zoneinfo needs it for Europe/Belgrade.
     "tzdata>=2024.1; sys_platform == 'win32'",
     "segno>=1.6.6",
+    "pymupdf>=1.26",  # reads the bills (zailiprotiv.citac); AGPL-3.0, while the site's own code stays MIT
 ]
 
 [project.scripts]

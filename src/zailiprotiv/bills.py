@@ -18,8 +18,10 @@ from zailiprotiv.rollcall import PDFTOTEXT
 from zailiprotiv.translit import latin
 
 # The reader's version: a bill whose memorandum an older reader didn't find is read again by a newer one.
-READER = 5  # 3: scanned bills (most of the MPs' own) are read by OCR; 4: headings OCR bent, and memoranda without sections
+READER = 6  # 3: scanned bills (most of the MPs' own) are read by OCR; 4: headings OCR bent, and memoranda without sections
 # 5 (9 Dec 2026): OCR's numerals before headings in small letters, the statement in mixed scripts, a bill scanned twice
+# 6 (9 Dec 2026): the reader from the chaining trials (zailiprotiv.citac): headings found by words and by the line's
+# look together; the reader below stays for when it finds nothing
 
 # Section headings by their key word (in Latin, lowercased, after transliteration).
 SECTIONS = (("ustavni osnov", "basis"), ("hitn", "urgency"), ("razlo", "reasons"), ("objasnjenj", "explained"), ("objašnjenj", "explained"),
@@ -200,7 +202,22 @@ def articles(basis: str) -> list[dict]:
 
 
 def read(pdf: Path | str) -> Memorandum:
-    """The bill's memorandum. A PDF with next to no text is a scan (the MPs' own bills mostly are): read by OCR."""
+    """The bill's memorandum, by the reader from the chaining trials (`zailiprotiv.citac`): it reads each word with
+    its look (bold, capitals, italics, a numeral before it, its place in the line), from the PDF or, on scanned pages,
+    from the image, and finds the headings by their words and the line's look together. On 79 bills it found every
+    section the older reader below found, and 43 more; the older one stays for a bill where it finds nothing."""
+    try:
+        from zailiprotiv import citac
+        sections, scanned = citac.obrazlozenje(pdf, OCR_PAGES)
+    except ImportError:  # PyMuPDF missing
+        sections, scanned = {}, False
+    if sections:
+        return Memorandum(sections=sections, articles=articles(sections.get("basis", "")), ocr=scanned)
+    return read_text(pdf)
+
+
+def read_text(pdf: Path | str) -> Memorandum:
+    """The older reader: on the text pdftotext gives. A PDF with next to no text is a scan: read by OCR."""
     text = text_of(pdf)
     if len("".join(text.split())) >= 400:
         return memorandum(text)

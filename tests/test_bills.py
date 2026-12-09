@@ -79,8 +79,20 @@ def test_arabic_numbered_headings():
     m = bills.read(FIXTURES / "bills" / "14_saziv_2249-25_-_lat..pdf")
     assert m.articles == [{"article": 97, "paragraph": None, "points": [10]}]
     assert {"basis", "reasons", "funds"} <= set(m.sections)
-    assert m.sections["reasons"].startswith("RAZLOZI ZA DONOŠENjE ZAKONA")
+    assert m.sections["reasons"].startswith("Nakon izvršene evaluacije")  # the heading itself is not kept
     assert "Prioritetni razlog za izradu predmetnog propisa" in m.sections["reasons"]
+
+
+def test_the_older_reader_still_reads_by_text():
+    m = bills.read_text(FIXTURES / "bills" / "14_saziv_2249-25_-_lat..pdf")
+    assert m.sections["reasons"].startswith("RAZLOZI ZA DONOŠENjE ZAKONA")
+
+
+def test_the_older_reader_is_used_when_the_new_one_finds_nothing(monkeypatch):
+    from zailiprotiv import citac
+    monkeypatch.setattr(citac, "obrazlozenje", lambda pdf, pages: ({}, False))
+    m = bills.read(FIXTURES / "bills" / "14_saziv_2249-25_-_lat..pdf")
+    assert m.sections["reasons"].startswith("RAZLOZI ZA DONOŠENjE ZAKONA")
 
 
 def test_a_bill_without_a_memorandum():
@@ -158,3 +170,13 @@ def test_a_cyrillic_i_before_a_section_heading_is_its_numeral():
             "И. Разлози за потврђивање споразума\nСпоразум је потписан у Београду.\n")
     m = bills.memorandum(bills.ocr_headings(text))
     assert m.sections["reasons"].endswith("потписан у Београду.") and "потписан" not in m.sections["basis"]
+
+
+def test_the_new_reader_keeps_the_first_of_each_part_and_stops_at_a_second_document(monkeypatch):
+    from zailiprotiv import citac
+    from zailiprotiv.citac import mapa, procitaj
+    parts = [("propratni deo", "pismo"), ("ustavni osnov", "član 97. tačka 7."), ("razlozi", "prvi"), ("razlozi", "drugi"),
+             ("pregled odredaba", "x"), (citac.DRUGI, "isto, drugim pismom"), ("sredstva", "posle drugog dokumenta")]
+    monkeypatch.setattr(procitaj, "procitaj", lambda pdf, n: {"strane": [{"vrsta": "digitalna", "redovi": []}]})
+    monkeypatch.setattr(mapa, "mapa", lambda dok, s_tekstom: {"delovi": [{"vrsta": v, "telo": t} for v, t in parts]})
+    assert citac.obrazlozenje("x.pdf") == ({"basis": "član 97. tačka 7.", "reasons": "prvi"}, False)

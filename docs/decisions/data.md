@@ -833,3 +833,24 @@ issue #7 once the Fifteenth is current.
   script is not read again; "OBRAZLOŽENJE" is no longer taken for "razlozi". A scanned bill read as "reasons" alone
   by an older reader is read again. C, next: the chain's own reader and map (`lancanje/citanje`, layout-aware) in place
   of `pdftotext` and the rules over its text, once the map passes more scans.
+
+- **9 Dec 2026, the chain's reader reads the bills (C; the maintainer: "uradi oba"; PyMuPDF's AGPL accepted).**
+  `READER = 6`: `bills.read` first asks `zailiprotiv.citac`, the reader and map from the chaining trials
+  (`lancanje/citanje`: `procitaj`, `redovi`, `sken`, `mapa`, kept under their Serbian names so the two can be compared).
+  It reads each word with its look (bold, capitals, italics, a numeral before it, centred, its place in the line), from
+  the PDF by PyMuPDF or, on a scanned page, from Tesseract's reading and the image (stroke width, slant, a line through
+  it), and takes a heading only by its words and the line's look together. A section keeps its text without its
+  heading; the first of each kind is kept, and a second document in the same PDF (the amnesty bill again in Latin)
+  ends the reading. The older reader on `pdftotext`'s text stays, for a bill where the new one finds nothing.
+  Measured before the change, section by section against the older reader: on the 54 bills of the trials the new one
+  found every section the older did and 34 more (18 bills); on 25 bills of the Fourteenth drawn at random, none of them
+  seen while the map was made, it first missed 5 sections the older found (headings "RAZLOZI ZBOG KOJIH SE PREDLAŽE
+  POTVRĐIVANJE", "ОБЈАШЊЕЊЕ ПОЈЕДИНАЧИХ" misspelled, "Stvaranje finansijskih obaveza", "Procena potrebnih
+  finansijskih sredstava", "РАЗЛОЗИ ЗА ДОНЕШЕЊЕ"); with the map's words widened it found all of them and 9 more. A
+  second draw, 15 bills of the Ninth to the Thirteenth, also unseen: 8 sections more, one fewer after "Оцена потребе
+  финансијских средстава" was added; the one left is the 2021 budget law's "funds", where the older reader had taken
+  the funds' legal basis for the section.
+  Scans take about twice as long (934 s against 413 s for 10 scans). Tesseract's more accurate models (tessdata_best
+  4.1.0: srp, srp_latn, eng) are fetched in CI by `tools/tessdata.sh`, checked by fingerprint, and given in
+  `ZAILIPROTIV_TESSDATA`; without them the reader uses the models Tesseract came with. Only bills not read yet, and
+  those an older reader read poorly (`cli/assembly.py`), are read by it, so the summaries already written stay.
