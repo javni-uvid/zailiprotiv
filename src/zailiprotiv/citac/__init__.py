@@ -17,16 +17,20 @@ DELOVI = {"ustavni osnov": "basis", "razlozi": "reasons", "objašnjenje rešenja
 DRUGI = "drugi dokument u istom PDF-u"
 
 
-def obrazlozenje(pdf: Path | str, najvise_skena: int = 200) -> tuple[dict[str, str], bool]:
-    """Delovi obrazloženja (prvi deo svake vrste, bez naslova) i da li je išta pročitano sa skena."""
+def obrazlozenje(pdf: Path | str, najvise_skena: int = 200) -> tuple[dict[str, str], bool, str]:
+    """Delovi obrazloženja (prvi deo svake vrste, bez naslova), da li je išta pročitano sa skena, i tekst propratnog
+    dela (pismo uz predlog, gde piše ko zastupa predlagača)."""
     from zailiprotiv.citac import mapa, procitaj
     dok = procitaj.procitaj(pdf, najvise_skena)
     out: dict[str, str] = {}
+    propratno = ""
     for deo in mapa.mapa(dok, s_tekstom=True)["delovi"]:
+        if deo["vrsta"] == "propratni deo" and not propratno:
+            propratno = deo["telo"]
         if deo["vrsta"] == DRUGI:  # drugi predlog u istom PDF-u (ili isti, drugim pismom)
             break
         kljuc = DELOVI.get(deo["vrsta"])
         if kljuc and kljuc not in out and deo["telo"].strip():
             out[kljuc] = deo["telo"].strip()
     sken = any(s["vrsta"] == "skenirana" and s["redovi"] for s in dok["strane"])
-    return out, sken and bool(out)
+    return out, sken and bool(out), propratno

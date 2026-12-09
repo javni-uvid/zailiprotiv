@@ -79,7 +79,7 @@ def draw(path: Path, title: str, when: str, counts: dict, note: str = "", seats=
 # The share picture of a law or a bill (9 Dec 2026, the maintainer chose "A" of three drawn: "upečatljivo, deo opisa ili
 # ceo opis"): dark, a kicker, the name in white, the summary's first lines, and at the foot the final vote (a law) or
 # the call to vote before the MPs (a bill). The summary is the model's, so its source is said under it.
-DARK_VERSION = 1
+DARK_VERSION = 2  # 2: the proposing MPs' faces (9 Dec 2026)
 BG, WHITE, SOFT, FAINT = "#121212", "#ffffff", "#d6d6d6", "#9a9a9a"
 ZA_DARK, PROTIV_DARK, WARN, WARN_DARK = "#7cc0f5", "#ff9a52", "#b06a00", "#e3b25e"
 
@@ -96,9 +96,11 @@ def _mark(d, x: int, y: int, size: int) -> None:
         xx += d.textlength(word, font=font)
 
 
-def dark(path: Path, kicker: str, title: str, gist: str, counts: dict | None = None, new: bool = False) -> None:
+def dark(path: Path, kicker: str, title: str, gist: str, counts: dict | None = None, new: bool = False,
+         faces: tuple = ()) -> None:
     """A law (with `counts`, its final vote) or a bill waiting (without: the call to vote). `new` puts "NOVO" before
-    the kicker. `gist` is the memorandum's summary, or empty."""
+    the kicker. `gist` is the memorandum's summary, or empty. `faces`: ((name, picture file or ""), …), the proposing
+    MPs, at the foot between the vote and the masthead (at most three; the rest as "+N")."""
     from PIL import Image, ImageDraw, ImageFont
     bold = lambda size: ImageFont.truetype(str(FONTS / "Literata-Bold.ttf"), size)
     regular = lambda size: ImageFont.truetype(str(FONTS / "Literata-Regular.ttf"), size)
@@ -135,8 +137,41 @@ def dark(path: Path, kicker: str, title: str, gist: str, counts: dict | None = N
         tw = d.textlength(t, font=bold(32))
         d.rounded_rectangle((p, H - 112, p + tw + 44, H - 52), 10, fill=WHITE)
         d.text((p + 22, H - 104), t, font=bold(32), fill=BG)
+    if faces:
+        _faces(im, d, faces, regular, bold)
     _mark(d, W - p - 300, H - 96, 46)
     im.quantize(64).save(path)
+
+
+def _faces(im, d, faces: tuple, regular, bold) -> None:
+    """The proposers' round portraits in a row, and the name when there is one, above the masthead on the right."""
+    from PIL import Image, ImageDraw
+    size, x, y = 84, 1200 - 64, 630 - 220
+    shown = list(faces[:3])
+    rest = len(faces) - len(shown)
+    label = shown[0][0] if len(faces) == 1 else (f"+{rest}" if rest else "")
+    x_end = x
+    if label:
+        font = bold(28) if len(faces) == 1 else bold(34)
+        d.text((x, y + size // 2), label, font=font, fill=WHITE, anchor="rm")
+        x -= d.textlength(label, font=font) + 18
+    for name, pic in reversed(shown):
+        x -= size
+        ring = Image.new("L", (size, size), 0)
+        ImageDraw.Draw(ring).ellipse((0, 0, size - 1, size - 1), fill=255)
+        if pic and Path(pic).exists():
+            face = Image.open(pic).convert("RGB")
+            w, h = face.size
+            side = min(w, h)
+            face = face.crop(((w - side) // 2, 0, (w - side) // 2 + side, side)).resize((size, size))
+        else:  # no portrait: the initials
+            face = Image.new("RGB", (size, size), "#333333")
+            ImageDraw.Draw(face).text((size // 2, size // 2), "".join(w[:1] for w in name.split()[:2]).upper(),
+                                      font=bold(30), fill=WHITE, anchor="mm")
+        im.paste(face, (int(x), y), ring)
+        d.ellipse((x - 2, y - 2, x + size + 1, y + size + 1), outline=WARN_DARK, width=3)
+        x -= 12 if len(shown) > 1 else 0
+    d.text((x_end, y - 14), "Predlaže" if len(faces) == 1 else "Predlažu", font=regular(22), fill=FAINT, anchor="rs")
 
 
 def picture(path: Path, *args) -> None:

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set section = "zakoni" %}
-{% from "macros.html" import bar, chamber, tally, quote, plural, how, votebox, term, area_follow, follow_part, opens_on_target with context %}
+{% from "macros.html" import bar, chamber, tally, quote, plural, how, votebox, term, area_follow, follow_part, opens_on_target, lica_block with context %}
 {% block title %}{{ law.title }}{% if law.title in twice and law.passed %} ({{ law.passed|day }}){% elif law.title|length < 25 %}: kako su glasali poslanici{% endif %} — Za ili Protiv{% endblock %}
 {% block description %}{{ law.short }}{% if law.passed %} (usvojen {{ law.passed|day }}){% endif %}: kako su glasali poslanici, šta predlagač navodi i šta je rečeno u raspravi.{% endblock %}
 {% block share %}{% if final and site_url %}<meta property="og:image" content="{{ site_url }}zakon/{{ it.slug }}.png">
@@ -105,6 +105,8 @@
 
 {# 4. How the groups voted. #}
 {% if final %}
+{{ lica_block(it.lica, "../", passed=true) }}
+
 <section>
   <h2>Kako su glasale poslaničke grupe</h2>
   <p class="label">Grupe kako ih Skupština piše u listingu glasanja. {{ how("grupe") }}</p>

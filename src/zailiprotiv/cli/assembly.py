@@ -153,6 +153,18 @@ def memoranda(args) -> int:
                                          ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             read += 1
         memo = json.loads(target.read_text(encoding="utf-8"))
+        if "representatives" not in memo and law in waiting and not (args.limit and read >= args.limit):
+            # who represents the proposer, for a bill waiting read before the reader kept it (9 Dec 2026): the
+            # covering letter on the first pages, no OCR
+            try:
+                body = skupstina.fetch(url)
+                with tempfile.NamedTemporaryFile(suffix=".pdf", delete_on_close=False) as f:
+                    f.write(body)
+                    f.close()
+                    memo["representatives"] = bills.cover_of(f.name)
+                target.write_text(json.dumps(memo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            except (skupstina.FetchError, subprocess.CalledProcessError) as e:
+                print(f"  no covering letter for {urllib.parse.unquote(url)}: {e}")
         again_read = bills.articles(memo.get("sections", {}).get("basis", ""))  # rules may have changed
         if again_read != memo.get("articles"):
             memo["articles"] = again_read
