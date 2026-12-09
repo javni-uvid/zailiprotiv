@@ -5,7 +5,8 @@
 {% set name = b.title|latin %}
 {% block title %}{{ b.title|latin }}{% if shared and b.submitted %} (podnet {{ b.submitted|day }}){% endif %} — Za ili Protiv{% endblock %}
 {% block description %}{{ b.title|latin }} (podnet {{ b.submitted|day }}): ko ga je podneo, koliko čeka i šta predlagač navodi; poslanici o njemu još nisu glasali.{% endblock %}
-{% block share %}{% if b.law %}<meta http-equiv="refresh" content="0; url=../zakon/{{ b.law.slug }}.html"><link rel="canonical" href="{{ site_url }}zakon/{{ b.law.slug }}.html">{% endif %}{% endblock %}
+{% block share %}{% if waits and not b.law and site_url %}<meta property="og:image" content="{{ site_url }}predlog/{{ b.slug }}.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">{% endif %}{% if b.law %}<meta http-equiv="refresh" content="0; url=../zakon/{{ b.law.slug }}.html"><link rel="canonical" href="{{ site_url }}zakon/{{ b.law.slug }}.html">{% endif %}{% endblock %}
 {% block main %}
 {# A bill as a news page (9 Dec 2026, the maintainer): kicker, headline, the proposer's case as standfirst, a byline,
    then what it changes and the facts. How it is made is on "Kako računamo", one link. #}

@@ -74,3 +74,79 @@ def draw(path: Path, title: str, when: str, counts: dict, note: str = "", seats=
     d.rectangle((PAD, bar_y, PAD + a, bar_y + 22), fill=ZA)
     d.rectangle((PAD + a, bar_y, PAD + a + round(full * protiv / total), bar_y + 22), fill=PROTIV_BAR)
     im.quantize(48).save(path)  # a few flat colours: a fifth of the size
+
+
+# The share picture of a law or a bill (9 Dec 2026, the maintainer chose "A" of three drawn: "upečatljivo, deo opisa ili
+# ceo opis"): dark, a kicker, the name in white, the summary's first lines, and at the foot the final vote (a law) or
+# the call to vote before the MPs (a bill). The summary is the model's, so its source is said under it.
+DARK_VERSION = 1
+BG, WHITE, SOFT, FAINT = "#121212", "#ffffff", "#d6d6d6", "#9a9a9a"
+ZA_DARK, PROTIV_DARK, WARN, WARN_DARK = "#7cc0f5", "#ff9a52", "#b06a00", "#e3b25e"
+
+
+def _mark(d, x: int, y: int, size: int) -> None:
+    """The masthead in the dark theme's colours."""
+    from PIL import ImageFont
+    font = ImageFont.truetype(str(FONTS / "Literata-Bold.ttf"), int(size * .52))
+    d.arc((x, y, x + size, y + size), 180, 302, fill=ZA_DARK, width=max(4, size // 6))
+    d.arc((x, y, x + size, y + size), 311, 360, fill=PROTIV_DARK, width=max(4, size // 6))
+    xx = x + size + 12
+    for word, color in (("Za", ZA_DARK), (" ili ", WHITE), ("Protiv", PROTIV_DARK)):
+        d.text((xx, y + 2), word, font=font, fill=color)
+        xx += d.textlength(word, font=font)
+
+
+def dark(path: Path, kicker: str, title: str, gist: str, counts: dict | None = None, new: bool = False) -> None:
+    """A law (with `counts`, its final vote) or a bill waiting (without: the call to vote). `new` puts "NOVO" before
+    the kicker. `gist` is the memorandum's summary, or empty."""
+    from PIL import Image, ImageDraw, ImageFont
+    bold = lambda size: ImageFont.truetype(str(FONTS / "Literata-Bold.ttf"), size)
+    regular = lambda size: ImageFont.truetype(str(FONTS / "Literata-Regular.ttf"), size)
+    im = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(im)
+    p = 64
+    d.rectangle((0, 0, W, 10), fill=ZA if counts else WARN)
+    x = p
+    if new:
+        tw = d.textlength("NOVO", font=bold(26))
+        d.rounded_rectangle((x, 52, x + tw + 28, 92), 6, fill=WARN)
+        d.text((x + 14, 55), "NOVO", font=bold(26), fill=BG)
+        x += tw + 46
+    d.text((x, 55), kicker.upper(), font=bold(26), fill=ZA_DARK if counts else WARN_DARK)
+    size = 66 if len(title) < 45 else 54
+    y = 112
+    for line in wrap(d, title, bold(size), W - 2 * p, 2):
+        d.text((p, y), line, font=bold(size), fill=WHITE)
+        y += int(size * 1.12)
+    if gist:
+        y += 18
+        for line in wrap(d, gist, regular(31), W - 2 * p, 3 if size == 66 else 2):
+            d.text((p, y), line, font=regular(31), fill=SOFT)
+            y += 44
+        d.text((p, y + 4), "Sažetak predlagačevog obrazloženja (AI model)", font=regular(20), fill=FAINT)
+    if counts:
+        x = p
+        for text, font, color in ((str(counts.get("za", 0)), bold(76), ZA_DARK), (" za   ", regular(36), ZA_DARK),
+                                  (str(counts.get("protiv", 0)), bold(76), PROTIV_DARK), (" protiv", regular(36), PROTIV_DARK)):
+            d.text((x, H - 48), text, font=font, fill=color, anchor="ls")
+            x += d.textlength(text, font=font)
+    else:
+        t = "Glasaj pre poslanika"
+        tw = d.textlength(t, font=bold(32))
+        d.rounded_rectangle((p, H - 112, p + tw + 44, H - 52), 10, fill=WHITE)
+        d.text((p + 22, H - 104), t, font=bold(32), fill=BG)
+    _mark(d, W - p - 300, H - 96, 46)
+    im.quantize(64).save(path)
+
+
+def picture(path: Path, *args) -> None:
+    """`dark`'s picture, drawn once for what it shows (in ZAILIPROTIV_CACHE/og) and copied from there after that."""
+    import hashlib
+    import os
+    import shutil
+    cache = Path(os.environ.get("ZAILIPROTIV_CACHE", ".cache")) / "og"
+    cache.mkdir(parents=True, exist_ok=True)
+    kept = cache / ("d" + hashlib.sha256(repr((DARK_VERSION, args)).encode()).hexdigest()[:24] + ".png")
+    if not kept.exists():
+        dark(kept, *args)
+    shutil.copy(kept, path)
