@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-10",
- "calendar_read": "2026-12-10T15:36:30+00:00",
+ "calendar_read": "2026-12-10T15:46:52+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -166,6 +166,8 @@
      "naslov": "седница Одбора за одбрану и унутрашње послове",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv 2. sednice ODB odbrana.docx",
      "sat": "12:00",
+     "sednica": "Друга",
+     "stranica": "https://www.parlament.gov.rs/Друга_седница_Одбора_за_одбрану.54284.43.html",
      "telo": "Одбор за одбрану и унутрашње послове",
      "vrsta": "odbor"
     },
@@ -254,7 +256,7 @@
     }
    ]
   },
-  "read": "2026-12-10T15:36:30+00:00",
+  "read": "2026-12-10T15:46:52+00:00",
   "tela": {
    "Одбор за контролу служби безбедности": {
     "clanovi": [
@@ -464,11 +466,11 @@
   }
  },
  "odbori_dan": "2026-12-10",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-10T15:36:30+00:00",
- "read": "2026-12-10T15:36:30+00:00",
+ "read": "2026-12-10T15:46:52+00:00",
  "sastav": {},
  "snimci": {},
- "streams_read": "2026-12-10T15:36:30+00:00",
+ "streams_read": "2026-12-10T15:46:52+00:00",
  "tela_citano": {}
 }
