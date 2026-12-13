@@ -71,6 +71,32 @@ def inside(variables: dict):
             break
 
 
+def countries(variables: dict):
+    """Each site's visits by country (13 Dec 2026, the maintainer: "koliki nam je saobraćaj van srbije - i odakle"),
+    with the share of page views whose browser Cloudflare could not name and of visits that opened one page only:
+    both high is what a script does, not a reader (1,837 visits from China in a week, each one page, 12 Dec 2026)."""
+    rows = groups("requestHost countryName", variables, 400, "count_DESC")
+    unknown: dict = {}
+    for r in groups("requestHost countryName userAgentBrowser", variables, 1000, "count_DESC"):
+        d = r["dimensions"]
+        if (d["userAgentBrowser"] or "Unknown") == "Unknown":
+            unknown[(d["requestHost"], d["countryName"])] = r["count"]
+    print("
+Country by site  (page views / visits; % of views by an unnamed browser; views per visit)")
+    for host in sorted({r["dimensions"]["requestHost"] for r in rows}):
+        mine = [r for r in rows if r["dimensions"]["requestHost"] == host and r["count"] >= LEAST]
+        views = sum(r["count"] for r in mine)
+        if not views:
+            continue
+        print(f"  {host}  ({views} page views)")
+        for r in mine[:30]:
+            c = r["dimensions"]["countryName"] or "?"
+            v = r["sum"]["visits"] or 1
+            print(f"    {r['count']:>6} {r['sum']['visits']:>6}  {c:3}  {100 * r['count'] / views:5.1f}%  "
+                  f"unnamed {100 * unknown.get((host, r['dimensions']['countryName']), 0) / r['count']:3.0f}%  "
+                  f"{r['count'] / v:4.2f}")
+
+
 def main(hours: int):
     until = datetime.now(timezone.utc)
     since = until - timedelta(hours=hours)
@@ -88,6 +114,7 @@ def main(hours: int):
         for r in rows:
             if r["count"] >= LEAST:
                 print(f"  {r['count']:>6} {r['sum']['visits']:>6}  {r['dimensions'][dim] or '(none)'}")
+    countries(variables)
     came_from(variables, {r["dimensions"]["requestHost"] for r in total})
     inside(variables)
     rows = groups("datetimeHour", variables, hours + 2, "datetimeHour_ASC")
