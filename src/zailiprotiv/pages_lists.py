@@ -4,6 +4,7 @@ Moved out of `site.build` (13 Nov 2026); it takes what it needs from the build a
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 from pathlib import Path
 
@@ -137,7 +138,7 @@ def lead(*, listed, days, sittings, root, conv, latin, today=None, facts=None, c
 
 
 def render(*, area_slug, common, conv_list, env, items_by_conv, key_votes, numbers, out, rows_mp, recordings=None,
-           floor_by_sitting=None, quiz_themes=None, waiting=(), others_by_sitting=None, lead_from=None):
+           floor_by_sitting=None, quiz_themes=None, waiting=(), others_by_sitting=None, lead_from=None, coming=()):
     # A page per area (the point of Article 97), every convocation, newest first.
     by_area = defaultdict(list)
     for its in items_by_conv.values():
@@ -227,7 +228,11 @@ def render(*, area_slug, common, conv_list, env, items_by_conv, key_votes, numbe
     from zailiprotiv import pages_govornici
     from zailiprotiv import pages_govornici
     (out / "sednice.html").write_text(env.get_template("sittings.html").render(
-        **common, by_conv=by_conv, lead=top, card_css=pages_govornici.card_css(), root=""), encoding="utf-8")
+        **common, by_conv=by_conv, lead=top, card_css=pages_govornici.card_css(), root="",
+        # the sittings called and not yet voted at, the next first (13 Dec 2026: "naredno zasedanje skupštine" finds
+        # this page in a search, and it answered with the sittings past)
+        coming=[s for s in coming if (s.get("starts") or "9999")[:10] >= dt.date.today().isoformat()][:2]),
+        encoding="utf-8")
     # A page per convocation: its figures, key votes, groups and sittings, and the way to its laws and MPs.
     for n in numbers:
         c = n["conv"]["n"]

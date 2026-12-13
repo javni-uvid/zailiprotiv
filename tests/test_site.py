@@ -87,7 +87,10 @@ def test_site_builds_every_page(built):
     assert "Glasovi protiv" in votes and "Glasovi za" in votes and "Po vrsti zakona" in votes and 'href="abramovic-nenad.html"' in votes
     assert "Sa kim glasa isto" not in mp and "slaganje" not in mp  # the table is gone (29 Nov 2026)
     # What a search result shows: the MP's own counts first, the same sentence for everyone; who they are as data.
-    assert re.search(r'<meta name="description" content="Nenad Abramović, poslanik: od \d+ konačn\w+ glasanja o zakonima \d+ za, \d+ protiv', mp)
+    assert re.search(r'<meta name="description" content="Nenad Abramović u Narodnoj skupštini [^:]*: \d+ glas\w* za i \d+ protiv na \d+ konačn\w+ glasanj\w+ o zakonima', mp)
+    # the title: the name as people search it, then the years sat, no gendered word (13 Dec 2026)
+    assert re.search(r"<title>Nenad Abramović u Skupštini[^<]*: glasanja i govori</title>|<title>Nenad Abramović( \([^)]+\))? u Skupštini: kako glasa i šta govori</title>", mp)
+    assert "<h1>Nenad Abramović</h1>" in mp
     assert '"@type": "Person"' in mp and '"url": "https://zailiprotiv.rs/poslanik/abramovic-nenad"' in mp
     # the form the Assembly and many searches use, surname first, as the page's h1 shows it (26 Nov 2026)
     import json as json_
@@ -741,6 +744,25 @@ def test_the_live_bar_links_the_live_page_while_a_sitting_lasts(tmp_path):
     assert 'data-cir-href="https://mikrofon.example/cir/" data-mik="traka">Ko sada govori</a>' in bar
     assert '<a class="nav-live on" href="https://mikrofon.example/"' in bar
     assert '<a class="dno-live on" href="https://mikrofon.example/"' in bar  # the phone's bar, red
+    assert site.check(out) == []
+
+
+def test_the_sittings_page_opens_with_the_next_sitting_called(tmp_path):
+    """"naredno zasedanje skupštine" finds the page of sittings (13 Dec 2026): a sitting called, not yet voted at, is
+    its first card, and its description in a search result names it."""
+    import datetime as dt_
+    from zailiprotiv.config import NEWEST
+    out, root = tmp_path / "_site", data(tmp_path)
+    (root / NEWEST).mkdir()
+    day = (dt_.date.today() + dt_.timedelta(days=3)).isoformat()
+    (root / NEWEST / "index.json").write_text(json.dumps({"sittings": {"https://parlament.example/s2": {
+        "title": "Друга седница Другог редовног заседања", "starts": day + "T10:00",
+        "agenda": ["Предлог закона о буџету", "Предлог закона о амнестији"]}}}))
+    site.build(root, out, "zailiprotiv.rs", cyrillic=True)
+    page = (out / "sednice.html").read_text()
+    assert 'class="card coming st-next"' in page and "Druga sednica Drugog redovnog zasedanja" in page
+    assert "Predlog zakona o amnestiji" in page and "Dnevni red: 2 tačke" in page
+    assert re.search(r'<meta name="description" content="Naredna sednica Narodne skupštine počinje [^"]*u 10:00: Druga sednica', page)
     assert site.check(out) == []
 
 

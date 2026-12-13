@@ -1,8 +1,10 @@
 {% extends "base.html" %}
 {% set section = "skupstina" %}
 {% from "macros.html" import plural, chamber, how, card_tokens, opens_on_target %}
-{% block title %}Sednice Narodne skupštine — Za ili Protiv{% endblock %}
-{% block description %}Sednice Narodne skupštine na kojima se glasalo, po sazivima i datumu.{% endblock %}
+{# What people search to find this page (13 Dec 2026, Search Console): "naredno zasedanje skupštine", "sednica",
+   "raspored skupštine". The next sitting first, then those past. #}
+{% block title %}Sednice Narodne skupštine: naredna sednica, dnevni red i glasanja{% endblock %}
+{% block description %}{% if coming %}Naredna sednica Narodne skupštine{% if coming[0].starts %} počinje {{ coming[0].starts[:10]|day }}{% if coming[0].starts|length > 10 %} u {{ coming[0].starts[11:16] }}{% endif %}{% endif %}: {{ coming[0].title|latin }}, {{ coming[0].agenda|length }} {{ plural(coming[0].agenda|length, "tačka", "tačke", "tačaka") }} dnevnog reda. Sve sednice, ko je govorio i kako se glasalo.{% else %}Sednice Narodne skupštine Srbije: naredna sednica kad bude sazvana, dnevni red, ko je govorio i kako se glasalo, po sazivima i datumu.{% endif %}{% endblock %}
 {% macro sednica_n(n) %}{{ n }} {{ plural(n, "sednica", "sednice", "sednica") }}{% endmacro %}
 {# A convocation's three numbers: of its sittings with laws, how many, the most laws and the most votes against at one. #}
 {% macro conv_nums(ss, cv) %}{% set now = ss|selectattr("n")|list %}{% if now %}
@@ -31,6 +33,15 @@
 {% from "macros.html" import live_bar, mic_soon with context %}{{ live_bar() }}{{ mic_soon() }}
 {% from "macros.html" import assembly_tabs with context %}{% set own = lead and newer15 and lead.conv == newer15.conv|string %}{# the newest convocation's panel, unless the card is its sitting #}
 {{ assembly_tabs("sednice", panel=not own) }}
+{% if coming %}{% set c = coming[0] %}
+<section class="card coming st-next" aria-labelledby="st-next-h">
+  <p class="kicker">Naredna sednica · {% if c.starts %}{{ c.starts[:10]|day }}{% if c.starts|length > 10 %} u {{ c.starts[11:16] }}{% endif %}{% else %}sazvana{% endif %}</p>
+  <h2 id="st-next-h"><a href="{{ c.url }}">{{ c.title|latin }}</a></h2>
+  <details{% if c.agenda|length <= 6 %} open{% endif %}><summary>Dnevni red: {{ c.agenda|length }} {{ plural(c.agenda|length, "tačka", "tačke", "tačaka") }}</summary>
+  <ol>{% for a in c.agenda %}<li>{{ a|latin }}</li>{% endfor %}</ol></details>
+  {% if coming|length > 1 %}<p class="meta">Sazvana je i: {{ coming[1].title|latin }}{% if coming[1].starts %}, {{ coming[1].starts[:10]|day }}{% endif %}. <a href="u-proceduri.html#sednice">Sve sazvane sednice</a></p>{% endif %}
+</section>
+{% endif %}
 {% set shown = by_conv|selectattr(1)|map(attribute=0)|map(attribute="n")|map("string")|list %}
 {% if lead %}{% set L = lead %}{% set S = L.summary %}{% set link_s = ("sednica/" ~ L.slug ~ ".html") if L.slug else L.url %}
 {% set now_on = live and L.conv == floor_now_conv|string %}
