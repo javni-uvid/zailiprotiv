@@ -911,3 +911,15 @@ Strana predloga i strana zakona imaju blok „Ko stoji iza predloga/zakona“ (`
 - **Ko zastupa predlog:** iz propratnog pisma u PDF-u („За представника … одређен је …“, sa funkcijom ministra). Poverenici se ne navode, a ni rečenica „svi članovi Vlade“. Kod predloga koji čeka, a pročitan je ranije, korak `bills` iz prvih strana PDF-a dopunjuje polje `representatives`, bez OCR-a.
 - **Najviše govorili u raspravi:** najviše tri osobe sa svake strane: Vlada (po rečima predsedavajućeg „Реч има министар …“), glasali za, glasali protiv. Prikazuje se broj javljanja. Ministar je naveden kao „u ime Vlade“, a ne pod grupom u kojoj je ranije bio poslanik.
 - Kartica za deljenje predloga (`card.dark`, verzija 2) ima fotografiju i ime poslanika predlagača; kad ih je više, do tri lica i „+N“.
+
+## Naslovi i opisi za pretragu (13. decembar 2026)
+
+Search Console za 28 dana: skoro svi klikovi su pretrage po imenu sajta. Pretrage po imenu poslanika, zakona i „naredno zasedanje skupštine“ imaju stotine prikaza na 8–12. mestu i skoro nijedan klik. Održavalac: „definitivno radimo na tome, uloži dosta napora“.
+
+- **Poslanik:** ime kako ga ljudi kucaju (ime pa prezime, i u naslovu strane `h1`). Za poslanika koji sedi sada uz ime ide stranka, za ranijeg godine („Luka Kebara u Skupštini 2020–2022: glasanja i govori“). Ne piše se „poslanik/poslanica“, jer sajt ne zna pol svakoga. Opis počinje brojem glasova za i protiv, pa odsustva i govori.
+- **Zakon:** pun naziv sa godinom usvajanja; u opisu datum i ishod glasanja (za/protiv).
+- **Predlog:** u opisu predlagač (iz `lica.py`) i datum.
+- **Sednice:** naslov „naredna sednica, dnevni red i glasanja“. Sazvana sednica koja još nije počela stoji prva na strani, sa dnevnim redom, i navedena je u opisu.
+- **Poslovnik:** naslov kaže da je Poslovnik objašnjen, a ne ceo tekst.
+- Ime sajta ne ide više na kraj ovih naslova, jer ga Google prikazuje sam iznad rezultata.
+- Izveštaj `visits` (sa `search=true`) ima novi odeljak: ostale pretrage, uz stranicu koju je Google prikazao, i stranice po broju takvih prikaza.

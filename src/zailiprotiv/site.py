@@ -1142,7 +1142,16 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
             live_facts[mp.slug] = {"tally": tally, "facts": card_facts, "convs": [c["conv"] for c in by_conv],
                                    "floor_convs": [x["conv"] for x in floor_mp],
                                    "quote": pages_mikrofon.quote(profiles.get(mp.key))}
-        page_args = dict(**common, mp=mp, record=record, tally=tally, by_conv=by_conv, kinds_table=kinds_table,
+        # The years the MP sat, for the page's title in a search result (13 Dec 2026: most searches that find the site
+        # are an MP's name, and most of those MPs sat earlier): "2020–2022", or "od 2024" for one who sits now.
+        sat = [CONVOCATIONS[c["conv"]] for c in by_conv if c["conv"] in CONVOCATIONS]
+        if member_now.get(mp.key) and members_conv in CONVOCATIONS:
+            sat.append(CONVOCATIONS[members_conv])
+        first_y = min((c["from"][:4] for c in sat), default="")
+        last_y = max((c.get("to", "")[:4] for c in sat), default="")
+        span = (f"od {first_y}" if member_now.get(mp.key) else
+                first_y if first_y == last_y or not last_y else f"{first_y}–{last_y}") if first_y else ""
+        page_args = dict(**common, mp=mp, record=record, tally=tally, by_conv=by_conv, kinds_table=kinds_table, span=span,
                          areas_table=areas_table, periods=periods, group_slug=group_slug, photo=photo_of.get(mp.key, ""),
                          against=[r for r in record if r["vote"] == "protiv"], for_=[r for r in record if r["vote"] == "za"],
                          apart=apart_mp, others=others_of.get(mp.key, []),
@@ -1338,7 +1347,8 @@ def build(root: Path, out: Path, domain: str | None = None, clean: bool = False,
         recordings=src.recordings, floor_by_sitting=floor.by_sitting, quiz_themes=quiz.themes, waiting=waiting,
         others_by_sitting=other_votes.by_sitting(others),
         lead_from={"listed": pages_mikrofon.sittings(root, members_conv or NEWEST_), "root": root,
-                   "days": src.recorded.get(members_conv or NEWEST_, []), "conv": members_conv or NEWEST_})
+                   "days": src.recorded.get(members_conv or NEWEST_, []), "conv": members_conv or NEWEST_},
+        coming=coming)
     # The home page (28 Nov 2026, "Skupština danas"): the latest sitting as the card of "Sednice", what comes next, the
     # day's summary by mail and the site's parts as four doors. After weeks with no sitting day what comes next stands
     # above a shorter card (`quiet`); the same rule for every convocation.

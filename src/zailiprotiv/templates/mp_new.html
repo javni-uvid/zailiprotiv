@@ -2,8 +2,8 @@
 {% set section = "poslanici" %}
 {# A new MP of the newest convocation, before their first vote (pages_members.py). #}
 {% from "macros.html" import how, brief, floor_now_part, offices_part, next_steps, follow_part, other_part with context %}
-{% block title %}{{ m.name|given_first }}, poslanik u {{ conv_name|locative }} sazivu — Za ili Protiv{% endblock %}
-{% block description %}{{ m.name|given_first }}, narodni poslanik od {{ since|day_of }}{% if m.party_ %}, na predlog stranke {{ m.party_|latin }}{% endif %}. Glasanja o zakonima biće ovde od prvog zakona.{% endblock %}
+{% block title %}{{ m.name|given_first }}{% if m.party_ %} ({{ m.party_|latin }}){% endif %} u Skupštini: {{ conv_name|lower }} saziv{% endblock %}
+{% block description %}{{ m.name|given_first }} u Narodnoj skupštini od {{ since|day_of }}{% if m.party_ %}, na predlog stranke {{ m.party_|latin }}{% endif %}. Glasanja o zakonima biće ovde od prvog zakona.{% endblock %}
 {% block robots %}{% if not (others or floor_now.get(m.slug) or (floor_notes_now.get(m.slug) or {}).get("speeches")) %}<meta name="robots" content="noindex">{% endif %}{% endblock %}{# as any MP's page: open when it has a vote shown or a speech (27 Nov 2026) #}
 {% block main %}
 <p class="crumbs"><a href="../poslanici.html">Poslanici</a> › <a href="../{{ list_page }}">{{ conv_name }} saziv</a></p>

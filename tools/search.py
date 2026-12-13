@@ -141,9 +141,35 @@ def main(days: int, n_inspect: int = 0):
             if r["impressions"] >= LEAST:
                 print(f"  {r['impressions']:>6.0f} {r['clicks']:>5.0f} {r['position']:>6.1f}  {r['keys'][0]}")
     by_name(http, url, days)
+    chances(http, url, days)
     home_pages(http)
     if n_inspect:
         inspect(http, n_inspect)
+
+
+def chances(http, url: str, days: int) -> None:
+    """The searches not for the site's name that Google showed a page for, with the page (13 Dec 2026, the maintainer
+    asked to work on them): shown often and seldom clicked is where a better title or a better page would pay."""
+    end = date.today() - timedelta(days=2)
+    body = {"startDate": (end - timedelta(days=days - 1)).isoformat(), "endDate": end.isoformat(), "type": "web",
+            "rowLimit": 1000, "dimensions": ["query", "page"], "dimensionFilterGroups": [{"filters": [
+                {"dimension": "query", "operator": "excludingRegex", "expression": NAMES + "|zailiprotiv|za ili protiv"}]}]}
+    r = http.post(url, json=body)
+    if r.status_code != 200:
+        print(f"  Search Console answered {r.status_code}: {r.text[:300]}")
+        return
+    rows = [x for x in r.json().get("rows", []) if x["impressions"] >= 10]
+    print("\nOther searches and the page shown, most shown first  (shown / clicks / position)")
+    for x in sorted(rows, key=lambda x: -x["impressions"])[:150]:
+        print(f"  {x['impressions']:>6.0f} {x['clicks']:>5.0f} {x['position']:>6.1f}  {x['keys'][0]}  ->  {x['keys'][1]}")
+    pages: dict = {}
+    for x in r.json().get("rows", []):
+        s = pages.setdefault(x["keys"][1], [0, 0, 0])
+        s[0] += x["impressions"]; s[1] += x["clicks"]; s[2] += 1
+    print("\nPages by the other searches they were shown for  (shown / clicks / how many searches)")
+    for pg, (i, c, n) in sorted(pages.items(), key=lambda kv: -kv[1][0])[:60]:
+        if i >= 10:
+            print(f"  {i:>6.0f} {c:>5.0f} {n:>4}  {pg}")
 
 
 def home_pages(http) -> None:

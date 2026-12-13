@@ -4,7 +4,7 @@
 {# A bill in procedure: what is known of it before the Assembly votes. Once passed, the page sends on to the law's. #}
 {% set name = b.title|latin %}
 {% block title %}{{ b.title|latin }}{% if shared and b.submitted %} (podnet {{ b.submitted|day }}){% endif %} — Za ili Protiv{% endblock %}
-{% block description %}{{ b.title|latin }} (podnet {{ b.submitted|day }}): ko ga je podneo, koliko čeka i šta predlagač navodi; poslanici o njemu još nisu glasali.{% endblock %}
+{% block description %}{{ b.title|latin }}{% if b.submitted %} (podnet {{ b.submitted|day }}){% endif %}{% set ps = (b.lica or {}).get("proposers") or [] %}{% if ps %}, predlagač: {% for p in ps[:3] %}{{ p.name }}{{ ", " if not loop.last }}{% endfor %}{% if ps|length > 3 %} i još {{ ps|length - 3 }}{% endif %}{% endif %}. Šta predlagač navodi i šta menja; poslanici o njemu još nisu glasali, glasajte pre njih.{% endblock %}
 {% block share %}{% if waits and not b.law and site_url %}<meta property="og:image" content="{{ site_url }}predlog/{{ b.slug }}.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">{% endif %}{% if b.law %}<meta http-equiv="refresh" content="0; url=../zakon/{{ b.law.slug }}.html"><link rel="canonical" href="{{ site_url }}zakon/{{ b.law.slug }}.html">{% endif %}{% endblock %}
 {% block main %}

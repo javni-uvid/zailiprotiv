@@ -1,8 +1,10 @@
 {% extends "base.html" %}
 {% set section = "zakoni" %}
 {% from "macros.html" import bar, chamber, tally, quote, plural, how, votebox, term, area_follow, follow_part, opens_on_target, lica_block with context %}
-{% block title %}{{ law.title }}{% if law.title in twice and law.passed %} ({{ law.passed|day }}){% elif law.title|length < 25 %}: kako su glasali poslanici{% endif %} — Za ili Protiv{% endblock %}
-{% block description %}{{ law.short }}{% if law.passed %} (usvojen {{ law.passed|day }}){% endif %}: kako su glasali poslanici, šta predlagač navodi i šta je rečeno u raspravi.{% endblock %}
+{# The law's own name first, as people search for it, with its year (13 Dec 2026, Search Console: "zakon o
+   studentskom organizovanju" shown 174 times, clicked once); the site's name is shown by the search engine itself. #}
+{% block title %}{{ law.title }}{% if law.title in twice and law.passed %} ({{ law.passed|day }}){% elif law.passed %} ({{ law.passed[:4] }}){% endif %}{% if law.title|length < 45 %}: kako su glasali poslanici{% endif %}{% endblock %}
+{% block description %}{{ law.title }}{% if law.passed %}, usvojen {{ law.passed|day }}{% endif %}{% if final %} ({{ final.counts.za }} za, {{ final.counts.protiv }} protiv){% endif %}: kako je glasao svaki poslanik, šta predlagač navodi i šta je rečeno u raspravi.{% endblock %}
 {% block share %}{% if final and site_url %}<meta property="og:image" content="{{ site_url }}zakon/{{ it.slug }}.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="article"><meta property="og:url" content="{{ site_url }}zakon/{{ it.slug }}.html">

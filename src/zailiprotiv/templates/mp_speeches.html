@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% set section = "poslanici" %}
 {% from "macros.html" import plural with context %}
-{% block title %}Govori u Skupštini: {{ mp.name|given_first }} — Za ili Protiv{% endblock %}
+{% block title %}{{ mp.name|given_first }}: svi govori u Skupštini{% endblock %}
 {% block description %}Svi govori poslanika {{ mp.name|given_first }} u Narodnoj skupštini, sednica po sednica, od reči do reči iz stenografskih beleški.{% endblock %}
 {% block robots %}<meta name="robots" content="noindex">{% endblock %}{# the MP's page is the one to find; this one is linked from it (docs/decisions/site.md, "Search engines") #}
 {% block main %}

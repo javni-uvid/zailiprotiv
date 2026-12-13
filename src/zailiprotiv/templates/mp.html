@@ -2,8 +2,13 @@
 {% set section = "poslanici" %}
 {% from "macros.html" import bar, plural, how, brief, floor_now_part, offices_part, next_steps, follow_part, other_part with context %}
 {% from "mp_macros.html" import rows, block with context %}
-{% block title %}{{ mp.name|given_first }}, poslanik: kako glasa — Za ili Protiv{% endblock %}
-{# The MP's own counts first (a search result shows the first 160 characters), the same sentence for every MP. #}{% block description %}{{ mp.name|given_first }}, poslanik{% if record %}: od {{ record|length }} {{ plural(record|length, "konačnog glasanja", "konačna glasanja", "konačnih glasanja") }} o zakonima {{ tally.za or 0 }} za, {{ tally.protiv or 0 }} protiv{% for k, label in [("uzdrzan", "uzdržan"), ("nije_prisutan", "nije prisutan"), ("nije_glasao", "nije glasao")] if tally[k] %}, {{ tally[k] }} {{ label }}{% endfor %}{% set t_s = floor|sum(attribute="speeches") %}{% if t_s %}; {{ t_s }} {{ plural(t_s, "govor", "govora", "govora") }} u sali{% endif %}{% if by_conv and by_conv[0].groups %}. {{ by_conv[0].groups[0]|grp }}, {{ by_conv[0].name|lower }} saziv{% endif %}.{% else %} {{ mp.name }} u Narodnoj skupštini.{% endif %}{% endblock %}
+{# What a search result shows (13 Dec 2026, Search Console: an MP's name is most of the searches that find the site, and
+   they were seldom clicked): the name as people write it, the party for one who sits now, the years for one who sat
+   before, and what the page holds. No "poslanik"/"poslanica": the site does not know each MP's gender. #}
+{% set nm = mp.name|given_first %}
+{% set party = (member_now.party|latin) if member_now and member_now.party and member_now.party not in ["-", "–"] else "" %}
+{% block title %}{% if member_now %}{{ nm }}{% if party %} ({{ party }}){% endif %} u Skupštini: kako glasa i šta govori{% else %}{{ nm }} u Skupštini{% if span %} {{ span }}{% endif %}: glasanja i govori{% endif %}{% endblock %}
+{# The MP's own counts first (a search result shows the first 160 characters), the same sentence for every MP. #}{% block description %}{{ nm }}{% if party %} ({{ party }}){% endif %} u Narodnoj skupštini{% if span %} {{ span }}{% endif %}{% if record %}: {{ tally.za or 0 }} {{ plural(tally.za or 0, "glas", "glasa", "glasova") }} za i {{ tally.protiv or 0 }} protiv na {{ record|length }} {{ plural(record|length, "konačnom glasanju", "konačna glasanja", "konačnih glasanja") }} o zakonima{% if tally.nije_prisutan %}, odsutno {{ tally.nije_prisutan }}{% endif %}{% set t_s = floor|sum(attribute="speeches") %}{% if t_s %}; {{ t_s }} {{ plural(t_s, "govor", "govora", "govora") }} u sali{% endif %}{% if not member_now and by_conv and by_conv[0].groups %}; {{ by_conv[0].groups[0]|grp }}{% endif %}. Svaki glas sa izvorom.{% else %}.{% endif %}{% endblock %}
 {% block robots %}{% if not (record or others or spoke or floor or floor_now.get(mp.slug)) %}<meta name="robots" content="noindex">{% endif %}{% endblock %}{# open to search engines when it has something of the MP's own: a vote shown or a speech (27 Nov 2026) #}
 {% block feeds %}{% if site_url %}
 {% set person = {"@context": "https://schema.org", "@type": "Person", "name": mp.name|given_first, "url": site_url ~ "poslanik/" ~ mp.slug} %}{% if mp.name != mp.name|given_first %}{% set person = dict(person, alternateName=mp.name) %}{% endif %}{% if photo %}{% set person = dict(person, image=site_url ~ "foto/" ~ photo) %}{% endif %}{% if member_now %}{% set person = dict(person, jobTitle="narodni poslanik", memberOf={"@type": "GovernmentOrganization", "name": "Narodna skupština Republike Srbije", "url": "https://www.parlament.gov.rs/"}) %}{% endif %}
@@ -16,7 +21,7 @@
 <div class="mp-hero">
 {% if photo %}<img class="mp-photo" src="../foto/{{ photo }}" alt="{{ mp.name }}, portret sa sajta Narodne skupštine" width="150" height="200" loading="eager">{% else %}<img class="mp-photo" src="../bez-slike.svg" alt="" width="150" height="200">{% endif %}
 <div class="mp-head">
-<h1>{{ mp.name }}</h1>
+<h1>{{ nm }}</h1>
 {% if member_now %}<p class="mp-now">Poslanik i u <a href="../{{ member_page }}">{{ member_conv|locative }} sazivu</a>{% if member_now.group %}, poslanička grupa {{ member_now.group|latin }}{% elif member_now.group is defined %}, van poslaničkih grupa{% endif %}{% if member_now.party not in ["-", "–", ""] %} (na predlog: {{ member_now.party|latin }}){% endif %}</p>{% endif %}
 {% set their_groups %}{% for c in by_conv %}{{ c.name }} saziv: {% for g in c.groups %}{% if group_slug.get((c.conv, g)) %}<a href="../grupa/{{ group_slug[(c.conv, g)] }}.html">{{ g }}</a>{% else %}{{ g|grp }}{% endif %}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}{% if not loop.last %} · {% endif %}{% endfor %}{% endset %}
 <p class="mp-groups{% if member_now and offices %} past{% endif %}">{{ their_groups }}</p>
