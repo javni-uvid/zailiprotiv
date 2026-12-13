@@ -81,8 +81,7 @@ def countries(variables: dict):
         d = r["dimensions"]
         if (d["userAgentBrowser"] or "Unknown") == "Unknown":
             unknown[(d["requestHost"], d["countryName"])] = r["count"]
-    print("
-Country by site  (page views / visits; % of views by an unnamed browser; views per visit)")
+    print("\nCountry by site  (page views / visits; % of views by an unnamed browser; views per visit)")
     for host in sorted({r["dimensions"]["requestHost"] for r in rows}):
         mine = [r for r in rows if r["dimensions"]["requestHost"] == host and r["count"] >= LEAST]
         views = sum(r["count"] for r in mine)
