@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-14",
- "calendar_read": "2026-12-14T11:25:20+00:00",
+ "calendar_read": "2026-12-14T11:35:46+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -195,6 +195,7 @@
      "naslov": "седница Одбора за административно-буџетска и мандатно-имунитетска питања",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/saziv 4. sednice ABMI XV.docx",
      "sat": "11:30",
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026121411.mp4",
      "telo": "Одбор за административно-буџетска и мандатно-имунитетска питања",
      "vrsta": "odbor"
     },
@@ -393,7 +394,7 @@
     }
    ]
   },
-  "read": "2026-12-14T11:25:20+00:00",
+  "read": "2026-12-14T11:35:46+00:00",
   "tela": {
    "Одбор за административно-буџетска и мандатно-имунитетска питања": {
     "clanovi": [
@@ -686,9 +687,9 @@
   }
  },
  "odbori_dan": "2026-12-14",
- "odbori_pending": true,
- "odbori_started": "2026-12-14T11:14:58+00:00",
- "read": "2026-12-14T11:31:41+00:00",
+ "odbori_pending": false,
+ "odbori_started": "2026-12-14T11:35:46+00:00",
+ "read": "2026-12-14T11:35:46+00:00",
  "sastav": {
   "Одбор за културу и информисање": {
    "read": "2026-12-14T11:25:20+00:00",
@@ -876,8 +877,10 @@
    ]
   }
  },
- "snimci": {},
- "streams_read": "2026-12-14T11:30:32+00:00",
+ "snimci": {
+  "2026-12-14-9e87a9b34e": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026121411.mp4"
+ },
+ "streams_read": "2026-12-14T11:35:46+00:00",
  "tela_citano": {
   "Одбор за културу и информисање": "2026-12-14T11:25:20+00:00"
  }
