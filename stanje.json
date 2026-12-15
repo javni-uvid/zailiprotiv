@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-15",
- "calendar_read": "2026-12-15T15:35:37+00:00",
+ "calendar_read": "2026-12-15T15:45:52+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -207,7 +207,9 @@
      "najava": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Najava-KZN Odbor za dijasporu 151226.doc",
      "naslov": "конференција за новинаре председника и чланова Одбора за дијаспору и Србе у региону",
      "sat": "15:00",
-     "vrsta": "konferencija"
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026121515.mp4",
+     "vrsta": "konferencija",
+     "youtube": "O2LRWxhxIBw"
     },
     {
      "id": "2026-12-15-d708d89152",
@@ -323,7 +325,7 @@
     }
    ]
   },
-  "read": "2026-12-15T15:35:37+00:00",
+  "read": "2026-12-15T15:45:52+00:00",
   "tela": {
    "Одбор за дијаспору и Србе у региону": {
     "clanovi": [
@@ -474,9 +476,9 @@
  "odbori_dan": "2026-12-15",
  "odbori_pending": false,
  "odbori_started": "2026-12-15T14:03:35+00:00",
- "read": "2026-12-15T15:35:37+00:00",
+ "read": "2026-12-15T15:45:52+00:00",
  "sastav": {},
  "snimci": {},
- "streams_read": "2026-12-15T15:31:32+00:00",
+ "streams_read": "2026-12-15T15:41:46+00:00",
  "tela_citano": {}
 }
