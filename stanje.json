@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-16",
- "calendar_read": "2026-12-16T11:29:23+00:00",
+ "calendar_read": "2026-12-16T11:39:41+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -304,7 +304,7 @@
     }
    ]
   },
-  "read": "2026-12-16T11:29:23+00:00",
+  "read": "2026-12-16T11:39:41+00:00",
   "tela": {
    "Одбор за здравље и породицу": {
     "clanovi": [
@@ -501,11 +501,11 @@
   }
  },
  "odbori_dan": "2026-12-16",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-16T11:29:23+00:00",
- "read": "2026-12-16T11:31:33+00:00",
+ "read": "2026-12-16T11:41:47+00:00",
  "sastav": {},
  "snimci": {},
- "streams_read": "2026-12-16T11:29:23+00:00",
+ "streams_read": "2026-12-16T11:39:41+00:00",
  "tela_citano": {}
 }
