@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-16",
- "calendar_read": "2026-12-16T16:38:27+00:00",
+ "calendar_read": "2026-12-16T16:48:42+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -206,6 +206,9 @@
      "naslov": "седница Одбора за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/saziv 2. sednice Odbora za rad.docx",
      "sat": "12:00",
+     "sednica": "Друга",
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026121612.mp4",
+     "stranica": "https://www.parlament.gov.rs/Друга_седница_Одбора_за_рад,.54421.43.html",
      "telo": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
      "vrsta": "odbor"
     },
@@ -351,7 +354,7 @@
     }
    ]
   },
-  "read": "2026-12-16T16:38:27+00:00",
+  "read": "2026-12-16T16:48:42+00:00",
   "tela": {
    "Одбор за здравље и породицу": {
     "clanovi": [
@@ -550,9 +553,9 @@
  "odbori_dan": "2026-12-16",
  "odbori_pending": false,
  "odbori_started": "2026-12-16T16:38:27+00:00",
- "read": "2026-12-16T16:38:27+00:00",
+ "read": "2026-12-16T16:48:42+00:00",
  "sastav": {},
  "snimci": {},
- "streams_read": "2026-12-16T16:38:27+00:00",
+ "streams_read": "2026-12-16T16:48:42+00:00",
  "tela_citano": {}
 }
