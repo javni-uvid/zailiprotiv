@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-17",
- "calendar_read": "2026-12-17T17:42:00+00:00",
+ "calendar_read": "2026-12-17T17:52:18+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "јавно слушање: Међународна специјализована изложба ЕКСПО 2027 - преузете обавезе, досадашња реализација, ризици и отворена питања 16.12.2026. у 14.00 часова",
@@ -206,6 +206,8 @@
      "naslov": "седница Одбора за здравље и породицу",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv 3 sednice Odbora za zdravlje i porodicu.doc",
      "sat": "13:00",
+     "sednica": "Пета",
+     "stranica": "https://www.parlament.gov.rs/Пета_седница_Одбора_за_здравље.54451.43.html",
      "telo": "Одбор за здравље и породицу",
      "vrsta": "odbor"
     },
@@ -235,6 +237,8 @@
      "naslov": "седница Одбора за здравље и породицу",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/5. SAZIV OBD zdravlje.doc",
      "sat": "14:30",
+     "sednica": "Трећа",
+     "stranica": "https://www.parlament.gov.rs/Трећа_седница_Одбора_за_здравље.54455.43.html",
      "telo": "Одбор за здравље и породицу",
      "vrsta": "odbor"
     },
@@ -253,6 +257,12 @@
      "mesto": "централни хол",
      "naslov": "изјаве за медије председника Народне скупштине и председнице Европске комисије",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Najava Kabineta predsednika NS-sastanak sa predsednicom EK 171226.docx",
+     "vrsta": "odbor"
+    },
+    {
+     "id": "odbor-54453",
+     "naslov": "Састанак председника Народне скупштине са председницом Европске комисије",
+     "stranica": "https://www.parlament.gov.rs/Састанак_председника_Народне.54453.43.html",
      "vrsta": "odbor"
     }
    ],
@@ -361,7 +371,7 @@
     }
    ]
   },
-  "read": "2026-12-17T17:42:00+00:00",
+  "read": "2026-12-17T17:52:18+00:00",
   "tela": {
    "Одбор за здравље и породицу": {
     "clanovi": [
@@ -606,11 +616,11 @@
   }
  },
  "odbori_dan": "2026-12-17",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-17T17:42:00+00:00",
- "read": "2026-12-17T17:42:00+00:00",
+ "read": "2026-12-17T17:52:18+00:00",
  "sastav": {},
  "snimci": {},
- "streams_read": "2026-12-17T17:42:00+00:00",
+ "streams_read": "2026-12-17T17:52:18+00:00",
  "tela_citano": {}
 }
