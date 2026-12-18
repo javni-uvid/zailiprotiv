@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-18",
- "calendar_read": "2026-12-18T16:40:45+00:00",
+ "calendar_read": "2026-12-18T16:51:03+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -256,11 +256,18 @@
      "najava": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Najava-KZN pododbor za rudarstvo i energetiku 181226.doc",
      "naslov": "конференција за новинаре чланова Пододбора за енергетику и рударство",
      "vrsta": "konferencija"
+    },
+    {
+     "id": "odbor-54486",
+     "naslov": "Прва седница Пододбора за енергетику и рударство",
+     "sednica": "Прва",
+     "stranica": "https://www.parlament.gov.rs/Прва_седница_Пододбора_за_енергетику.54486.43.html",
+     "vrsta": "odbor"
     }
    ],
    "2026-12-19": []
   },
-  "read": "2026-12-18T16:40:45+00:00",
+  "read": "2026-12-18T16:51:03+00:00",
   "tela": {
    "Одбор за културу и информисање": {
     "clanovi": [
@@ -413,13 +420,13 @@
   }
  },
  "odbori_dan": "2026-12-18",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-18T16:40:45+00:00",
- "read": "2026-12-18T16:40:45+00:00",
+ "read": "2026-12-18T16:51:03+00:00",
  "sastav": {},
  "snimci": {},
- "streams_read": "2026-12-18T16:36:39+00:00",
+ "streams_read": "2026-12-18T16:46:58+00:00",
  "tela_citano": {
-  "Пододбор за енергетику и рударство": "2026-12-18T16:30:28+00:00"
+  "Пододбор за енергетику и рударство": "2026-12-18T16:51:03+00:00"
  }
 }
