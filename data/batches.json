@@ -181,6 +181,31 @@
     "reply": "{\"mp\": \"плавшић снежана стојановић\", \"tacke\": [{\"tekst\": \"Наводи да су дугови у здравству настали у Републичком фонду здравства, чији су дугови 2010. године били око пет милијарди динара а сада су 25 милијарди, и да за то одговара онај ко је управљао Фондом.\", \"govori\": [\"9/16773/01551\", \"9/16773/01557\"], \"citat\": {\"tekst\": \"Врло јасно сам рекла колики су били дугови 2010. године, а колики су дугови данас. Значи, били су пет милијарди, данас су 25 милијарди.\", \"govor\": \"9/16773/01557\"}}, {\"tekst\": \"Подржава закон о јавним предузећима и тврди да треба спречити запошљавање страначких кадрова и неконтролисано запошљавање у јавним предузећима.\", \"govori\": [\"9/16773/01325\", \"9/16773/02212\"], \"citat\": {\"tekst\": \"Дакле, потпуно неконтролисано запошљавање у јавним предузећима или установама је нешто што заиста треба свести на разумну меру.\", \"govor\": \"9/16773/02212\"}}, {\"tekst\": \"Тврди да Скупштина мора јаче да врши своју надзорну улогу над институцијама које у довољној мери не примењују прописе, као што је РРА.\", \"govori\": [\"9/16773/00956\", \"9/16773/02436\", \"9/16773/02442\"], \"citat\": {\"tekst\": \"Скупштина има своју надзорну улогу. Скупштина треба да покрене своју надзорну улогу и она то не чини у довољној мери.\", \"govor\": \"9/20040/00956\"}}, {\"tekst\": \"Наводи да култура није само трошак државе већ и улагање, и подржава мере које подстичу улагање у културу.\", \"govori\": [\"9/18610/00608\", \"9/19061/00924\"], \"citat\": {\"tekst\": \"Ово је добар амандман, ово је добра прилика да се подсетимо да култура може да зарађује, а не само да буде трошак.\", \"govor\": \"9/19061/00924\"}}]}\n\nIspravka: u poljima „govori” i „govor” prve tri tačke id-jevi moraju biti tačni, pa evo konačne verzije.\n\n{\"mp\": \"плавшић снежана стојановић\", \"tacke\": [{\"tekst\": \"Наводи да су дугови у здравству настали у Републичком фонду здравства, чији су дугови 2010. године били око пет милијарди динара а сада су 25 милијарди, и да за то одговара онај ко је управљао Фондом.\", \"govori\": [\"9/16773/01551\", \"9/16773/01557\"], \"citat\": {\"tekst\": \"Врло јасно сам рекла колики су били дугови 2010. године, а колики су дугови данас. Значи, били су пет милијарди, данас су 25 милијарди.\", \"govor\": \"9/16773/01557\"}}, {\"tekst\": \"Подржава закон о јавним предузећима и тврди да треба спречити запошљавање страначких кадрова и неконтролисано запошљавање у јавним предузећима.\", \"govori\": [\"9/16773/01325\", \"9/16773/02212\"], \"citat\": {\"tekst\": \"Дакле, потпуно неконтролисано запошљавање у јавним предузећима или установама је нешто што заиста треба свести на разумну меру.\", \"govor\": \"9/16773/02212\"}}, {\"tekst\": \"Тврди да Скупштина мора јаче да врши своју надзорну улогу над институцијама које у довољној мери не примењују прописе, као што је РРА.\", \"govori\": [\"9/20040/00956\", \"9/16773/02436\", \"9/16773/02442\"], \"citat\": {\"tekst\": \"Скупштина има своју надзорну улогу. Скупштина треба да покрене своју надзорну улогу и она то не чини у довољној мери.\", \"govor\": \"9/20040/00956\"}}, {\"tekst\": \"Наводи да култура није само трошак државе већ и улагање, и подржава мере које подстичу улагање у културу.\", \"govori\": [\"9/18610/00608\", \"9/19061/00924\"], \"citat\": {\"tekst\": \"Ово је добар амандман, ово је добра прилика да се подсетимо да култура може да зарађује, а не само да буде трошак.\", \"govor\": \"9/19061/00924\"}}]}",
     "tries": 1
    }
+  },
+  "summaries-15": {
+   "15_saziv_011-5378_26_predlog_zakona.json": {
+    "errors": [
+     "писмо: латиница усред ћирилице: „Predlog zakona menja Zakon o informacionoj bezbednosti tako “",
+     "писмо: латиница усред ћирилице: „Predlagač navodi da se time obezbeđuje kontinuitet poslova d“",
+     "писмо: латиница усред ћирилице: „Podzakonska akta predviđena Zakonom nisu doneta u roku, koji“",
+     "писмо: латиница усред ћирилице: „Direktor Kancelarije za informacionu bezbednost još nije ime“",
+     "писмо: латиница усред ћирилице: „Predlagač navodi da kancelarija nema tehničke ni kadrovske r“",
+     "писмо: латиница усред ћирилице: „a i sertifikacije“",
+     "писмо: латиница усред ћирилице: „Predlagač navodi da su vanredni parlamentarni izbori“",
+     "писмо: латиница усред ћирилице: „godine i ograničena ovlašćenja Vlade onemogućili blagovremen“",
+     "писмо: латиница усред ћирилице: „Datum uspostavljanja i početka rada Kancelarije za informaci“",
+     "писмо: латиница усред ћирилице: „Produžava se period u kome poslove obavljaju Kancelarija za “",
+     "писмо: латиница усред ћирилице: „Uvodi se pravni osnov da direktor Kancelarije bude imenovan “",
+     "писмо: латиница усред ћирилице: „godine, odnosno tri meseca pre početka rada“",
+     "писмо: латиница усред ћирилице: „Početak primene nadzora ministarstva nadležnog za informacio“",
+     "писмо: латиница усред ћирилице: „Zakon stupa na snagu narednog dana od dana objavljivanja u“",
+     "писмо: латиница усред ћирилице: „Predlagač navodi da dodatna sredstva nisu potrebna, jer se s“",
+     "писмо: латиница усред ћирилице: „preusmeravaju iz planiranih za“",
+     "dužina: rečenica ima 27 reči (najviše 25): „Produžava se period u kome poslove obavljaju Kancelarija za …“"
+    ],
+    "reply": "{\"ukratko\": \"Predlog zakona menja Zakon o informacionoj bezbednosti tako što odlaže početak rada Kancelarije za informacionu bezbednost na 1. oktobar 2027. godine. Predlagač navodi da se time obezbeđuje kontinuitet poslova do preuzimanja od te kancelarije.\", \"razlozi\": [\"Podzakonska akta predviđena Zakonom nisu doneta u roku, koji je istekao 31. oktobra 2026. godine.\", \"Direktor Kancelarije za informacionu bezbednost još nije imenovan, a pre početka rada su potrebne organizacione, kadrovske, finansijske i tehničke pripreme.\", \"Predlagač navodi da kancelarija nema tehničke ni kadrovske resurse za preuzimanje predviđenih nadležnosti, uključujući poslove Nacionalnog CERT-a i sertifikacije.\", \"Predlagač navodi da su vanredni parlamentarni izbori 25. oktobra 2026. godine i ograničena ovlašćenja Vlade onemogućili blagovremeno predlaganje izmena u redovnom postupku.\"], \"promene\": [\"Datum uspostavljanja i početka rada Kancelarije za informacionu bezbednost pomera se sa 1. januara 2027. na 1. oktobar 2027. godine.\", \"Produžava se period u kome poslove obavljaju Kancelarija za informacione tehnologije i elektronsku upravu, odnosno Regulatorno telo za elektronske komunikacije i poštanske usluge za poslove Nacionalnog CERT-a.\", \"Uvodi se pravni osnov da direktor Kancelarije bude imenovan najranije 1. jula 2027. godine, odnosno tri meseca pre početka rada.\", \"Početak primene nadzora ministarstva nadležnog za informacionu bezbednost nad radom Kancelarije pomera se na 1. oktobar 2027. godine.\", \"Zakon stupa na snagu narednog dana od dana objavljivanja u „Službenom glasniku Republike Srbije“.\"], \"sredstva\": \"Predlagač navodi da dodatna sredstva nisu potrebna, jer se sredstva za period do 1. oktobra 2027. preusmeravaju iz planiranih za 2027. godinu.\"}",
+    "tries": 1
+   }
   }
  },
  "usage": {
@@ -316,10 +341,10 @@
   "summaries-15": {
    "claude-haiku-5-5": {
     "cache_read": 0,
-    "cache_written": 1252,
-    "input": 8686,
-    "output": 6109,
-    "replies": 2
+    "cache_written": 1878,
+    "input": 12202,
+    "output": 8936,
+    "replies": 3
    }
   },
   "summaries-9": {
