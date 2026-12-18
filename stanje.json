@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-18",
- "calendar_read": "2026-12-18T10:48:52+00:00",
+ "calendar_read": "2026-12-18T10:59:11+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -147,6 +147,8 @@
      "naslov": "седница Одбора за привреду, регионални развој, трговину, туризам и енергетику",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv Cetvrte sednice Odbora za privredu, regionalni razvoj, trgovinu, turizam i energetiku.docx",
      "sat": "10:00",
+     "sednica": "Четврта",
+     "stranica": "https://www.parlament.gov.rs/Четврта_седница_Одбора_за_привреду,.54470.43.html",
      "telo": "Одбор за привреду, регионални развој, трговину, туризам и енергетику",
      "vrsta": "odbor"
     },
@@ -241,7 +243,7 @@
    ],
    "2026-12-19": []
   },
-  "read": "2026-12-18T10:48:52+00:00",
+  "read": "2026-12-18T10:59:11+00:00",
   "tela": {
    "Одбор за културу и информисање": {
     "clanovi": [
@@ -396,7 +398,7 @@
  "odbori_dan": "2026-12-18",
  "odbori_pending": false,
  "odbori_started": "2026-12-18T10:48:52+00:00",
- "read": "2026-12-18T10:55:03+00:00",
+ "read": "2026-12-18T10:59:11+00:00",
  "sastav": {},
  "snimci": {},
  "streams_read": "2026-12-18T10:55:03+00:00",
