@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-21",
- "calendar_read": "2026-12-21T13:21:18+00:00",
+ "calendar_read": "2026-12-21T13:31:44+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -338,7 +338,7 @@
     }
    ]
   },
-  "read": "2026-12-21T13:21:18+00:00",
+  "read": "2026-12-21T13:31:44+00:00",
   "tela": {
    "Одбор за Косово и Метохију": {
     "clanovi": [
@@ -723,11 +723,11 @@
   }
  },
  "odbori_dan": "2026-12-21",
- "odbori_pending": true,
- "odbori_started": "2026-12-21T13:10:51+00:00",
- "read": "2026-12-21T13:21:18+00:00",
+ "odbori_pending": false,
+ "odbori_started": "2026-12-21T13:31:44+00:00",
+ "read": "2026-12-21T13:31:44+00:00",
  "sastav": {},
  "snimci": {},
- "streams_read": "2026-12-21T13:17:09+00:00",
+ "streams_read": "2026-12-21T13:27:35+00:00",
  "tela_citano": {}
 }
