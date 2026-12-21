@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-21",
- "calendar_read": "2026-12-21T14:34:22+00:00",
+ "calendar_read": "2026-12-21T14:44:46+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -170,6 +170,7 @@
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/saziv 5. sednice ABMI XV.docx",
      "sat": "11:00",
      "sednica": "Пета",
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122111a.mp4",
      "stranica": "https://www.parlament.gov.rs/Пета_седница_Одбора_за_административно-буџетска.54498.43.html",
      "telo": "Одбор за административно-буџетска и мандатно-имунитетска питања",
      "vrsta": "odbor"
@@ -189,6 +190,7 @@
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv trece sednicе Odbora za poljoprivredu.docx",
      "sat": "11:00",
      "sednica": "Трећа",
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122111.mp4",
      "stranica": "https://www.parlament.gov.rs/Трећа_седница_Одбора_за_пољопривреду,.54507.43.html",
      "telo": "Одбор за пољопривреду, шумарство и водопривреду",
      "vrsta": "odbor"
@@ -202,6 +204,7 @@
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/SAZIV 3. SEDNICE ODBORA 211226.doc",
      "sat": "12:00",
      "sednica": "Трећа",
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122112.mp4",
      "stranica": "https://www.parlament.gov.rs/Трећа_седница_Одбора_за_просторно.54502.43.html",
      "telo": "Одбор за просторно планирање, саобраћај, инфраструктуру и телекомуникације",
      "vrsta": "odbor"
@@ -229,6 +232,7 @@
      "najava": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Najava-KZN predsednik Odbora za kulturu i informisanje 211226.doc",
      "naslov": "конференција за новинаре председника Одбора за културу и информисање",
      "sat": "14:00",
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026122114.mp4",
      "vrsta": "konferencija"
     },
     {
@@ -350,7 +354,7 @@
     }
    ]
   },
-  "read": "2026-12-21T14:34:22+00:00",
+  "read": "2026-12-21T14:44:46+00:00",
   "tela": {
    "Одбор за Косово и Метохију": {
     "clanovi": [
@@ -735,11 +739,16 @@
   }
  },
  "odbori_dan": "2026-12-21",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-21T14:34:22+00:00",
- "read": "2026-12-21T14:34:22+00:00",
+ "read": "2026-12-21T14:44:46+00:00",
  "sastav": {},
- "snimci": {},
- "streams_read": "2026-12-21T14:30:14+00:00",
+ "snimci": {
+  "2026-12-21-17d6f9b4e1": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026122114.mp4",
+  "2026-12-21-2f874edd3e": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122111a.mp4",
+  "2026-12-21-41ea563011": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122112.mp4",
+  "2026-12-21-c2856259f8": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122111.mp4"
+ },
+ "streams_read": "2026-12-21T14:40:40+00:00",
  "tela_citano": {}
 }
