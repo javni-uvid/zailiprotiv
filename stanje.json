@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-21",
- "calendar_read": "2026-12-21T12:49:58+00:00",
+ "calendar_read": "2026-12-21T13:00:26+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -198,6 +198,8 @@
      "naslov": "седница Одбора за просторно планирање, саобраћај, инфраструктуру и телекомуникације",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/SAZIV 3. SEDNICE ODBORA 211226.doc",
      "sat": "12:00",
+     "sednica": "Трећа",
+     "stranica": "https://www.parlament.gov.rs/Трећа_седница_Одбора_за_просторно.54502.43.html",
      "telo": "Одбор за просторно планирање, саобраћај, инфраструктуру и телекомуникације",
      "vrsta": "odbor"
     },
@@ -336,7 +338,7 @@
     }
    ]
   },
-  "read": "2026-12-21T12:49:58+00:00",
+  "read": "2026-12-21T13:00:26+00:00",
   "tela": {
    "Одбор за Косово и Метохију": {
     "clanovi": [
@@ -721,11 +723,11 @@
   }
  },
  "odbori_dan": "2026-12-21",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-21T12:49:58+00:00",
- "read": "2026-12-21T12:49:58+00:00",
+ "read": "2026-12-21T13:00:26+00:00",
  "sastav": {},
  "snimci": {},
- "streams_read": "2026-12-21T12:45:49+00:00",
+ "streams_read": "2026-12-21T12:56:16+00:00",
  "tela_citano": {}
 }
