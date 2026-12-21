@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-21",
- "calendar_read": "2026-12-21T10:45:59+00:00",
+ "calendar_read": "2026-12-21T10:56:16+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -167,6 +167,8 @@
      "naslov": "седница Одбора за административно-буџетска и мандатно-имунитетска питања",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/saziv 5. sednice ABMI XV.docx",
      "sat": "11:00",
+     "sednica": "Пета",
+     "stranica": "https://www.parlament.gov.rs/Пета_седница_Одбора_за_административно-буџетска.54498.43.html",
      "telo": "Одбор за административно-буџетска и мандатно-имунитетска питања",
      "vrsta": "odbor"
     },
@@ -325,7 +327,7 @@
     }
    ]
   },
-  "read": "2026-12-21T10:45:59+00:00",
+  "read": "2026-12-21T10:56:16+00:00",
   "tela": {
    "Одбор за Косово и Метохију": {
     "clanovi": [
@@ -710,9 +712,9 @@
   }
  },
  "odbori_dan": "2026-12-21",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-21T10:45:59+00:00",
- "read": "2026-12-21T10:52:08+00:00",
+ "read": "2026-12-21T10:56:16+00:00",
  "sastav": {},
  "snimci": {},
  "streams_read": "2026-12-21T10:52:08+00:00",
