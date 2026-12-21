@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-21",
- "calendar_read": "2026-12-21T15:36:11+00:00",
+ "calendar_read": "2026-12-21T15:46:30+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -263,6 +263,8 @@
      "naslov": "седница Одбора за финансије, републички буџет и контролу трошења јавних средстава",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/4. SEDNICA SAZIV ODB FIN.docx",
      "sat": "14:00",
+     "sednica": "Четврта",
+     "stranica": "https://www.parlament.gov.rs/Четврта_седница_Одбора_за_финансије,.54510.43.html",
      "telo": "Одбор за финансије, републички буџет и контролу трошења јавних средстава",
      "vrsta": "odbor"
     },
@@ -349,7 +351,7 @@
     {
      "id": "2026-12-22-448196fb71",
      "kada": "13.00",
-     "mesto": "сала 2",
+     "mesto": "сала 1",
      "naslov": "састанак председника Народне скупштине са амбасадором Исламске Републике Пакистан",
      "sat": "13:00",
      "vrsta": "ostalo"
@@ -366,14 +368,14 @@
     {
      "id": "2026-12-22-562907c67f",
      "kada": "15.00",
-     "mesto": "сала 2",
+     "mesto": "сала 1",
      "naslov": "састанак председника Народне скупштине са шефом посматрачке Мисије ОДИХР",
      "sat": "15:00",
      "vrsta": "ostalo"
     }
    ]
   },
-  "read": "2026-12-21T15:36:11+00:00",
+  "read": "2026-12-21T15:46:30+00:00",
   "tela": {
    "Одбор за Косово и Метохију": {
     "clanovi": [
@@ -758,9 +760,9 @@
   }
  },
  "odbori_dan": "2026-12-21",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-21T15:36:11+00:00",
- "read": "2026-12-21T15:36:11+00:00",
+ "read": "2026-12-21T15:46:30+00:00",
  "sastav": {},
  "snimci": {
   "2026-12-21-17d6f9b4e1": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026122114.mp4",
@@ -768,6 +770,6 @@
   "2026-12-21-41ea563011": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122112.mp4",
   "2026-12-21-c2856259f8": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122111.mp4"
  },
- "streams_read": "2026-12-21T15:32:05+00:00",
+ "streams_read": "2026-12-21T15:42:24+00:00",
  "tela_citano": {}
 }
