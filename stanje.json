@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-21",
- "calendar_read": "2026-12-21T17:39:50+00:00",
+ "calendar_read": "2026-12-21T17:50:09+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -376,7 +376,7 @@
     }
    ]
   },
-  "read": "2026-12-21T17:39:50+00:00",
+  "read": "2026-12-21T17:50:09+00:00",
   "tela": {
    "Одбор за Косово и Метохију": {
     "clanovi": [
@@ -761,9 +761,9 @@
   }
  },
  "odbori_dan": "2026-12-21",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-21T17:39:50+00:00",
- "read": "2026-12-21T17:39:50+00:00",
+ "read": "2026-12-21T17:50:09+00:00",
  "sastav": {},
  "snimci": {
   "2026-12-21-17d6f9b4e1": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026122114.mp4",
@@ -771,6 +771,6 @@
   "2026-12-21-41ea563011": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122112.mp4",
   "2026-12-21-c2856259f8": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122111.mp4"
  },
- "streams_read": "2026-12-21T17:35:44+00:00",
+ "streams_read": "2026-12-21T17:46:03+00:00",
  "tela_citano": {}
 }
