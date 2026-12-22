@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-22",
- "calendar_read": "2026-12-22T14:58:14+00:00",
+ "calendar_read": "2026-12-22T15:08:35+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -198,7 +198,8 @@
      "naslov": "конференција за новинаре народних посланика Миленка Јованова и Ане Брнабић",
      "sat": "13:00",
      "snimak": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026122213.mp4",
-     "vrsta": "konferencija"
+     "vrsta": "konferencija",
+     "youtube": "7rq8GfDdMaE"
     },
     {
      "id": "2026-12-22-dd03305b31",
@@ -292,7 +293,7 @@
     }
    ]
   },
-  "read": "2026-12-22T14:58:14+00:00",
+  "read": "2026-12-22T15:08:35+00:00",
   "tela": {
    "Одбор за административно-буџетска и мандатно-имунитетска питања": {
     "clanovi": [
@@ -541,13 +542,13 @@
   }
  },
  "odbori_dan": "2026-12-22",
- "odbori_pending": true,
- "odbori_started": "2026-12-22T14:47:51+00:00",
- "read": "2026-12-22T14:58:14+00:00",
+ "odbori_pending": false,
+ "odbori_started": "2026-12-22T15:08:35+00:00",
+ "read": "2026-12-22T15:08:35+00:00",
  "sastav": {},
  "snimci": {
   "2026-12-22-77d607b36a": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122210.mp4"
  },
- "streams_read": "2026-12-22T14:57:04+00:00",
+ "streams_read": "2026-12-22T15:07:29+00:00",
  "tela_citano": {}
 }
