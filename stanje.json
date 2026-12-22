@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-22",
- "calendar_read": "2026-12-22T18:12:40+00:00",
+ "calendar_read": "2026-12-22T18:22:52+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -296,7 +296,7 @@
     }
    ]
   },
-  "read": "2026-12-22T18:12:40+00:00",
+  "read": "2026-12-22T18:22:52+00:00",
   "tela": {
    "Одбор за административно-буџетска и мандатно-имунитетска питања": {
     "clanovi": [
@@ -547,11 +547,11 @@
  "odbori_dan": "2026-12-22",
  "odbori_pending": false,
  "odbori_started": "2026-12-22T16:30:38+00:00",
- "read": "2026-12-22T18:12:40+00:00",
+ "read": "2026-12-22T18:22:52+00:00",
  "sastav": {},
  "snimci": {
   "2026-12-22-77d607b36a": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122210.mp4"
  },
- "streams_read": "2026-12-22T18:11:37+00:00",
+ "streams_read": "2026-12-22T18:21:49+00:00",
  "tela_citano": {}
 }
