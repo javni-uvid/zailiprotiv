@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-22",
- "calendar_read": "2026-12-22T15:08:35+00:00",
+ "calendar_read": "2026-12-22T15:18:59+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -36,7 +36,7 @@
   ],
   "Odbori 3": [
    "Трећа седница Одбора за заштиту животне средине 22.12.2026. у 12.00 часова",
-   "200"
+   "404"
   ],
   "Odbori 4": [
    "",
@@ -186,6 +186,7 @@
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/saziv 3. sednice Odbora za rad.docx",
      "sat": "12:00",
      "sednica": "Трећа",
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122212.mp4",
      "stranica": "https://www.parlament.gov.rs/Трећа_седница_Одбора_за_рад,.54533.43.html",
      "telo": "Одбор за рад, социјална питања, друштвену укљученост и смањење сиромаштва",
      "vrsta": "odbor"
@@ -293,7 +294,7 @@
     }
    ]
   },
-  "read": "2026-12-22T15:08:35+00:00",
+  "read": "2026-12-22T15:18:59+00:00",
   "tela": {
    "Одбор за административно-буџетска и мандатно-имунитетска питања": {
     "clanovi": [
@@ -542,13 +543,13 @@
   }
  },
  "odbori_dan": "2026-12-22",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-22T15:08:35+00:00",
- "read": "2026-12-22T15:08:35+00:00",
+ "read": "2026-12-22T15:18:59+00:00",
  "sastav": {},
  "snimci": {
   "2026-12-22-77d607b36a": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122210.mp4"
  },
- "streams_read": "2026-12-22T15:07:29+00:00",
+ "streams_read": "2026-12-22T15:17:52+00:00",
  "tela_citano": {}
 }
