@@ -807,3 +807,11 @@ sve izgleda mnogo bazicno"; of the three looks the conductor drew (A a line of t
 - A committee the logging's state carries keeps the site's portrait and list of a person where the state's entry has
   none (`skupstina._with_faces`, by the same address; 2 Dec 2026, the conductor: a state made by code older than #455
   drew the faces as initials). The state's own values win; nothing else is taken from the site's entry.
+
+## Returning browsers (23 Dec 2026)
+
+To see whether readers come back between sittings, count a visible page load once per UTC day per browser
+origin. Only the last UTC day is kept locally. Send one daily category to the existing counter, without
+an identifier or date. Skip unavailable storage. The report in tools/uses.py shows the share of today's
+measured browsers seen before, not cohort retention. A reset or a new browser starts again. Old visits
+cannot be recovered. Publish the counter allowlist before the live script.
