@@ -363,6 +363,29 @@
     } catch (err) {}
   }
   use("otvori");
+  // One visible opening per browser and UTC day, matching the counter's day.
+  // Keep only the last day here. Neither the date nor an identifier goes to /e.
+  function countDay() {
+    try {
+      var key = "mikrofon.poslednji-dan";
+      var today = Math.floor(Date.now() / 86400000);
+      var previous = Number(localStorage.getItem(key));
+      if (previous === today) return;
+      localStorage.setItem(key, String(today));
+      var gap = today - previous;
+      use(!Number.isInteger(previous) || previous <= 0 || gap < 1 ? "prvi-dan" :
+          gap === 1 ? "od-juce" : gap <= 7 ? "od-2-7" : "od-8-plus");
+    } catch (err) { /* No usable storage: omit this browser from both counts. */ }
+  }
+  function onVisible() {
+    if (document.hidden) return;
+    if (document.removeEventListener) document.removeEventListener("visibilitychange", onVisible);
+    if (window.navigator && navigator.locks) {
+      navigator.locks.request("mikrofon.poslednji-dan", countDay).catch(countDay);
+    } else countDay();
+  }
+  if (document.hidden) document.addEventListener("visibilitychange", onVisible);
+  else onVisible();
   // a speech opened from a mail to who follows an MP: one sum, and the mark is taken off the address
   if (location.hash === "#iz-mejla") { use("iz-mejla"); history.replaceState(null, "", location.pathname + location.search); }
   var seen = 0, marks = [[60, "1min"], [300, "5min"], [900, "15min"], [1800, "30min"]];

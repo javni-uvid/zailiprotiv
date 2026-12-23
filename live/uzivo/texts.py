@@ -279,7 +279,7 @@ TEXT = {
     "counted": "Bez kolačića; posete se samo broje (Cloudflare Web Analytics, bez praćenja pojedinaca)",
     "uses_counter": "Brojač sajta",  # in the footer a link to what is counted (the method page)
     "uses_counted": "zbraja po danu koliko je puta stranica otvorena, koliko dugo je gledana i šta je "
-                    "na njoj pritisnuto; bez oznake uređaja i bez ičega o tome ko je to bio",
+                    "na njoj pritisnuto. Za broj povrataka pregledač pamti poslednji dan posete, bez oznake uređaja",
     "quiz_lead": "Kviz o Skupštini: {n} pitanja iz brojki i beleški sajta Za ili Protiv. Pogodite, pa vidite koliko "
                  "ste blizu.",
     "question": "Pitanje",

@@ -60,11 +60,29 @@ def table(by_hour: dict, since: str) -> list[str]:
     return lines
 
 
+def returns(by_day: dict) -> list[str]:
+    """Daily mix of browsers, not the fraction of a previous day's cohort that returned."""
+    rows = []
+    for day, counts in sorted(by_day.items()):
+        first, yesterday, recent, older = (
+            counts.get("mikrofon." + key, 0)
+            for key in ("prvi-dan", "od-juce", "od-2-7", "od-8-plus")
+        )
+        back = yesterday + recent + older
+        total = first + back
+        if total:
+            rows.append(f"  {day} {total:7} {first:7} {yesterday:7} {recent:7} {older:7} {back:7} {back / total:7.1%}")
+    return rows or ["  no measured days yet"]
+
+
 def main(hours: int):
     req = urllib.request.Request(OVERVIEW, headers={"User-Agent": AGENT})
     with urllib.request.urlopen(req, timeout=60) as r:
         over = json.load(r)
     by_hour = over.get("uses_by_hour") or {}
+    print("Mikrofon: browsers per UTC day (last 14 days, today partial). First = no stored visit.")
+    print("  day          total   first    1day    2-7d     8+d    back   share")
+    print("\n".join(returns(over.get("uses") or {})))
     since = (datetime.now(timezone.utc) - timedelta(hours=hours)).strftime("%Y-%m-%dT%H")
     print(f"Started on the live page by hour, from {since}:00 UTC (each use once per page opened; under three: -)")
     lines = table(by_hour, since)
