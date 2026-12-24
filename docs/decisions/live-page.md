@@ -815,3 +815,11 @@ origin. Only the last UTC day is kept locally. Send one daily category to the ex
 an identifier or date. Skip unavailable storage. The report in tools/uses.py shows the share of today's
 measured browsers seen before, not cohort retention. A reset or a new browser starts again. Old visits
 cannot be recovered. Publish the counter allowlist before the live script.
+
+## Broadcast view (24 Dec 2026)
+
+The player and its actions stay outside the replaced fragment. The current speaker, the topic and newest
+turns lead the live view. Notes and bookmarks are separate views. Keep the original click to load the
+broadcast, the existing audio availability check and the player's own transport. Reuse the existing
+player clock for the return to live and timestamp links. Store up to 50 bookmarks locally and render
+their labels as text. The November demonstration's footage and clock are never a live source.
