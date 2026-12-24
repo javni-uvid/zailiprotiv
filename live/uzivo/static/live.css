@@ -642,7 +642,7 @@ main:has(#deo) > .player:has(.dsk-offer, .dsk-wait), main:has(#deo) > .player.ds
 }
 body:has(#sadrzaj) .top { border-bottom: 1px solid var(--line); padding-block: .55rem; }
 #sadrzaj .hero { display:flex; align-items:center; gap: .5rem 1rem; flex-wrap:wrap; margin: .7rem 0 .25rem; }
-#sadrzaj .mic-title { font: 800 1.5rem/1.25 var(--serif); letter-spacing:-.055em; }
+#sadrzaj .mic-title { font: 800 var(--t-6)/1.25 var(--serif); letter-spacing:-.055em; }
 #sadrzaj .hero h1 { font-size:var(--t-1); font-weight:500; }
 #sadrzaj .turns a.tp { background:var(--mist); color:var(--ink); border:0; font:700 var(--t-2) system-ui; padding:0 .7rem; }
 #sadrzaj .turns a.tp:hover, #sadrzaj .turns a.tp:focus-visible { background:var(--sun); }
