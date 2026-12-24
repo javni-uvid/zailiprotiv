@@ -49,6 +49,41 @@ document.addEventListener("toggle", function (e) {  // toggle does not bubble: h
   function start() {
     var codes = document.querySelector("#ips.support");
     if (!codes) return;
+    var options = codes.querySelector(".give-options");
+    if (options) {
+      var amounts = Array.from(options.querySelectorAll("button"));
+      function pickAmount(id) {
+        var chosen = amounts.find(function (b) { return b.getAttribute("aria-controls") === id; }) || amounts[0];
+        amounts.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === chosen));
+          document.getElementById(b.getAttribute("aria-controls")).hidden = b !== chosen;
+        });
+      }
+      function fromLink() {
+        pickAmount(location.hash.slice(1));
+        if (/^#din-\d+$/.test(location.hash)) codes.scrollIntoView({ block: "start" });
+      }
+      amounts.forEach(function (b) {
+        b.onclick = function () {
+          var id = b.getAttribute("aria-controls");
+          pickAmount(id);
+          history.replaceState(history.state, "", "#" + id);
+        };
+      });
+      options.hidden = false;
+      fromLink();
+      window.addEventListener("hashchange", fromLink);
+    }
+    var copy = document.querySelector(".give-copy"), result = document.querySelector(".give-result");
+    if (copy && navigator.clipboard && navigator.clipboard.writeText) {
+      copy.hidden = false;
+      copy.onclick = function () {
+        navigator.clipboard.writeText(document.querySelector("#nalog .acct").textContent.trim()).then(function () {
+          result.textContent = document.querySelector(".give-ok").textContent;
+          zipCount("podrzi.kopiraj");
+        }, function () { result.textContent = document.querySelector(".give-fail").textContent; });
+      };
+    }
     zipCount("podrzi.otvori");
     if (/^https:\/\/mikrofon\.zailiprotiv\.rs\//.test(document.referrer)) zipCount("podrzi.od-mikrofona");
     if (window.IntersectionObserver) new IntersectionObserver(function (seen, o) {

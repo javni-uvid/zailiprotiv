@@ -1,53 +1,65 @@
 {% extends "base.html" %}
 {# pages_support.py: readers' support by bank transfer, the NBS IPS QR codes drawn in the page. #}
-{% block title %}Podrži „Za ili protiv“ — Za ili Protiv{% endblock %}
+{% block title %}Podrži „Za ili Protiv“ — Za ili Protiv{% endblock %}
 {% block description %}Sajt je besplatan, bez reklama i bez ičega od trećih strana. Podrži ga uplatom: skeniraj NBS IPS QR kod u aplikaciji svoje banke.{% endblock %}
 {% block main %}
-<h1>Podrži „Za ili protiv“</h1>
-<p class="lead">Sajt je besplatan, bez reklama i bez ičega od trećih strana. Ako ti je koristan, možeš da podržiš rad na njemu.</p>
-
-<section class="who" aria-labelledby="ko">
-  <div class="who-pics">
-    <figure><img src="marko.jpg" width="240" height="240" alt="Marko Pomorišac" loading="lazy"><figcaption>Marko Pomorišac</figcaption></figure>
-    <figure><img src="caslav.jpg" width="240" height="240" alt="Mačak Časlav, crno-beli, leži iza tastature" loading="lazy"><figcaption>Časlav</figcaption></figure>
+<div class="giving">
+  <div class="give-intro">
+    <div class="give-people">
+      <img src="marko.jpg" width="76" height="76" alt="Marko Pomorišac">
+      <img src="caslav.jpg" width="76" height="76" alt="Mačak Časlav">
+    </div>
+    <h1>Podrži <span>„Za ili Protiv“</span></h1>
+    <p>Uz tvoju podršku pratimo sednice, beležimo govore i šaljemo sažetke. Besplatno za sve, bez reklama.</p>
   </div>
-  <div>
-    <h2 id="ko">Ko radi sajt</h2>
-    <p>Sajt pravi i održava Marko Pomorišac, sam. Časlav nadgleda tastaturu.</p>
-    <p>Deo svake uplate ide za Časlavljevu hranu.</p>
+  <div class="give-grid">
+    <div>
+      <section id="ips" class="support">
+        <h2>Izaberi iznos</h2>
+        <div class="give-options" hidden>
+        {% for c in codes %}
+          <button type="button" aria-controls="din-{{ c.amount }}" aria-pressed="false">{{ c.amount }} din</button>
+        {% endfor %}
+        </div>
+        <p class="give-help">Primalac je <b>{{ s.name }}</b> (lični račun). Iznos možeš da promeniš u aplikaciji banke.</p>
+        <ul class="ips-codes">
+        {% for c in codes %}
+          <li id="din-{{ c.amount }}"><figure>{{ c.svg|safe }}<figcaption>
+            <b>{{ c.amount }} din</b>
+            <a href="podrzi-{{ c.amount }}.png" download>Sačuvaj QR kod · {{ c.amount }} din</a>
+          </figcaption></figure></li>
+        {% endfor %}
+        </ul>
+        <p class="give-how">U aplikaciji banke izaberi <b>IPS skeniraj</b>. Učitaj sačuvanu sliku iz galerije ili skeniraj kod sa drugog ekrana.</p>
+        <p class="give-help">NBS IPS QR kod popunjava nalog. Uplatu potvrđuješ ti.</p>
+      </section>
+      <section id="nalog" class="support">
+        <h2>Podaci za uplatu</h2>
+        <dl class="support-order">
+          <dt>Primalac</dt><dd>{{ s.name }}{% if s.place %}, {{ s.place }}{% endif %}</dd>
+          <dt>Račun</dt><dd><b class="acct">{{ account }}</b>
+            <button type="button" class="give-copy" hidden>Kopiraj račun</button>
+            <span class="give-result" role="status"></span>
+            <span class="give-ok" hidden>Račun je kopiran.</span>
+            <span class="give-fail" hidden>Označi broj računa i kopiraj ga.</span>
+          </dd>
+          <dt>Šifra plaćanja</dt><dd>{{ s.code or "289" }}</dd>
+          <dt>Svrha uplate</dt><dd>{{ s.purpose }}</dd>
+        </dl>
+        {% if s.paypal %}<p>Iz inostranstva možeš da uplatiš preko <a href="{{ s.paypal }}">PayPal-a</a>. PayPal zadržava proviziju.</p>{% endif %}
+      </section>
+    </div>
+    <section class="give-about">
+      <h2>Šta podržavaš</h2>
+      <p>Sajt pravi i održava Marko Pomorišac. Deo svake uplate ide i za hranu za mačka Časlava.</p>
+      <ul>
+        <li><b>Mikrofon</b>Računar i struju za praćenje prenosa, prepoznavanje govornika i prepis sednica.</li>
+        <li><b>Sažetke sednica</b>AI model koji pomaže u pripremi sažetaka.</li>
+        <li><b>Sajt i obaveštenja</b>Domen zailiprotiv.rs i Cloudflare za brojač glasova, obaveštenja i slanje mejlova. Cloudflare košta 5 $ mesečno.</li>
+        <li><b>Vreme za rad</b>Razvoj i održavanje sajta i Mikrofona.</li>
+      </ul>
+      <p class="give-policy">Ista pravila važe za svakog poslanika, grupu i stranku. Uplata ne utiče na to šta se prikazuje na sajtu. Ne objavljujemo ko je uplatio.</p>
+    </section>
   </div>
-</section>
-
-<h2>Na šta ide novac</h2>
-<ul class="costs">
-  <li><b>Cloudflare</b>: brojač glasova, obaveštenja i slanje sažetka dana mejlom. <span class="num">5 $ mesečno</span></li>
-  <li><b>AI model</b> za sažetke.</li>
-  <li><b>Računar i struja</b>: računar koji tokom sednice prati prenos, čita ko govori i zapisuje šta je rečeno.</li>
-  <li><b>Domen</b> zailiprotiv.rs.</li>
-  <li><b>Vreme</b> za rad na sajtu.</li>
-</ul>
-<p>Podrška ne kupuje ništa. Ista pravila važe za svakog poslanika, grupu i stranku. Ništa se ne ističe ni ne skriva po želji onoga ko je uplatio. Ne objavljujemo ko je uplatio.</p>
-
-<section id="ips" class="support">
-  <h2>Uplata skeniranjem</h2>
-  <p>Otvori aplikaciju svoje banke, izaberi <b>IPS skeniraj</b> i skeniraj kod. Iznos možeš da promeniš pre nego što potvrdiš. Na telefonu: sačuvaj sliku koda pa je u aplikaciji banke učitaj iz galerije.</p>
-  <ul class="ips-codes">
-  {% for c in codes %}
-    <li id="din-{{ c.amount }}"><figure>{{ c.svg|safe }}<figcaption><b>{{ c.amount }} din</b> <a href="podrzi-{{ c.amount }}.png" download>Sačuvaj sliku</a></figcaption></figure></li>
-  {% endfor %}
-  </ul>
-  <p class="meta">NBS IPS QR kod, po pravilima Narodne banke Srbije: popunjava nalog za prenos u aplikaciji banke, a uplatu potvrđuješ ti.</p>
-</section>
-
-<section id="nalog" class="support">
-  <h2>Ili nalogom za prenos</h2>
-  <dl class="support-order">
-    <dt>Primalac</dt><dd>{{ s.name }}{% if s.place %}, {{ s.place }}{% endif %}</dd>
-    <dt>Račun</dt><dd><b class="acct">{{ account }}</b></dd>
-    <dt>Šifra plaćanja</dt><dd>{{ s.code or "289" }}</dd>
-    <dt>Svrha uplate</dt><dd>{{ s.purpose }}</dd>
-  </dl>
-  <p class="meta">Račun je lični, na ime {{ s.name }}, koji održava projekat.</p>
-  {% if s.paypal %}<p>Iz inostranstva: <a href="{{ s.paypal }}">PayPal</a> (PayPal od uplate zadržava proviziju).</p>{% endif %}
-</section>
+</div>
 {% endblock %}

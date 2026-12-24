@@ -1715,3 +1715,53 @@ main:has(.bill-head) .facts dt { color: var(--money); }
 .lica-side-k { margin: 0 0 .4rem; font-weight: 700; font-size: var(--t-2); }
 .lica-vlada .lica-side-k { color: var(--warn); } .lica-za .lica-side-k { color: var(--za); } .lica-protiv .lica-side-k { color: var(--protiv); }
 .lica-za .lica-p { border-left: 4px solid var(--za); } .lica-protiv .lica-p { border-left: 4px solid var(--protiv); } .lica-vlada .lica-p { border-left: 4px solid var(--warn); }
+/* Support: one amount and its own unchanged payment drawing and download. */
+.giving { --ink:#092949; --gold:#ffce60; margin:1.2rem auto; max-width:62rem; }
+.give-intro { background:var(--ink); color:white; padding:1.45rem; border-bottom:4px solid var(--gold); display:grid; grid-template-columns:1fr auto; gap:.7rem 1rem; align-items:center; }
+.give-intro h1 { font:800 var(--t-7)/1.18 var(--serif); margin:0; letter-spacing:-.04em; color:white; }
+.give-intro p { margin:0; max-width:38rem; font-size:var(--t-3); line-height:1.48; color:#ebf3fc; }
+.give-people { display:flex; grid-column:2; grid-row:1/3; }
+.give-people img { width:5rem; height:5rem; border:3px solid var(--ink); border-radius:50%; object-fit:cover; }
+.give-people img + img { margin-left:-.42rem; }
+.give-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:3rem; }
+.giving h2 { font:750 var(--t-5)/1.28 var(--serif); margin:0 0 .8rem; letter-spacing:-.025em; }
+.giving section { padding-block:1.4rem; margin:0; scroll-margin-top:4rem; }
+.giving button { font:700 var(--t-3) system-ui,sans-serif; color:inherit; cursor:pointer; min-height:3rem; background:transparent; }
+.give-options { display:flex; flex-wrap:wrap; gap:.45rem; }
+.giving [hidden] { display:none; }
+.give-options button { flex:1 1 auto; padding:.2rem; border:1px solid var(--line); border-radius:6px; font-variant-numeric:tabular-nums; }
+.give-options [aria-pressed=true] { color:white; background:var(--ink); border-color:var(--ink); box-shadow:inset 0 -4px var(--gold); }
+.give-help, .give-result { display:block; margin:.6rem 0 0; font-size:var(--t-2); color:var(--muted); }
+.giving .ips-codes { display:block; margin:.85rem 0; }
+.giving .ips-codes li { margin:0 0 1rem; scroll-margin-top:14rem; }
+.giving .ips-codes li .ips-qr { width:13rem; max-width:100%; margin:auto; outline:0; border-radius:0; }
+.giving .ips-codes figure { background:white; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
+.giving .ips-codes figcaption { margin:0; display:block; }
+.giving .ips-codes figcaption b { display:none; }
+.giving .ips-codes a { background:var(--gold); color:var(--ink); font-weight:750; display:flex; align-items:center; justify-content:center; padding:.8rem .45rem; gap:.65rem; text-decoration:none; }
+.giving .ips-codes a::before { content:"↓"; font:700 var(--t-5)/1 system-ui; }
+.giving .ips-codes a:focus-visible { outline:3px solid var(--ink); outline-offset:-5px; }
+.give-how { margin:.85rem 0 0; line-height:1.48; }
+.giving #nalog { border-top:2px solid var(--fg); }
+.giving .support-order { grid-template-columns:1fr; gap:.15rem; }
+.giving .support-order dt { margin-top:.65rem; font-size:var(--t-2); }
+.giving .support-order dd { overflow-wrap:anywhere; }
+.giving .give-copy { display:block; padding:0; border:0; text-decoration:underline; text-underline-offset:.25rem; font-size:var(--t-2); }
+.giving .give-copy[hidden] { display:none; }
+.giving .acct { overflow-wrap:anywhere; }
+.give-about ul { padding:0; list-style:none; }
+.give-about li { border-top:1px solid var(--line); padding:.85rem 0; }
+.give-about li b { display:block; margin-bottom:.15rem; }
+.give-policy { border-left:4px solid var(--gold); padding-left:1rem; }
+@media(max-width:760px) {
+  .giving { margin-top:.7rem; }
+  .give-grid { display:block; }
+  .give-intro { padding:1rem; gap:.65rem .4rem; }
+  .give-intro h1 { font-size:var(--t-6); }
+  .give-intro h1 span { display:block; }
+  .give-people { grid-row:1; }
+  .give-people img { width:3.35rem; height:3.35rem; }
+  .give-intro p { grid-column:1/-1; font-size:var(--t-2); }
+  .giving section { padding-block:1.15rem; }
+  .give-about { border-top:2px solid var(--fg); }
+}

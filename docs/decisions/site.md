@@ -850,6 +850,9 @@ show otherwise, unlike the six principles above). A change to a page is checked 
 - **"Podrži" on top, and a card worth a look** (22 Nov 2026, the maintainer): the header's tools have "Podrži" (a heart,
   its word on a wide screen) beside the search; the home page's card has the site's mark, the promise (free, no ads,
   nothing from others), a button and the amounts, with no colour but the mark's (design rule 2).
+- **Support on a phone** (24 Dec 2026). Bring Marko and Časlav into the navy introduction and put the
+  amount choice before costs. Select the matching existing QR and PNG together, including for links from mail.
+  With scripting off every amount remains available. The optional clipboard button copies the displayed account.
 - **"O projektu" names who makes the site** (23 Nov 2026, the maintainer: "ubaci o projektu i moje ime"): Marko
   Pomorišac, as "Podrži" and "Politika o privatnosti" already did; until then it named the organisation only.
 - **Časlav in a heart beside "Podrži"** (23 Nov 2026, the maintainer: "stavi obavezno Časlava umesto crnog srca"): the
