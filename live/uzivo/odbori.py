@@ -80,6 +80,7 @@ WORDS = {
 }
 _FORMS = {  # one, two to four, five and more
     "odbor": ("sednica odbora", "sednice odbora", "sednica odbora"),
+    "agenda": ("tačka dnevnog reda", "tačke dnevnog reda", "tačaka dnevnog reda"),
     "slusanje": ("javno slušanje", "javna slušanja", "javnih slušanja"),
     "konferencija": ("konferencija za novinare", "konferencije za novinare", "konferencija za novinare"),
     "odbor_live": ("odbor", "odbora", "odbora"),
@@ -454,6 +455,18 @@ def card(ev: dict, st: str, *, cyr: bool, site: str, whole: str, stream: str = "
     if whole == "sl":
         head = (f'<span class="h">{hour(ev)}</span><span class="dsk-nm">{name}</span>'
                 + (f'<span class="dsk-m">{kind}</span>' if kind else ""))
+        agenda = [x.strip() for x in ev.get("dnevni_red") or [] if isinstance(x, str) and x.strip()]
+        if nx:
+            label = _w("b_next", cyr) + (f" · {kind}" if kind else "")
+            head += f'<span class="plan-kind">{label}</span>'
+            if agenda:
+                first_item = " ".join(agenda[0].split())
+                if len(first_item) > 108:
+                    first_item = first_item[:108].rsplit(" ", 1)[0].rstrip(" ,;") + "…"
+                head += f'<span class="plan-topic">{_src(first_item, cyr)}</span>'
+        if agenda:
+            count = _form(len(agenda), "agenda")
+            head += f'<span class="plan-count">{cyrillic(count) if cyr else count}</span>'
     else:
         bits = []
         if st == "uzivo":
@@ -558,7 +571,8 @@ def day_list(today: list[tuple[dict, str]], others: list[dict], *, cyr: bool, si
     if done:
         out.append(f'<div class="dsk-b dsk-b-gt"><h3 class="dsk-bh">{_w("b_done", cyr)}</h3><ul class="dsk-kt">'
                    f'{_cards(done, "gt", **kw)}</ul></div>')
-    return (f'<section class="dsk{" dsk-up" if top else ""}" id="danas-u-skupstini"><h2>{_w("head", cyr)}</h2>'
+    date_line = (f'<p class="plan-date">{_date(day, cyr)}</p>' if nxt and day and top else "")
+    return (f'<section class="dsk{" dsk-up" if top else ""}" id="danas-u-skupstini"><h2>{_w("head", cyr)}</h2>' + date_line
             + (f'<p class="dsk-c">{count}</p>' if count else "") + "".join(out) + _other(others, cyr) + f"{_words(cyr)}</section>")
 
 
