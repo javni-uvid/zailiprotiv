@@ -1656,6 +1656,29 @@ def _odbori_script(skupstina: dict | None) -> str:
     return f'<script data-izbor>{_own("odbori.js")}</script>' if skupstina is not None else ""
 
 
+def _broadcast_controls(snap: dict, live: str, cyr: bool) -> str:
+    """Keep controls outside the five-second fragment so the selected view survives updates."""
+    def tr(text: str) -> str:
+        return escape(cyrillic(text) if cyr else text)
+
+    stream = snap.get("prenos") or {}
+    start = int(stream.get("od") or 0) if stream.get("video") == live else 0
+    return f"""<div id="air-tools" hidden data-stream="{escape(live)}" data-start="{start}" data-watch="https://www.youtube.com/watch">
+<button type="button" id="air-share">{tr("Podeli")}</button>
+<button type="button" id="air-save" hidden>＋ {tr("Sačuvaj")}</button>
+<button type="button" id="air-back" hidden data-yt="{escape(live)}" data-t="0">● {tr("Vrati se uživo")}</button>
+</div>
+<div id="air-tabs" hidden>
+<button type="button" data-view="flow" aria-pressed="true">{tr("Tok")}</button>
+<button type="button" data-view="notes" aria-pressed="false">{tr("Beleške")}</button>
+<button type="button" data-view="marks" aria-pressed="false">{tr("Oznake")}</button>
+</div>
+<section id="air-marks" hidden data-remove="{tr("Ukloni")}"><p>{tr("Oznake se čuvaju samo u ovom pregledaču.")}</p></section>
+<p id="air-note" hidden>{tr("Još nema beležaka sa sednice.")}</p>
+<p id="air-info" role="status" data-error="{tr("Čuvanje u pregledaču nije dostupno.")}"
+ data-copied="{tr("Veza je kopirana.")}" data-share="{tr("Kopiraj vezu")}"></p>"""
+
+
 def _stage(button: str, onair: str, cyr: bool) -> str:
     """The screen, the speaker's line over it, and the button that puts the picture back in its place when the
     script has kept it on top while the page is read (22 Nov 2026, the maintainer: watch and read at once)."""
@@ -1783,7 +1806,8 @@ def page(snap: dict, *, cyr: bool, site: str, tz: ZoneInfo, url: str = "", waiti
 <header class="top"><a class="brand" href="{escape(home)}">{brand}</a><span class="top-r"><a class="top-support" href="{escape(home + "podrzi")}" aria-label="{t("support_cta")}"><img src="{escape(site) + "caslav-srce.webp" if off else "/caslav.webp"}" alt="" width="36" height="33"><span>{sup[0]}<span class="lg"> {sup[1]}</span></span></a><a class="top-script" href="{other}" hreflang="{"sr-Latn" if cyr else "sr-Cyrl"}" aria-label="{other_label}"><span class="lg">{other_label}</span><span class="sm">{"Lat" if cyr else "Ћир"}</span></a></span></header>
 <main id="sadrzaj">
 <p class="sr" id="ko" aria-live="polite"></p>
-<section class="hero"><h1>{t("h1")}</h1></section>
+<section class="hero"><strong class="mic-title">{"Микрофон" if cyr else "Mikrofon"}</strong><h1>{t("h1")}</h1></section>
+{_broadcast_controls(snap, live, cyr) if live and not off and snap["stanje"] != "nema_prenosa" else ""}
 {_player_or_held(snap, skupstina, cyr=cyr, live=live, tz=tz, speech=speech)}
 {rec_card(cyr=cyr, site=site)}
 {_shared_words(snap, cyr=cyr, live=bool(live) and snap["stanje"] != "nema_prenosa")}

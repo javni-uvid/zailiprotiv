@@ -634,3 +634,77 @@ a.dsk-fc b, a.dsk-fb b { text-decoration: underline; text-decoration-thickness: 
 /* On a day the hall is not on air, the player that offers what is on air or waits for a choice, or the one held for the
    list's first press, stands on top, above the day's list (the same order, and before it in the page). */
 main:has(#deo) > .player:has(.dsk-offer, .dsk-wait), main:has(#deo) > .player.dsk-held { order: 2; }
+
+/* Mikrofon: one player, the current speaker and the selected part of the day. */
+#sadrzaj { --ink: #082442; --sun: #ffcb54; --mist: #edf3fa; }
+@media (prefers-color-scheme: light) {
+  body:has(#sadrzaj) { --fg: #102e4b; --muted: #506179; --line: #dae2eb; }
+}
+body:has(#sadrzaj) .top { border-bottom: 1px solid var(--line); padding-block: .55rem; }
+#sadrzaj .hero { display:flex; align-items:center; gap: .5rem 1rem; flex-wrap:wrap; margin: .7rem 0 .25rem; }
+#sadrzaj .mic-title { font: 800 var(--t-6)/1.25 var(--serif); letter-spacing:-.055em; }
+#sadrzaj .hero h1 { font-size:var(--t-1); font-weight:500; }
+#sadrzaj .turns a.tp { background:var(--mist); color:var(--ink); border:0; font:700 var(--t-2) system-ui; padding:0 .7rem; }
+#sadrzaj .turns a.tp:hover, #sadrzaj .turns a.tp:focus-visible { background:var(--sun); }
+#sadrzaj .turns li[id] { padding-block:.95rem; align-items:center; }
+#sadrzaj .turns .tn { line-height:1.3; }
+#sadrzaj .turns .tn .meta { display:block; color:var(--muted); font-size:var(--t-1); }
+#sadrzaj .turns .tf-w { align-self:start; }
+#sadrzaj .player .screen { background:var(--ink); }
+#sadrzaj .player .play.facade { background:linear-gradient(155deg,#103967,#082442); --protiv:var(--sun); --za:white; }
+#sadrzaj .player .fx-pill, #sadrzaj .screen .play:not(.listen):not(.facade) { background:var(--sun); color:var(--ink); border-radius:2rem; }
+#sadrzaj #deo > .day-card { border:0; border-top:3px solid #c08a17; border-radius:0; background:color-mix(in srgb,var(--fg) 4%,var(--bg)); }
+#sadrzaj .st-card:not(.st-live) .st-tile { background:var(--ink); color:white; border-bottom:4px solid var(--sun); }
+#sadrzaj[data-panel] > .player { order:2; margin:.55rem 0 0; }
+#sadrzaj[data-panel] .screen { border-radius:0; }
+#sadrzaj[data-panel] .status.st-live { order:23; padding:.9rem 0; margin:0; border:0; border-bottom:1px solid var(--line); border-radius:0; }
+#sadrzaj[data-panel] .st-live .st-when { font:700 var(--t-4)/1.35 var(--serif); }
+#air-tools, #air-tabs { display:flex; align-items:center; flex-wrap:wrap; }
+#air-tools { order:3; background:var(--ink); padding:0 .55rem; color:white; gap:.15rem; }
+#air-tools button, #air-tabs button, #air-marks button { font:650 var(--t-2) system-ui; min-height:44px; padding:.25rem .68rem; color:inherit; border:0; background:none; cursor:pointer; }
+#air-tools .listen-live { color:var(--sun); }
+#air-tools .listen-live small { display:none; }
+#air-tools #air-back { width:100%; color:var(--sun); border-top:1px solid #ffffff40; }
+#sadrzaj[data-panel] #deo > .sp-top { order:5; margin:0; padding:0; border:0; border-radius:0; background:none; }
+#sadrzaj[data-panel] .sp-head { margin:0; padding:.5rem 1rem .95rem; gap:.9rem; align-items:center; background:var(--ink); color:white; }
+#sadrzaj[data-panel] .sp-head .ph { width:50px; height:50px; border:2px solid var(--sun); border-radius:50%; object-position:50% 17%; }
+#sadrzaj[data-panel] .sp-head > div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 .35rem; }
+#sadrzaj[data-panel] .sp-head .now { grid-column:1; margin:0; padding:0; }
+#sadrzaj[data-panel] .sp-head .dot { display:none; }
+#sadrzaj[data-panel] .sp-head .who { font:700 var(--t-4)/1.3 var(--serif); }
+#sadrzaj[data-panel] .sp-head :is(.who a,.rk a) { color:inherit; }
+#sadrzaj[data-panel] .sp-head :is(.side,.meta) { grid-column:1/-1; margin:.18rem 0 0; font-size:var(--t-1); color:#dae7f6; }
+#sadrzaj[data-panel] .sp-head .clock { grid-row:1; grid-column:2; margin:0; align-self:center; }
+#sadrzaj[data-panel] .sp-head .clk { color:var(--sun); font:700 var(--t-3) system-ui; margin:0; }
+#sadrzaj[data-panel] .sp-head .clock:has(.rk) { grid-row:auto; grid-column:1/-1; color:white; }
+#sadrzaj[data-panel] .sp-head .rk { font-size:var(--t-1); }
+#sadrzaj[data-panel] #deo > .sp { order:6; }
+#sadrzaj[data-panel] > :is(.ml,.ml-x,.pills) { order:75; }
+#air-info { order:7; font-size:var(--t-2); }
+#air-info:empty { display:none; }
+#sadrzaj[data-panel] > .rules-cta { order:76; }
+#sadrzaj[data-panel] #deo > .gt-sec { order:69; }
+#sadrzaj[data-panel] #deo > .sp-top .sp-head { margin:0; }
+#sadrzaj[data-panel] .day > .sec-h:first-child h2 { margin:.85rem 0 .25rem; font-size:var(--t-4); }
+#sadrzaj[data-panel] #checked { margin:.3rem 0; }
+#sadrzaj[data-panel] .status .pill:not(.off) { background:#a41d2d; color:white; }
+#sadrzaj[data-panel] .status:not(.st-card):has(.pill:only-child) { align-self:flex-end; margin:-2.35rem 0 .35rem; }
+#sadrzaj[data-panel] .hero h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+#sadrzaj[data-panel] .hero { padding-right:7rem; }
+#sadrzaj[data-panel] .sp-head .side::before { display:none; }
+#sadrzaj[data-panel] .sp-head .side { line-height:1.35; }
+#sadrzaj[data-panel] #air-tools { justify-content:space-evenly; }
+#sadrzaj[data-panel] #air-tools button:focus-visible { outline:2px solid var(--sun); }
+#air-tabs { order:26; gap:.8rem; border-bottom:1px solid var(--line); }
+#air-tabs button { min-height:50px; border-bottom:3px solid transparent; }
+#air-tabs [aria-pressed=true] { border-color:#da9d1e; }
+#air-marks, #air-note { order:27; }
+#air-marks div { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); }
+#air-marks a { padding:.8rem 0; }
+#sadrzaj.replay #deo > .sp-top:has(.sp-head),
+#sadrzaj:not([data-panel=notes])[data-panel] #deo > :is(.said-sec,.steps-sec,.agenda),
+#sadrzaj:is([data-panel=marks],[data-panel=notes]) #deo > .day,
+#sadrzaj [hidden] { display:none; }
+@media(max-width:720px) {
+  #sadrzaj[data-panel] > .player, #air-tools, #sadrzaj[data-panel] #deo > .sp-top:has(.sp-head) { margin-inline:-20px; }
+}

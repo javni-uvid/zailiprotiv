@@ -129,8 +129,96 @@
     });
     window.zipCard.show(hit, hit ? t - +hit.getAttribute("data-od") : 0);
   }
+  // The screen is stable while #deo is replaced. Leave seeking and playback to the shared player.
+  var tools = document.getElementById("air-tools"), updateAir;
+  if (tools && stage && oa) {
+    updateAir = (function () {
+      var main = tools.parentNode, tabs = document.getElementById("air-tabs");
+      var marks = document.getElementById("air-marks"), info = document.getElementById("air-info");
+      var backLive = document.getElementById("air-back"), save = document.getElementById("air-save");
+      var listen = main.querySelector(".listen-live"), view = "flow", stream = tools.dataset.stream;
+      var key = "mikrofon.oznake.1", items = [], frame, prior = false;
+      if (listen) tools.prepend(listen);
+      try {
+        items = JSON.parse(localStorage.getItem(key) || "[]").filter(function (m) {
+          return m && typeof m.id === "string" && /^[\w-]{6,20}$/.test(m.id) &&
+            Number.isSafeInteger(m.at) && m.at >= 0 && typeof m.label === "string";
+        }).slice(0, 50);
+      } catch (err) { items = []; }
+      function draw() {
+        while (marks.children.length > 1) marks.lastElementChild.remove();
+        items.forEach(function (m, i) {
+          var row = document.createElement("div"), a = document.createElement("a"), del = document.createElement("button");
+          a.href = tools.dataset.watch + "?v=" + m.id + "&t=" + m.at + "s";
+          a.dataset.yt = m.id; a.dataset.t = String(m.at);
+          a.textContent = "▶ " + m.label;
+          del.type = "button"; del.textContent = marks.dataset.remove;
+          del.onclick = function () { items.splice(i, 1); store(); };
+          row.append(a, del); marks.appendChild(row);
+        });
+      }
+      function store() {
+        try { localStorage.setItem(key, JSON.stringify(items)); info.textContent = ""; }
+        catch (err) { info.textContent = info.dataset.error; }
+        draw();
+      }
+      function select(next) {
+        view = next; main.dataset.panel = view;
+        marks.hidden = view !== "marks";
+        tabs.querySelectorAll("button").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.view === view));
+        });
+        document.getElementById("air-note").hidden = view !== "notes" ||
+          !!main.querySelector("#deo .said-now, #deo .steps-sec, #deo .agenda");
+      }
+      tabs.onclick = function (e) { if (e.target.dataset.view) select(e.target.dataset.view); };
+      function point() {
+        var f = stage.querySelector("iframe"), start = Number(tools.dataset.start);
+        if (f) {
+          var id = new URL(f.src).pathname.split("/").pop();
+          if (!/^[\w-]{6,20}$/.test(id) || !shows || !Number.isFinite(shows.ct) || Date.now() - shows.at > 5000) return null;
+          return { id: id, at: Math.max(0, Math.floor(shows.ct)) };
+        }
+        if (!start || stage.querySelector("video, audio")) return null;
+        return { id: stream, at: Math.max(0, Math.floor(Date.now()/1000) - start) };
+      }
+      save.onclick = function () {
+        var m = point();
+        if (!m) return;
+        m.label = hms(m.at);
+        if (m.id === stream && Number(tools.dataset.start)) {
+          var t = Number(tools.dataset.start) + m.at;
+          m.label = new Date(t*1000).toLocaleString("sr-Latn", { timeZone: "Europe/Belgrade" });
+        }
+        items = [m].concat(items.filter(function (x) { return x.id !== m.id || x.at !== m.at; })).slice(0, 50);
+        store(); select("marks");
+      };
+      document.getElementById("air-share").onclick = async function () {
+        var m = point(), url = m && prior ? tools.dataset.watch + "?v=" + m.id + "&t=" + m.at + "s" : location.origin + base;
+        try {
+          if (navigator.share) await navigator.share({url: url});
+          else { await navigator.clipboard.writeText(url); info.textContent = info.dataset.copied; }
+        } catch (err) { if (err.name !== "AbortError") window.prompt(info.dataset.share, url); }
+      };
+      draw(); select(view);
+      document.addEventListener("deo", function () { select(view); });
+      return function (d) {
+        var ended = !d || d.dataset.stanje === "nema_prenosa";
+        var f = stage.querySelector("iframe");
+        if (frame !== f) { frame = f; shows = null; }
+        prior = !!(stage.querySelector("video") || (f && (past() || !f.src.includes("/embed/" + stream + "?"))));
+        tools.hidden = tabs.hidden = ended;
+        if (ended) { delete main.dataset.panel; marks.hidden = document.getElementById("air-note").hidden = true; }
+        else if (!main.dataset.panel) select(view);
+        main.classList.toggle("replay", prior && !ended);
+        save.hidden = !point();
+        backLive.hidden = !prior;
+      };
+    })();
+  }
   function tick() {
     var d = document.getElementById("deo"), c = document.querySelector("#checked span"), k = document.querySelector(".clk");
+    if (updateAir) updateAir(d);
     if (d && c) c.textContent = Math.max(0, Math.round(Date.now() / 1000 - (+d.getAttribute("data-checked"))));
     if (k) k.textContent = hms(seconds(k));
     rotate();
