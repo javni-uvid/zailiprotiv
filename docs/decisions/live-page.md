@@ -823,3 +823,9 @@ turns lead the live view. Notes and bookmarks are separate views. Keep the origi
 broadcast, the existing audio availability check and the player's own transport. Reuse the existing
 player clock for the return to live and timestamp links. Store up to 50 bookmarks locally and render
 their labels as text. The November demonstration's footage and clock are never a live source.
+
+## Before committees go on air (24 Dec 2026)
+
+Give the next scheduled time the same navy and gold as the player. Show a short extract from the
+first agenda item and the item count. The whole notice stays in the existing disclosure, which keeps
+its id across refreshes. Equal start times get equal weight. A scheduled time never implies a stream.

@@ -708,3 +708,35 @@ body:has(#sadrzaj) .top { border-bottom: 1px solid var(--line); padding-block: .
 @media(max-width:720px) {
   #sadrzaj[data-panel] > .player, #air-tools, #sadrzaj[data-panel] #deo > .sp-top:has(.sp-head) { margin-inline:-20px; }
 }
+/* Scheduled sessions are read before a stream exists. Keep the native details and their stable ids. */
+#sadrzaj:has(.dsk-up .dsk-b-sl) .hero h1 { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+#sadrzaj .dsk-up:has(.plan-date) { margin-top:.35rem; }
+#sadrzaj .dsk-up:has(.plan-date) > h2 { margin:0; font:750 var(--t-5)/1.3 var(--serif); }
+.plan-date { margin:.15rem 0; font:650 var(--t-2)/1.4 system-ui; color:var(--muted); }
+#sadrzaj .dsk-up:has(.plan-date) .dsk-c { margin:.25rem 0 0; }
+#sadrzaj .dsk-b-sl { margin-top:1rem; }
+.dsk-b-sl:has(.dsk-nx) > .dsk-bh { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+#sadrzaj .dsk-sl { padding:0; border:0; border-radius:0; }
+#sadrzaj .dsk-sl .dsk-nx { margin:0 0 .45rem; padding:0; border:0; }
+#sadrzaj .dsk-nx > .dsk-o > summary, #sadrzaj .dsk-nx > div.dsk-o {
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:.65rem .9rem;
+  padding:1.05rem 1rem; background:var(--ink); color:white; border-bottom:4px solid var(--sun);
+}
+#sadrzaj .dsk-nx summary::before { top:1rem; right:.85rem; background:#ffffff1f; }
+#sadrzaj .dsk-nx summary::after { top:1.84rem; right:1.83rem; }
+#sadrzaj .dsk-nx [open] summary::after { top:2rem; }
+#sadrzaj .dsk-nx .h { color:var(--sun); font:800 var(--t-7)/1 system-ui; letter-spacing:-.05em; }
+.plan-kind { margin-right:2.5rem; text-transform:uppercase; letter-spacing:.09em; font:700 var(--t-1)/1.25 system-ui; }
+#sadrzaj .dsk-nx .dsk-nm { grid-area:2/1/3/-1; font:700 var(--t-5)/1.26 var(--serif); letter-spacing:-.022em; }
+#sadrzaj .dsk-nx .dsk-m, #sadrzaj .dsk-o[open] .plan-topic { display:none; }
+.plan-topic { grid-column:1/-1; color:#e0eaf5; line-height:1.44; font-size:var(--t-2); }
+.plan-count { grid-column:2; display:block; margin:.35rem 0 0; font:600 var(--t-1)/1.4 system-ui; color:var(--muted); }
+#sadrzaj .dsk-nx .plan-count { grid-column:1/-1; color:var(--sun); border-top:1px solid #ffffff40; padding-top:.65rem; }
+#sadrzaj .dsk-k-sl:not(.dsk-nx) > .dsk-o > summary, #sadrzaj .dsk-k-sl:not(.dsk-nx) > div.dsk-o { padding-block:1rem; column-gap:1rem; }
+#sadrzaj .dsk-k-sl:not(.dsk-nx) .h { grid-row:1/3; font-size:var(--t-3); }
+#sadrzaj .dsk-k-sl:not(.dsk-nx) .dsk-nm { grid-column:2; font-weight:650; line-height:1.35; }
+#sadrzaj .dsk-k-sl:not(.dsk-nx) .dsk-m { grid-row:1; margin:0 0 .35rem; letter-spacing:.075em; }
+#sadrzaj .dsk-k-sl:not(.dsk-nx) .dsk-m + .plan-count { grid-row:3; }
+#sadrzaj .dsk-k-on { background:var(--ink); border-radius:0; border-bottom:4px solid var(--sun); }
+#sadrzaj .dsk-k-sl .dsk-in { padding:.6rem 0; }
+#sadrzaj .dsk-sl .dsk-nx + li { border:0; }
