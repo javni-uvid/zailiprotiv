@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-24",
- "calendar_read": "2026-12-24T19:13:26+00:00",
+ "calendar_read": "2026-12-24T19:23:48+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -209,6 +209,7 @@
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv 5. ODB odbrana.docx",
      "sat": "15:00",
      "sednica": "Пета",
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122415.mp4",
      "stranica": "https://www.parlament.gov.rs/Пета_седница_Одбора_за_одбрану.54572.43.html",
      "telo": "Одбор за одбрану и унутрашње послове",
      "vrsta": "odbor"
@@ -241,7 +242,7 @@
     }
    ]
   },
-  "read": "2026-12-24T19:13:26+00:00",
+  "read": "2026-12-24T19:23:48+00:00",
   "tela": {
    "Одбор за дијаспору и Србе у региону": {
     "clanovi": [
@@ -438,11 +439,11 @@
   }
  },
  "odbori_dan": "2026-12-24",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-24T19:13:26+00:00",
- "read": "2026-12-24T19:13:26+00:00",
+ "read": "2026-12-24T19:23:48+00:00",
  "sastav": {},
  "snimci": {},
- "streams_read": "2026-12-24T19:13:26+00:00",
+ "streams_read": "2026-12-24T19:23:48+00:00",
  "tela_citano": {}
 }
