@@ -1663,7 +1663,7 @@ def _broadcast_controls(snap: dict, live: str, cyr: bool) -> str:
 
     stream = snap.get("prenos") or {}
     start = int(stream.get("od") or 0) if stream.get("video") == live else 0
-    return f"""<div id="air-tools" hidden data-stream="{escape(live)}" data-start="{start}">
+    return f"""<div id="air-tools" hidden data-stream="{escape(live)}" data-start="{start}" data-watch="https://www.youtube.com/watch">
 <button type="button" id="air-share">{tr("Podeli")}</button>
 <button type="button" id="air-save" hidden>＋ {tr("Sačuvaj")}</button>
 <button type="button" id="air-back" hidden data-yt="{escape(live)}" data-t="0">● {tr("Vrati se uživo")}</button>

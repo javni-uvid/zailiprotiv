@@ -149,7 +149,7 @@
         while (marks.children.length > 1) marks.lastElementChild.remove();
         items.forEach(function (m, i) {
           var row = document.createElement("div"), a = document.createElement("a"), del = document.createElement("button");
-          a.href = "https://www.youtube.com/watch?v=" + m.id + "&t=" + m.at + "s";
+          a.href = tools.dataset.watch + "?v=" + m.id + "&t=" + m.at + "s";
           a.dataset.yt = m.id; a.dataset.t = String(m.at);
           a.textContent = "▶ " + m.label;
           del.type = "button"; del.textContent = marks.dataset.remove;
@@ -194,7 +194,7 @@
         store(); select("marks");
       };
       document.getElementById("air-share").onclick = async function () {
-        var m = point(), url = m && prior ? "https://www.youtube.com/watch?v=" + m.id + "&t=" + m.at + "s" : location.origin + base;
+        var m = point(), url = m && prior ? tools.dataset.watch + "?v=" + m.id + "&t=" + m.at + "s" : location.origin + base;
         try {
           if (navigator.share) await navigator.share({url: url});
           else { await navigator.clipboard.writeText(url); info.textContent = info.dataset.copied; }
