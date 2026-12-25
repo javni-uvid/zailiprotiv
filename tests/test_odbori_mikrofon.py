@@ -279,6 +279,8 @@ def test_the_site_publishes_the_days_around_today(tmp_path):
     (tmp_path / "15" / "kalendar.json").write_text(json.dumps(cal, ensure_ascii=False), encoding="utf-8")
     got = dan_skupstine.publish(tmp_path, "15", dt.date(2026, 12, 1))
     assert got["saziv"] == "15" and list(got["dani"]) == ["2026-11-30", "2026-12-02"]
+    assert "2026-11-30" in dan_skupstine.publish(tmp_path, "15", dt.date(2026, 12, 14))["dani"]
+    assert "2026-11-30" not in dan_skupstine.publish(tmp_path, "15", dt.date(2026, 12, 15))["dani"]
     assert dan_skupstine.publish(tmp_path, "15", dt.date(2026, 12, 20))["dani"] == {}
 
 
@@ -851,3 +853,25 @@ def test_a_committee_from_the_state_keeps_the_sites_faces_where_it_has_none():
     assert got["zamenik"] == fresh["zamenik"] and got["clanovi"][1] == {"ime": "Г"}  # nothing the site does not have
     assert got["clanovi"][0]["foto"] == "3.jpg" and got["clanovi"][0]["lista"] == "x"  # the state's own wins
     assert skupstina._with_faces(fresh, None) == fresh
+
+
+def test_recent_committees_only_on_idle_days():
+    a = {"vrsta": "odbor", "sat": "09:00", "id": "a", "kratko": "Одбрана", "snimak": odbori.ARCHIVE + "a.mp4"}
+    b = {**a, "id": "b", "sat": "15:00", "snimak": odbori.ARCHIVE + "b.mp4"}
+    c = {**a, "id": "c", "snimak": odbori.ARCHIVE + "c.mp4"}
+    history = {"2026-11-29": [a, b, b, {**c, "vrsta": "sala"}, {**c, "snimak": ""}],
+               "2026-11-15": [c], "2026-11-30": [c]}
+    recent = odbori.recent(history, "2026-11-30")
+    assert [ev for _, ev in recent] == [b, a]
+    snap = _last_day()
+    w = {**what(), "danas": [], "prethodni": recent}
+    html = page(snap, cyr=False, site="/", tz=TZ, skupstina=w)
+    speech = int(datetime(2026, 11, 25, 10, 0, tzinfo=TZ).timestamp())
+    linked = page(snap, cyr=False, site="/", tz=TZ, skupstina=w, speech=speech)
+    assert 'data-file="https://arhiva.videonet.co.rs/filesnsrs/sala/s.mp4"' in linked
+    assert html.index("Poslednji snimak odbora") < html.index("Još iz odbora")
+    assert "Pusti snimak dana" not in html and "govornici/2026-11-25" in html
+    assert 'data-file="' + b["snimak"] + '"' in html
+    assert "Последњи снимак одбора" in page(snap, cyr=True, site="/", tz=TZ, skupstina={**w, "dalje": None})
+    for patch in ({"danas": what()["danas"]}, {"prethodni": []}, {"uzivo": {"a": "x"}}):
+        assert not odbori._show_recent(snap, {**w, **patch})

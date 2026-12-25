@@ -829,3 +829,11 @@ their labels as text. The November demonstration's footage and clock are never a
 Give the next scheduled time the same navy and gold as the player. Show a short extract from the
 first agenda item and the item count. The whole notice stays in the existing disclosure, which keeps
 its id across refreshes. Equal start times get equal weight. A scheduled time never implies a stream.
+
+### 25 Dec 2026 · Committee recordings on idle days
+
+The site publishes fourteen past days alongside the upcoming fortnight. With no sitting, hearing,
+conference or active channel today, feature the newest playable committee recording and up to two
+more distinct recordings, dated and linked to the shared player. Keep the next schedule and the
+last plenary day accessible. With no recording keep the existing fallback. A direct speech link
+continues to open its own recording. No archive downloads until playback is requested.

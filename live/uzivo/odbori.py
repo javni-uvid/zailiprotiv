@@ -28,7 +28,7 @@ from __future__ import annotations
 import csv
 import io
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from html import escape
 from zoneinfo import ZoneInfo
 
@@ -62,6 +62,9 @@ WORDS = {
     "next_from": "od {}",
     "nothing": "U kalendaru Skupštine za sledeće dve nedelje nema sednice ni konferencije.",
     "more_rows": "još {}",
+    "recent": "Poslednji snimak odbora",
+    "earlier": "Još iz odbora",
+    "play_recent": "▶ Pusti snimak",
     "hall_last": "Sala: poslednji dan sednice, {}",
     # where a finished sitting's summary says each thing from (2 Dec 2026, the maintainer: "moze na stranu - nek stoji")
     "src_objava": "objava Skupštine", "src_prepis": "automatski prepis",
@@ -275,7 +278,7 @@ def _links(ev: dict, st: str, *, cyr: bool, site: str, played: bool = False, bil
     return links
 
 
-def go(ev: dict, st: str, *, cyr: bool, stream: str = "", video: str = "") -> str:
+def go(ev: dict, st: str, *, cyr: bool, stream: str = "", video: str = "", featured: bool = False) -> str:
     """The row's button for the page's one player, or "": the hall's broadcast while it sits (`video`, its YouTube id),
     an event on air whose channel is sure (`stream`), a finished one's recording in the broadcaster's archive. Each a
     link without the script: the broadcaster's player, the recording's file."""
@@ -290,7 +293,7 @@ def go(ev: dict, st: str, *, cyr: bool, stream: str = "", video: str = "") -> st
                 f'data-naziv="{full}">{_w("watch", cyr)}</a>')
     if st == "zavrsena" and (ev.get("snimak") or "").startswith(ARCHIVE):
         return (f'<a class="dsk-go dsk-rec" href="{escape(ev["snimak"])}" data-file="{escape(ev["snimak"])}" data-t="0" '
-                f'data-izbor="{escape(ev["id"])}" data-naziv="{full}">{_w("rec", cyr)}</a>')
+                f'data-izbor="{escape(ev["id"])}" data-naziv="{full}">{_w("play_recent" if featured else "rec", cyr)}</a>')
     return ""
 
 
@@ -439,14 +442,14 @@ def info(ev: dict, st: str, *, cyr: bool, site: str) -> tuple[str, str]:
 
 
 def card(ev: dict, st: str, *, cyr: bool, site: str, whole: str, stream: str = "", video: str = "", plain: str = "",
-         nx: bool = False, offered: bool = False) -> str:
+         nx: bool = False, offered: bool = False, recorded: str = "", featured: bool = False) -> str:
     """One event as a card of its whole (`whole`): "on" on air, "sl" what comes next (a close row: the hour, the name),
     "gt" over. The card's line is its one control where it opens (<details>, kept open over a refresh by its id); the
     buttons in one row under it: the player's ("▶ Gledaj", "▶ Snimak"; none where the player on top already offers this
     one, `offered`), beside a finished one's the chair's and the deputy's faces, then the links that stand in for the
     player. Above the name what is news of it and its kind where the list does not say it (`plain`); the full name and
     which sitting only for screen readers. `nx`: what comes next."""
-    button = "" if offered else go(ev, st, cyr=cyr, stream=stream, video=video)
+    button = "" if offered else go(ev, st, cyr=cyr, stream=stream, video=video, featured=featured)
     short, full = _name(ev, cyr), _full(ev, cyr)
     name = short if full == short else f'<span aria-hidden="true">{short}</span><span class="sr">{full}</span>'
     first, more = info(ev, st, cyr=cyr, site=site)
@@ -469,7 +472,11 @@ def card(ev: dict, st: str, *, cyr: bool, site: str, whole: str, stream: str = "
             head += f'<span class="plan-count">{cyrillic(count) if cyr else count}</span>'
     else:
         bits = []
-        if st == "uzivo":
+        if recorded:
+            bits.append(_date(recorded, cyr))
+            if ev.get("sat"):
+                bits.append(hour(ev))
+        elif st == "uzivo":
             bits.append(f'<b class="dsk-uzivo">{_w("st_uzivo", cyr)}</b>')
             if ev.get("sat"):
                 bits.append(_w("next_from", cyr, hour(ev)))
@@ -709,6 +716,8 @@ def parts(snap: dict, what: dict, *, cyr: bool, site: str, tz: ZoneInfo) -> str:
     on = [e for e, st in today if st == "uzivo" and e["vrsta"] != "sala"]
     offered = on[0]["id"] if len(on) == 1 and STREAM_NAME.match(live.get(on[0]["id"], "")) else ""
     out = "" if on else top(today, later if later and later[1] else None, now=now, day=day, tz=tz, cyr=cyr, site=site, live=live)
+    if _show_recent(snap, what):
+        out = _replays(what, cyr=cyr, site=site) + out
     out += day_list(today, others, cyr=cyr, site=site, top=True, live=live, what=what, offered=offered, now=now, tz=tz)
     if snap.get("ranije") and snap.get("dan") and snap.get("danas") and not quiet(snap, what):  # else page.fragment
         out += f'<p class="dsk-sala meta">{hall_last(snap["dan"], cyr)} ↓</p>'
@@ -721,13 +730,51 @@ def hall_last(day: str, cyr: bool) -> str:
     return _w("hall_last", cyr, f"{d.day}. {MONTHS[d.month - 1]}")
 
 
+def recent(days: dict, day: str) -> list[tuple[str, dict]]:
+    """Three distinct recordings, newest first. Bound stale calendar copies by the actual day."""
+    since = (datetime.fromisoformat(day) - timedelta(days=14)).date().isoformat()
+    found = []
+    seen = set()
+    for when in sorted((d for d in days if since <= d < day), reverse=True):
+        for ev in sorted(days[when], key=lambda e: e.get("sat") or "", reverse=True):
+            url = ev.get("snimak") or ""
+            if ev.get("vrsta") != "odbor" or not url.startswith(ARCHIVE) or url in seen:
+                continue
+            seen.add(url)
+            found.append((when, ev))
+            if len(found) == 3:
+                return found
+    return found
+
+
+def _show_recent(snap: dict, what: dict) -> bool:
+    return (snap.get("stanje") == "nema_prenosa" and (snap.get("ranije") or not snap.get("dan"))
+            and bool(what.get("prethodni")) and not what.get("uzivo") and not what.get("kanali")
+            and not any(e.get("vrsta") in SHOWN for e in what.get("danas") or []))
+
+
+def _replays(what: dict, *, cyr: bool, site: str) -> str:
+    rows = []
+    for i, (when, ev) in enumerate(what["prethodni"]):
+        body = (what.get("tela") or {}).get(ev.get("telo"))
+        if i == 1:
+            rows.append(f'</ol><h2>{_w("earlier", cyr)}</h2><ol class="dsk-kt">')
+        row = card({**ev, "_telo": body}, "zavrsena", cyr=cyr, site=site, whole="gt",
+                   plain="odbor", recorded=when, featured=not i)
+        rows.append(row)
+    return (f'<section class="replays"><h2>{_w("recent", cyr)}</h2><ol class="dsk-kt">'
+            + "".join(rows) + '</ol></section>')
+
+
 def quiet(snap: dict, what: dict | None) -> bool:
     """A day the hall does not sit and something else is announced for today (a committee, a hearing, a conference):
     the hall's last day steps aside, down to one line that leads to it (2 Dec 2026, the maintainer: "Kada imamo
     najavljen odbor za danas možemo skloniti pregled dana bivše sednice"). A day with the hall in the calendar, or the
-    hall's own day shown, stays as it was."""
+    hall's own day shown, stays as it was. On idle days recent recordings also take priority."""
     if not what or snap.get("stanje") != "nema_prenosa" or not snap.get("ranije"):
         return False
+    if _show_recent(snap, what):
+        return True
     evs = what.get("danas") or []
     return (not any(e.get("vrsta") == "sala" for e in evs)
             and any(e.get("vrsta") in ("odbor", "slusanje", "konferencija") for e in evs))
