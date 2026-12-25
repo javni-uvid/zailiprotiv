@@ -115,3 +115,6 @@ Pillow input policy (GHSA-rr9w-vmjp-9cg9): the archive requests PNG from ffmpeg 
 only PNG. Live frames and portraits accept JPEG and PNG by content. Unsupported portraits
 fall back to initials. Tests check these boundaries and reject direct imports of ImageMath
 or its native extension until the first fixed release can be pinned and audited in both environments.
+
+Live audio (25 Dec 2026): select the local or hosted playlist by exact match and assign
+the corresponding constant to the audio element. No attribute text becomes its source.

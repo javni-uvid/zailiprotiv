@@ -250,11 +250,12 @@
   // The live sound, ours (live/uzivo/slusaj.py): only that one address, on this page's own host. Who speaks comes
   // from the page's part, which is asked again every 5 s; the lock screen's player says it too.
   function sound(url) {
-    if (url !== "/slusaj/z.m3u8" && !/^https:\/\/zvuk\.zailiprotiv\.rs\/uzivo\/z\.m3u8$/.test(url || "")) return;
+    var local = "/slusaj/z.m3u8", remote = "https://zvuk.zailiprotiv.rs/uzivo/z.m3u8";
+    if (url !== local && url !== remote) return;
     var box = document.createElement("div"), v = document.createElement("audio");
     box.className = "listen-box";
     listenNow(box, "🎧 " + (document.documentElement.lang === "sr-Cyrl" ? "Само звук, уживо" : "Samo zvuk, uživo"));
-    v.controls = true; v.preload = "none"; v.setAttribute("src", url);
+    v.controls = true; v.preload = "none"; v.src = url === remote ? remote : local;
     box.appendChild(v);
     put(box);
     var shown = "";
