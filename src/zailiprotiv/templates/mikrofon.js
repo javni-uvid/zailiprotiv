@@ -203,6 +203,22 @@
   }
   // Only the sound ("Slušaj zvuk"): the same file in an <audio>, which a phone keeps playing with the screen locked,
   // and over it who speaks and, where the page has it, the automatic transcript of that turn.
+  function listenNow(box, label) {
+    var line = document.createElement("div");
+    line.className = "listen-now";
+    if (label) {
+      var heading = document.createElement("i");
+      heading.className = "listen-k";
+      heading.textContent = label;
+      line.appendChild(heading);
+    }
+    line.appendChild(document.createElement("b"));
+    line.appendChild(document.createElement("span"));
+    var note = document.createElement("p");
+    note.hidden = true;
+    line.appendChild(note);
+    box.appendChild(line);
+  }
   function file(url, t, sound) {
     if (!ARCHIVE.test(url || "")) return;
     var v = screen.querySelector("video, audio");
@@ -220,7 +236,7 @@
       if (sound) {
         var box = document.createElement("div");
         box.className = "listen-box";
-        box.innerHTML = '<div class="listen-now"><b></b><span></span><p hidden></p></div>';
+        listenNow(box);
         box.appendChild(v);
         put(box);
       } else put(v);
@@ -237,8 +253,7 @@
     if (url !== "/slusaj/z.m3u8" && !/^https:\/\/zvuk\.zailiprotiv\.rs\/uzivo\/z\.m3u8$/.test(url || "")) return;
     var box = document.createElement("div"), v = document.createElement("audio");
     box.className = "listen-box";
-    box.innerHTML = '<div class="listen-now"><b></b><span></span><p hidden></p></div>';
-    box.querySelector(".listen-now").insertAdjacentHTML("afterbegin", '<i class="listen-k">🎧 ' + (document.documentElement.lang === "sr-Cyrl" ? "Само звук, уживо" : "Samo zvuk, uživo") + "</i>");
+    listenNow(box, "🎧 " + (document.documentElement.lang === "sr-Cyrl" ? "Само звук, уживо" : "Samo zvuk, uživo"));
     v.controls = true; v.preload = "none"; v.setAttribute("src", url);
     box.appendChild(v);
     put(box);
@@ -263,11 +278,11 @@
   // The button under the broadcast swaps: while our sound plays it offers the picture, while the picture plays the
   // sound, so that either is one press away (22 Nov 2026, the maintainer: "probati i jednu i drugu opciju").
   var swap = document.querySelector(".listen-live"), facade = document.querySelector(".play.facade");
-  var liveSound = swap ? swap.getAttribute("data-uzivo") : "", swapText = swap ? swap.innerHTML : "", watchText = facade ? facade.getAttribute("data-text") || "" : "";
+  var liveSound = swap ? swap.getAttribute("data-uzivo") : "", listenNodes = swap ? Array.from(swap.childNodes) : [], watchText = facade ? facade.getAttribute("data-text") || "" : "";
   function offer(picture) {
     if (!swap || !facade) return;
     if (picture) { swap.removeAttribute("data-uzivo"); swap.setAttribute("data-yt", facade.getAttribute("data-yt")); swap.setAttribute("data-t", "0"); swap.setAttribute("data-e", facade.getAttribute("data-e") || ""); swap.textContent = watchText; }
-    else { swap.removeAttribute("data-yt"); swap.removeAttribute("data-e"); swap.setAttribute("data-uzivo", liveSound); swap.innerHTML = swapText; }
+    else { swap.removeAttribute("data-yt"); swap.removeAttribute("data-e"); swap.setAttribute("data-uzivo", liveSound); swap.replaceChildren(...listenNodes); }
   }
   document.addEventListener("click", function (e) {
     var live = e.target.closest ? e.target.closest("[data-uzivo]") : null;

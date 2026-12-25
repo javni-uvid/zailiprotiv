@@ -159,8 +159,14 @@ def _faces(im, d, faces: tuple, regular, bold) -> None:
         x -= size
         ring = Image.new("L", (size, size), 0)
         ImageDraw.Draw(ring).ellipse((0, 0, size - 1, size - 1), fill=255)
-        if pic and Path(pic).exists():
-            face = Image.open(pic).convert("RGB")
+        face = None
+        if pic:
+            try:
+                with Image.open(pic, formats=("JPEG", "PNG")) as portrait:
+                    face = portrait.convert("RGB")
+            except OSError:
+                pass  # Missing, damaged or unsupported portrait: use initials.
+        if face is not None:
             w, h = face.size
             side = min(w, h)
             face = face.crop(((w - side) // 2, 0, (w - side) // 2 + side, side)).resize((size, size))

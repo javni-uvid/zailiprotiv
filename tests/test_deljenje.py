@@ -237,6 +237,9 @@ def test_the_service_answers_a_speechs_address(monkeypatch):
     to = lambda p: (lambda x: (x.status_code, x.headers.get("location")))(c.get(p))
     assert to("/govor/1795430000") == (302, config.SITE + "govornici/2026-11-23#govor-1795430000")
     assert to("/cir/govor/1795430000") == (302, config.SITE + "cir/govornici/2026-11-23#govor-1795430000")
+    for prefix in ("/", "/cir/"):
+        assert to(f"{prefix}iz-mejla/govor/{A}") == (302, f"{prefix}govor/{A}#iz-mejla")
+        assert to(f"{prefix}iz-mejla/govor/abc") == (302, prefix)
     for gone in ("1795300000", "abc", "0", "99999999999", "%2F%2Fevil.example"):
         assert to("/govor/" + gone)[1] in ("/", None) and to("/govor/" + gone)[0] in (302, 404)
     assert c.get("/govor.png").headers["content-type"] == "image/png"

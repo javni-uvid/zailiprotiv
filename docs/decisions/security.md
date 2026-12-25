@@ -102,3 +102,16 @@ policy sent as report-only first, then enforced.
 ## Reporting a flaw
 
 `SECURITY.md`: privately, through GitHub's "Report a vulnerability".
+
+## 25 Dec 2026 · Player, mail links and package audits
+
+Build the audio labels with DOM nodes and restore the original button children without parsing
+HTML. Only the validated integer returned by moment enters the local speech redirect. The
+channel parser fixture omits the two remote scripts that are irrelevant to parsing.
+Run the live dependency audit even if the site audit fails. Keep GHSA-rr9w-vmjp-9cg9 visible
+in both audits until Pillow ships a fix. The project does not call ImageMath.
+
+Pillow input policy (GHSA-rr9w-vmjp-9cg9): the archive requests PNG from ffmpeg and accepts
+only PNG. Live frames and portraits accept JPEG and PNG by content. Unsupported portraits
+fall back to initials. Tests check these boundaries and reject direct imports of ImageMath
+or its native extension until the first fixed release can be pinned and audited in both environments.
