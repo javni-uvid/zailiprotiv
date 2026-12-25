@@ -101,7 +101,11 @@ def frame(url: str, t: float):
                           "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True, timeout=120)
     if out.returncode or not out.stdout:
         return None
-    return Image.open(io.BytesIO(out.stdout)).convert("RGB")
+    try:
+        with Image.open(io.BytesIO(out.stdout), formats=("PNG",)) as source:
+            return source.convert("RGB")
+    except OSError:
+        return None
 
 
 def reader(names: list[tuple]):

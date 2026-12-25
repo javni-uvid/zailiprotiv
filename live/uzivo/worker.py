@@ -104,7 +104,8 @@ def run(tracker: Tracker, stop: threading.Event, bell=None) -> None:
                     seen, last_new, backoff = m, time.time(), 5.0
                     frame = share = None
                     try:
-                        frame = Image.open(config.FRAME_PATH).convert("RGB")
+                        with Image.open(config.FRAME_PATH, formats=("JPEG", "PNG")) as source:
+                            frame = source.convert("RGB")
                         share = blue(frame)
                     except Exception:  # a broken frame: the bell counts it as before, nothing else reads it
                         log.exception("frame not read")
