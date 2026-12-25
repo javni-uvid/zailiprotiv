@@ -215,12 +215,14 @@ def cyrillic_speech(sek: str) -> Response:
 def latin_from_mail(sek: str) -> Response:
     """A speech opened from a mail to who follows an MP: the same address for every reader. The page's script counts one
     sum of them a day ("mikrofon.iz-mejla"), not whose speech and not who; a mail scanner runs no script."""
-    return RedirectResponse(f"/govor/{sek}#iz-mejla" if deljenje.moment(sek) else "/", status_code=302, headers=NO_STORE)
+    at = deljenje.moment(sek)
+    return RedirectResponse(f"/govor/{at}#iz-mejla" if at is not None else "/", status_code=302, headers=NO_STORE)
 
 
 @app.get("/cir/iz-mejla/govor/{sek}")
 def cyrillic_from_mail(sek: str) -> Response:
-    return RedirectResponse(f"/cir/govor/{sek}#iz-mejla" if deljenje.moment(sek) else "/cir/", status_code=302, headers=NO_STORE)
+    at = deljenje.moment(sek)
+    return RedirectResponse(f"/cir/govor/{at}#iz-mejla" if at is not None else "/cir/", status_code=302, headers=NO_STORE)
 
 
 @app.get("/mejl/prati")

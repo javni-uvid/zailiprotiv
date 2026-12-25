@@ -551,7 +551,7 @@ def test_the_broadcast_started_after_the_sound_is_counted_once(tmp_path):
     harness = """
 const el = (attrs = {}) => ({ attrs, innerHTML: "", textContent: "", hidden: false, classList: { add() {}, toggle() {} },
   getAttribute(k) { return k in attrs ? attrs[k] : null; }, setAttribute(k, v) { attrs[k] = v; }, removeAttribute(k) { delete attrs[k]; },
-  hasAttribute(k) { return k in attrs; }, appendChild() {}, insertAdjacentHTML() {}, scrollIntoView() {}, contains() { return false; },
+  hasAttribute(k) { return k in attrs; }, childNodes: [], appendChild() {}, replaceChildren(...nodes) { this.childNodes = nodes; }, scrollIntoView() {}, contains() { return false; },
   querySelector() { return el(); }, addEventListener() {}, play() {},
   closest(s) { return s.split(",").some(x => x.trim().slice(1, -1) in attrs) ? this : null; } });
 const screen = el(), sent = [];

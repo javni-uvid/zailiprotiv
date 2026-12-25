@@ -57,6 +57,7 @@ jobs:
           uv export --frozen --no-hashes --no-emit-project -q > requirements.txt
           pip-audit -r requirements.txt --progress-spinner off
       - name: pip-audit, the live service's image
+        if: ${{ !cancelled() }}  # report both sets even when the site audit fails
         run: |
           # The exact versions the image is built with (live/constraints.txt). Not yt-dlp, left out of them on
           # purpose: a build takes its newest.
