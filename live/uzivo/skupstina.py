@@ -319,7 +319,9 @@ class Today:
             self.seen = {day: self.seen.get(day, set())}
         was = self.seen.setdefault(day, set())
         was.update(live)
-        return {"dan": day, "sada": at.timestamp(), "danas": today, "dalje": odbori.next_day(self.all_days(), day),
+        days = self.all_days()
+        recent = odbori.recent(days, day) if not any(e.get("vrsta") in odbori.SHOWN for e in today) else []
+        return {"prethodni": recent, "dan": day, "sada": at.timestamp(), "danas": today, "dalje": odbori.next_day(days, day),
                 "uzivo": live, "bila": sorted(was), "video": video if on_air else "", "kanali": self.going(), "tela": self.bodies()}
 
     def mark(self, what: dict | None) -> str:
@@ -327,7 +329,7 @@ class Today:
         if what is None:
             return ""
         minute = int(what["sada"] // 60)
-        return hashlib.blake2s(json.dumps([minute, sorted(what["uzivo"].items()), what.get("bila", []), what["video"], len(what["danas"]),
+        return hashlib.blake2s(json.dumps([minute, what.get("prethodni"), sorted(what["uzivo"].items()), what.get("bila", []), what["video"], len(what["danas"]),
                                            [k["tok"] + k["naslov"] for k in what.get("kanali") or []]],
                                           ensure_ascii=False).encode(), digest_size=6).hexdigest()
 

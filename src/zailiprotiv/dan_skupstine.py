@@ -270,7 +270,7 @@ def _plain_order(name: str):
     return latin(name).lower()
 
 
-def publish(data: Path, conv: str, today: dt.date, before: int = 1, after: int = 14,
+def publish(data: Path, conv: str, today: dt.date, before: int = 14, after: int = 14,
             people: dict[str, dict] | None = None, order=None) -> dict:
     """mikrofon-skupstina.json, what the live service shows beside the hall (2 Dec 2026, the maintainer: "Napravi za sutra
     sve te promene"): the newest convocation's events from `before` days ago to `after` days on, by day; and once, the
