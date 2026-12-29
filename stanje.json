@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-29",
- "calendar_read": "2026-12-29T13:16:54+00:00",
+ "calendar_read": "2026-12-29T13:27:26+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -12,7 +12,7 @@
   ],
   "Konferencije1": [
    "конференција за новинаре народног посланика Феђе Димовића 29.12.2026. у 11.00 часова",
-   "404"
+   "200"
   ],
   "Odbori 1": [
    "Трећа седница Одбора за права детета 29.12.2026. у 12.00 часова",
@@ -190,6 +190,8 @@
      "naslov": "седница Одбора за права детета",
      "poziv": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Saziv 3. sednice Odbora za prava deteta.docx",
      "sat": "12:00",
+     "sednica": "Трећа",
+     "stranica": "https://www.parlament.gov.rs/Трећа_седница_Одбора_за_права.54639.43.html",
      "telo": "Одбор за права детета",
      "vrsta": "odbor"
     },
@@ -261,7 +263,7 @@
     }
    ]
   },
-  "read": "2026-12-29T13:16:54+00:00",
+  "read": "2026-12-29T13:27:26+00:00",
   "tela": {
    "Одбор за дијаспору и Србе у региону": {
     "clanovi": [
@@ -558,13 +560,13 @@
   }
  },
  "odbori_dan": "2026-12-29",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-29T13:16:54+00:00",
- "read": "2026-12-29T13:16:54+00:00",
+ "read": "2026-12-29T13:27:26+00:00",
  "sastav": {},
  "snimci": {
   "2026-12-29-839908c391": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122911.mp4"
  },
- "streams_read": "2026-12-29T13:16:54+00:00",
+ "streams_read": "2026-12-29T13:27:26+00:00",
  "tela_citano": {}
 }
