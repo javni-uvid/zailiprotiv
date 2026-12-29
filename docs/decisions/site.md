@@ -930,3 +930,7 @@ Search Console za 28 dana: skoro svi klikovi su pretrage po imenu sajta. Pretrag
 ### 2026-12-29 - Election archive support interactions
 
 The shared worker accepts three additional fixed names from izbornipodaci.rs for daily totals of support page opens, QR download clicks and successful account copies. No amounts, page URLs, payment details or reader identifiers are collected. These counts cannot establish whether anyone paid.
+
+### 2026-12-29 - Station panel usage
+
+Count opens of the election archive's station search, comparison and sharing panels in daily totals. Each has a fixed event name. The archive sends no station, round, query or reader identifier. Opening the share panel does not establish that a result was shared.

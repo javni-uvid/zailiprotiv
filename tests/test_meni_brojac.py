@@ -31,7 +31,9 @@ def test_izbornipodaci_may_send_only_its_own_names():
     """Another site of the family adds to the sums of uses (30 Nov 2026): only "izbori." names, and only from there."""
     worker = (ROOT / "worker/worker.js").read_text(encoding="utf-8")
     events = worker[worker.index("const EVENTS"):worker.index("]);", worker.index("const EVENTS"))]
-    assert len(set(re.findall(r'"(izbori\.[a-z-]+)"', events))) == 29
+    assert len(set(re.findall(r'"(izbori\.[a-z-]+)"', events))) == 32
+    for action in ("pretrazi", "uporedi", "podeli"):
+        assert f'"izbori.bm-{action}"' in events
     for action in ("otvori", "slika", "kopiraj"):
         assert f'"izbori.podrzi-{action}"' in events
     assert 'const IZBORI = "https://izbornipodaci.rs";' in worker

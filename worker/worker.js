@@ -143,6 +143,7 @@ const EVENTS = new Set(["kviz.kraj", "kviz.podeli", "kviz.podeljeno", "kviz.kopi
    "izbori.csv", "izbori.meni-pocetna", "izbori.meni-izbori", "izbori.meni-koordinatori", "izbori.meni-pracenje", "izbori.meni-analize",
    "izbori.meni-vodic", "izbori.traka", "izbori.sadrzaj", "izbori.mrvice", "izbori.tema", "izbori.pismo",
    "izbori.istrazi-pitanje", "izbori.zaboravi",
+   "izbori.bm-pretrazi", "izbori.bm-uporedi", "izbori.bm-podeli",
    "izbori.podrzi-otvori", "izbori.podrzi-slika", "izbori.podrzi-kopiraj"]);
 
 // Of these, summed per hour too (UTC, as the day is): the broadcast and the sound started, and the page in view after
