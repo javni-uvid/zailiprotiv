@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-29",
- "calendar_read": "2026-12-29T14:30:13+00:00",
+ "calendar_read": "2026-12-29T14:40:40+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -265,7 +265,7 @@
     }
    ]
   },
-  "read": "2026-12-29T14:30:13+00:00",
+  "read": "2026-12-29T14:40:40+00:00",
   "tela": {
    "Одбор за дијаспору и Србе у региону": {
     "clanovi": [
@@ -562,15 +562,15 @@
   }
  },
  "odbori_dan": "2026-12-29",
- "odbori_pending": true,
- "odbori_started": "2026-12-29T14:19:45+00:00",
- "read": "2026-12-29T14:30:13+00:00",
+ "odbori_pending": false,
+ "odbori_started": "2026-12-29T14:40:40+00:00",
+ "read": "2026-12-29T14:40:40+00:00",
  "sastav": {},
  "snimci": {
   "2026-12-29-113c880062": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026122913.mp4",
   "2026-12-29-839908c391": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122911.mp4",
   "2026-12-29-b3f0070293": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122911a.mp4"
  },
- "streams_read": "2026-12-29T14:30:13+00:00",
+ "streams_read": "2026-12-29T14:40:40+00:00",
  "tela_citano": {}
 }
