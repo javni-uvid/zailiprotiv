@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-29",
- "calendar_read": "2026-12-29T13:58:52+00:00",
+ "calendar_read": "2026-12-29T14:09:19+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -212,6 +212,7 @@
      "najava": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Najava-KZN Brnabic.doc",
      "naslov": "конференција за новинаре народне посланице Ане Брнабић",
      "sat": "13:00",
+     "snimak": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026122913.mp4",
      "vrsta": "konferencija"
     },
     {
@@ -264,7 +265,7 @@
     }
    ]
   },
-  "read": "2026-12-29T13:58:52+00:00",
+  "read": "2026-12-29T14:09:19+00:00",
   "tela": {
    "Одбор за дијаспору и Србе у региону": {
     "clanovi": [
@@ -561,14 +562,15 @@
   }
  },
  "odbori_dan": "2026-12-29",
- "odbori_pending": false,
+ "odbori_pending": true,
  "odbori_started": "2026-12-29T13:58:52+00:00",
- "read": "2026-12-29T13:58:52+00:00",
+ "read": "2026-12-29T14:09:19+00:00",
  "sastav": {},
  "snimci": {
+  "2026-12-29-113c880062": "https://arhiva.videonet.co.rs/filesnsrs/konferencije/konf2026122913.mp4",
   "2026-12-29-839908c391": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122911.mp4",
   "2026-12-29-b3f0070293": "https://arhiva.videonet.co.rs/filesnsrs/odbor/odbor2026122911a.mp4"
  },
- "streams_read": "2026-12-29T13:58:52+00:00",
+ "streams_read": "2026-12-29T14:09:19+00:00",
  "tela_citano": {}
 }
