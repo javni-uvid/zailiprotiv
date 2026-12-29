@@ -142,7 +142,8 @@ const EVENTS = new Set(["kviz.kraj", "kviz.podeli", "kviz.podeljeno", "kviz.kopi
    "izbori.moja-lista", "izbori.vrata-opstina", "izbori.mapa", "izbori.slika", "izbori.dokument", "izbori.stampa",
    "izbori.csv", "izbori.meni-pocetna", "izbori.meni-izbori", "izbori.meni-koordinatori", "izbori.meni-pracenje", "izbori.meni-analize",
    "izbori.meni-vodic", "izbori.traka", "izbori.sadrzaj", "izbori.mrvice", "izbori.tema", "izbori.pismo",
-   "izbori.istrazi-pitanje", "izbori.zaboravi"]);
+   "izbori.istrazi-pitanje", "izbori.zaboravi",
+   "izbori.podrzi-otvori", "izbori.podrzi-slika", "izbori.podrzi-kopiraj"]);
 
 // Of these, summed per hour too (UTC, as the day is): the broadcast and the sound started, and the page in view after
 // 1 and 5 minutes (25 Nov 2026, the maintainer's decision). A sum and nothing with it, as the day's. An hour's sum

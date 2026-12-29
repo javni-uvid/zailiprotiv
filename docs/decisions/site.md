@@ -926,3 +926,7 @@ Search Console za 28 dana: skoro svi klikovi su pretrage po imenu sajta. Pretrag
 - **Poslovnik:** naslov kaže da je Poslovnik objašnjen, a ne ceo tekst.
 - Ime sajta ne ide više na kraj ovih naslova, jer ga Google prikazuje sam iznad rezultata.
 - Izveštaj `visits` (sa `search=true`) ima novi odeljak: ostale pretrage, uz stranicu koju je Google prikazao, i stranice po broju takvih prikaza.
+
+### 2026-12-29 - Election archive support interactions
+
+The shared worker accepts three additional fixed names from izbornipodaci.rs for daily totals of support page opens, QR download clicks and successful account copies. No amounts, page URLs, payment details or reader identifiers are collected. These counts cannot establish whether anyone paid.

@@ -60,7 +60,7 @@ most once.
 analizu kao na zailiprotiv", "Slobodno kači za ovo bez mog odobrenja"; javni-uvid/izborna-analiza #41): from that origin
 `POST /e` takes only the `izbori.` names in `EVENTS` (the search run, empty, a result opened; a filter, a sort, "more"; "Moja
 lista", a municipality chosen; the map; a document, print, a table saved; the header's tabs; the contents, the elections' row,
-the breadcrumbs; theme, script, a question in Analize, "forget"), and no other origin may send them. A sum per day and
+the breadcrumbs; theme, script, a question in Analize, "forget", support page opened, QR download clicked and account copied), and no other origin may send them. A sum per day and
 nothing else, in the same table; that site's "Šta sajt broji" says so to its readers.
 
 Four of them are also summed per hour (25 Nov 2026; UTC, the table `events_hours`: the hour, the use, how many, nothing

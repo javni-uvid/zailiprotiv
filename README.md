@@ -215,3 +215,7 @@ tests/
 
 Code: MIT (`LICENSE`). The bills are read with PyMuPDF (`pymupdf`), a dependency under AGPL-3.0. Data the site publishes (pages and downloads): CC BY 4.0, naming the source as
 „Za ili Protiv (zailiprotiv.rs), prema podacima Narodne skupštine".
+
+### 2026-12-29 - Election archive support interactions
+
+The shared worker accepts three additional fixed names from izbornipodaci.rs for daily totals of support page opens, QR download clicks and successful account copies. No amounts, page URLs, payment details or reader identifiers are collected. These counts cannot establish whether anyone paid.
