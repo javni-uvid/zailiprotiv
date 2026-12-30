@@ -1,6 +1,6 @@
 {
  "calendar_day": "2026-12-30",
- "calendar_read": "2026-12-30T12:53:45+00:00",
+ "calendar_read": "2026-12-30T13:04:05+00:00",
  "channels": {
   "JavnaSlusanja1": [
    "",
@@ -134,7 +134,8 @@
      "najava": "https://www.parlament.gov.rs/upload/archive/files/cir/doc/kalendar/15_saziv/Najava za 30.12.206. KZN Jovanov.doc",
      "naslov": "конференција за новинаре народног посланика Миленка Јованова",
      "sat": "12:00",
-     "vrsta": "konferencija"
+     "vrsta": "konferencija",
+     "youtube": "8G-P9_i6s74"
     },
     {
      "id": "2026-12-30-e632ffe1df",
@@ -150,7 +151,7 @@
    ],
    "2026-12-31": []
   },
-  "read": "2026-12-30T12:53:45+00:00",
+  "read": "2026-12-30T13:04:05+00:00",
   "tela": {
    "Одбор за дијаспору и Србе у региону": {
     "clanovi": [
@@ -251,11 +252,11 @@
   }
  },
  "odbori_dan": "2026-12-30",
- "odbori_pending": true,
- "odbori_started": "2026-12-30T12:43:26+00:00",
- "read": "2026-12-30T12:54:53+00:00",
+ "odbori_pending": false,
+ "odbori_started": "2026-12-30T13:04:05+00:00",
+ "read": "2026-12-30T13:04:05+00:00",
  "sastav": {},
  "snimci": {},
- "streams_read": "2026-12-30T12:53:45+00:00",
+ "streams_read": "2026-12-30T13:04:05+00:00",
  "tela_citano": {}
 }
