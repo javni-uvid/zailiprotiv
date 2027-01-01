@@ -1,8 +1,8 @@
 # Built from the repository's root (see docker-compose.yml), so the site's fonts are copied, not kept twice.
 # The images are named by their content (20 Nov 2026): a tag can be moved to another image, a digest can't. Dependabot
 # moves them once a month (.github/dependabot.yml).
-FROM denoland/deno:bin-2.9.8@sha256:b507583d3c68ba69f3ed2ce5969ae5b8b70f43421c781279c7aea06435263543 AS deno
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+FROM denoland/deno:bin-2.9.10@sha256:dcadea25f8b10026c9242f00d966e51563ef3adaee5d25cc9d2ae416835980c6 AS deno
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg tesseract-ocr tesseract-ocr-srp fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
 # yt-dlp needs a JavaScript runtime for YouTube; Deno is the one it uses without settings. Under a time limit (deno.sh).
